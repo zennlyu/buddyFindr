@@ -1,0 +1,13 @@
+<svg width="202" height="40" viewBox="0 0 202 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_b_3327_767)">
+<rect width="202" height="40" rx="20" fill="black" fill-opacity="0.1"/>
+</g>
+<defs>
+<filter id="filter0_b_3327_767" x="-20" y="-20" width="242" height="80" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feGaussianBlur in="BackgroundImageFix" stdDeviation="10"/>
+<feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_3327_767"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_3327_767" result="shape"/>
+</filter>
+</defs>
+</svg>

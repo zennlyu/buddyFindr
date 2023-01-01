@@ -1,0 +1,116 @@
+import 'package:followcat/common/f_color.dart';
+import 'package:followcat/model/gps_info.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+import '../data/user_data.dart';
+import '../model/pet_info.dart';
+import 'f_image.dart';
+
+class PetBottomSheet extends StatefulWidget {
+  String petId;
+  final Function function;
+
+  PetBottomSheet(
+    this.petId,
+    this.function, {
+    Key key,
+  });
+
+  static Future show(
+    String petId, Function function,
+    BuildContext context) async {
+    return showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.only(
+                topRight: Radius.circular(20), topLeft: Radius.circular(20))),
+        builder: (context) {
+          return Container(height: 50.0 + UserData().petInfoList.length * 70, child: PetBottomSheet(petId,function,));
+        });
+  }
+
+  @override
+  State<PetBottomSheet> createState() => _PetBottomSheetState();
+}
+
+class _PetBottomSheetState extends State<PetBottomSheet> {
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            color: FColor.colorGrayD9D9D9,
+            borderRadius: BorderRadius.circular(2),
+          ),
+          margin: EdgeInsets.only(top: 10, bottom: 30),
+          width: 40,
+          height: 4,
+        ),
+        Expanded(
+            child: ListView.builder(
+          itemCount: UserData().petInfoList.length,
+          itemBuilder: (BuildContext context, int index) {
+            return _petItem(UserData().petInfoList[index],
+                UserData().petInfoList[index].petId == widget.petId);
+          },
+        )),
+        // SizedBox(height: 40,),
+      ],
+    );
+  }
+
+  _petItem(PetInfo petInfo, bool show) {
+    return GestureDetector(
+        onTap: () {
+          widget.function(petInfo.petId);
+          setState(() {
+            widget.petId = petInfo.petId;
+          });
+        },
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              height: 70,
+              padding: EdgeInsets.only(left: 15, right: 15),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  FImage(
+                    'assets/icons/cat.png',
+                    width: 50,
+                    height: 50,
+                    url: petInfo.avt,
+                    radius: 100,
+                  ),
+                  SizedBox(
+                    width: 10,
+                  ),
+                  Expanded(
+                    // height: 50,
+                    child: Text(petInfo.name, style: FStyle.getPTS(12)),
+                  ),
+                  Visibility(
+                      visible: show,
+                      child: Image.asset(
+                        'assets/icons_v2.1/pet_check.png',
+                        width: 24,
+                        height: 24,
+                      )),
+                  SizedBox(width: 10),
+                ],
+              ),
+            ),
+            Container(
+              color: FColor.colorGrayE6E6E6,
+              height: 1,
+              margin: EdgeInsets.only(left: 15, right: 15),
+            )
+          ],
+        ));
+  }
+}

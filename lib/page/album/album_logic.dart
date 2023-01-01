@@ -1,0 +1,121 @@
+import 'dart:math';
+
+import 'package:flutter/cupertino.dart';
+import 'package:followcat/data/user_data.dart';
+import 'package:followcat/model/collar_info.dart';
+import 'package:followcat/model/pic_info.dart';
+import 'package:followcat/network/composer/f_composer.dart';
+import 'package:followcat/network/composer/f_request_callback.dart';
+import 'package:followcat/network/service/f_service.dart';
+import 'package:followcat/util/event_bus_action.dart';
+
+import 'package:get/get.dart';
+import 'package:photo_view/photo_view.dart';
+
+import '../../main.dart';
+import '../../util/f_util.dart';
+
+class AlbumLogic extends GetxController {
+  var picList = <PicInfo>[].obs;
+  var picListReverse = <PicInfo>[].obs;
+  var index = 0.obs;
+  PageController pageController = PageController();
+  PhotoViewController controller = PhotoViewController();
+  CollarInfo item = UserData().collarList
+      .firstWhere((element) => element.petId == UserData().defaultPetInfo.petId,
+      orElse: () => null
+  );
+
+  @override
+  void onInit() async {
+    super.onInit();
+
+
+    eventBus.on<SwitchPetChatEvent>().listen((event) async {
+      update();
+    });
+    picList.value = await FComposer.compose<List<PicInfo>>(
+        FService.getPics(),
+        FRequestCallback(parse: (data) {
+          if (data != null && data['list'] != null)
+            return PicInfo.listFromJson(data['list']);
+          return <PicInfo>[];
+        })
+    ) ?? [];
+    update();
+    eventBus.on<UpdateAlbumPics>().listen((event) async {
+      print("UpdateAlbumPics!");
+      picList.value = await FComposer.compose<List<PicInfo>>(
+          FService.getPics(),
+          FRequestCallback(parse: (data) {
+            if (data != null && data['list'] != null)
+              return PicInfo.listFromJson(data['list']);
+            return <PicInfo>[];
+          })
+      ) ?? [];
+      update();
+    });
+    eventBus.on<SwitchPetChatEvent>().listen((event) async {
+      print("UpdateAlbumPics!");
+      picList.value = await FComposer.compose<List<PicInfo>>(
+          FService.getPics(),
+          FRequestCallback(parse: (data) {
+            if (data != null && data['list'] != null)
+              return PicInfo.listFromJson(data['list']);
+            return <PicInfo>[];
+          })
+      ) ?? [];
+      update();
+    });
+    // picList.value = await FComposer.compose<List<PicInfo>>(
+    //     FService.getPics(),
+    //     FRequestCallback(parse: (data) {
+    //       if (data != null && data['list'] != null)
+    //         return PicInfo.listFromJson(data['list']);
+    //       return <PicInfo>[];
+    //     })
+    // ) ?? [];
+
+    update();
+  }
+
+  getPicList() async {
+    picList.value = await FComposer.compose<List<PicInfo>>(
+        FService.getPics(),
+        FRequestCallback(parse: (data) {
+          if (data != null && data['list'] != null)
+            return PicInfo.listFromJson(data['list']);
+          return <PicInfo>[];
+        })
+    ) ?? [];
+    update();
+  }
+
+  select(v) {
+    int minInt = min(v,picList.length -1);
+    index.value = minInt;
+    pageController.animateToPage(minInt,
+        duration: const Duration(milliseconds: 200), curve: Curves.linear);
+    update();
+
+    print("当前选择${index.value} minInt $minInt");
+  }
+
+  delete(v) async {
+    PicInfo picInfo = picList.reversed.toList()[v];
+    print("点击删除$v ");
+    picList.removeWhere((element) => element.picId == picInfo.picId);
+    await FComposer.compose<List<PicInfo>>(
+        FService.deletePic(picInfo.picId),
+        FRequestCallback(onSuccess: (data){}, parse: (data) { return data; })
+    ) ;
+    update();
+  }
+
+  @override
+  void dispose() {
+    // controller.dispose();
+    // pageController.dispose();
+    super.dispose();
+  }
+}

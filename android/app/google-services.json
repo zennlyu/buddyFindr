@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "687154618862",
+    "project_id": "followcat-342902",
+    "storage_bucket": "followcat-342902.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:687154618862:android:a5b7c11734f94bd3f0eeff",
+        "android_client_info": {
+          "package_name": "com.base.followcat"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "687154618862-k07gfe6buvlmvinijd28p0n8vfvcq0t4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.base.followcat",
+            "certificate_hash": "cdfb7a4f3d863794ad22bb83c8173112c3b69cff"
+          }
+        },
+        {
+          "client_id": "687154618862-hineru60d62s2d4v9rn0cjmdpv8kpikc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPmuufz__TBjflRMtLvUmXobdD8FzhBYM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "687154618862-hineru60d62s2d4v9rn0cjmdpv8kpikc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "687154618862-qlbd50pvo6mj66o6vb2atmn8sr3kis6l.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.base.followcat"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

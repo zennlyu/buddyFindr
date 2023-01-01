@@ -1,0 +1,831 @@
+import 'dart:math';
+
+import 'package:event_bus/event_bus.dart';
+import 'package:followcat/base_widget/f_image.dart';
+import 'package:followcat/common/f_color.dart';
+import 'package:followcat/data/user_data.dart';
+import 'package:followcat/main.dart';
+import 'package:followcat/model/collar_info.dart';
+import 'package:followcat/page/setting/setting_page.dart';
+import 'package:followcat/util/event_bus_action.dart';
+import 'package:followcat/util/f_route.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:percent_indicator/percent_indicator.dart';
+import '../../base_widget/f_tips.dart';
+import '../../model/wifi_info.dart';
+import '../../network/composer/f_composer.dart';
+import '../../network/composer/f_request_callback.dart';
+import '../../network/service/f_service.dart';
+import 'setting_status_default_logic.dart';
+
+EventBus eventBusCollarIndex = new EventBus();
+
+//自己的猫，可以编辑
+class SettingStatusDefaultPage extends StatefulWidget {
+  final Function openEndDrawer;
+  SettingStatusDefaultPage(this.openEndDrawer);
+  @override
+  State<SettingStatusDefaultPage> createState() => _SettingStatusDefaultPageState();
+}
+
+class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
+  var eventDiscript;
+  final logic = Get.put(SettingStatusDefaultLogic());
+
+  int strength = 1;
+
+  CollarInfo item = UserData().collarList.length == 0 ? null : UserData().collarList[0];
+
+  @override
+  initState() {
+    eventBus.fire(UpdateCollarListEvent());
+    eventBus.fire(UpdateCollarEvent());
+    print("默认猫是：${UserData().defaultPetInfo.petId}");
+    print("默认猫没有绑定项圈: ${UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)}");
+    print("未绑定项圈的数量: ${UserData().notCollarPetInfoList.length}");
+    eventBus.on<SwitchPetChatEvent>().listen((event) async {
+      if (UserData().collarList.length != 0) {
+        if (!UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) {
+          if (UserData().defaultCollarInfo.online == true && UserData().defaultCollarInfo.networkInfo != null) {
+            if (UserData().defaultCollarInfo.networkInfo.type == 1) {
+              if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi < 70 ) {
+                strength = 1;
+              } else if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi >= 70 && UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi < 85) {
+                strength = 2;
+              } else if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi >= 85) {
+                strength = 3;
+              }
+            } else {
+              if (UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp < 75) {
+                strength = 4;
+              } else if (UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp >= 75 && UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp < 90){
+                strength = 5;
+              } else if (UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp >=90 ){
+                strength = 6;
+              }
+            };
+          } else {}
+        }
+      }
+    });
+    if (UserData().collarList.length != 0) {
+      if (!UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) {
+        strength = 0;
+        print(" if (!UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) $strength");
+      } else {
+        if (UserData().defaultCollarInfo.networkInfo != null && UserData().defaultCollarInfo.online == true) {
+          if (UserData().defaultCollarInfo.networkInfo.type == 1) {
+            if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi < 70 ) {
+              strength = 1;
+            } else if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi >= 70 && UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi < 85) {
+              strength = 2;
+            } else if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi >= 85) {
+              strength = 3;
+            }
+          } else {
+            if (UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp < 75) {
+              strength = 4;
+            } else if (UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp >= 75 && UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp < 90){
+              strength = 5;
+            } else if (UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp >=90 ){
+              strength = 6;
+            }
+          };
+        } else {}
+      }
+    }
+    logic.getBatteryPercentage(UserData().defaultCollarInfo).then((percent) {
+      percent = logic.percent;
+      super.initState();
+    });
+    // eventBus.on<UpdateFrequencyEvent>().listen((event) async {
+    //   print("UpdateFrequencyEvent called");
+    //   FTips.toast("UpdateFrequencyEvent called");
+    //   logic.update();
+    // });
+    eventBus.on<UpdateBatteryPercent>().listen((event) async {
+      setState(() {
+        logic.percent = event.battery;
+        print("Place Page: ${logic.percent}");
+      });
+      Get.appUpdate();
+    });
+  }
+
+  @override
+  dispose() {
+    eventDiscript.cancel(); // State销毁时，清理注册
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<SettingStatusDefaultLogic>(
+        init: SettingStatusDefaultLogic(),
+        builder: (ctrl) => Scaffold(
+          backgroundColor: Colors.white,
+          body: RefreshIndicator(
+            onRefresh: () async {
+              Get.appUpdate();
+            },
+            child: UserData().collarList.length == 0
+                ? SingleChildScrollView(child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                    margin: EdgeInsets.only(left: 28.w, top: 56, right: 28.w),
+                    child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Status",
+                            style: FStyle.getBTS(32),
+                          ),
+                          Container(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Container(
+                                  width: 35.w,
+                                  height: 35.w,
+                                  decoration: BoxDecoration(
+                                    color: FColor.colorGrayD9D9D9, // 背景色
+                                    borderRadius: BorderRadius.circular((18)),
+                                  ),
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      FRoute.push(FRoute.setting, arguments: widget.openEndDrawer);},
+                                    child: FSvgImage('assets/icons/setting_list.svg',
+                                        width: 21.w,
+                                        height: 21.w,
+                                        radius: 100
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(width: 20,),
+                                Stack(
+                                  alignment: Alignment.center,
+                                  children: [
+                                    CircularPercentIndicator(
+                                      radius: 28.0,
+                                      lineWidth: 5.0,
+                                      animation: true,
+                                      percent: 0,
+                                      circularStrokeCap:
+                                      CircularStrokeCap.round,
+                                      progressColor: FColor.colorGreenBattery,
+                                    ),
+                                    GestureDetector(
+                                      onTap: () {
+                                        widget.openEndDrawer?.call();
+                                      },
+                                      child: FImage('assets/icons/cat.png',
+                                          width: 42.w,
+                                          height: 42.w,
+                                          url: UserData().defaultPetInfo?.avt,
+                                          radius: 100),
+                                    ),
+                                  ],
+                                )
+                              ],
+                            ),
+                          ),
+                        ]
+                    )
+                ),
+                SizedBox(height: 70.w),
+                Container(padding: EdgeInsets.only(left: 12, right: 12),child: Row(
+                  children: [
+                    Container(
+                        margin: EdgeInsets.only(left: 35),
+                        padding: EdgeInsets.all(8),
+                        width: 150,
+                        height: 150,
+                        decoration: BoxDecoration(
+                            color: Colors.white, // 背景色
+                            borderRadius:
+                            BorderRadius.circular((18)),
+                            boxShadow: <BoxShadow>[
+                              BoxShadow(
+                                  blurRadius: 10,
+                                  offset: Offset.zero,
+                                  color:
+                                  Colors.grey.withOpacity(0.3)
+                              )
+                            ]
+                        ),
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () {
+                            FRoute.push(FRoute.pair, arguments: {
+                              'form': FRoute.pairWifi,
+                              'petId': UserData().defaultPetInfo.petId
+                            }, result: (v) {
+                              ctrl.update();
+                            });
+                          },
+                          child: Container(
+                            padding: EdgeInsets.all(10),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                FSvgImage('assets/icons/setting_link_single.svg', width: 60),
+                                Text(
+                                  "Link followcat Device for more",
+                                  style: FStyle.getHTS(13),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
+                    ),
+                  ],
+                ),),
+                SizedBox(
+                  height: 30,
+                ),
+              ],
+            ))
+                : UserData().isNotCollarPet(UserData().defaultPetInfo.petId)
+            // 未绑定
+                ? SingleChildScrollView(child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                        margin: EdgeInsets.only(left: 28.w, top: 56, right: 28.w),
+                        child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "Status",
+                                style: FStyle.getBTS(32),
+                              ),
+                              Container(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      width: 35.w,
+                                      height: 35.w,
+                                      decoration: BoxDecoration(
+                                        color: FColor.colorGrayD9D9D9, // 背景色
+                                        borderRadius: BorderRadius.circular((18)),
+                                      ),
+                                      child: GestureDetector(
+                                        onTap: () {
+                                          FRoute.push(FRoute.setting, arguments: widget.openEndDrawer);},
+                                        child: FSvgImage('assets/icons/setting_list.svg',
+                                            width: 21.w,
+                                            height: 21.w,
+                                            radius: 100
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: 20,),
+                                    Stack(
+                                      alignment: Alignment.center,
+                                      children: [
+                                        CircularPercentIndicator(
+                                          radius: 28.0,
+                                          lineWidth: 5.0,
+                                          animation: true,
+                                          percent: 0,
+                                          circularStrokeCap:
+                                          CircularStrokeCap.round,
+                                          progressColor: FColor.colorGreenBattery,
+                                        ),
+                                        GestureDetector(
+                                          onTap: () {
+                                            widget.openEndDrawer?.call();
+                                          },
+                                          child: FImage('assets/icons/cat.png',
+                                              width: 42.w,
+                                              height: 42.w,
+                                              url: UserData().defaultPetInfo?.avt,
+                                              radius: 100),
+                                        ),
+                                      ],
+                                    )
+                                  ],
+                                ),
+                              ),
+                            ]
+                        )
+                    ),
+                    SizedBox(height: 70.w),
+                    Container(padding: EdgeInsets.only(left: 12, right: 12),child: Row(
+                      children: [
+                        Container(
+                            margin: EdgeInsets.only(left: 35),
+                            padding: EdgeInsets.all(8),
+                            width: 150,
+                            height: 150,
+                            decoration: BoxDecoration(
+                                color: Colors.white, // 背景色
+                                borderRadius:
+                                BorderRadius.circular((18)),
+                                boxShadow: <BoxShadow>[
+                                  BoxShadow(
+                                      blurRadius: 10,
+                                      offset: Offset.zero,
+                                      color:
+                                      Colors.grey.withOpacity(0.3)
+                                  )
+                                ]
+                            ),
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () {
+                                FRoute.push(FRoute.pair, arguments: {
+                                  'form': FRoute.pairWifi,
+                                  'petId': UserData().defaultPetInfo.petId
+                                }, result: (v) {
+                                  ctrl.update();
+                                });
+                              },
+                              child: Container(
+                                padding: EdgeInsets.all(10),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    FSvgImage('assets/icons/setting_link_single.svg', width: 60),
+                                    Text(
+                                      "Link followcat Device for more",
+                                      style: FStyle.getHTS(13),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            )
+                        ),
+                      ],
+                    ),),
+                    SizedBox(
+                      height: 30,
+                    ),
+                  ],
+                ))
+                : UserData().defaultCollarInfo.online == false
+            // 离线
+                ? SingleChildScrollView(child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                        margin: EdgeInsets.only(left: 28.w, top: 56, right: 28.w),
+                        child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "Status",
+                                style: FStyle.getBTS(32),
+                              ),
+                              Container(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      width: 35.w,
+                                      height: 35.w,
+                                      decoration: BoxDecoration(
+                                        color: FColor.colorGrayD9D9D9, // 背景色
+                                        borderRadius: BorderRadius.circular((18)),
+                                      ),
+                                      child: GestureDetector(
+                                        onTap: () {
+                                          FRoute.push(FRoute.setting, arguments: widget.openEndDrawer);},
+                                        child: FSvgImage('assets/icons/setting_list.svg',
+                                            width: 21.w,
+                                            height: 21.w,
+                                            radius: 100
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: 20,),
+                                    Stack(
+                                      alignment: Alignment.center,
+                                      children: [
+                                        CircularPercentIndicator(
+                                          radius: 28.0,
+                                          lineWidth: 5.0,
+                                          animation: true,
+                                          percent: 0,
+                                          circularStrokeCap:
+                                          CircularStrokeCap.round,
+                                          progressColor: FColor.colorGreenBattery,
+                                        ),
+                                        GestureDetector(
+                                          onTap: () {
+                                            widget.openEndDrawer?.call();
+                                          },
+                                          child: FImage('assets/icons/cat.png',
+                                              width: 42.w,
+                                              height: 42.w,
+                                              url: UserData().defaultPetInfo?.avt,
+                                              radius: 100),
+                                        ),
+                                      ],
+                                    )
+                                  ],
+                                ),
+                              ),
+                            ]
+                        )
+                    ),
+                    SizedBox(height: 70.w),
+                    Container(
+                      padding: EdgeInsets.only(left: 12, right: 12),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Container(
+                            padding: EdgeInsets.all(8),
+                            width: 150,
+                            height: 150,
+                            decoration: BoxDecoration(
+                                color: Colors.white, // 背景色
+                                borderRadius: BorderRadius.circular((18)),
+                                boxShadow: <BoxShadow>[
+                                  BoxShadow(
+                                      blurRadius: 10,
+                                      offset: Offset.zero,
+                                      color:
+                                      Colors.grey.withOpacity(0.3))
+                                ]),
+                            child: Column(
+                              mainAxisAlignment:
+                              MainAxisAlignment.spaceAround,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment:
+                                  CrossAxisAlignment.center,
+                                  children: [
+                                    Text("Device", style: FStyle.getPTS(12),),
+                                  ],
+                                ),
+                                SizedBox(
+                                  height: 1,
+                                ),
+                                GestureDetector(
+                                    behavior: HitTestBehavior.opaque,
+                                    onTap: () async {
+                                      FRoute.push(FRoute.settingCollar, arguments: UserData().defaultCollarInfo);
+                                    },
+                                    child: FImage("assets/icons/product_demo.png")
+                                ),
+                                SizedBox(
+                                  height: 1,
+                                ),
+                                Center(
+                                  child: Text("KolaCollar", style: FStyle.getHTS(12),),
+                                )
+                              ],
+                            ),
+                          ),
+                          Container(
+                              padding: EdgeInsets.all(8),
+                              width: 150,
+                              height: 150,
+                              decoration: BoxDecoration(
+                                  color: Colors.white, // 背景色
+                                  borderRadius: BorderRadius.circular((18)),
+                                  boxShadow: <BoxShadow>[
+                                    BoxShadow(
+                                        blurRadius: 10,
+                                        offset: Offset.zero,
+                                        color:
+                                        Colors.grey.withOpacity(0.3))
+                                  ]
+                              ),
+                              child: GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: () {
+                                  FRoute.push(FRoute.changeWifi, arguments: UserData().defaultCollarInfo);
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.all(10),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                    children: [
+                                      FSvgImage('assets/icons/device_offline.svg', width: 60),
+                                      Text("Device Offline", style: FStyle.getHTS(12),),
+                                      Text("Check the network", style: FStyle.getHTS(12, color: FColor.colorBlue4D5DFA),),
+                                    ],
+                                  ),
+                                ),
+                              )
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                      height: 30,
+                    ),
+                  ],
+                ))
+            // 在线
+                : SingleChildScrollView(child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                        margin: EdgeInsets.only(left: 28.w, top: 56, right: 28.w),
+                        child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text("Status", style: FStyle.getBTS(32),),
+                              Container(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      width: 35.w,
+                                      height: 35.w,
+                                      decoration: BoxDecoration(
+                                        color: FColor.colorGrayD9D9D9, // 背景色
+                                        borderRadius: BorderRadius.circular((18)),
+                                      ),
+                                      child: GestureDetector(
+                                        onTap: () {
+                                          FRoute.push(FRoute.setting, arguments: widget.openEndDrawer);},
+                                        child: FSvgImage('assets/icons/setting_list.svg',
+                                            width: 21.w,
+                                            height: 21.w,
+                                            radius: 100
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: 20,),
+                                    Stack(
+                                      alignment: Alignment.center,
+                                      children: [
+                                        CircularPercentIndicator(
+                                          radius: 28.0,
+                                          lineWidth: 5.0,
+                                          animation: true,
+                                          percent: UserData().defaultCollarInfo != null && UserData().defaultCollarInfo.online != false
+                                              ? UserData().defaultCollarInfo.battery*0.01
+                                              : 0,
+                                          circularStrokeCap:
+                                          CircularStrokeCap.round,
+                                          progressColor: FColor.colorGreenBattery,
+                                        ),
+                                        GestureDetector(
+                                          onTap: () {
+                                            widget.openEndDrawer?.call();
+                                          },
+                                          child: FImage('assets/icons/cat.png',
+                                              width: 42.w,
+                                              height: 42.w,
+                                              url: UserData().defaultPetInfo?.avt,
+                                              radius: 100),
+                                        ),
+                                      ],
+                                    )
+                                  ],
+                                ),
+                              ),
+                            ]
+                        )
+                    ),
+                    SizedBox(
+                        height: 120.w
+                    ),
+                    Container(
+                      padding: EdgeInsets.only(left: 12, right: 12),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Container(
+                            padding: EdgeInsets.all(8),
+                            width: 150,
+                            height: 150,
+                            decoration: BoxDecoration(
+                                color: Colors.white, // 背景色
+                                borderRadius: BorderRadius.circular((18)),
+                                boxShadow: <BoxShadow>[
+                                  BoxShadow(
+                                      blurRadius: 10,
+                                      offset: Offset.zero,
+                                      color:
+                                      Colors.grey.withOpacity(0.3))
+                                ]),
+                            child: Column(
+                              mainAxisAlignment:
+                              MainAxisAlignment.spaceAround,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment:
+                                  CrossAxisAlignment.center,
+                                  children: [
+                                    Text("Device", style: FStyle.getPTS(12),),
+                                  ],
+                                ),
+                                SizedBox(
+                                  height: 1,
+                                ),
+                                GestureDetector(
+                                    behavior: HitTestBehavior.opaque,
+                                    onTap: () async {
+                                      FRoute.push(FRoute.settingCollar, arguments: UserData().defaultCollarInfo);
+                                    },
+                                    child: FImage("assets/icons/product_demo.png")
+                                ),
+                                SizedBox(
+                                  height: 1,
+                                ),
+                                Center(
+                                  child: Text("KolaCollar", style: FStyle.getHTS(12),),
+                                )
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.all(8),
+                            width: 150,
+                            height: 150,
+                            decoration: BoxDecoration(
+                                color: Colors.white, // 背景色
+                                borderRadius:
+                                BorderRadius.circular((18)),
+                                boxShadow: <BoxShadow>[
+                                  BoxShadow(
+                                      blurRadius: 10,
+                                      offset: Offset.zero,
+                                      color:
+                                      Colors.grey.withOpacity(0.3))
+                                ]),
+                            child: Column(
+                              mainAxisAlignment:
+                              MainAxisAlignment.spaceEvenly,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment:
+                                  CrossAxisAlignment.center,
+                                  children: [
+                                    Text("Network", style: FStyle.getPTS(12),),
+                                  ],
+                                ),
+                                SizedBox(
+                                  height: 1,
+                                ),
+                                GestureDetector(
+                                    behavior: HitTestBehavior.opaque,
+                                    onTap: () async {
+                                      FRoute.push(FRoute.changeWifi, arguments: UserData().defaultCollarInfo);
+                                    },
+                                    child: strength == 1
+                                        ? FSvgImage('assets/icons/wifi_high.svg', width: 100)
+                                        : strength == 2
+                                        ? FSvgImage('assets/icons/setting_wifi.svg', width: 100)
+                                        : strength == 3
+                                        ? FSvgImage('assets/icons/wifi_low.svg', width: 100)
+                                        : strength == 4
+                                        ? FSvgImage('assets/icons/cellular_high.svg', width: 100)
+                                        : strength == 5
+                                        ? FSvgImage('assets/icons/cellular_middle.svg', width: 100)
+                                        : FSvgImage('assets/icons/cellular_low.svg', width: 100)
+                                ),
+                                SizedBox(height: 2,),
+                                UserData().defaultCollarInfo.networkInfo == null
+                                    ? Text("No Network", style: FStyle.getHTS(12),)
+                                    : UserData().defaultCollarInfo.networkInfo.type == 1
+                                    ? Text("${UserData().defaultCollarInfo.networkInfo.collarWifiInfo.ssid}", style: FStyle.getHTS(12),)
+                                    : UserData().defaultCollarInfo.networkInfo.type == 2
+                                    ? Text("${UserData().defaultCollarInfo.networkInfo.cellularInfo.cell_id}", style: FStyle.getHTS(12),)
+                                    : Text("No Network", style: FStyle.getHTS(12),),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      padding: EdgeInsets.only(left: 12, right: 12),
+                    ),
+                    SizedBox(
+                      height: 30,
+                    ),
+                    Container(padding: EdgeInsets.only(left: 12, right: 12),
+                      child: Row(
+                        mainAxisAlignment:
+                        MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Container(
+                            padding: EdgeInsets.all(8),
+                            width: 150,
+                            height: 150,
+                            decoration: BoxDecoration(
+                                color: Colors.white, // 背景色
+                                borderRadius:
+                                BorderRadius.circular((18)),
+                                boxShadow: <BoxShadow>[
+                                  BoxShadow(
+                                      blurRadius: 10,
+                                      offset: Offset.zero,
+                                      color:
+                                      Colors.grey.withOpacity(0.3))
+                                ]),
+                            child: Column(
+                              mainAxisAlignment:
+                              MainAxisAlignment.spaceEvenly,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment:
+                                  CrossAxisAlignment.center,
+                                  children: [
+                                    Text("Tracking", style: FStyle.getPTS(12),),
+                                  ],
+                                ),
+                                SizedBox(
+                                  height: 10.5,
+                                ),
+                                GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: () async {
+                                    FRoute.push(FRoute.dashBoard);
+                                  },
+                                  child: UserData().defaultCollarInfo.mode == 0
+                                      ? FImage("assets/icons/watch_light1.png", width: 100,)
+                                      : UserData().defaultCollarInfo.mode == 1
+                                      ? FImage("assets/icons/watch_middle.png", width: 100,)
+                                      : FImage("assets/icons/watch_high.png", width: 100,),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.all(8),
+                            width: 150,
+                            height: 150,
+                            decoration: BoxDecoration(
+                                color: Colors.white, // 背景色
+                                borderRadius:
+                                BorderRadius.circular((18)),
+                                boxShadow: <BoxShadow>[
+                                  BoxShadow(
+                                      blurRadius: 10,
+                                      offset: Offset.zero,
+                                      color:
+                                      Colors.grey.withOpacity(0.3))
+                                ]),
+                            child: Column(
+                              mainAxisAlignment:
+                              MainAxisAlignment.spaceAround,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment:
+                                  CrossAxisAlignment.center,
+                                  children: [
+                                    Text("Cellular Data", style: FStyle.getPTS(12),),
+                                  ],
+                                ),
+                                SizedBox(
+                                  height: 12,
+                                ),
+                                GestureDetector(
+                                    behavior: HitTestBehavior.opaque,
+                                    onTap: () async {
+                                      FRoute.push(
+                                          FRoute.settingCellular);
+                                    },
+                                    child: FSvgImage(
+                                        'assets/icons/percenter.svg',
+                                        width: 130)
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),),
+                    SizedBox(height: 60,),
+                  ],
+                )),
+          )
+        ),
+    );
+  }
+}

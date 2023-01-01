@@ -1,0 +1,35 @@
+import 'package:followcat/base_widget/f_tips.dart';
+import 'package:followcat/data/user_data.dart';
+import 'package:followcat/network/composer/f_composer.dart';
+import 'package:followcat/network/composer/f_request_callback.dart';
+import 'package:followcat/network/service/f_service.dart';
+import 'package:followcat/util/f_route.dart';
+import 'package:get/get.dart';
+
+class PairLogic extends GetxController {
+  String petId;
+
+  bindCollar(cid) async {
+    await FComposer.compose(
+        FService.collar({'cid':cid,'pet_id':petId,"userid":UserData()?.userToken?.userid}),
+        FRequestCallback(
+            onSuccess: (data) async {
+              FTips.toast('blufi_success'.tr);
+              await UserData().updateCollars();
+              Map<String,dynamic> p = Get.arguments;
+              p['cid'] = cid;
+              FRoute.push(FRoute.pairWifi, arguments: p);
+            },
+            parse: (data) {
+              return data;
+            })
+    );
+    FLoading.dismiss();
+  }
+
+  @override
+  void onInit() {
+    petId = Get.arguments['petId'];
+    super.onInit();
+  }
+}

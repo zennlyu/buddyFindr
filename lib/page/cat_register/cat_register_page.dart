@@ -1,0 +1,123 @@
+import 'package:followcat/base_widget/button_widget.dart';
+import 'package:followcat/common/f_color.dart';
+import 'package:followcat/page/cat_info/cat_info_logic.dart';
+import 'package:followcat/page/cat_register/cat_register_logic.dart';
+import 'package:followcat/util/f_route.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+
+class CatRegisterPage extends StatefulWidget {
+  @override
+  _CatRegisterPage createState() => new _CatRegisterPage();
+}
+
+class _CatRegisterPage extends State<CatRegisterPage> {
+  // final logic = Get.put(CatRegisterLogic());
+
+  TapGestureRecognizer recognizerSkip = TapGestureRecognizer();
+
+  @override
+  void initState() {
+    recognizerSkip.onTap = () {
+      FRoute.push(FRoute.home);
+    };
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<CatRegisterLogic>(
+        init: CatRegisterLogic(),
+        builder: (ctrl) => Scaffold(
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: SizedBox()),
+              Container(
+                margin: EdgeInsets.only(left: 33),
+                child: Text('Hello !\nPlease register your \nfirst pet',
+                    style: FStyle.getBTS(36), textAlign: TextAlign.left),
+              ),
+              SizedBox(
+                height: 50,
+              ),
+              GestureDetector(
+                  onTap: () {
+                    ctrl.changPetType();
+                  },
+                  child: Center(
+                      child: Obx(
+                            () => Text(
+                          'Cat'.tr,
+                          style: FStyle.getBTS(96.sp,
+                              color: ctrl.petCatType.value
+                                  ? FColor.textClick
+                                  : FColor.colorGrayEBECFA),
+                        ),
+                      ))),
+
+              Center(
+                child: Container(
+                  margin: EdgeInsets.only(top: 20, bottom: 20),
+                  width: 106.sp,
+                  height: 1,
+                  color: FColor.colorGrayB2B2B2,
+                ),
+              ),
+              GestureDetector(
+                  onTap: () {
+                    ctrl.changPetType();
+                  },
+                  child: Center(
+                      child: Obx(
+                            () => Text(
+                          'Dog'.tr,
+                          style: FStyle.getBTS(96.sp,
+                              color: ctrl.petCatType.value
+                                  ? FColor.colorGrayEBECFA
+                                  : FColor.textClick),
+                        ),
+                      ))),
+
+              Expanded(child: SizedBox()),
+              ButtonWidget(
+                height: 40.w,
+                radius: 31.w,
+                color: FColor.colorBlue6C8AF4,
+                title: 'Next'.tr,
+                margin: EdgeInsets.symmetric(horizontal: 20.w),
+                onTap: () {
+                  FRoute.offAndToNamed(FRoute.catInfo,
+                      arguments: {'petType':  ctrl.petCatType.value?PetType.cat:PetType.dog});
+                },
+              ),
+              SizedBox(height: 60,)
+              // Container(
+              //     alignment: Alignment.centerLeft,
+              //     margin: EdgeInsets.only(left: 20),
+              //     padding: EdgeInsets.only(
+              //       top: 10.w,
+              //       bottom: 45.w,
+              //     ),
+              //     child: RichText(
+              //       text: TextSpan(children: [
+              //         TextSpan(
+              //             text: 'Don’t have a cat? '.tr,
+              //             style: TextStyle(
+              //                 fontSize: 12.sp, color: FColor.textHint)),
+              //         TextSpan(
+              //             text: 'Skip.'.tr,
+              //             style: TextStyle(
+              //                 fontSize: 12.sp,
+              //                 color: FColor.colorBlue4D5DFA,
+              //                 decoration: TextDecoration.underline),
+              //             recognizer: recognizerSkip),
+              //       ]),
+              //     ))
+            ],
+          ),
+        ));
+  }
+}

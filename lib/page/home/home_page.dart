@@ -1,0 +1,191 @@
+import 'dart:async';
+
+import 'package:followcat/base_widget/f_image.dart';
+import 'package:followcat/base_widget/f_tips.dart';
+import 'package:followcat/common/f_color.dart';
+import 'package:followcat/data/base_data.dart';
+import 'package:followcat/data/user_data.dart';
+import 'package:followcat/page/end_drawer/end_drawer.dart';
+import 'package:followcat/page/find/find_page.dart';
+import 'package:followcat/page/home/home_logic.dart';
+import 'package:followcat/page/message/message_page.dart';
+import 'package:followcat/page/place/place_page.dart';
+import 'package:followcat/page/setting/setting_page.dart';
+import 'package:followcat/page/setting_status_default/setting_status_default_page.dart';
+import 'package:followcat/page/setting_status_default_no_collar/setting_status_default_no_collar_page.dart';
+import 'package:followcat/page/setting_status_default_offline/setting_status_default_offline_logic.dart';
+import 'package:followcat/util/event_bus_action.dart';
+import 'package:followcat/util/firebase_util.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../main.dart';
+import '../setting_status_default_offline/setting_status_default_offline_page.dart';
+
+class HomePage extends StatefulWidget {
+  @override
+  _HomePage createState() => new _HomePage();
+}
+
+class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
+  TabController tabController;
+  DateTime _lastPressed;
+
+  final logic = Get.put(HomeLogic());
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  StreamSubscription getNewEventSubscription;
+
+  @override
+  void dispose() {
+    getNewEventSubscription?.cancel();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    FirebaseUtil().init();
+    tabController = TabController(length: 4, vsync: this, initialIndex: 0);
+    /*   tabController.addListener(() {
+      logic.changeTabIndex(tabController.index);
+    });*/
+    getNewEventSubscription = eventBus.on<NewMessageEvent>().listen((event) async {
+      logic.update();
+    });
+    eventBus.on<SwitchPetChatEvent>().listen((event) async {
+      logic.update();
+    });
+    eventBus.on<UpdateBatteryPercent>().listen((event) async {
+      logic.update();
+    });
+    eventBus.on<UpdateCollarListEvent>().listen((event)  async {
+      logic.update();
+    });
+    // eventBus.on<UpdateFrequencyEvent>().listen((event) async {
+    //   print("UpdateFrequencyEvent called");
+    //   FTips.toast("UpdateFrequencyEvent called");
+    //   logic.update();
+    // });
+
+    super.initState();
+  }
+
+  openEndDrawer() {
+    _scaffoldKey.currentState.openEndDrawer();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return WillPopScope(
+        child: GetBuilder<HomeLogic>(
+            init: HomeLogic(),
+            builder: (ctrl) => Builder(builder: (context) {
+              return Scaffold(
+                key: _scaffoldKey,
+                endDrawerEnableOpenDragGesture: true,
+                endDrawer: EndDrawerPage(),
+                body: TabBarView(
+                  controller: tabController,
+                  physics: NeverScrollableScrollPhysics(),
+                  children: [
+                    PlacePage(openEndDrawer),
+                    MessagePage(openEndDrawer),
+                    SettingStatusDefaultPage(openEndDrawer),
+                    // UserData().isNotCollarPet(UserData().defaultPetInfo.petId) || UserData().collarList.length == 0
+                    //     ? SettingStatusDefaultNoCollarPage(openEndDrawer)
+                    //     : (UserData().defaultCollarInfo!=null? (!UserData().defaultCollarInfo.online):true)
+                    //     ? SettingStatusDefaultOfflinePage(openEndDrawer)
+                    //     : SettingStatusDefaultPage(openEndDrawer),
+                    FindPage(openEndDrawer),
+                  ],
+                ),
+                bottomNavigationBar: SafeArea(
+                  child: Obx(() => Container(
+                    height: 65,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: FColor.textHint, //底色,阴影颜色
+                          offset: Offset(0, 0), //阴影位置,从什么位置开始
+                          blurRadius: 8, // 阴影模糊层度
+                          spreadRadius: 0,
+                        ) //阴影模糊大小
+                      ],
+                    ),
+                    child: TabBar(
+                      labelColor: FColor.primeColor,
+                      indicatorColor: FColor.primeColor,
+                      unselectedLabelColor: FColor.textHint,
+                      controller: tabController,
+                      onTap: (v) {
+                        logic.changeTabIndex(v);
+                      },
+                      tabs: [
+                        Tab(
+                          icon: FSvgImage(
+                              'assets/icons_v2.1/location.svg',
+                              color: ctrl.tabIndex.value == 0
+                                  ? FColor.primeColor
+                                  : FColor.textHint),
+                        ),
+                        Tab(
+                          icon: Stack(
+                            children: [
+                              FSvgImage('assets/icons_v2.1/bell.svg',
+                                  color: ctrl.tabIndex.value == 1
+                                      ? FColor.primeColor
+                                      : FColor.textHint),
+                              if (BaseData().haveCatChat)
+                                Positioned(
+                                    right: 10,
+                                    top: 10,
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                          borderRadius:
+                                          BorderRadius.circular(
+                                              100),
+                                          color: Colors.red),
+                                      width: 7,
+                                      height: 7,
+                                    ))
+                            ],
+                          ),
+                        ),
+                        Tab(
+                          icon: FSvgImage('assets/icons_v2.1/list.svg',
+                              color: ctrl.tabIndex.value == 2
+                                  ? FColor.primeColor
+                                  : FColor.textHint),
+                        ),
+                        Tab(
+                          icon: FSvgImage('assets/icons_v2.1/search.svg',
+                              color: ctrl.tabIndex.value == 3
+                                  ? FColor.primeColor
+                                  : FColor.textHint),
+                        ),
+                      ],
+                    ),
+                  )),
+                ),
+              );
+            })),
+        onWillPop: () async {
+          if (_lastPressed == null ||
+              DateTime.now().difference(_lastPressed) >
+                  Duration(
+                    milliseconds: 1500,
+                  )) {
+            FTips.toast('out_app'.tr);
+            //两次点击间隔超过1秒则重新计时
+            _lastPressed = DateTime.now();
+            return false;
+          }
+          // 退出app
+          await SystemChannels.platform.invokeMethod('SystemNavigator.pop');
+          return true;
+        });
+  }
+}
