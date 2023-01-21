@@ -1,0 +1,81 @@
+*************************** START ****************************
+START TIME: 202211041139
+CONNECT BAUD: 115200
+set state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+mac l: 0x3c0df6c
+mac h: 0x84f7
+get mac res: 1
+get flash id : 0x00164020
+manufacturer_id: 0x20
+device_id: 0x4016
+Wrote 22352 bytes (13924 compressed) at 0x00000000 in 1.2 seconds (effective 145.4 kbit/s)...
+Hash of data verified.Wrote 3072 bytes (103 compressed) at 0x00008000 in 0.0 seconds (effective 1540.2 kbit/s)...
+Hash of data verified.Wrote 1359296 bytes (829753 compressed) at 0x00010000 in 73.2 seconds (effective 148.6 kbit/s)...
+Hash of data verified.
+Leaving...
+com closed
+Use time: 90 s
+Download result: PASS
+*************************** END ****************************
+
+*************************** START ****************************
+START TIME: 202211080953
+CONNECT BAUD: 115200
+set state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+mac l: 0x3c0df6c
+mac h: 0x84f7
+get mac res: 1
+get flash id : 0x00164020
+manufacturer_id: 0x20
+device_id: 0x4016
+Wrote 22352 bytes (13924 compressed) at 0x00000000 in 1.2 seconds (effective 145.3 kbit/s)...
+Hash of data verified.Wrote 3072 bytes (105 compressed) at 0x00008000 in 0.0 seconds (effective 1449.7 kbit/s)...
+Hash of data verified.Wrote 1351728 bytes (825813 compressed) at 0x00010000 in 72.9 seconds (effective 148.4 kbit/s)...
+Hash of data verified.
+Leaving...
+com closed
+Use time: 82 s
+Download result: PASS
+*************************** END ****************************
+
+*************************** START ****************************
+START TIME: 202211281103
+CONNECT BAUD: 115200
+set state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+mac l: 0x3c0df6c
+mac h: 0x84f7
+get mac res: 1
+get flash id : 0x00164020
+manufacturer_id: 0x20
+device_id: 0x4016
+Wrote 22352 bytes (13924 compressed) at 0x00000000 in 0.3 seconds (effective 516.4 kbit/s)...
+Hash of data verified.Wrote 3072 bytes (105 compressed) at 0x00008000 in 0.0 seconds (effective 3408.1 kbit/s)...
+Hash of data verified.Wrote 1360576 bytes (830518 compressed) at 0x00010000 in 23.4 seconds (effective 464.3 kbit/s)...
+Hash of data verified.
+Leaving...
+com closed
+Use time: 30 s
+Download result: PASS
+*************************** END ****************************
+
