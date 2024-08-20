@@ -35,7 +35,7 @@
 	<key>NSLocationAlwaysUsageDescription</key>
 	<string>TRUE</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>TRUE</string>
+	<string>The app needs location permission</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
@@ -55,7 +55,7 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-    <key>NSLocationWhenInUseUsageDescription</key>
-    <string>The app needs location permission</string>
+	<key>io.flutter.embedded_views_preview</key>
+	<true/>
 </dict>
 </plist>
