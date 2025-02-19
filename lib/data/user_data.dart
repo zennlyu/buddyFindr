@@ -236,7 +236,8 @@ class UserData {
     //存储默认猫
     StorageManager.sharedPreferences.setString(
         FStorageKey.defaultCat + userInfo.userid,
-        json.encode(petInfo.toJson()));
+        json.encode(petInfo.toJson())
+    );
 
     eventBus.fire(UpdateDefaultPetEvent());
     BaseData().needRefresh();
@@ -244,8 +245,6 @@ class UserData {
     getFollowList(petInfo.petId);
     getUserLostSaveList();
   }
-
-
 
   //获取我的猫项圈数据
   userCollars() async {

@@ -28,6 +28,10 @@ API: [http://139.159.243.184](http://139.159.243.184/)
 
 ## 正式环境（使用https）
 
+API: [http://139.159.243.184](http://139.159.243.184/)
+
+资源: [http://139.159.243.184](http://139.159.243.184/)
+
 API: [https://api.followcat.me](https://api.followcat.me/)
 
 资源: [https://res.followcat.me](https://res.followcat.me/)
@@ -181,7 +185,7 @@ API: [https://api.followcat.me](https://api.followcat.me/)
 }
 ```
 
-### 9. POST /v1/third_login
+#### 9. POST /v1/third_login
 
 第三方联合登录
 

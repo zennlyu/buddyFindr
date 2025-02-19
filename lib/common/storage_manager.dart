@@ -11,7 +11,6 @@ class StorageManager {
   /// 临时目录 eg: cookie
   static Directory temporaryDirectory;
 
-
   /// 初始化必备操作 eg:user数据
   static LocalStorage localStorage;
 

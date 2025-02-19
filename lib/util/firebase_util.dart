@@ -19,7 +19,7 @@ class FirebaseUtil extends GetxService {
   FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin;
   int localMsgId = 1;
 
-   init()async{
+   init() async {
     await initFCM();
     await initLocalNotification();
   }
