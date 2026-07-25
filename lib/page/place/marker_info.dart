@@ -51,25 +51,25 @@ class _MarkerInfoState extends State<MarkerInfo> {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       Future.delayed(const Duration(milliseconds: 80), () {
         getUint8List(markerKey)
-            .then((markerBitmap) => widget.getBitmapImage(markerBitmap));
+            .then((markerBitmap) => widget.getBitmapImage?.call(markerBitmap));
       });
     });
   }
 
   Future<Uint8List> getUint8List(GlobalKey markerKey) async {
-    RenderRepaintBoundary boundary =
-        markerKey.currentContext?.findRenderObject();
-    var image = await boundary.toImage(pixelRatio: 2.8);
+    RenderRepaintBoundary? boundary =
+        markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+    var image = await boundary!.toImage(pixelRatio: 2.8);
     ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
-    print('byteData = ${byteData.lengthInBytes}');
-    return byteData.buffer.asUint8List();
+    print('byteData = ${byteData?.lengthInBytes}');
+    return byteData!.buffer.asUint8List();
   }
 
   @override
   Widget build(BuildContext context) {
     CollarInfo collarInfo = UserData().collarList.firstWhere(
         (element) => element?.petId == widget.info?.pet?.petId,
-        orElse: () => null);
+        orElse: () => CollarInfo());
     bool isNotVisible = false; //不可见
     print(
         'MarkerInfo ${widget.info?.pet?.petId == UserData().defaultPetInfo.petId} isNotVisible = $isNotVisible');
@@ -147,7 +147,7 @@ class _MarkerInfoState extends State<MarkerInfo> {
                 ),
                 child: Text(
                   widget.info?.pet?.status?.isNotEmpty == true
-                      ? widget.info?.pet?.status
+                      ? (widget.info?.pet?.status ?? "Hello")
                       : "Hello",
                   textAlign: TextAlign.center,
                   style: FStyle.getBTS(14,

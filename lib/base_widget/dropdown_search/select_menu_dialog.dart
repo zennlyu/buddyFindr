@@ -70,7 +70,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
   final StreamController<List<T>> _itemsStream = StreamController();
   final ValueNotifier<bool> _loadingNotifier = ValueNotifier(false);
 
-  final List<T> _items = List<T>();
+  final List<T> _items = <T>[];
   final _debouncer = Debouncer();
 
   @override
@@ -120,7 +120,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
                       return _errorWidget(snapshot.error);
                     } else if (snapshot.hasData) {
                       return _loadingWidget();
-                    } else if (snapshot.data?.isEmpty) {
+                    } else if (snapshot.data?.isEmpty == true) {
                       return widget.emptyBuilder(context);
                     }
                     return ListView.builder(
@@ -199,7 +199,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
     //manage offline items
     if ((widget.isFilteredOnline || isFistLoad)) {
       try {
-        final List<T> onlineItems = List();
+        final List<T> onlineItems = [];
         onlineItems.addAll(await widget.onFind(filter) ?? []);
 
         //Remove all old data

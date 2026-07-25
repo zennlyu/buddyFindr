@@ -167,7 +167,7 @@ class PopupMenuItemState<T, W extends CustomPopupMenuItem<T>> extends State<W> {
   /// By default, this returns [CustomPopupMenuItem.child]. Override this to put
   /// something else in the menu entry.
   @protected
-  Widget buildChild() => widget.child;
+  Widget buildChild() => widget.child!;
 
   /// The handler for when the user selects the menu item.
   ///
@@ -184,7 +184,7 @@ class PopupMenuItemState<T, W extends CustomPopupMenuItem<T>> extends State<W> {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final PopupMenuThemeData popupMenuTheme = PopupMenuTheme.of(context);
-    TextStyle style = widget.textStyle ??!
+    TextStyle style = widget.textStyle ??
         popupMenuTheme.textStyle ??
         theme.textTheme.titleMedium;
 
@@ -230,20 +230,20 @@ class _PopupMenu<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double unit = 1.0 / (route?.items.length + 1.5); // 1.0 for the width and 0.5 for the last item's fade.
+    final double unit = 1.0 / (route!.items.length + 1.5); // 1.0 for the width and 0.5 for the last item's fade.
     final List<Widget> children = <Widget>[];
     final PopupMenuThemeData popupMenuTheme = PopupMenuTheme.of(context);
 
-    for (int i = 0; i < route?.items.length; i += 1) {
+    for (int i = 0; i < route!.items.length; i += 1) {
       final double start = (i + 1) * unit;
       final double end = (start + 1.5 * unit).clamp(0.0, 1.0);
       final CurvedAnimation opacity = CurvedAnimation(
-        parent: route?.animation,
+        parent: route!.animation,
         curve: Interval(start, end),
       );
-      Widget item = route?.items[i]!;
+      Widget item = route!.items[i];
       if (route?.initialValue != null &&
-          route?.items[i].represents(route?.initialValue)) {
+          route!.items[i].represents(route!.initialValue)) {
         item = Container(
           color: Theme.of(context).highlightColor,
           child: item,
@@ -266,7 +266,7 @@ class _PopupMenu<T> extends StatelessWidget {
     CurveTween(curve: const Interval(0.0, 1.0 / 3.0));
     final CurveTween width = CurveTween(curve: Interval(0.0, unit));
     final CurveTween height =
-    CurveTween(curve: Interval(0.0, unit * route?.items.length));
+    CurveTween(curve: Interval(0.0, unit * route!.items.length));
 
     final Widget? child = ConstrainedBox(
       constraints: const BoxConstraints(minWidth: _kMenuMinWidth),
@@ -287,10 +287,10 @@ class _PopupMenu<T> extends StatelessWidget {
     );
 
     return AnimatedBuilder(
-      animation: route?.animation,
+      animation: route!.animation,
       builder: (BuildContext context, Widget? child) {
         return Opacity(
-          opacity: opacity.evaluate(route?.animation),
+          opacity: opacity.evaluate(route!.animation),
           child: Material(
             shape: route?.shape ?? popupMenuTheme.shape,
             color: route?.color ?? popupMenuTheme.color,
@@ -298,8 +298,8 @@ class _PopupMenu<T> extends StatelessWidget {
             elevation: route?.elevation ?? popupMenuTheme.elevation ?? 8.0,
             child: Align(
               alignment: AlignmentDirectional.topEnd,
-              widthFactor: width.evaluate(route?.animation),
-              heightFactor: height.evaluate(route?.animation),
+              widthFactor: width.evaluate(route!.animation),
+              heightFactor: height.evaluate(route!.animation),
               child: child,
             ),
           ),
@@ -337,7 +337,7 @@ class _PopupMenuRouteLayout extends SingleChildLayoutDelegate {
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
     // The menu can be at most the size of the overlay minus 8.0 pixels in each
     // direction.
-    return BoxConstraints.loose(constraints.biggest! -
+    return BoxConstraints.loose(constraints.biggest -
         const Offset(_kMenuScreenPadding * 2.0, _kMenuScreenPadding * 2.0));
   }
 
@@ -348,7 +348,7 @@ class _PopupMenuRouteLayout extends SingleChildLayoutDelegate {
     // getConstraintsForChild.
 
     // Find the ideal vertical position.
-    double y = position?.top!;
+    double y = position!.top;
     double selectedItemOffset = _kMenuVerticalPadding;
     for (int index = 0; index < selectedItemIndex; index += 1)
       selectedItemOffset += itemSizes[index].height;
