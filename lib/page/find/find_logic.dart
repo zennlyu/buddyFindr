@@ -142,7 +142,7 @@ class FindLogic extends GetxController {
   }
 
   void UDPToP() async {
-    RawDatagramSocket.bind(InternetAddress.ANY_IP_V4, portIListenOn).then((RawDatagramSocket udpSocket) {
+    RawDatagramSocket.bind(InternetAddress.anyIPv4, portIListenOn).then((RawDatagramSocket udpSocket) {
       udpSocket.broadcastEnabled = true;
       if (areWeInOfflineMode == false) {
         udpSocket.close();
@@ -159,7 +159,7 @@ class FindLogic extends GetxController {
         }
       });
       List<int> data =utf8.encode('TEST');
-      udpSocket.send(data, InternetAddress.ANY_IP_V4, portIListenOn);
+      udpSocket.send(data, InternetAddress.anyIPv4, portIListenOn);
       // udpSocket.send(data, InternetAddress.anyIPv4, portIListenOn);
       print("send ${udpSocket.address} ${udpSocket.port}");
     });
@@ -183,8 +183,8 @@ class FindLogic extends GetxController {
 
   void getDistance() {
     distance.value = FUtil.getDistance(
-        UserData!().defaultCollarInfo.la,
-        UserData!().defaultCollarInfo.lo,
+        UserData().defaultCollarInfo.la ?? 0.0,
+        UserData().defaultCollarInfo.lo ?? 0.0,
         UserData().currentPosition.latitude,
         UserData().currentPosition.longitude);
   }
@@ -227,7 +227,7 @@ class FindLogic extends GetxController {
     initData();
     update();
     print('oldMode = ${UserData().defaultCollarInfo.mode}');
-    StorageManager.sharedPreferences.setInt(FStorageKey.oldMode,UserData!().defaultCollarInfo.mode);
+    StorageManager.sharedPreferences.setInt(FStorageKey.oldMode,UserData().defaultCollarInfo.mode ?? 0);
     print('clickAgree2');
     setMode();
   }
@@ -312,7 +312,7 @@ class FindLogic extends GetxController {
         snapshot();
         break;
       case FindType.hotspot:
-        if(FUtil.isEmptyList(UserData!().defaultCollarInfo.hotspots)){
+        if(FUtil.isEmptyList(UserData().defaultCollarInfo.hotspots ?? [])){
           FTips.toast('set hotspot'.tr);
           return;
         }
@@ -359,11 +359,11 @@ class FindLogic extends GetxController {
           getBitmapImage: (img) {
             print('CatInfo addMarker');
             LatLng latLng = LatLng(
-              gpsInfo.gps?.la,
-              gpsInfo.gps?.lo,
+              gpsInfo.gps?.la ?? 0.0,
+              gpsInfo.gps?.lo ?? 0.0,
             );
 
-            addMarker(latLng, UserData!().defaultCollarInfo.petId, BitmapDescriptor.fromBytes(img));
+            addMarker(latLng, UserData().defaultCollarInfo.petId ?? '', BitmapDescriptor.fromBytes(img));
           })
     ];
     update();
@@ -373,16 +373,16 @@ class FindLogic extends GetxController {
     print('getInfoList');
     catInfo.value = [
       VoiceCatInfo(
-          key: Key('${UserData().defaultCollarInfo.petId}'),
+          key: Key('${UserData().defaultCollarInfo.petId ?? ''}'),
           info: UserData().defaultCollarInfo,
           getBitmapImage: (img) {
             print('CatInfo addMarker');
             LatLng latLng = LatLng(
-              UserData!().defaultCollarInfo.la,
-              UserData!().defaultCollarInfo.lo,
+              (UserData().defaultCollarInfo.la ?? 0.0).toDouble(),
+              (UserData().defaultCollarInfo.lo ?? 0.0).toDouble(),
             );
 
-            addMarker(latLng, UserData!().defaultCollarInfo.petId, BitmapDescriptor.fromBytes(img));
+            addMarker(latLng, UserData().defaultCollarInfo.petId ?? '', BitmapDescriptor.fromBytes(img));
           })
     ];
     update();
@@ -392,16 +392,16 @@ class FindLogic extends GetxController {
     print('getInfoList');
     catInfo.value = [
       HotspotCatInfo(
-          key: Key('${UserData().defaultCollarInfo.petId}'),
+          key: Key('${UserData().defaultCollarInfo.petId ?? ''}'),
           info: UserData().defaultCollarInfo,
           getBitmapImage: (img) {
             print('CatInfo addMarker');
             LatLng latLng = LatLng(
-              UserData!().defaultCollarInfo.la,
-              UserData!().defaultCollarInfo.lo,
+              (UserData().defaultCollarInfo.la ?? 0.0).toDouble(),
+              (UserData().defaultCollarInfo.lo ?? 0.0).toDouble(),
             );
 
-            addMarker(latLng, UserData!().defaultCollarInfo.petId, BitmapDescriptor.fromBytes(img));
+            addMarker(latLng, UserData().defaultCollarInfo.petId ?? '', BitmapDescriptor.fromBytes(img));
           })
     ];
     update();
@@ -410,13 +410,13 @@ class FindLogic extends GetxController {
   addCat() async {
     //添加猫
     LatLng latLng = LatLng(
-      UserData!().defaultCollarInfo.la,
-      UserData!().defaultCollarInfo.lo,
+      (UserData().defaultCollarInfo.la ?? 0.0).toDouble(),
+      (UserData().defaultCollarInfo.lo ?? 0.0).toDouble(),
     );
 
-    Image image = await ImageDraw.getImageFromPath(FUtil.getUrl(UserData!().defaultCollarInfo.avt));
+    Image image = await ImageDraw.getImageFromPath(FUtil.getUrl(UserData().defaultCollarInfo.avt ?? ''));
     BitmapDescriptor icon = await ImageDraw.getMarkerIcon(image, Size(120, 120));
-    addMarker(latLng, UserData!().defaultCollarInfo.petId, icon);
+    addMarker(latLng, UserData().defaultCollarInfo.petId ?? '', icon);
     //添加用户
     addUser();
   }
@@ -447,8 +447,8 @@ class FindLogic extends GetxController {
   List<LatLng> _createPoints() {
     final List<LatLng> points = <LatLng>[];
     points.add(LatLng(
-      UserData!().defaultCollarInfo.la,
-      UserData!().defaultCollarInfo.lo,
+      (UserData().defaultCollarInfo.la ?? 0.0).toDouble(),
+      (UserData().defaultCollarInfo.lo ?? 0.0).toDouble(),
     ));
     points.add(LatLng(
       UserData().currentPosition.latitude,
@@ -472,15 +472,17 @@ class FindLogic extends GetxController {
     num minLng = UserData().currentPosition.longitude;
     num maxLat = UserData().currentPosition.latitude;
     num maxLng = UserData().currentPosition.longitude;
-    if (minLng > UserData!().defaultCollarInfo.lo) {
-      minLng = UserData().defaultCollarInfo.lo!;
-    } else {
-      maxLng = UserData().defaultCollarInfo.lo!;
+    final collarLo = UserData().defaultCollarInfo.lo;
+    final collarLa = UserData().defaultCollarInfo.la;
+    if (collarLo != null && minLng > collarLo) {
+      minLng = collarLo;
+    } else if (collarLo != null) {
+      maxLng = collarLo;
     }
-    if (minLat > UserData!().defaultCollarInfo.la) {
-      minLat = UserData().defaultCollarInfo.la!;
-    } else {
-      maxLat = UserData().defaultCollarInfo.la!;
+    if (collarLa != null && minLat > collarLa) {
+      minLat = collarLa;
+    } else if (collarLa != null) {
+      maxLat = collarLa;
     }
 
     LatLngBounds bounds = LatLngBounds(

@@ -150,7 +150,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
         title: Text("Error while getting online items"),
         content: _errorWidget(error),
         actions: <Widget>[
-          FlatButton(
+          TextButton(
             child: new Text("OK"),
             onPressed: () {
               Navigator.of(context).pop(false);
@@ -200,7 +200,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
     if ((widget.isFilteredOnline || isFistLoad)) {
       try {
         final List<T> onlineItems = List(!);
-        onlineItems.addAll(await! widget.onFind(filter) ?? List());
+        onlineItems.addAll(await widget.onFind(filter) ?? []);
 
         //Remove all old data
         _items.clear();

@@ -309,12 +309,12 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
 
   ///open dialog
   Future<T> _openSelectDialog(T data) {
-    return showGeneralDialog(!
+    return showGeneralDialog(
+      context: context,
       barrierDismissible: true,
       barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
       transitionDuration: const Duration(milliseconds: 400),
       barrierColor: widget.popupBarrierColor ?? const Color(0x80000000),
-      context: context,
       pageBuilder: (context, animation, secondaryAnimation) {
         return AlertDialog(
           contentPadding: EdgeInsets.all(0),
@@ -328,12 +328,12 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
 
   ///open BottomSheet (Dialog mode)
   Future<T> _openBottomSheet(T data) {
-    return showModalBottomSheet<T>(!
+    return showModalBottomSheet<T>(
+        context: context,
         barrierColor: widget.popupBarrierColor,
         isScrollControlled: true,
         backgroundColor: widget.popupBackgroundColor,
         shape: widget.popupShape,
-        context: context,
         builder: (context) {
           return SingleChildScrollView(
             child: AnimatedPadding(
@@ -350,9 +350,9 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
   ///openMenu
   Future<T> _openMenu(T data) {
     // Here we get the render object of our physical button, later to get its size & position
-    final RenderBox popupButtonObject = context.findRenderObject(!)!;
+    final RenderBox popupButtonObject = context.findRenderObject() as RenderBox;
     // Get the render object of the overlay used in `Navigator` / `MaterialApp`, i.e. screen size reference
-    final RenderBox overlay = Overlay.of(context!).context.findRenderObject()!;
+    final RenderBox overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
     // Calculate the show-up area for the dropdown using button's size & position based on the `overlay` used as the coordinate space.
     final RelativeRect position = RelativeRect.fromSize(
       Rect.fromPoints(

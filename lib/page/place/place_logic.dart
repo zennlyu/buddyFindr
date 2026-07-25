@@ -250,7 +250,7 @@ class PlaceLogic extends GetxController {
       openFindLoveMode.value = 0;
     }
 
-    if (UserData().defaultPetInfo.gender > 2) {
+    if ((UserData().defaultPetInfo.gender ?? 0) > 2) {
       FTips.toast("The current pet is spayed");
       return;
     }
@@ -270,10 +270,9 @@ class PlaceLogic extends GetxController {
         FService.neighbours(params),
         FRequestCallback(
             // 将周边所有猫的位置转化为 list，若 null 则空数组
-            parse: (data!) {
+            parse: (data) {
                   return GPSInfo.listFromJson(data['list']);
-                } ??
-                <GPSInfo>[]));
+                })) ?? <GPSInfo>[];
     Future.delayed(const Duration(seconds: 1), () async {
       openFindLoveMode.value = 2;
       GPSInfo gpsInfo = lovePetList.last;
@@ -312,7 +311,7 @@ class PlaceLogic extends GetxController {
           status: element.pet?.status,
           isChatItem: true,
           isHelpItem: false,
-          latLng: LatLng(element.gps?.la, element.gps?.lo));
+          latLng: LatLng(element.gps?.la ?? 0.0, element.gps?.lo ?? 0.0));
     }).toList();
     // infoList.clear();
 
@@ -323,7 +322,7 @@ class PlaceLogic extends GetxController {
         status: defaultPetInfo.pet?.status,
         isChatItem: true,
         isHelpItem: false,
-        latLng: LatLng(defaultPetInfo.gps?.la, defaultPetInfo.gps?.lo)));
+        latLng: LatLng(defaultPetInfo.gps?.la ?? 0.0, defaultPetInfo.gps?.lo ?? 0.0)));
 
     items =  defraggingArrayDuplication(nearPetItems);
 
@@ -369,7 +368,7 @@ class PlaceLogic extends GetxController {
             status:e.status,
             isChatItem: true,
             isHelpItem: false,
-            latLng: LatLng( NumUtil.getNumByValueDouble!(e.latLng?.latitude, 8),  NumUtil.getNumByValueDouble!(e.latLng?.longitude, 8)));
+            latLng: LatLng( (NumUtil.getNumByValueDouble(e.latLng?.latitude, 8) ?? 0.0).toDouble(),  (NumUtil.getNumByValueDouble(e.latLng?.longitude, 8) ?? 0.0).toDouble()));
       }
 
 
@@ -386,7 +385,7 @@ class PlaceLogic extends GetxController {
             isSelect: (selectedPetInfo.value?.petId ?? "") == element.pet?.petId,
             getBitmapImage: (img) {
               print('addMarker');
-              iconMap[element.pet?.petId] = BitmapDescriptor.fromBytes(img);
+              iconMap[element.pet?.petId ?? ''] = BitmapDescriptor.fromBytes(img);
             }))
         .toList();
 
@@ -432,7 +431,7 @@ class PlaceLogic extends GetxController {
   }
 
   //获取附近的宠物的位置
-  getData({Map<String, dynamic> data?}) async {
+  getData({Map<String, dynamic>? data}) async {
     FLoading.show();
     double lo, la;
     print(UserData().defaultCollarInfo);
@@ -443,8 +442,8 @@ class PlaceLogic extends GetxController {
     }));
     print(gpsInfo.value);
     Gps gps = gpsInfo.value.gps!;
-    lo = gpsInfo.value.gps?.lo!;
-    la = gpsInfo.value.gps?.la!;
+    lo = gps.lo ?? 0.0;
+    la = gps.la ?? 0.0;
 
     Map<String, dynamic> params = {
       'lo': lo,
@@ -455,16 +454,15 @@ class PlaceLogic extends GetxController {
     _petLo = lo;
     _petLa = la;
 
-    params.addAll(data);
+    if (data != null) params.addAll(data);
 
     allGpsInfo.value = await FComposer.compose<List<GPSInfo>>(
         FService.neighbours(params),
         FRequestCallback(
             // 将周边所有猫的位置转化为 list，若 null 则空数组
-            parse: (data!) {
+            parse: (data) {
                   return GPSInfo.listFromJson(data['list']);
-                } ??
-                <GPSInfo>[]));
+                })) ?? <GPSInfo>[];
 
 
 
@@ -506,7 +504,7 @@ class PlaceLogic extends GetxController {
       selectedPetInfo.value = selectGPSInfo.pet!;
       showSelectedInfo.value = true;
       genderStr.value = selectedPetInfo.value.genderString;
-      getUserFollowStatus(selectGPSInfo.pet?.petId);
+      getUserFollowStatus(selectGPSInfo.pet?.petId ?? '');
       addressGeocoder();
     } else {
       isTouchMySelf.value = true;
@@ -553,7 +551,7 @@ class PlaceLogic extends GetxController {
     updateHelpMark();
   }
 
-  getHelpData({Map<String, dynamic> data?}) async {
+  getHelpData({Map<String, dynamic>? data}) async {
     FLoading.show();
 
     double lo, la;
@@ -564,10 +562,9 @@ class PlaceLogic extends GetxController {
         FService.getNeighborLost(lo.toString(), la.toString()),
         FRequestCallback(
             // 将周边所有猫的位置转化为 list，若 null 则空数组
-            parse: (data!) {
+            parse: (data) {
                   return LostPetGpsInfo.listFromJson(data['list']);
-                } ??
-                <GPSInfo>[]));
+                })) ?? <LostPetGpsInfo>[];
     print(allHelpGpsInfo.value);
     print("Breakpoint Test ?????????");
     print('allHelpGpsInfo = ${allHelpGpsInfo.length}');
@@ -598,7 +595,7 @@ class PlaceLogic extends GetxController {
       selectId.value = UserData().defaultCollarInfo.petId!;
       mapCtrl.animateCamera(CameraUpdate.newCameraPosition(CameraPosition(
           target: LatLng(
-              UserData!().defaultCollarInfo.la, UserData!().defaultCollarInfo.lo),
+              (UserData().defaultCollarInfo.la ?? 0.0).toDouble(), (UserData().defaultCollarInfo.lo ?? 0.0).toDouble()),
           zoom: 20)));
     } else {
       FTips.toast("The device is offline.");
@@ -887,10 +884,10 @@ class PlaceLogic extends GetxController {
     if (mapDisplayModeIndex.value == 0) {
       ChatBottomSheet.show(
           context,
-          selectGPSInfo.pet?.petId,
-          selectGPSInfo.pet?.petId,
-          selectGPSInfo.pet?.avt,
-          selectGPSInfo.pet?.name);
+          selectGPSInfo.pet?.petId ?? '',
+          selectGPSInfo.pet?.petId ?? '',
+          selectGPSInfo.pet?.avt ?? '',
+          selectGPSInfo.pet?.name ?? '');
     }
     if (mapDisplayModeIndex.value == 1) {
       FRoute.push(FRoute.catLostMain, arguments: {"petId": petInfo.petId});
@@ -1031,5 +1028,5 @@ class Place with ClusterItem {
       this.status});
 
   @override
-  LatLng get location => latLng;
+  LatLng get location => latLng!;
 }

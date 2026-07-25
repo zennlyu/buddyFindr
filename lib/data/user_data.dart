@@ -27,16 +27,16 @@ import '../model/user_pet.dart';
 
 //全局数据 使用方式 UserData().
 class UserData {
-  static UserData _instance;
+  static late UserData _instance;
   List<PetInfo> petInfoList = []; //用户名下猫列表
   List<CollarInfo> collarList = []; //用户名下项圈数据
   List<String> followingList = []; //用户名下关注
   List<String> collectionLostPetInfo = []; //用户名下收藏丢失信息
   bool isLogin = false; //是否登陆
-  UserToken userToken; //用户登陆后token相关数
+  late UserToken userToken; //用户登陆后token相关数
   UserInfo userInfo = UserInfo(); //登陆用户数据
-  PetInfo defaultPetInfo; //默认猫数据
-  CollarInfo defaultCollarInfo; //默认猫项圈
+  late PetInfo defaultPetInfo; //默认猫数据
+  late CollarInfo defaultCollarInfo; //默认猫项圈
   List<PetInfo> get notCollarPetInfoList => petInfoList
       .where((element) => !(collarList.map((e) => e.petId).toList() ?? [])
       .contains(element.petId))
@@ -52,7 +52,7 @@ class UserData {
           .toList() ?? [];
 
   static const int catNum = 6;
-  Position currentPosition;
+  late Position currentPosition;
   ConfInfo confInfo = ConfInfo();
   bool serviceEnabled = true;
 
@@ -125,10 +125,10 @@ class UserData {
     if (!serviceEnabled) {
       Get.dialog(TipDialog('Please turn on the mobile location service'.tr));
     } else {
-      if (FUtil.isEmptyString(UserData!().userInfo.email)) {
+      if (FUtil.isEmptyString(UserData().userInfo.email)) {
         // FRoute.offAndToNamed(FRoute.bindEmail);
         return;
-      } else if (!UserData().userInfo.hasPwd) {
+      } else if (UserData().userInfo.hasPwd != true) {
         FRoute.push(FRoute.createAccountSetPwdPage);
         return;
       }else {
@@ -154,7 +154,7 @@ class UserData {
       return UserPet.listFromJson(data['list']);
     })) ??
         [];
-    followingList = followList.map((e!) => e.petId!).toList();
+    followingList = followList.map((e) => e.petId ?? '').toList();
   }
 
   getUserLostSaveList() async {
@@ -163,23 +163,23 @@ class UserData {
       return LostPetGpsInfo.listFromJson(data['list']);
     })) ??
         [];
-    collectionLostPetInfo =  lostPet.map((e!) => e.petId!).toList();
+    collectionLostPetInfo =  lostPet.map((e) => e.petId ?? '').toList();
   }
 
   //初始化默认猫
   void initDefaultPetInfo() {
     //获取本地存储的默认猫
-    String defaultCat = StorageManager.sharedPreferences!
-        .getString(FStorageKey.defaultCat + userInfo.userid!);
+    String defaultCat = StorageManager.sharedPreferences
+        .getString(FStorageKey.defaultCat + (userInfo.userid ?? '')) ?? '';
 
     //已设置过猫
     defaultPetInfo = PetInfo.fromJson(json.decode(defaultCat));
     //默认项圈
     defaultCollarInfo = collarList.firstWhere(
         (element) => element.petId == defaultPetInfo.petId,
-        orElse: () => null);
+        orElse: () => CollarInfo());
     StorageManager.sharedPreferences.setString(
-        FStorageKey.defaultCat + userInfo.userid!,
+        FStorageKey.defaultCat + (userInfo.userid ?? ''),
         json.encode(defaultPetInfo.toJson()));
 
     print('defaultPetInfo  = ${defaultPetInfo.toJson()}');
@@ -199,7 +199,7 @@ class UserData {
       //通过默认线圈获取默认猫
       defaultPetInfo = petInfoList.firstWhere(
           (element) => element.petId == defaultCollarInfo.petId,
-          orElse: () => null);
+          orElse: () => PetInfo());
     }
   }
 
@@ -264,7 +264,7 @@ class UserData {
 
   getToken() async {
     String tokenString =
-        StorageManager.sharedPreferences.getString(FStorageKey.accessToken);
+        StorageManager.sharedPreferences.getString(FStorageKey.accessToken) ?? '';
     isLogin =
         StorageManager.sharedPreferences.getBool(FStorageKey.hasLogin) ?? false;
 
@@ -314,7 +314,7 @@ class UserData {
       forceLocationManager: true,
       timeLimit: const Duration(seconds: 4),
     );
-    currentPosition = await _geolocatorPlatform.getLastKnownPosition(!);
+    currentPosition = (await _geolocatorPlatform.getLastKnownPosition())!;
     print(
         'currentPosition = ${currentPosition.latitude} ${currentPosition.longitude}');
     try {

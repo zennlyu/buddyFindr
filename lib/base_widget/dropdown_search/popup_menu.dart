@@ -136,7 +136,7 @@ class CustomPopupMenuItem<T> extends PopupMenuEntry<T> {
   final Widget? child;
 
   @override
-  bool represents(T value) => value == this.value;
+  bool represents(T? value) => value == this.value;
 
   @override
   PopupMenuItemState<T, CustomPopupMenuItem<T>> createState() =>

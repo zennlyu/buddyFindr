@@ -315,4 +315,4 @@ final ThemeData amsTheme = ThemeData(
  if (states.contains(WidgetState.selected)) { return Color(0xff1e88e5); }
  return null;
  }),
- ), colorScheme: ColorScheme(surface: Color(0xff90caf9)), colorScheme: ColorScheme(error: Color(0xffd32f2f)), bottomAppBarTheme: BottomAppBarTheme!(color: Color(0xffffffff)));
+ ), colorScheme: ColorScheme.fromSeed(seedColor: Color(0xff1e88e5), surface: Color(0xff90caf9), error: Color(0xffd32f2f)), bottomAppBarTheme: BottomAppBarTheme(color: Color(0xffffffff)));
