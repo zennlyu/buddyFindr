@@ -4,7 +4,6 @@ import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:get/get.dart';
-import 'package:m_loading/m_loading.dart';
 import 'device_software_version_logic.dart';
 
 class DeviceSoftwareVersionPage extends StatefulWidget {

@@ -12,7 +12,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:m_loading/m_loading.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import '../../main.dart';
 import '../../model/pet_info.dart';

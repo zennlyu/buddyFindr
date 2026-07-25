@@ -22,7 +22,6 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:network_info_plus/network_info_plus.dart';
-import 'package:flutter_ip/flutter_ip.dart';
 
 import '../../main.dart';
 import '../../model/collar_info.dart';

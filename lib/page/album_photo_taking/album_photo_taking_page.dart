@@ -11,7 +11,6 @@ import 'package:followcat/page/album/album_logic.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:get/get.dart';
-import 'package:m_loading/m_loading.dart';
 import '../../main.dart';
 import 'album_photo_taking_logic.dart';
 import 'take_photo_button.dart';
