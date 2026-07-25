@@ -107,15 +107,15 @@ class ChangeHotspotLogic extends GetxController {
   void onInit() {
     collarInfo = Get.arguments;
     if (FUtil.lengthOfList(collarInfo.hotspots!) > 0) {
-      hotspot.value = collarInfo.hotspots?[0].ssid!;
-      pswd_hotspot1.value = collarInfo.hotspots?[0].pwd!;
+      hotspot.value = collarInfo.hotspots?[0].ssid ?? '';
+      pswd_hotspot1.value = collarInfo.hotspots?[0].pwd ?? '';
       if (FUtil.lengthOfList(collarInfo.hotspots!) > 1) {
-        hotspot2.value = collarInfo.hotspots?[1].ssid!;
-        pswd_hotspot2.value = collarInfo.hotspots?[1].pwd!;
+        hotspot2.value = collarInfo.hotspots?[1].ssid ?? '';
+        pswd_hotspot2.value = collarInfo.hotspots?[1].pwd ?? '';
       }
       if (FUtil.lengthOfList(collarInfo.hotspots!) > 2) {
-        hotspot3.value = collarInfo.hotspots?[2].ssid!;
-        pswd_hotspot3.value = collarInfo.hotspots?[2].pwd!;
+        hotspot3.value = collarInfo.hotspots?[2].ssid ?? '';
+        pswd_hotspot3.value = collarInfo.hotspots?[2].pwd ?? '';
       }
     }
 

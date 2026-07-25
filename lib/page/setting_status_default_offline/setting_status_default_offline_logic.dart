@@ -155,7 +155,7 @@ class SettingStatusDefaultOfflineLogic extends GetxController {
         breed_id:BaseData().getPetBreedId(petInfo.isDog,breeds.value),
         cert: petInfo.cert,
         status: status.value);
-    if (status.value != petInfo.status ?? "") {
+    if (status.value != (petInfo.status ?? "")) {
       await FComposer.compose(
           FService.updatePetStatus(petInfo.petId, status.value),
           FRequestCallback(parse: (data) {
@@ -275,12 +275,12 @@ class SettingStatusDefaultOfflineLogic extends GetxController {
     statusController.selection = TextSelection.fromPosition(TextPosition(
         affinity: TextAffinity.downstream,
         offset:
-        FUtil.isEmptyString(petInfo.status ?? "") ? 0 : petInfo.status ?? "".length));
+        FUtil.isEmptyString(petInfo.status ?? "") ? 0 : (petInfo.status ?? "").length));
     breeds.value = petInfo.breed ?? "";
     status.value = petInfo.status ?? "";
 
     birthday.value = petInfo.birthday ?? "";
-    gender.value = genderList[petInfo.gender - 1];
+    gender.value = genderList[(petInfo.gender ?? 0) - 1];
     weight.value = '${petInfo.weight}';
     weightController.text = weight.value;
     weightController.selection = TextSelection.fromPosition(TextPosition(
