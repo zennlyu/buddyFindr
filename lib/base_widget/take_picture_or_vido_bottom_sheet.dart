@@ -21,10 +21,10 @@ class TakePictureOrVideoBottomSheet {
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Color(0xff979797))),
                   onTap: () async {
-                    PickedFile image = await _picker.getVideo(!
+                    XFile? image = await _picker.pickVideo(
                         source: ImageSource.camera,
                         maxDuration: Duration(seconds: 30));
-                    result(image.path, VoucherType.video);
+                    result(image?.path, VoucherType.video);
 
                     Navigator.pop(context);
                   },
@@ -34,13 +34,13 @@ class TakePictureOrVideoBottomSheet {
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Color(0xff979797))),
                   onTap: () async {
-                    PickedFile image = await _picker.getImage(!
+                    XFile? image = await _picker.pickImage(
                         source: ImageSource.camera,
                         maxHeight: 1920,
                         maxWidth: 1080);
-                    result(image.path, VoucherType.image);
+                    result(image?.path, VoucherType.image);
 
-                    Navigator.pop(context, image.path);
+                    Navigator.pop(context, image?.path);
                   },
                 ),
                 ListTile(
@@ -48,13 +48,13 @@ class TakePictureOrVideoBottomSheet {
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Color(0xff979797))),
                   onTap: () async {
-                    PickedFile image = await _picker.getImage(!
+                    XFile? image = await _picker.pickImage(
                         source: ImageSource.gallery,
                         maxHeight: 1920,
                         maxWidth: 1080);
-                    result(image.path, VoucherType.image);
+                    result(image?.path, VoucherType.image);
 
-                    Navigator.pop(context, image.path);
+                    Navigator.pop(context, image?.path);
                   },
                 ),
                 GestureDetector(
