@@ -361,7 +361,7 @@ class ImageDraw {
 
 
   static Future<Uint8List> getUint8List(GlobalKey markerKey) async {
-    RenderRepaintBoundary boundary = markerKey.currentContext?.findRenderObject()!;
+    RenderRepaintBoundary boundary = markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary;
     var image = await boundary.toImage(pixelRatio: 2.0);
     ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
     print('byteData = ${byteData.lengthInBytes}');
