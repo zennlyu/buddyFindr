@@ -155,7 +155,7 @@ class SettingStatusDefaultNoCollarLogic extends GetxController {
         breed_id:BaseData().getPetBreedId(petInfo.isDog,breeds.value),
         cert: petInfo.cert,
         status: status.value);
-    if (status.value != petInfo.status) {
+    if (status.value != petInfo.status ?? "") {
       await FComposer.compose(
           FService.updatePetStatus(petInfo.petId, status.value),
           FRequestCallback(parse: (data) {
@@ -265,21 +265,21 @@ class SettingStatusDefaultNoCollarLogic extends GetxController {
 
     print('petInfo = ${petInfo.toJson()}');
     weightList.value = petInfo.petWightList;
-    name.value = petInfo.name!;
-    controller.text = petInfo.name!;
+    name.value = petInfo.name ?? "";
+    controller.text = petInfo.name ?? "";
     controller.selection = TextSelection.fromPosition(TextPosition(
         affinity: TextAffinity.downstream,
-        offset: FUtil.isEmptyString!(petInfo.name!) ? 0 : petInfo.name?.length));
+        offset: FUtil.isEmptyString(petInfo.name ?? "") ? 0 : (petInfo.name ?? "").length));
 
-    statusController.text = petInfo.status;
+    statusController.text = petInfo.status ?? "";
     statusController.selection = TextSelection.fromPosition(TextPosition(
         affinity: TextAffinity.downstream,
         offset:
-        FUtil.isEmptyString(petInfo.status) ? 0 : petInfo.status.length));
-    breeds.value = petInfo.breed!;
-    status.value = petInfo.status;
+        FUtil.isEmptyString(petInfo.status ?? "") ? 0 : petInfo.status ?? "".length));
+    breeds.value = petInfo.breed ?? "";
+    status.value = petInfo.status ?? "";
 
-    birthday.value = petInfo.birthday!;
+    birthday.value = petInfo.birthday ?? "";
     gender.value = genderList[petInfo.gender - 1];
     weight.value = '${petInfo.weight}';
     weightController.text = weight.value;

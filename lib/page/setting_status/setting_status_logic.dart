@@ -115,7 +115,7 @@ class SettingStatusLogic extends GetxController {
         status: status.value
     );
 
-    if (status.value != petInfo.status) {
+    if (status.value != petInfo.status ?? "") {
       await FComposer.compose(
           FService.updatePetStatus(petInfo.petId, status.value),
           FRequestCallback(parse: (data) {
@@ -166,16 +166,16 @@ class SettingStatusLogic extends GetxController {
     controller.text = petInfo.name ?? '';
     controller.selection = TextSelection.fromPosition(TextPosition(
         affinity: TextAffinity.downstream,
-        offset: FUtil.isEmptyString(petInfo.name ?? '') ? 0 : (petInfo.name?.length ?? 0)));
+        offset: FUtil.isEmptyString(petInfo.name ?? '') ? 0 : ((petInfo.name ?? "").length ?? 0)));
 
-    statusController.text = petInfo.status ?? '';
+    statusController.text = petInfo.status ?? "" ?? '';
     statusController.selection = TextSelection.fromPosition(TextPosition(
         affinity: TextAffinity.downstream,
         offset:
-            FUtil.isEmptyString(petInfo.status ?? '') ? 0 : (petInfo.status?.length ?? 0)));
+            FUtil.isEmptyString(petInfo.status ?? "" ?? '') ? 0 : ((petInfo.status ?? "").length ?? 0)));
 
     breeds.value = petInfo.breed ?? '';
-    status.value = petInfo.status;
+    status.value = petInfo.status ?? "" ?? '';
 
     birthday.value = petInfo.birthday ?? '';
     gender.value = genderList[(petInfo.gender ?? 0) - 1];
