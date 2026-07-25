@@ -45,7 +45,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
   Future<void> _initNetworkInfo() async {
     bool isGranted = await requestWifiInfoPermisson();
     if (isGranted) {
-      wifiName = await info.getWifiName(); // FooNetwork
+      wifiName = await info.getWifiName() ?? ''; // FooNetwork
       setState(() {});
     }
   }
