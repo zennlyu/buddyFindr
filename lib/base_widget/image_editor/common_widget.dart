@@ -47,3 +47,11 @@ class FlatButtonWithIcon extends TextButton {
 
 // FlatButton is deprecated. This class wraps TextButton to maintain the old API.
 class AspectRatioItem {
+  AspectRatioItem({
+    this.text,
+    this.value,
+  });
+
+  final String? text;
+  final dynamic value;
+}

@@ -340,7 +340,7 @@ class CollarWebSocketManager {
               eventBus.fire(UpdateCollarListEvent());
               Get.dialog(
                   TipDialog(
-                    '${c.name}(${cData['cid']}) \n${c.online ? 'online'.tr : 'offline'.tr}',
+                    '${c.name}(${cData['cid']}) \n${(c.online ?? false) ? 'online'.tr : 'offline'.tr}',
                     success: true,
                   )
               );
@@ -350,22 +350,22 @@ class CollarWebSocketManager {
               if (cData['msg'] != null && int.tryParse(cData['msg']) != -1) {
                 c.battery = int.parse(cData['msg']);
                 eventBus.fire(UpdateCollarListEvent());
-                if (c.battery <= 20) {
-                  if (c.battery > 10 && c.batteryTip == null) {
+                if ((c.battery ?? 0) <= 20) {
+                  if ((c.battery ?? 0) > 10 && c.batteryTip == null) {
                     c.batteryTip = 20;
                     Get.dialog(TipDialog(
                         '${c.name}(${cData['cid']}) \n${c.battery} ${'of battery remaining'.tr}'));
                   }
-                  if (c.battery > 5 &&
-                      c.battery <= 10 &&
-                      (c.batteryTip > 10)) {
+                  if ((c.battery ?? 0) > 5 &&
+                      (c.battery ?? 0) <= 10 &&
+                      ((c.batteryTip ?? 0) > 10)) {
                     c.batteryTip = 10;
                     print('batteryTip = ${c.batteryTip} ${c.battery}');
                     Get.dialog(TipDialog(
                         '${c.name}(${cData['cid']}) \n${c.battery} ${'of battery remaining'.tr}'));
                   }
-                  if (c.battery <= 5 &&
-                      (c.batteryTip > 5)) {
+                  if ((c.battery ?? 0) <= 5 &&
+                      ((c.batteryTip ?? 0) > 5)) {
                     c.batteryTip = 5;
                     print('batteryTip = ${c.batteryTip} ${c.battery}');
                     Get.dialog(TipDialog(
