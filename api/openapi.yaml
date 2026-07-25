@@ -1,0 +1,5735 @@
+openapi: 3.0.3
+info:
+  title: FurTrax API
+  version: 1.0.0
+  description: "FurTrax (FollowCat / BuddyFindr) 后端 API 契约。\n\n本契约由以下两份原始文档反推生成，作为 Go 后端重构与 Flutter App\
+    \ 升级的并行开发起点：\n  - `followcat/references/API.md` —— App 端使用的完整 API 契约\n  - `followcat/references/webAPI.md`\
+    \ —— Web 端使用的精简 API 契约\n\n## 通用约定\n- 协议：测试环境 HTTP，正式环境 HTTPS；请求/响应均为 UTF-8 编码的 JSON。\n- 请求头 `Content-Type:\
+    \ application/json`（文件上传接口除外，使用 multipart/form-data）。\n- 认证：请求头 `Authorization: Bearer $access_token`。\n\
+    - 签名：所有 POST/PUT 请求需在请求头携带 `FC-Sign: $sign`，算法为 `hex(hmac_md5(secret_key, body))`。\n  > 注意：`PROJECT_REVIEW.md`\
+    \ 指出 secret_key 当前被硬编码在客户端源码中（P0 安全漏洞），本契约中\n  > 不写死密钥，仅描述签名机制。重构后密钥应由服务端按会话/设备下发，不得编译进客户端。\n- 错误响应统一格式：`{\"\
+    code\":401,\"reason\":\"UNAUTHORIZED\",\"message\":\"JWT token is missing\",\"metadata\":{}}`。\n-\
+    \ 静态资源（图片等）服务：`https://res.followcat.me`。\n\n## 已识别问题的新规范\n- `GET /v1/neighbours/lost_pets` 响应新增 `status`\
+    \ 字段（LOST/FOUND/RETURNED）以修复\"不过滤状态\"的 bug。\n- `GET /v1/user/{userid}` 新增 `403 Forbidden` 响应以修复\"\
+    用户信息接口无权限校验\"的 bug。\n- 验证码相关端点（`POST /v1/sms/send`、`POST /v1/vcode/*`、`POST /v1/sms/vcode`、`POST /v1/email/vcode`）新增\n\
+    \  `429 Too Many Requests` 响应，说明已引入 Redis 限流（同号 60s/1 次、每天 10 次、同 IP 每天 100 次）。\n"
+externalDocs:
+  description: 后端诊断报告（安全漏洞与已知 bug）
+  url: https://github.com/buddyfindr/PROJECT_REVIEW.md
+servers:
+- url: http://139.159.243.184
+  description: 测试环境（HTTP）
+- url: https://api.followcat.me
+  description: 正式环境（HTTPS）
+tags:
+- name: 用户管理
+  description: 注册、登录、验证码、用户资料、密码、配置、FCM、WiFi/热点
+- name: 宠物
+  description: 宠物资料增删改查、品种、动态
+- name: 设备/项圈
+  description: 项圈绑定、工作模式、拍照、蜂鸣器、电量、复位、设备列表、GPS/轨迹
+- name: 丢失/附近
+  description: 丢失信息发布/查询、附近丢失宠物、收藏
+- name: 社交
+  description: 关注/粉丝/黑名单
+- name: 聊天
+  description: 聊天 WebSocket 协议（建连、握手、聊天列表、会话、收发消息、推送）
+- name: 上传
+  description: 头像、丢失宠物图片、系统头像
+- name: 吊牌
+  description: Web 端吊牌绑定/查询/颜色/丢失开关/丢失信息
+- name: 配置
+  description: 用户配置、品种字典、地区
+- name: 推送
+  description: 官方消息推送、设备消息通知 WebSocket
+- name: 扫码
+  description: 扫码跳转
+security:
+- bearerAuth: []
+  fcSign: []
+paths:
+  /v1/check_email:
+    post:
+      tags:
+      - 用户管理
+      summary: 邮箱检查去重
+      description: 检查邮箱是否可用（无需 access_token）。
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckEmailRequest'
+      responses:
+        '200':
+          description: 可用性结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_checkEmail
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+  /v1/check_user:
+    post:
+      tags:
+      - 用户管理
+      summary: 用户ID检查去重
+      description: 检查用户ID是否可用（无需 access_token）。
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckUserRequest'
+      responses:
+        '200':
+          description: 可用性结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_checkUser
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+  /v1/register:
+    post:
+      tags:
+      - 用户管理
+      summary: 邮箱注册
+      description: 使用邮箱 + 验证码注册账号（无需 access_token）。
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '200':
+          description: 注册成功，返回登录凭证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_register
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+  /v1/login/vcode:
+    post:
+      tags:
+      - 用户管理
+      summary: 邮箱验证码登录
+      description: 使用邮箱 + 验证码登录（无需 access_token）。
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailVcodeLoginRequest'
+      responses:
+        '200':
+          description: 登录成功，返回登录凭证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/LoginFailed'
+      operationId: post_loginVcode
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+  /v1/login:
+    post:
+      tags:
+      - 用户管理
+      summary: 密码登录
+      description: 使用用户ID/邮箱 + 密码登录（无需 access_token）。
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordLoginRequest'
+      responses:
+        '200':
+          description: 登录成功，返回登录凭证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/LoginFailed'
+      operationId: post_login
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+  /v1/zones:
+    get:
+      tags:
+      - 配置
+      summary: 查询手机登录支持的地区
+      description: 返回支持的地区列表（无需 access_token）。
+      security: []
+      responses:
+        '200':
+          description: 地区列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZonesResponse'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_zones
+      parameters: []
+  /v1/sms/send:
+    post:
+      tags:
+      - 用户管理
+      summary: 发送短信验证码到手机
+      description: '发送短信验证码（无需 access_token）。
+
+        > 已引入 Redis 限流：同号 60s 内仅 1 次、每天上限 10 次、同 IP 每天上限 100 次。
+
+        '
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SmsSendRequest'
+      responses:
+        '200':
+          description: 发送结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_smsSend
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+  /v1/sms/vcode:
+    post:
+      tags:
+      - 用户管理
+      summary: 发送短信验证码到手机（Web 端）
+      description: 'Web 端发送短信验证码接口（无需 access_token）。与 `/v1/sms/send` 语义相同。
+
+        > 已引入 Redis 限流：同号 60s 内仅 1 次、每天上限 10 次、同 IP 每天上限 100 次。
+
+        '
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SmsSendRequest'
+      responses:
+        '200':
+          description: 发送结果（文档未显式定义响应体，参考 OkResponse）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_smsVcode
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+  /v1/sms/login:
+    post:
+      tags:
+      - 用户管理
+      summary: 短信验证码登录
+      description: 使用手机号 + 短信验证码登录（无需 access_token）。
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SmsLoginRequest'
+      responses:
+        '200':
+          description: 登录成功，返回登录凭证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/LoginFailed'
+      operationId: post_smsLogin
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+  /v1/third_login:
+    post:
+      tags:
+      - 用户管理
+      summary: 第三方联合登录
+      description: '第三方联合登录（无需 access_token）。channel：1=FB；2=GOOGLE。
+
+        > 注意：`PROJECT_REVIEW.md` 指出当前实现用 token 前缀作为查找键，每次登录都创建新账号（P0 bug）。
+
+        > 重构后应调用第三方平台 API 验证 token 并获取用户唯一 ID（sub）作为查找键。
+
+        '
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ThirdLoginRequest'
+      responses:
+        '200':
+          description: 登录成功，返回登录凭证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_thirdLogin
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+  /v1/refresh:
+    post:
+      tags:
+      - 用户管理
+      summary: 刷新 access_token
+      description: 使用 refresh_token 刷新 access_token（无需 access_token）。
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+      responses:
+        '200':
+          description: 刷新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefreshResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_refresh
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+  /v1/email/vcode:
+    post:
+      tags:
+      - 用户管理
+      summary: 发送验证码到邮箱（Web 端）
+      description: 'Web 端发送邮箱验证码接口（无需 access_token）。pid 为浏览器唯一标识。
+
+        > 已引入 Redis 限流：同邮箱 60s 内仅 1 次、每天上限 10 次、同 IP 每天上限 100 次。
+
+        '
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailVcodeRequest'
+      responses:
+        '200':
+          description: 发送结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_emailVcode
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+  /v1/email/login:
+    post:
+      tags:
+      - 用户管理
+      summary: 邮箱验证登录（Web 端）
+      description: Web 端邮箱验证码登录（无需 access_token）。与 `/v1/login/vcode` 语义相同。
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailVcodeLoginRequest'
+      responses:
+        '200':
+          description: 登录成功，返回登录凭证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/LoginFailed'
+      operationId: post_emailLogin
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+  /v1/user/{userid}:
+    parameters:
+    - $ref: '#/components/parameters/UserIdPath'
+    put:
+      tags:
+      - 用户管理
+      summary: 更新个人信息
+      description: '更新当前用户资料。
+
+        > 注意：`PROJECT_REVIEW.md` 指出当前 `extractUserIdFromToken` 硬编码返回 1L，存在越权漏洞（P0）。
+
+        > 重构后应校验 path 中的 userid 与已认证用户一致。
+
+        '
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserRequest'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: put_userUserid
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+    get:
+      tags:
+      - 用户管理
+      summary: 获取个人信息
+      description: '获取指定用户的个人资料。
+
+        > 注意：`PROJECT_REVIEW.md` 指出当前任意已登录用户均可查任意用户 email/手机号/生日（P1 隐私泄露）。
+
+        > 重构后应校验 userid == 当前登录用户，否则返回 403；或仅返回公开字段。
+
+        '
+      responses:
+        '200':
+          description: 用户资料
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfileResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_userUserid
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+    delete:
+      tags:
+      - 用户管理
+      summary: 注销账号
+      description: 注销当前用户账号。vcode 为验证码。
+      parameters:
+      - name: vcode
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 1
+        description: 验证码
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+      responses:
+        '200':
+          description: 注销成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: delete_userUserid
+  /v1/user/{userid}/pwd:
+    parameters:
+    - $ref: '#/components/parameters/UserIdPath'
+    put:
+      tags:
+      - 用户管理
+      summary: 修改密码
+      description: 修改当前用户密码（需要 access_token）。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+      responses:
+        '200':
+          description: 修改结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: put_userUseridPwd
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/user/{userid}/wifi:
+    parameters:
+    - $ref: '#/components/parameters/UserIdPath'
+    put:
+      tags:
+      - 用户管理
+      summary: 更新 WiFi
+      description: 更新用户 WiFi 配置（最多三个热点，每次执行时覆盖）。cid 不为空表示该 cid 已配网，该 cid 不同步。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateWifiRequest'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: put_userUseridWifi
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/user/{userid}/hotspot:
+    parameters:
+    - $ref: '#/components/parameters/UserIdPath'
+    put:
+      tags:
+      - 用户管理
+      summary: 更新 hotspot
+      description: 更新用户热点配置（最多三个热点，每次执行时覆盖）。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateHotspotRequest'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: put_userUseridHotspot
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/reset_user_pwd:
+    post:
+      tags:
+      - 用户管理
+      summary: 初次设置/忘记密码后重置密码
+      description: 初次设置密码或忘记密码后重新设置（无需 access_token）。需要用验证码验证。
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPasswordRequest'
+      responses:
+        '200':
+          description: 重置结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_resetUserPwd
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/vcode/register:
+    post:
+      tags:
+      - 用户管理
+      summary: 注册邮箱发送验证码
+      description: '向邮箱发送注册验证码（无需 access_token）。
+
+        > 已引入 Redis 限流：同邮箱 60s 内仅 1 次、每天上限 10 次、同 IP 每天上限 100 次。
+
+        '
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailVcodeRequest'
+      responses:
+        '200':
+          description: 发送结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_vcodeRegister
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/vcode/login:
+    post:
+      tags:
+      - 用户管理
+      summary: 邮箱登录发送验证码
+      description: '向邮箱发送登录验证码（无需 access_token）。
+
+        > 已引入 Redis 限流：同邮箱 60s 内仅 1 次、每天上限 10 次、同 IP 每天上限 100 次。
+
+        '
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailVcodeRequest'
+      responses:
+        '200':
+          description: 发送结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_vcodeLogin
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/vcode/reset_user_pwd:
+    post:
+      tags:
+      - 用户管理
+      summary: 初次设置/忘记密码时发送验证码
+      description: '初次设置或忘记密码时向邮箱发送验证码（无需 access_token）。
+
+        > 已引入 Redis 限流：同邮箱 60s 内仅 1 次、每天上限 10 次、同 IP 每天上限 100 次。
+
+        '
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailVcodeRequest'
+      responses:
+        '200':
+          description: 发送结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_vcodeResetUserPwd
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/vcode/detach:
+    post:
+      tags:
+      - 用户管理
+      summary: 解绑设备发送验证码
+      description: 解绑设备时向邮箱/手机发送验证码（需要 access_token）。cid 为需解绑的设备ID。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VcodeDetachRequest'
+      responses:
+        '200':
+          description: 发送结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_vcodeDetach
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/fcm_token:
+    put:
+      tags:
+      - 用户管理
+      summary: 更新 FCM token
+      description: 更新设备 FCM token。platform：1=android；2=ios。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FcmTokenRequest'
+      responses:
+        '200':
+          description: 更新结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: put_fcmToken
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/pet:
+    post:
+      tags:
+      - 宠物
+      summary: 添加宠物信息
+      description: '创建宠物。gender：1=公(未阉)；2=母(未绝育)；3=公(阉)；4=母(绝育)。family：0=猫；1=狗。
+
+        '
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PetRequest'
+      responses:
+        '200':
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PetIdResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_pet
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/pet/{pet_id}:
+    parameters:
+    - $ref: '#/components/parameters/PetIdPath'
+    get:
+      tags:
+      - 宠物
+      summary: 获取宠物信息
+      responses:
+        '200':
+          description: 宠物信息
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PetResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_petPetId
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+    put:
+      tags:
+      - 宠物
+      summary: 更新宠物信息
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PetRequest'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: put_petPetId
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/pets/{pet_id}/status:
+    parameters:
+    - $ref: '#/components/parameters/PetIdPath'
+    put:
+      tags:
+      - 宠物
+      summary: 更新宠物动态
+      description: 更新宠物状态（status，如 mating）。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PetStatusRequest'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: put_petsPetIdStatus
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/pets/{userid}:
+    parameters:
+    - $ref: '#/components/parameters/UserIdPath'
+    get:
+      tags:
+      - 宠物
+      summary: 查询用户下的宠物
+      responses:
+        '200':
+          description: 用户宠物列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PetListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_petsUserid
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/pets/{pet_id}:
+    parameters:
+    - $ref: '#/components/parameters/PetIdPath'
+    delete:
+      tags:
+      - 宠物
+      summary: 删除用户下的宠物
+      responses:
+        '200':
+          description: 删除成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: delete_petsPetId
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/breeds:
+    get:
+      tags:
+      - 配置
+      summary: 查询品种
+      description: 查询猫/狗品种字典。lang：EN=英文；ZH=中文。
+      parameters:
+      - $ref: '#/components/parameters/LangQuery'
+      responses:
+        '200':
+          description: 品种字典
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BreedsResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_breeds
+  /v1/conf/{userid}:
+    parameters:
+    - $ref: '#/components/parameters/UserIdPath'
+    put:
+      tags:
+      - 配置
+      summary: 更新用户配置
+      description: '更新用户配置。measure：0=英制+磅；1=米+千克。recv_offical：0=不接受；1=接受官方推送。recv_chat：0=不接受；1=接受用户消息。
+
+        > 注意：`PROJECT_REVIEW.md` 指出当前 `extractUserIdFromToken` 硬编码返回 1L，存在越权漏洞（P0）。
+
+        '
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserConfRequest'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: put_confUserid
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+    get:
+      tags:
+      - 配置
+      summary: 获取用户配置
+      responses:
+        '200':
+          description: 用户配置
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserConfResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_confUserid
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/upload/avt/{uuid}:
+    parameters:
+    - $ref: '#/components/parameters/UuidPath'
+    post:
+      tags:
+      - 上传
+      summary: 上传头像
+      description: '上传头像图片。uuid 为空时新增图片；需要覆盖时把 uuid 带过来覆盖原有图片。
+
+        请求体为 multipart/form-data（文件字段名 file）。
+
+        '
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FileUploadRequest'
+      responses:
+        '200':
+          description: 上传成功，返回图片完整路径
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadPathResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_uploadAvtUuid
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+    delete:
+      tags:
+      - 上传
+      summary: 删除头像（Web 端）
+      description: 删除指定 uuid 的头像图片。
+      responses:
+        '200':
+          description: 删除成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: delete_uploadAvtUuid
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/upload/lostpet/{uuid}:
+    parameters:
+    - $ref: '#/components/parameters/UuidPath'
+    post:
+      tags:
+      - 上传
+      summary: 上传丢失的宠物图片
+      description: '上传丢失宠物图片。uuid 为空时新增图片；需要覆盖时把 uuid 带过来覆盖原有图片。
+
+        请求体为 multipart/form-data（文件字段名 file）。
+
+        '
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FileUploadRequest'
+      responses:
+        '200':
+          description: 上传成功，返回图片完整路径
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadPathResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_uploadLostpetUuid
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/avatars:
+    get:
+      tags:
+      - 上传
+      summary: 获取系统头像
+      description: 返回系统内置头像列表（按类别分组）。
+      responses:
+        '200':
+          description: 系统头像列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AvatarsResponse'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_avatars
+      parameters: []
+  /v1/lost:
+    post:
+      tags:
+      - 丢失/附近
+      summary: 发布丢失信息
+      description: '发布宠物丢失信息。pet_id 从宠物列表选中的 pet_id 不为 0。reward 为悬赏金额。
+
+        > 注意：`PROJECT_REVIEW.md` 指出当前 `extractUserIdFromToken` 硬编码返回 1L，存在越权漏洞（P0）。
+
+        '
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LostPetRequest'
+      responses:
+        '200':
+          description: 发布结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_lost
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/lost/{pet_id}:
+    parameters:
+    - $ref: '#/components/parameters/PetIdPath'
+    get:
+      tags:
+      - 丢失/附近
+      summary: 获取丢失信息
+      responses:
+        '200':
+          description: 丢失信息
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LostPetInfoResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_lostPetId
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+    delete:
+      tags:
+      - 丢失/附近
+      summary: 删除丢失信息
+      responses:
+        '200':
+          description: 删除成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: delete_lostPetId
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/lost_pets:
+    get:
+      tags:
+      - 丢失/附近
+      summary: 获取用户丢失宠物列表
+      responses:
+        '200':
+          description: 用户丢失宠物列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LostPetListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_lostPets
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/neighbours/lost_pets:
+    get:
+      tags:
+      - 丢失/附近
+      summary: 获取附近丢失列表
+      description: '获取半径内丢失宠物列表。lo、la 为用户当前经纬度，radius 为半径（km）。
+
+        > 注意：`PROJECT_REVIEW.md` 指出当前实现不过滤状态，返回所有走失记录（P2 bug）。
+
+        > **新规范**：响应新增 `status` 字段（LOST/FOUND/RETURNED），后端查询时过滤 `status = ''LOST''`。
+
+        '
+      parameters:
+      - $ref: '#/components/parameters/LongitudeQuery'
+      - $ref: '#/components/parameters/LatitudeQuery'
+      - $ref: '#/components/parameters/RadiusQuery'
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+      responses:
+        '200':
+          description: 附近丢失宠物列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NearbyLostPetListResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_neighboursLostPets
+  /v1/lost_collection:
+    post:
+      tags:
+      - 丢失/附近
+      summary: 收藏丢失信息
+      description: '收藏一条丢失宠物信息。
+
+        > 注意：`PROJECT_REVIEW.md` 指出当前 `extractUserIdFromToken` 硬编码返回 1L，存在越权漏洞（P0）。
+
+        '
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LostCollectionRequest'
+      responses:
+        '200':
+          description: 收藏结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_lostCollection
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/lost_collection/{userid}/{pet_id}:
+    parameters:
+    - $ref: '#/components/parameters/UserIdPath'
+    - $ref: '#/components/parameters/PetIdPath'
+    delete:
+      tags:
+      - 丢失/附近
+      summary: 取消收藏丢失信息
+      responses:
+        '200':
+          description: 取消收藏成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: delete_lostCollectionUseridPetId
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/lost_collection/{userid}:
+    parameters:
+    - $ref: '#/components/parameters/UserIdPath'
+    get:
+      tags:
+      - 丢失/附近
+      summary: 获取用户收藏的丢失信息
+      parameters:
+      - $ref: '#/components/parameters/LongitudeQuery'
+      - $ref: '#/components/parameters/LatitudeQuery'
+      - $ref: '#/components/parameters/PageNumQuery'
+      - $ref: '#/components/parameters/PageSizeQuery'
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+      responses:
+        '200':
+          description: 用户收藏列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LostCollectionListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_lostCollectionUserid
+  /v1/collar:
+    post:
+      tags:
+      - 设备/项圈
+      summary: 绑定设备
+      description: 绑定项圈到用户与宠物。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollarBindRequest'
+      responses:
+        '200':
+          description: 绑定成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_collar
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/collar/{cid}/mode:
+    parameters:
+    - $ref: '#/components/parameters/CidPath'
+    put:
+      tags:
+      - 设备/项圈
+      summary: 设置项圈工作模式
+      description: mode：0=普通模式；1=省电模式；2=高频模式。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollarModeRequest'
+      responses:
+        '200':
+          description: 设置成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: put_collarCidMode
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/collar/{cid}/visible:
+    parameters:
+    - $ref: '#/components/parameters/CidPath'
+    put:
+      tags:
+      - 设备/项圈
+      summary: 设置项圈是否可见
+      description: visible：0=不可见；1=可见。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollarVisibleRequest'
+      responses:
+        '200':
+          description: 设置成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: put_collarCidVisible
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/collar/{cid}/snapshot:
+    parameters:
+    - $ref: '#/components/parameters/CidPath'
+    put:
+      tags:
+      - 设备/项圈
+      summary: 控制项圈拍照
+      description: type：0=30w；1=120w；2=200w。flash：0=关闭；1=开启；2=自动。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollarSnapshotRequest'
+      responses:
+        '200':
+          description: 拍照请求已下发，返回 pic_id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PicIdResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: put_collarCidSnapshot
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/collar/{cid}/buzz:
+    parameters:
+    - $ref: '#/components/parameters/CidPath'
+    put:
+      tags:
+      - 设备/项圈
+      summary: 控制项圈蜂鸣器
+      description: open：1=开；0=关。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollarBuzzRequest'
+      responses:
+        '200':
+          description: 设置成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: put_collarCidBuzz
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/collar/{cid}/hotspot:
+    parameters:
+    - $ref: '#/components/parameters/CidPath'
+    put:
+      tags:
+      - 设备/项圈
+      summary: 控制项圈连接 WiFi/热点
+      description: type：1=设置wifi(无需同步到硬件)；2=设置热点(同步到硬件)；3=修改wifi(同步到硬件)。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollarHotspotRequest'
+      responses:
+        '200':
+          description: 设置成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: put_collarCidHotspot
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/collar/{cid}/battery:
+    parameters:
+    - $ref: '#/components/parameters/CidPath'
+    put:
+      tags:
+      - 设备/项圈
+      summary: 更新项圈当前电量
+      description: ts 为时间戳。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollarTsRequest'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: put_collarCidBattery
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/collar/{cid}/reset:
+    parameters:
+    - $ref: '#/components/parameters/CidPath'
+    put:
+      tags:
+      - 设备/项圈
+      summary: 项圈复位
+      description: ts 为时间戳。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollarTsRequest'
+      responses:
+        '200':
+          description: 复位请求已下发
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: put_collarCidReset
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/collar/{cid}:
+    parameters:
+    - $ref: '#/components/parameters/CidPath'
+    get:
+      tags:
+      - 设备/项圈
+      summary: 获取指定项圈
+      responses:
+        '200':
+          description: 项圈信息
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollarResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_collarCid
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/collars/{userid}:
+    parameters:
+    - $ref: '#/components/parameters/UserIdPath'
+    get:
+      tags:
+      - 设备/项圈
+      summary: 获取用户管理的项圈
+      responses:
+        '200':
+          description: 用户项圈列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollarListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_collarsUserid
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/gps/{pet_id}:
+    parameters:
+    - $ref: '#/components/parameters/PetIdPath'
+    get:
+      tags:
+      - 设备/项圈
+      summary: 获取我的猫的定位信息
+      responses:
+        '200':
+          description: 宠物定位信息（含项圈信息）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PetGpsResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_gpsPetId
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/neighbours:
+    get:
+      tags:
+      - 设备/项圈
+      summary: 获取周边猫的位置
+      description: '按条件筛选周边宠物。family、lo、la 必填，其他字段可选。radius 为半径（km）。
+
+        '
+      parameters:
+      - name: family
+        in: query
+        required: true
+        schema:
+          type: integer
+          enum:
+          - 0
+          - 1
+        description: 种类，0=猫；1=狗（必填）
+      - $ref: '#/components/parameters/LongitudeQuery'
+      - $ref: '#/components/parameters/LatitudeQuery'
+      - name: breed
+        in: query
+        required: false
+        schema:
+          type: string
+        description: 品种
+      - name: gender
+        in: query
+        required: false
+        schema:
+          type: integer
+          enum:
+          - 1
+          - 2
+          - 3
+          - 4
+        description: 性别，1=公(未阉)；2=母(未绝育)；3=公(阉)；4=母(绝育)
+      - name: min_age
+        in: query
+        required: false
+        schema:
+          type: number
+        description: 最小年龄
+      - name: max_age
+        in: query
+        required: false
+        schema:
+          type: number
+        description: 最大年龄
+      - $ref: '#/components/parameters/RadiusQuery'
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+      responses:
+        '200':
+          description: 周边宠物列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NeighboursResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_neighbours
+  /v1/track/{pet_id}:
+    parameters:
+    - $ref: '#/components/parameters/PetIdPath'
+    get:
+      tags:
+      - 设备/项圈
+      summary: 获取设备最近时间的轨迹
+      description: duration 为时长，单位为小时。
+      parameters:
+      - name: duration
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 24
+        description: 时长，单位为小时
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+      responses:
+        '200':
+          description: 轨迹点列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrackResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_trackPetId
+  /v1/pic/{pic_id}:
+    parameters:
+    - $ref: '#/components/parameters/PicIdPath'
+    get:
+      tags:
+      - 设备/项圈
+      summary: 获取指定抓拍图片
+      responses:
+        '200':
+          description: 抓拍图片信息
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PicResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_picPicId
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/pics/{userid}:
+    parameters:
+    - $ref: '#/components/parameters/UserIdPath'
+    get:
+      tags:
+      - 设备/项圈
+      summary: 获取用户图库
+      description: cid 可为空。支持分页。
+      parameters:
+      - name: cid
+        in: query
+        required: false
+        schema:
+          type: string
+        description: 项圈ID（可为空）
+      - $ref: '#/components/parameters/PageNumQuery'
+      - $ref: '#/components/parameters/PageSizeQuery'
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+      responses:
+        '200':
+          description: 用户图库列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PicListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_picsUserid
+  /v1/following:
+    post:
+      tags:
+      - 社交
+      summary: 关注
+      description: '关注某只宠物。
+
+        > 注意：`PROJECT_REVIEW.md` 指出当前 `extractUserIdFromToken` 硬编码返回 1L，存在越权漏洞（P0）。
+
+        '
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FollowRequest'
+      responses:
+        '200':
+          description: 关注结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_following
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/following/{pet_id}/{friend_pet_id}:
+    parameters:
+    - $ref: '#/components/parameters/PetIdPath'
+    - name: friend_pet_id
+      in: path
+      required: true
+      schema:
+        type: string
+      description: 被关注的宠物ID
+    delete:
+      tags:
+      - 社交
+      summary: 取关
+      responses:
+        '200':
+          description: 取关成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: delete_followingPetIdFriendPetId
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/following/{pet_id}:
+    parameters:
+    - $ref: '#/components/parameters/PetIdPath'
+    get:
+      tags:
+      - 社交
+      summary: 关注列表
+      responses:
+        '200':
+          description: 关注列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FollowListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_followingPetId
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/follower/{pet_id}:
+    parameters:
+    - $ref: '#/components/parameters/PetIdPath'
+    get:
+      tags:
+      - 社交
+      summary: 粉丝列表
+      responses:
+        '200':
+          description: 粉丝列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FollowListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_followerPetId
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/blocked:
+    post:
+      tags:
+      - 社交
+      summary: 拉黑
+      description: '拉黑某只宠物。
+
+        > 注意：`PROJECT_REVIEW.md` 指出当前 `extractUserIdFromToken` 硬编码返回 1L，存在越权漏洞（P0）。
+
+        '
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FollowRequest'
+      responses:
+        '200':
+          description: 拉黑结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_blocked
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/blocked/{pet_id}:
+    parameters:
+    - $ref: '#/components/parameters/PetIdPath'
+    get:
+      tags:
+      - 社交
+      summary: 黑名单列表
+      responses:
+        '200':
+          description: 黑名单列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlockedListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_blockedPetId
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/chat/ws:
+    get:
+      tags:
+      - 聊天
+      summary: 聊天 WebSocket 建连
+      description: '聊天 WebSocket 端点：`wss://api.followcat.me/v1/chat/ws`。
+
+        采用 WebSocket 二进制帧通信，帧内数据为 JSON。
+
+        > 注意：`PROJECT_REVIEW.md` 指出当前 CORS 完全开放且 token 通过 URL 查询参数传递（P1）。
+
+        > 重构后应收紧 allowed origins，token 改走 `Sec-WebSocket-Protocol` 或自定义 header，
+
+        > 并在握手阶段校验 JWT。
+
+        > 另：当前 session 按 petId 映射，同宠物多设备会互相覆盖且无离线消息队列（P3），需改为多设备 + 离线存储。
+
+        '
+      responses:
+        '101':
+          description: 切换协议为 WebSocket
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+      operationId: get_chatWs
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/notify/ws:
+    get:
+      tags:
+      - 推送
+      summary: 设备消息通知 WebSocket 建连
+      description: '设备消息通知 WebSocket 端点：`wss://api.followcat.me/v1/notify/ws`。
+
+        采用 WebSocket 二进制帧通信，帧内数据为 JSON。
+
+        > 注意：与聊天 WS 同样的安全注意事项（收紧 origins、token 走 header、握手校验 JWT）。
+
+        '
+      responses:
+        '101':
+          description: 切换协议为 WebSocket
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+      operationId: get_notifyWs
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/push_msg/{pid}:
+    parameters:
+    - name: pid
+      in: path
+      required: true
+      schema:
+        type: string
+      description: 手机唯一标识
+    get:
+      tags:
+      - 推送
+      summary: 查询消息列表
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 1
+        description: 页号
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 10
+        description: 每页数量
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+      responses:
+        '200':
+          description: 官方消息列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PushMsgListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_pushMsgPid
+  /v1/tag/{tag_id}:
+    parameters:
+    - $ref: '#/components/parameters/TagIdPath'
+    post:
+      tags:
+      - 吊牌
+      summary: 绑定吊牌信息
+      description: 绑定吊牌信息（需要 access_token）。color 为吊牌颜色。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TagRequest'
+      responses:
+        '200':
+          description: 绑定结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_tagTagId
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+    get:
+      tags:
+      - 吊牌
+      summary: 获取吊牌信息
+      description: 获取吊牌信息。lo、la 为手机定位经纬度。
+      parameters:
+      - $ref: '#/components/parameters/LongitudeQuery'
+      - $ref: '#/components/parameters/LatitudeQuery'
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+      responses:
+        '200':
+          description: 吊牌信息
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TagResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_tagTagId
+    delete:
+      tags:
+      - 吊牌
+      summary: 解绑吊牌信息
+      description: 解绑吊牌信息（需要 access_token）。
+      responses:
+        '200':
+          description: 解绑结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: delete_tagTagId
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/tag/{tag_id}/color:
+    parameters:
+    - $ref: '#/components/parameters/TagIdPath'
+    put:
+      tags:
+      - 吊牌
+      summary: 设置吊牌颜色
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TagColorRequest'
+      responses:
+        '200':
+          description: 设置结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: put_tagTagIdColor
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/tag/{tag_id}/is_lost:
+    parameters:
+    - $ref: '#/components/parameters/TagIdPath'
+    put:
+      tags:
+      - 吊牌
+      summary: 打开吊牌丢失开关
+      description: is_lost：0=关闭；1=打开。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TagIsLostRequest'
+      responses:
+        '200':
+          description: 设置结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: put_tagTagIdIsLost
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/tags:
+    get:
+      tags:
+      - 吊牌
+      summary: 获取用户绑定的所有吊牌信息
+      description: 返回当前用户绑定的所有吊牌（需要 access_token）。
+      responses:
+        '200':
+          description: 吊牌列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TagListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_tags
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/lost/{tag_id}:
+    parameters:
+    - $ref: '#/components/parameters/TagIdPath'
+    post:
+      tags:
+      - 吊牌
+      summary: 发布吊牌丢失信息
+      description: 为吊牌发布丢失信息。reward 为悬赏金额。lost_ts 为丢失时间戳。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TagLostRequest'
+      responses:
+        '200':
+          description: 发布结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: post_lostTagId
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+    get:
+      tags:
+      - 吊牌
+      summary: 获取吊牌丢失信息
+      description: '获取吊牌丢失信息。scan：0=否；1=是否通过扫码获取。lo、la 为手机定位经纬度。
+
+        '
+      parameters:
+      - name: scan
+        in: query
+        required: false
+        schema:
+          type: integer
+          enum:
+          - 0
+          - 1
+        description: 是否通过扫码获取，0=否；1=是
+      - $ref: '#/components/parameters/LongitudeQuery'
+      - $ref: '#/components/parameters/LatitudeQuery'
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+      responses:
+        '200':
+          description: 吊牌丢失信息
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TagLostInfoResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      operationId: get_lostTagId
+  /v1/sn/{tag_id}:
+    parameters:
+    - $ref: '#/components/parameters/TagIdPath'
+    get:
+      tags:
+      - 扫码
+      summary: 扫码跳转
+      description: '扫码后由后端 302 重定向到吊牌信息页。登录用户需携带 access_token。
+
+        如 `Location: http://***/tag/info.html?tag_id=1562280474850627584`。
+
+        '
+      responses:
+        '302':
+          description: 重定向到吊牌信息页
+          headers:
+            Location:
+              description: 重定向目标 URL
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      operationId: get_snTagId
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: 'JWT 访问令牌。请求头格式 `Authorization: Bearer $access_token`。
+
+        缺失或过期会返回 401 UNAUTHORIZED。
+
+        '
+    fcSign:
+      type: apiKey
+      in: header
+      name: FC-Sign
+      description: '请求体签名（非凭证）。所有 POST/PUT 请求需在请求头携带 `FC-Sign: $sign`，
+
+        算法为 `hex(hmac_md5(secret_key, body))`，其中 `body` 为请求体原始字节。
+
+
+        ⚠️ `PROJECT_REVIEW.md` 指出 secret_key 当前被硬编码在客户端源码中（P0 安全漏洞）。
+
+        本契约不写死密钥。重构后密钥应由服务端按会话/设备下发，客户端不得编译进二进制。
+
+        历史已泄露的密钥必须立即轮换。
+
+        '
+  parameters:
+    UserIdPath:
+      name: userid
+      in: path
+      required: true
+      schema:
+        type: string
+      description: 用户ID
+    PetIdPath:
+      name: pet_id
+      in: path
+      required: true
+      schema:
+        type: string
+      description: 宠物ID
+    CidPath:
+      name: cid
+      in: path
+      required: true
+      schema:
+        type: string
+      description: 项圈ID
+    PicIdPath:
+      name: pic_id
+      in: path
+      required: true
+      schema:
+        type: string
+      description: 抓拍图片ID
+    TagIdPath:
+      name: tag_id
+      in: path
+      required: true
+      schema:
+        type: string
+      description: 吊牌ID
+    UuidPath:
+      name: uuid
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 0
+      description: 资源 UUID（可为空字符串，表示新增图片）
+    LongitudeQuery:
+      name: lo
+      in: query
+      required: true
+      schema:
+        type: number
+        format: double
+      description: 经度
+    LatitudeQuery:
+      name: la
+      in: query
+      required: true
+      schema:
+        type: number
+        format: double
+      description: 纬度
+    RadiusQuery:
+      name: radius
+      in: query
+      required: false
+      schema:
+        type: number
+        format: double
+        default: 5
+      description: 半径，单位为 km
+    PageNumQuery:
+      name: page_num
+      in: query
+      required: false
+      schema:
+        type: integer
+        default: 1
+      description: 页码，从 1 开始
+    PageSizeQuery:
+      name: page_size
+      in: query
+      required: false
+      schema:
+        type: integer
+        default: 10
+      description: 每页数量
+    LangQuery:
+      name: lang
+      in: query
+      required: false
+      schema:
+        type: string
+        enum:
+        - EN
+        - ZH
+        default: EN
+      description: 语言，EN=英文；ZH=中文
+    FCSignHeader:
+      name: FC-Sign
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 1
+      description: |
+        请求体签名头（所有 POST/PUT 请求必须携带）。
+        算法 `hex(hmac_md5(secret_key, body))`，`body` 为请求体原始字节。
+        ⚠️ secret_key 不得编译进客户端；重构后由服务端按会话/设备下发。
+    AuthorizationHeader:
+      name: Authorization
+      in: header
+      required: true
+      schema:
+        type: string
+        pattern: '^Bearer .+'
+      description: 'JWT 访问令牌，格式 `Bearer $access_token`（受保护端点必须携带）。'
+  responses:
+    BadRequest:
+      description: 请求参数错误
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Unauthorized:
+      description: 未授权（access_token 缺失或过期）
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Forbidden:
+      description: 禁止访问（无权操作该资源）
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: 资源不存在
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    TooManyRequests:
+      description: '请求过于频繁（已触发 Redis 限流）。
+
+        规则：同手机号/邮箱 60s 内仅 1 次、每天上限 10 次、同 IP 每天上限 100 次。
+
+        '
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    LoginFailed:
+      description: 登录失败
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    InternalError:
+      description: 服务器内部错误
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+  schemas:
+    ErrorResponse:
+      type: object
+      description: 统一错误响应
+      required:
+      - code
+      - reason
+      - message
+      - metadata
+      properties:
+        code:
+          type: integer
+          description: HTTP 状态码（如 401/403/500）
+          example: 401
+        reason:
+          type: string
+          description: 错误原因常量（如 UNAUTHORIZED/FORBIDDEN/INTERNAL）
+          example: UNAUTHORIZED
+        message:
+          type: string
+          description: 可展示给用户的错误信息
+          example: JWT token is missing
+        metadata:
+          type: object
+          description: 附加元数据（默认空对象）
+          additionalProperties: true
+          example: {}
+    OkResponse:
+      type: object
+      description: 通用布尔结果响应
+      properties:
+        ok:
+          type: boolean
+          description: true=成功/可用；false=失败/不可用
+    CheckEmailRequest:
+      type: object
+      required:
+      - email
+      - pid
+      properties:
+        email:
+          type: string
+          format: email
+          description: 邮箱
+        pid:
+          type: string
+          minLength: 1
+          description: 手机唯一标识
+    CheckUserRequest:
+      type: object
+      required:
+      - user
+      - pid
+      properties:
+        user:
+          type: string
+          minLength: 1
+          description: 用户ID
+        pid:
+          type: string
+          minLength: 1
+          description: 手机唯一标识
+    RegisterRequest:
+      type: object
+      required:
+      - pid
+      - email
+      - vcode
+      properties:
+        pid:
+          type: string
+          minLength: 1
+          description: 手机唯一标识
+        email:
+          type: string
+          format: email
+          description: 邮箱
+        vcode:
+          type: string
+          minLength: 1
+          description: 验证码
+    EmailVcodeLoginRequest:
+      type: object
+      required:
+      - pid
+      - email
+      - vcode
+      properties:
+        pid:
+          type: string
+          minLength: 1
+          description: 手机唯一标识
+        email:
+          type: string
+          format: email
+          description: 邮箱
+        vcode:
+          type: string
+          minLength: 1
+          description: 验证码
+    PasswordLoginRequest:
+      type: object
+      required:
+      - user
+      - pwd
+      - pid
+      properties:
+        user:
+          type: string
+          minLength: 1
+          description: 用户ID或邮箱
+        pwd:
+          type: string
+          minLength: 1
+          description: 密码
+        pid:
+          type: string
+          minLength: 1
+          description: 手机唯一标识
+    SmsSendRequest:
+      type: object
+      required:
+      - zone
+      - phone
+      - pid
+      - lang
+      properties:
+        zone:
+          type: string
+          minLength: 1
+          description: 区号（如 +001）
+        phone:
+          type: string
+          minLength: 1
+          description: 手机号
+        pid:
+          type: string
+          minLength: 1
+          description: 手机唯一标识ID
+        lang:
+          type: string
+          description: 语言（如 EN）
+    SmsLoginRequest:
+      type: object
+      required:
+      - zone
+      - phone
+      - vcode
+      - pid
+      properties:
+        zone:
+          type: string
+          minLength: 1
+          description: 区号
+        phone:
+          type: string
+          minLength: 1
+          description: 手机号
+        vcode:
+          type: string
+          minLength: 1
+          description: 验证码
+        pid:
+          type: string
+          minLength: 1
+          description: 手机唯一标识ID
+    ThirdLoginRequest:
+      type: object
+      required:
+      - third_access_token
+      - channel
+      - avt
+      - pid
+      properties:
+        third_access_token:
+          type: string
+          minLength: 1
+          description: 第三方登录 access_token
+        channel:
+          type: integer
+          enum:
+          - 1
+          - 2
+          description: 登录渠道，1=FB；2=GOOGLE
+        avt:
+          type: string
+          description: 第三方头像 base64 编码
+        pid:
+          type: string
+          minLength: 1
+          description: 手机唯一标识
+    RefreshRequest:
+      type: object
+      required:
+      - client_ver
+      - pid
+      - userid
+      - refresh_token
+      properties:
+        client_ver:
+          type: string
+          minLength: 1
+          description: 客户端版本号
+        pid:
+          type: string
+          minLength: 1
+          description: 手机唯一标识 PID
+        userid:
+          type: string
+          minLength: 1
+          description: 用户ID
+        refresh_token:
+          type: string
+          minLength: 1
+          description: 刷新令牌
+    EmailVcodeRequest:
+      type: object
+      required:
+      - pid
+      - email
+      properties:
+        pid:
+          type: string
+          minLength: 1
+          description: 手机/浏览器唯一标识
+        email:
+          type: string
+          format: email
+          description: 邮箱
+    VcodeDetachRequest:
+      type: object
+      required:
+      - pid
+      - cid
+      properties:
+        pid:
+          type: string
+          minLength: 1
+          description: 手机唯一标识
+        cid:
+          type: string
+          minLength: 1
+          description: 需解绑的设备ID
+    UpdateUserRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          description: 昵称
+        avt:
+          type: string
+          description: 头像路径（仅包含 url 路径）
+        phone:
+          type: string
+          description: 手机号
+        email:
+          type: string
+          format: email
+          description: 邮箱
+        birthday:
+          type: string
+          description: 生日（如 2000-10-10）
+    UpdateUserWebRequest:
+      type: object
+      description: Web 端更新个人信息（含 zone）
+      properties:
+        name:
+          type: string
+          description: 昵称
+        zone:
+          type: string
+          description: 区号
+        phone:
+          type: string
+          description: 手机号
+        email:
+          type: string
+          format: email
+          description: 邮箱
+    ChangePasswordRequest:
+      type: object
+      required:
+      - old_pwd
+      - new_pwd
+      properties:
+        old_pwd:
+          type: string
+          minLength: 1
+          description: 旧密码
+        new_pwd:
+          type: string
+          minLength: 1
+          description: 新密码
+    ResetPasswordRequest:
+      type: object
+      required:
+      - email
+      - vcode
+      - pwd
+      properties:
+        email:
+          type: string
+          format: email
+          description: 邮箱
+        vcode:
+          type: string
+          minLength: 1
+          description: 初次设置/忘记密码需要用验证码验证
+        pwd:
+          type: string
+          minLength: 1
+          description: 新密码
+    FcmTokenRequest:
+      type: object
+      required:
+      - pid
+      - platform
+      - fcm_token
+      properties:
+        pid:
+          type: string
+          minLength: 1
+          description: 手机唯一标识
+        platform:
+          type: integer
+          enum:
+          - 1
+          - 2
+          description: 手机系统，1=android；2=ios
+        fcm_token:
+          type: string
+          description: FCM token
+    AuthTokenResponse:
+      type: object
+      description: 登录/注册成功返回的凭证
+      required:
+      - userid
+      - access_token
+      - refresh_token
+      properties:
+        userid:
+          type: string
+          description: 用户ID
+          example: '1469249563566018560'
+        access_token:
+          type: string
+          description: JWT 访问令牌
+        refresh_token:
+          type: string
+          description: 刷新令牌
+    RefreshResponse:
+      type: object
+      required:
+      - access_token
+      - refresh_token
+      properties:
+        access_token:
+          type: string
+          description: 新的访问令牌
+        refresh_token:
+          type: string
+          description: 新的刷新令牌
+    UserProfileResponse:
+      type: object
+      description: 用户个人资料
+      properties:
+        userid:
+          type: string
+          description: 用户ID
+        name:
+          type: string
+          description: 昵称（Web 端：name 为空表示用户还未编辑基本信息）
+        avt:
+          type: string
+          description: 头像路径
+        phone:
+          type: string
+          description: 手机号
+        email:
+          type: string
+          format: email
+          description: 邮箱
+        birthday:
+          type: string
+          description: 生日
+        zone:
+          type: string
+          description: 区号（Web 端字段）
+        wifis:
+          type: array
+          description: WiFi 列表
+          items:
+            $ref: '#/components/schemas/Hotspot'
+        hotspots:
+          type: array
+          description: 热点列表
+          items:
+            $ref: '#/components/schemas/Hotspot'
+        has_pwd:
+          type: boolean
+          description: 是否已设置密码
+    ZonesResponse:
+      type: object
+      properties:
+        list:
+          type: array
+          items:
+            type: object
+            properties:
+              zone:
+                type: string
+                description: 区号
+              en:
+                type: string
+                description: 英文名称
+              zh:
+                type: string
+                description: 中文名称
+    Hotspot:
+      type: object
+      properties:
+        name:
+          type: string
+          description: 名称
+        ssid:
+          type: string
+          description: SSID
+        pwd:
+          type: string
+          description: 密码
+    UpdateWifiRequest:
+      type: object
+      required:
+      - wifis
+      properties:
+        wifis:
+          type: array
+          maxItems: 3
+          description: WiFi 列表（最多三个，每次执行时覆盖）
+          items:
+            $ref: '#/components/schemas/Hotspot'
+        cid:
+          type: string
+          description: 默认同步到所有设备；若 cid 不为空，表示该 cid 已配网，该 cid 不同步
+    UpdateHotspotRequest:
+      type: object
+      required:
+      - hotspots
+      properties:
+        hotspots:
+          type: array
+          maxItems: 3
+          description: 热点列表（最多三个，每次执行时覆盖）
+          items:
+            $ref: '#/components/schemas/Hotspot'
+    PetRequest:
+      type: object
+      required:
+      - name
+      - avt
+      - birthday
+      - gender
+      - breed
+      - weight
+      - cert
+      - family
+      - photos
+      properties:
+        name:
+          type: string
+          description: 名字
+        avt:
+          type: string
+          description: 头像
+        birthday:
+          type: string
+          description: 生日（如 2021-08-10）
+        gender:
+          type: integer
+          enum:
+          - 1
+          - 2
+          - 3
+          - 4
+          description: 1=公(未阉)；2=母(未绝育)；3=公(阉)；4=母(绝育)
+        breed:
+          type: string
+          description: 品种
+        weight:
+          type: number
+          format: double
+          description: 体重，单位 kg
+        cert:
+          type: string
+          description: 证书 URL
+        family:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 种类，0=猫；1=狗
+        photos:
+          type: array
+          description: 照片列表
+          items:
+            type: string
+    PetResponse:
+      type: object
+      properties:
+        name:
+          type: string
+          description: 名字
+        avt:
+          type: string
+          description: 头像
+        birthday:
+          type: string
+          description: 生日
+        gender:
+          type: integer
+          enum:
+          - 1
+          - 2
+          - 3
+          - 4
+          description: 1=公(未阉)；2=母(未绝育)；3=公(阉)；4=母(绝育)
+        breed:
+          type: string
+          description: 品种
+        weight:
+          type: number
+          format: double
+          description: 体重，单位 kg
+        cert:
+          type: string
+          description: 证书 URL
+        status:
+          type: string
+          description: 状态（如 mating）
+        family:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 种类，0=猫；1=狗
+        photos:
+          type: array
+          description: 照片列表
+          items:
+            type: string
+    PetListItem:
+      type: object
+      properties:
+        petId:
+          type: string
+          description: 宠物ID
+        name:
+          type: string
+          description: 名字
+        avt:
+          type: string
+          description: 头像
+        birthday:
+          type: string
+          description: 生日
+        gender:
+          type: integer
+          enum:
+          - 1
+          - 2
+          - 3
+          - 4
+          description: 性别
+        breed:
+          type: string
+          description: 品种
+        weight:
+          type: number
+          format: double
+          description: 体重，单位 kg
+        cert:
+          type: string
+          description: 证书 URL
+        status:
+          type: string
+          description: 状态
+        family:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 种类，0=猫；1=狗
+        photos:
+          type: array
+          items:
+            type: string
+    PetListResponse:
+      type: object
+      properties:
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/PetListItem'
+    PetIdResponse:
+      type: object
+      properties:
+        pet_id:
+          type: string
+          description: 新建的宠物ID
+    PetStatusRequest:
+      type: object
+      required:
+      - status
+      properties:
+        status:
+          type: string
+          minLength: 1
+          description: 状态（如 mating）
+    BreedsResponse:
+      type: object
+      properties:
+        cat:
+          type: array
+          description: 猫品种列表
+          items:
+            $ref: '#/components/schemas/BreedItem'
+        dog:
+          type: array
+          description: 狗品种列表
+          items:
+            $ref: '#/components/schemas/BreedItem'
+    BreedItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: 品种ID
+        breed:
+          type: string
+          description: 品种名称
+    UserConfRequest:
+      type: object
+      properties:
+        lang:
+          type: string
+          description: 语言，English/Chinese
+        measure:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 计量单位，0=英制+磅；1=米+千克
+        recv_offical:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 是否接受官方推送，0=不接受；1=接受
+        recv_chat:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 是否接受用户消息，0=不接受；1=接受
+    UserConfResponse:
+      type: object
+      properties:
+        lang:
+          type: string
+          description: 语言，en_US/zh_CN
+        measure:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 计量单位，0=英制+磅；1=米+千克
+        recv_offical:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 是否接受官方推送，0=不接受；1=接受
+        recv_chat:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 是否接受用户消息，0=不接受；1=接受
+    FileUploadRequest:
+      type: object
+      description: 文件上传请求（multipart/form-data）
+      properties:
+        file:
+          type: string
+          format: binary
+          description: 待上传的图片文件
+    UploadPathResponse:
+      type: object
+      properties:
+        path:
+          type: string
+          description: 图片完整路径
+          example: http://139.159.234.184/res/avt/1470672572998750208/2c7f83ab-fbc8-4c2f-aa9f-62c80ae6b09e
+    AvatarsResponse:
+      type: object
+      properties:
+        list:
+          type: array
+          items:
+            type: object
+            properties:
+              categ:
+                type: string
+                description: 类别（如 cat/dog）
+              avts:
+                type: array
+                description: 头像 URL 列表
+                items:
+                  type: string
+    LostPetRequest:
+      type: object
+      required:
+      - pet_id
+      - owner
+      - zone
+      - phone
+      - email
+      - avt
+      - name
+      - photos
+      - title
+      - info
+      - lost_ts
+      - lo
+      - la
+      - reward
+      properties:
+        pet_id:
+          type: string
+          description: 从宠物列表选中的 pet_id（不为 0）
+        owner:
+          type: string
+          description: 拥有者
+        zone:
+          type: string
+          description: 区号
+        phone:
+          type: string
+          description: 手机号
+        email:
+          type: string
+          format: email
+          description: 邮箱
+        avt:
+          type: string
+          description: 头像
+        name:
+          type: string
+          description: 名字
+        photos:
+          type: array
+          items:
+            type: string
+        title:
+          type: string
+          description: 标题
+        info:
+          type: string
+          description: 信息
+        lost_ts:
+          type: integer
+          format: int64
+          description: 丢失时间戳
+        lo:
+          type: number
+          format: double
+          description: 经度
+        la:
+          type: number
+          format: double
+          description: 纬度
+        reward:
+          type: number
+          format: double
+          description: 悬赏金额
+    LostPetInfoResponse:
+      type: object
+      properties:
+        phone:
+          type: string
+          description: 手机号
+        email:
+          type: string
+          format: email
+          description: 邮箱
+        info:
+          type: string
+          description: 信息
+        reward:
+          type: number
+          format: double
+          description: 悬赏金额
+        photos:
+          type: array
+          description: 图片
+          items:
+            type: string
+        share_track:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 是否共享轨迹
+        lost_ts:
+          type: integer
+          format: int64
+          description: 丢失时间戳
+        lo:
+          type: number
+          format: double
+          description: 经度
+        la:
+          type: number
+          format: double
+          description: 纬度
+    LostPetListItem:
+      type: object
+      properties:
+        pet_id:
+          type: string
+          description: 丢失的 pet_id
+        family:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 种类，0=猫；1=狗
+        name:
+          type: string
+          description: 名字
+        avt:
+          type: string
+          description: 头像
+        breed:
+          type: string
+          description: 品种
+        phone:
+          type: string
+          description: 手机号
+        reward:
+          type: number
+          format: double
+          description: 悬赏金额
+        lo:
+          type: number
+          format: double
+          description: 经度
+        la:
+          type: number
+          format: double
+          description: 纬度
+        distance:
+          type: number
+          format: double
+          description: 距离，单位为 km
+    LostPetListResponse:
+      type: object
+      properties:
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/LostPetListItem'
+    NearbyLostPetListItem:
+      type: object
+      properties:
+        userid:
+          type: string
+          description: 丢失用户 userid
+        pet_id:
+          type: string
+          description: 丢失的 pet_id
+        family:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 种类，0=猫；1=狗
+        name:
+          type: string
+          description: 名字
+        avt:
+          type: string
+          description: 头像
+        breed:
+          type: string
+          description: 品种
+        phone:
+          type: string
+          description: 手机号
+        reward:
+          type: number
+          format: double
+          description: 悬赏金额
+        lo:
+          type: number
+          format: double
+          description: 经度
+        la:
+          type: number
+          format: double
+          description: 纬度
+        distance:
+          type: number
+          format: double
+          description: 距离，单位为 km
+        status:
+          type: string
+          enum:
+          - LOST
+          - FOUND
+          - RETURNED
+          description: '走失状态（新规范）。
+
+            `PROJECT_REVIEW.md` 指出原实现不过滤状态，返回所有走失记录。
+
+            重构后新增该字段，查询时过滤 status = ''LOST''。
+
+            '
+    NearbyLostPetListResponse:
+      type: object
+      properties:
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/NearbyLostPetListItem'
+    LostCollectionRequest:
+      type: object
+      required:
+      - userid
+      - pet_id
+      properties:
+        userid:
+          type: string
+          description: 用户ID
+        pet_id:
+          type: string
+          description: 宠物ID
+    LostCollectionListItem:
+      type: object
+      properties:
+        pet_id:
+          type: string
+          description: 丢失的 pet_id
+        family:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 种类，0=猫；1=狗
+        name:
+          type: string
+          description: 名字
+        avt:
+          type: string
+          description: 头像
+        phone:
+          type: string
+          description: 手机号
+        reward:
+          type: number
+          format: double
+          description: 悬赏金额
+        distance:
+          type: number
+          format: double
+          description: 距离，单位为 km
+    LostCollectionListResponse:
+      type: object
+      properties:
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/LostCollectionListItem'
+    CollarBindRequest:
+      type: object
+      required:
+      - cid
+      - userid
+      - pet_id
+      properties:
+        cid:
+          type: string
+          minLength: 1
+          description: 项圈ID
+        userid:
+          type: string
+          minLength: 1
+          description: 用户ID
+        pet_id:
+          type: string
+          minLength: 1
+          description: 宠物ID
+    CollarModeRequest:
+      type: object
+      required:
+      - mode
+      properties:
+        mode:
+          type: integer
+          enum:
+          - 0
+          - 1
+          - 2
+          description: 项圈工作模式，0=普通模式；1=省电模式；2=高频模式
+    CollarVisibleRequest:
+      type: object
+      required:
+      - visible
+      properties:
+        visible:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 项圈可见性，0=不可见；1=可见
+    CollarSnapshotRequest:
+      type: object
+      required:
+      - type
+      - flash
+      properties:
+        type:
+          type: integer
+          enum:
+          - 0
+          - 1
+          - 2
+          description: 拍照像素，0=30w；1=120w；2=200w
+        flash:
+          type: integer
+          enum:
+          - 0
+          - 1
+          - 2
+          description: 闪光灯，0=关闭；1=开启；2=自动
+    CollarBuzzRequest:
+      type: object
+      required:
+      - open
+      properties:
+        open:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 开关，1=开；0=关
+    CollarHotspotRequest:
+      type: object
+      required:
+      - type
+      - hotspots
+      properties:
+        type:
+          type: integer
+          enum:
+          - 1
+          - 2
+          - 3
+          description: 类型，1=设置wifi(无需同步到硬件)；2=设置热点(同步到硬件)；3=修改wifi(同步到硬件)
+        hotspots:
+          type: array
+          items:
+            $ref: '#/components/schemas/Hotspot'
+    CollarTsRequest:
+      type: object
+      required:
+      - ts
+      properties:
+        ts:
+          type: integer
+          format: int64
+          description: 时间戳
+    Collar:
+      type: object
+      properties:
+        cid:
+          type: string
+          description: 项圈ID
+        mode:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 项圈工作模式，0=普通模式；1=高频模式
+        battery:
+          type: integer
+          description: 剩余电量
+        pet_id:
+          type: string
+          description: 绑定的宠物ID
+        name:
+          type: string
+          description: 名称
+        avt:
+          type: string
+          description: 头像
+        visible:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 项圈可见性
+        registered:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 设备是否已注册，0=未注册；1=已注册
+        wifis:
+          type: array
+          description: WiFi 列表
+          items:
+            $ref: '#/components/schemas/Hotspot'
+        hotspots:
+          type: array
+          description: 热点列表
+          items:
+            $ref: '#/components/schemas/Hotspot'
+        network:
+          type: integer
+          enum:
+          - 1
+          - 2
+          description: 网络连接类型，1=wifi；2=4G
+        version:
+          type: string
+          description: 固件版本
+        ts:
+          type: integer
+          format: int64
+          description: 绑定时间
+        online:
+          type: boolean
+          description: 是否在线，true=在线；false=离线
+    CollarResponse:
+      type: object
+      description: 单个项圈信息（列表项中可能不含 online/wifis/hotspots 字段）
+      properties:
+        cid:
+          type: string
+          description: 项圈ID
+        mode:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 项圈工作模式，0=普通模式；1=高频模式
+        battery:
+          type: integer
+          description: 剩余电量
+        pet_id:
+          type: string
+          description: 绑定的宠物ID
+        name:
+          type: string
+          description: 名称
+        avt:
+          type: string
+          description: 头像
+        visible:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 项圈可见性
+        registered:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 设备是否已注册，0=未注册；1=已注册
+        network:
+          type: integer
+          enum:
+          - 1
+          - 2
+          description: 网络连接类型，1=wifi；2=4G
+        version:
+          type: string
+          description: 固件版本
+        ts:
+          type: integer
+          format: int64
+          description: 绑定时间
+    CollarListResponse:
+      type: object
+      properties:
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/Collar'
+    PicIdResponse:
+      type: object
+      properties:
+        pic_id:
+          type: string
+          description: 拍照任务对应的 pic_id
+    PetGpsResponse:
+      type: object
+      properties:
+        pet:
+          type: object
+          description: 宠物信息
+          properties:
+            pet_id:
+              type: string
+              description: 宠物ID
+            name:
+              type: string
+              description: 名字
+            avt:
+              type: string
+              description: 头像
+            status:
+              type: string
+              description: 动态
+        gps:
+          type: object
+          description: 项圈信息
+          properties:
+            cid:
+              type: string
+              description: 项圈ID
+            longitude:
+              type: number
+              format: double
+              description: 经度
+            latitude:
+              type: number
+              format: double
+              description: 纬度
+            status:
+              type: integer
+              description: 项圈是否工作
+            mode:
+              type: integer
+              description: 项圈工作模式
+    NeighbourItem:
+      type: object
+      properties:
+        pet:
+          type: object
+          description: 宠物信息
+          properties:
+            pet_id:
+              type: string
+              description: 宠物ID
+            name:
+              type: string
+              description: 名字
+            avt:
+              type: string
+              description: 头像
+            status:
+              type: string
+              description: 动态
+        gps:
+          type: object
+          description: 项圈信息
+          properties:
+            cid:
+              type: string
+              description: 项圈ID
+            longitude:
+              type: number
+              format: double
+              description: 经度
+            latitude:
+              type: number
+              format: double
+              description: 纬度
+        user:
+          type: object
+          description: 所属用户
+          properties:
+            userid:
+              type: string
+              description: 用户ID
+            recv_chat:
+              type: integer
+              enum:
+              - 0
+              - 1
+              description: 是否接受用户消息
+    NeighboursResponse:
+      type: object
+      properties:
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/NeighbourItem'
+    TrackPoint:
+      type: object
+      properties:
+        longitude:
+          type: number
+          format: double
+          description: 经度
+        latitude:
+          type: number
+          format: double
+          description: 纬度
+        ts:
+          type: integer
+          format: int64
+          description: 时间戳
+    TrackResponse:
+      type: object
+      properties:
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/TrackPoint'
+    PicLocation:
+      type: object
+      properties:
+        lo:
+          type: number
+          format: double
+          description: 经度
+        la:
+          type: number
+          format: double
+          description: 纬度
+        ts:
+          type: string
+          description: 时间戳
+    PicResponse:
+      type: object
+      properties:
+        pic_id:
+          type: string
+          description: 图片ID
+        userid:
+          type: string
+          description: 用户ID
+        cid:
+          type: string
+          description: 项圈ID
+        path:
+          type: string
+          description: 图片路径
+        location:
+          $ref: '#/components/schemas/PicLocation'
+    PicListItem:
+      type: object
+      properties:
+        picId:
+          type: string
+          description: 图片ID
+        userid:
+          type: string
+          description: 用户ID
+        cid:
+          type: string
+          description: 项圈ID
+        path:
+          type: string
+          description: 图片路径
+        location:
+          $ref: '#/components/schemas/PicLocation'
+    PicListResponse:
+      type: object
+      properties:
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/PicListItem'
+    FollowRequest:
+      type: object
+      required:
+      - pet_id
+      - friend_pet_id
+      properties:
+        pet_id:
+          type: string
+          description: 当前宠物ID
+        friend_pet_id:
+          type: string
+          description: 被关注/被拉黑的宠物ID
+    FollowListItem:
+      type: object
+      properties:
+        userid:
+          type: string
+          description: 用户ID
+        user_name:
+          type: string
+          description: 用户名
+        pet_id:
+          type: string
+          description: 宠物ID
+        name:
+          type: string
+          description: 宠物名字
+        avt:
+          type: string
+          description: 头像
+        breed:
+          type: string
+          description: 品种
+        lo:
+          type: number
+          format: double
+          description: 经度
+        la:
+          type: number
+          format: double
+          description: 纬度
+    FollowListResponse:
+      type: object
+      properties:
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/FollowListItem'
+    BlockedListItem:
+      type: object
+      properties:
+        userid:
+          type: string
+          description: 用户ID
+        user_name:
+          type: string
+          description: 用户名
+        pet_id:
+          type: string
+          description: 宠物ID
+        name:
+          type: string
+          description: 宠物名字
+        avt:
+          type: string
+          description: 头像
+    BlockedListResponse:
+      type: object
+      properties:
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/BlockedListItem'
+    TagRequest:
+      type: object
+      required:
+      - tag_id
+      - name
+      - avt
+      - photos
+      - intro
+      - zone
+      - phone
+      - email
+      - color
+      properties:
+        tag_id:
+          type: integer
+          description: 吊牌ID
+        name:
+          type: string
+          description: 名字
+        avt:
+          type: string
+          description: 头像 URL
+        photos:
+          type: array
+          description: 图片
+          items:
+            type: string
+        intro:
+          type: string
+          description: 简介
+        zone:
+          type: string
+          description: 区号
+        phone:
+          type: string
+          description: 手机号
+        email:
+          type: string
+          format: email
+          description: 邮箱
+        color:
+          type: integer
+          description: 吊牌颜色
+    TagResponse:
+      type: object
+      properties:
+        tag_id:
+          type: integer
+          description: 吊牌ID
+        userid:
+          type: string
+          description: 用户ID
+        name:
+          type: string
+          description: 名字
+        avt:
+          type: string
+          description: 头像 URL
+        intro:
+          type: string
+          description: 简介
+        photos:
+          type: array
+          description: 图片
+          items:
+            type: string
+        zone:
+          type: string
+          description: 区号
+        phone:
+          type: string
+          description: 手机号
+        email:
+          type: string
+          format: email
+          description: 邮箱
+        color:
+          type: integer
+          description: 吊牌颜色
+    TagColorRequest:
+      type: object
+      required:
+      - color
+      properties:
+        color:
+          type: integer
+          description: 吊牌颜色
+    TagIsLostRequest:
+      type: object
+      required:
+      - is_lost
+      properties:
+        is_lost:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 开关，0=关闭；1=打开
+    TagListItem:
+      type: object
+      properties:
+        tag_id:
+          type: integer
+          description: 吊牌ID
+        name:
+          type: string
+          description: 名字
+        avt:
+          type: string
+          description: 头像
+        color:
+          type: integer
+          description: 吊牌颜色
+        is_lost:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 是否已丢失
+    TagListResponse:
+      type: object
+      properties:
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/TagListItem'
+    TagLostRequest:
+      type: object
+      required:
+      - title
+      - info
+      - reward
+      - lost_ts
+      - lo
+      - la
+      - addr
+      properties:
+        title:
+          type: string
+          description: 标题
+        info:
+          type: string
+          description: 信息
+        reward:
+          type: number
+          format: double
+          description: 悬赏金额
+        lost_ts:
+          type: integer
+          format: int64
+          description: 丢失时间戳
+        lo:
+          type: number
+          format: double
+          description: 经度
+        la:
+          type: number
+          format: double
+          description: 纬度
+        addr:
+          type: string
+          description: 地址信息
+    TagLostInfoResponse:
+      type: object
+      properties:
+        pet_id:
+          type: string
+          description: pet_id 为 0 表示还未编辑该吊牌的丢失信息
+        zone:
+          type: string
+          description: 区号
+        phone:
+          type: string
+          description: 手机号
+        email:
+          type: string
+          format: email
+          description: 邮箱
+        name:
+          type: string
+          description: 名字
+        avt:
+          type: string
+          description: 头像
+        intro:
+          type: string
+          description: 简介
+        photos:
+          type: array
+          description: 图片
+          items:
+            type: string
+        title:
+          type: string
+          description: title 为 "" 表示还未编辑该吊牌的丢失信息
+        info:
+          type: string
+          description: 信息
+        reward:
+          type: number
+          format: double
+          description: 悬赏金额
+        lost_ts:
+          type: integer
+          format: int64
+          description: 丢失时间戳
+        lo:
+          type: number
+          format: double
+          description: 经度
+        la:
+          type: number
+          format: double
+          description: 纬度
+        is_lost:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 是否打开已丢失开关，0=否；1=是
+        color:
+          type: integer
+          description: 吊牌颜色
+    PushMsgItem:
+      type: object
+      properties:
+        mid:
+          type: integer
+          description: 消息ID
+        title:
+          type: string
+          description: 标题
+        text:
+          type: string
+          description: 文本
+        image_url:
+          type: string
+          description: 图片 URL
+        ts:
+          type: integer
+          format: int64
+          description: 时间戳，单位 ms
+    PushMsgListResponse:
+      type: object
+      properties:
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/PushMsgItem'
+    OfficialPushPayload:
+      type: object
+      description: 官方消息（FCM 数据载荷）
+      properties:
+        title:
+          type: string
+          description: 标题
+        text:
+          type: string
+          description: 文本
+        image_url:
+          type: string
+          description: 图片 URL
+    ChatHandshakeRequest:
+      type: object
+      description: 聊天 WebSocket 握手帧
+      required:
+      - cmd
+      - access_token
+      properties:
+        cmd:
+          type: string
+          enum:
+          - handshake
+        access_token:
+          type: string
+          description: JWT access_token
+    ChatHandshakeResponse:
+      type: object
+      required:
+      - code
+      - message
+      - cmd
+      properties:
+        code:
+          type: integer
+          description: 错误码，0=成功；其他见错误码表，服务端主动断连
+        message:
+          type: string
+          description: 错误信息
+        cmd:
+          type: string
+          enum:
+          - handshake
+    ChatDialogParty:
+      type: object
+      description: 会话一方（发送方/接收方）
+      properties:
+        userid:
+          type: string
+          description: 用户ID
+        pet_id:
+          type: string
+          description: 宠物ID
+        name:
+          type: string
+          description: 名字
+        avt:
+          type: string
+          description: 头像
+    GetChatListRequest:
+      type: object
+      description: 获取聊天列表帧（按时间倒序排序）
+      required:
+      - cmd
+      - page
+      - size
+      properties:
+        cmd:
+          type: string
+          enum:
+          - get_chat_list
+        last_dialog:
+          type: string
+          description: 上次会话标识
+        last_ts:
+          type: integer
+          format: int64
+          description: 上次时间戳
+        page:
+          type: integer
+          description: 页号，从第一页开始
+        size:
+          type: integer
+          description: 每页数量
+    ChatListItem:
+      type: object
+      properties:
+        sender:
+          $ref: '#/components/schemas/ChatDialogParty'
+        recipient:
+          $ref: '#/components/schemas/ChatDialogParty'
+        latest_msg:
+          type: string
+          description: 最近一条消息
+        unread_flag:
+          type: boolean
+          description: 未读消息标记，true=有未读消息
+        ts:
+          type: integer
+          format: int64
+          description: 时间戳，单位为毫秒
+    GetChatListResponse:
+      type: object
+      required:
+      - code
+      - message
+      - cmd
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+        cmd:
+          type: string
+          enum:
+          - get_chat_list
+        data:
+          type: object
+          properties:
+            total_page:
+              type: integer
+              description: 总页数
+            list:
+              type: array
+              items:
+                $ref: '#/components/schemas/ChatListItem'
+    GetDialogRequest:
+      type: object
+      description: 获取聊天记录帧（按时间倒序排序）
+      required:
+      - cmd
+      - sender
+      - recipient
+      - last_ts
+      - size
+      properties:
+        cmd:
+          type: string
+          enum:
+          - get_dialog
+        sender:
+          $ref: '#/components/schemas/ChatDialogParty'
+        recipient:
+          $ref: '#/components/schemas/ChatDialogParty'
+        last_ts:
+          type: integer
+          format: int64
+          description: 时间戳以 ms 为单位（第一次打开会话时为 0，返回最近的消息）
+        size:
+          type: integer
+          description: 消息数
+        last_mid:
+          type: string
+          description: 上次请求中时间最早的记录对应的消息ID；首次为空
+    ChatMessageItem:
+      type: object
+      properties:
+        mid:
+          type: string
+          description: 消息ID
+        send:
+          type: boolean
+          description: 消息类型，true=发送；false=接收
+        msg_type:
+          type: string
+          enum:
+          - text
+          - image
+          description: 消息类型
+        msg:
+          type: object
+          description: 消息内容（格式随 msg_type 变化，见 TextMessage/ImageMessage）
+          additionalProperties: true
+        ts:
+          type: integer
+          format: int64
+          description: 时间戳，单位为毫秒
+    GetDialogResponse:
+      type: object
+      required:
+      - code
+      - message
+      - cmd
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+        cmd:
+          type: string
+          enum:
+          - get_dialog
+        data:
+          type: object
+          properties:
+            list:
+              type: array
+              items:
+                $ref: '#/components/schemas/ChatMessageItem'
+    TextMessage:
+      type: object
+      description: msg_type=text 时的 msg 内容
+      properties:
+        text:
+          type: string
+          description: 文本消息
+    ImageMessageAttachment:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+          - image
+          description: 附件类型，目前只支持图片
+        payload:
+          type: object
+          properties:
+            url:
+              type: string
+              description: 图片 URL
+    ImageMessage:
+      type: object
+      description: msg_type=image 时的 msg 内容
+      properties:
+        attachments:
+          type: array
+          description: 附件列表，目前只支持图片类型
+          items:
+            $ref: '#/components/schemas/ImageMessageAttachment'
+    SendMsgRequest:
+      type: object
+      description: 发送消息帧
+      required:
+      - cmd
+      - sender
+      - recipient
+      - msg_type
+      - msg
+      properties:
+        cmd:
+          type: string
+          enum:
+          - send_msg
+        sender:
+          $ref: '#/components/schemas/ChatDialogParty'
+        recipient:
+          $ref: '#/components/schemas/ChatDialogParty'
+        msg_type:
+          type: string
+          enum:
+          - text
+          - image
+          description: 消息类型，text/image
+        msg:
+          type: object
+          description: 消息内容（格式随 msg_type 变化）
+          additionalProperties: true
+    SendMsgResponse:
+      type: object
+      required:
+      - code
+      - message
+      - cmd
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+        cmd:
+          type: string
+          enum:
+          - send_msg
+        data:
+          type: object
+          properties:
+            mid:
+              type: string
+              description: 消息ID
+    PushMsgPushedItem:
+      type: object
+      description: 服务器主动推送的消息项
+      properties:
+        mid:
+          type: string
+          description: 消息ID
+        sender:
+          $ref: '#/components/schemas/ChatDialogParty'
+        recipient:
+          $ref: '#/components/schemas/ChatDialogParty'
+        msg_type:
+          type: string
+          enum:
+          - text
+          - image
+        msg:
+          type: object
+          description: 消息内容
+          additionalProperties: true
+        send:
+          type: boolean
+          description: 消息类型，true=发送；false=接收
+        ts:
+          type: integer
+          format: int64
+          description: 时间戳，单位为毫秒
+    ChatPushMsgFrame:
+      type: object
+      description: 服务器主动推送消息到 APP 的帧
+      properties:
+        cmd:
+          type: string
+          enum:
+          - push_msg
+        data:
+          type: object
+          properties:
+            list:
+              type: array
+              items:
+                $ref: '#/components/schemas/PushMsgPushedItem'
+    NotifyHandshakeRequest:
+      type: object
+      description: 设备消息通知 WebSocket 握手帧
+      required:
+      - cmd
+      - access_token
+      properties:
+        cmd:
+          type: string
+          enum:
+          - handshake
+        access_token:
+          type: string
+          description: JWT access_token
+    NotifyHandshakeResponse:
+      type: object
+      required:
+      - code
+      - message
+      - cmd
+      properties:
+        code:
+          type: integer
+          description: 错误码，0=成功；其他见错误码表，服务端主动断连
+        message:
+          type: string
+          description: 错误信息
+        cmd:
+          type: string
+          enum:
+          - handshake
+    NotifyPushMsgFrame:
+      type: object
+      description: 服务器通知设备消息到 APP 的帧
+      properties:
+        cmd:
+          type: string
+          enum:
+          - push_msg
+        data:
+          type: object
+          properties:
+            cid:
+              type: string
+              description: 项圈ID
+            seq:
+              type: integer
+              description: 序列号
+            cmd:
+              type: integer
+              description: 设备操作码
+            code:
+              type: integer
+              description: 0=成功；其他=失败
+            msg:
+              type: string
+              description: 错误消息或附加消息
+    StandardResponse:
+      type: object
+      description: |
+        统一成功响应信封 (matches ft-backend-go pkg/httpserver/response.go StandardResponse).
+        所有 HTTP 端点的成功响应均使用此信封；`data` 字段的形状随端点变化
+        （参考各操作的 responses，其 schema 即为 `data` 的负载形状）。
+      required:
+      - code
+      - reason
+      - message
+      properties:
+        code:
+          type: integer
+          description: 业务状态码；0=成功
+          example: 0
+        reason:
+          type: string
+          description: 原因常量
+          example: OK
+        message:
+          type: string
+          description: 可展示消息
+          example: success
+        data:
+          description: 业务数据负载；具体形状随端点变化 (参考各操作的 responses).
+
+    # =========================================================================
+    # 分页组件
+    # =========================================================================
+
+    Pagination:
+      type: object
+      description: |
+        通用分页信息。列表端点可在响应的 `data` 中携带该对象以表达分页元数据。
+        不同端点实际查询参数可能为 `page_num`/`page_size`（REST）或 `page`/`size`（WebSocket）。
+      properties:
+        page_num:
+          type: integer
+          description: 当前页码，从 1 开始
+          example: 1
+        page_size:
+          type: integer
+          description: 每页数量
+          example: 10
+        total:
+          type: integer
+          format: int64
+          description: 总记录数
+          example: 128
+        total_page:
+          type: integer
+          description: 总页数
+          example: 13
+
+    # =========================================================================
+    # 领域实体（基于 ft-backend-go/migrations/000001_init_schema.up.sql）
+    # 字段名/类型与 SQL 列严格对齐：
+    #   BIGSERIAL/BIGINT -> integer format:int64
+    #   TEXT             -> string
+    #   SMALLINT         -> integer
+    #   NUMERIC          -> number
+    #   JSONB            -> object
+    #   GEOGRAPHY(POINT) -> object {lat, lon}
+    #   TIMESTAMPTZ      -> string format:date-time
+    #   BOOLEAN          -> boolean
+    #   DATE             -> string format:date
+    #   UUID             -> string format:uuid
+    #   DOUBLE PRECISION -> number format:double
+    # =========================================================================
+
+    GeoPoint:
+      type: object
+      description: PostGIS GEOGRAPHY(POINT, 4326) 点的 JSON 表示。
+      properties:
+        lat:
+          type: number
+          format: double
+          description: 纬度
+          example: 30.23
+        lon:
+          type: number
+          format: double
+          description: 经度
+          example: 100.11
+
+    User:
+      type: object
+      description: users 表实体。
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: BIGSERIAL 主键
+          example: 1469249563566018560
+        name:
+          type: string
+          description: TEXT 昵称
+        email:
+          type: string
+          description: TEXT 真实邮箱或 NULL
+        phone:
+          type: string
+          description: TEXT 完整手机号含区号 e.g. +8613500000000
+        password:
+          type: string
+          description: TEXT 密码哈希（无密码登录时为 NULL；对外不应返回）
+        birthday:
+          type: string
+          format: date
+          description: DATE 生日
+        avt:
+          type: string
+          description: TEXT 头像相对路径 e.g. /uploads/avt/xxx.jpg
+        zone:
+          type: string
+          description: TEXT 手机区号 e.g. +86
+        has_pwd:
+          type: boolean
+          description: BOOLEAN 是否已设置密码
+          default: false
+        third_party_id:
+          type: string
+          description: TEXT 第三方平台返回的用户唯一 ID (FB/Google sub)
+        third_party_channel:
+          type: integer
+          description: SMALLINT 1=Facebook；2=Google
+        lang:
+          type: string
+          description: TEXT 语言 e.g. en_US
+          default: en_US
+        measure:
+          type: integer
+          description: SMALLINT 0=英制+磅；1=米+千克
+          default: 1
+        recv_offical:
+          type: integer
+          description: SMALLINT 是否接受官方推送
+          default: 1
+        recv_chat:
+          type: integer
+          description: SMALLINT 是否接受用户消息
+          default: 1
+        created_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 创建时间
+        updated_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 更新时间
+
+    Pet:
+      type: object
+      description: pets 表实体。
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: BIGSERIAL 主键
+        user_id:
+          type: integer
+          format: int64
+          description: BIGINT 所属用户ID (FK users.id)
+        name:
+          type: string
+          description: TEXT 名字
+        avt:
+          type: string
+          description: TEXT 头像
+        birthday:
+          type: string
+          format: date
+          description: DATE 生日
+        gender:
+          type: integer
+          description: SMALLINT 1=公(未阉)；2=母(未绝育)；3=公(阉)；4=母(绝育)
+        breed:
+          type: string
+          description: TEXT 品种
+        weight:
+          type: number
+          description: NUMERIC(8,2) 体重 kg
+        cert:
+          type: string
+          description: TEXT 证书 URL
+        family:
+          type: integer
+          description: SMALLINT 0=猫；1=狗
+          default: 0
+        photos:
+          type: object
+          description: JSONB 照片数组
+          additionalProperties: true
+        status:
+          type: string
+          description: TEXT 动态状态 e.g. mating
+        created_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 创建时间
+        updated_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 更新时间
+
+    LostPet:
+      type: object
+      description: lost_pets 表实体。
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: BIGSERIAL 主键
+        pet_id:
+          type: integer
+          format: int64
+          description: BIGINT 关联宠物ID (FK pets.id)
+        user_id:
+          type: integer
+          format: int64
+          description: BIGINT 丢失用户ID (FK users.id)
+        owner:
+          type: string
+          description: TEXT 拥有者
+        zone:
+          type: string
+          description: TEXT 区号
+        phone:
+          type: string
+          description: TEXT 手机号
+        email:
+          type: string
+          description: TEXT 邮箱
+        avt:
+          type: string
+          description: TEXT 头像
+        name:
+          type: string
+          description: TEXT 名字
+        photos:
+          type: object
+          description: JSONB 照片数组
+          additionalProperties: true
+        title:
+          type: string
+          description: TEXT 标题
+        info:
+          type: string
+          description: TEXT 信息
+        reward:
+          type: number
+          description: NUMERIC(12,2) 悬赏金额
+          default: 0
+        lost_ts:
+          type: integer
+          format: int64
+          description: BIGINT 丢失时间戳（秒）
+        geom:
+          $ref: '#/components/schemas/GeoPoint'
+        status:
+          type: string
+          description: TEXT 走失状态 LOST/FOUND/RETURNED
+          default: LOST
+        share_track:
+          type: integer
+          description: SMALLINT 是否共享轨迹
+          default: 1
+        created_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 创建时间
+        updated_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 更新时间
+
+    GpsPoint:
+      type: object
+      description: gps_points 表实体（项圈定位轨迹点）。
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: BIGSERIAL 主键
+        cid:
+          type: string
+          description: TEXT 项圈ID (FK collars.cid)
+        pet_id:
+          type: integer
+          format: int64
+          description: BIGINT 关联宠物ID
+        geom:
+          $ref: '#/components/schemas/GeoPoint'
+        status:
+          type: integer
+          description: SMALLINT 项圈是否工作
+        mode:
+          type: integer
+          description: SMALLINT 项圈工作模式
+        ts:
+          type: integer
+          format: int64
+          description: BIGINT 时间戳（秒）
+        created_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 创建时间
+
+    Pic:
+      type: object
+      description: pics 表实体（项圈抓拍图片）。
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: BIGSERIAL 主键
+        pic_id:
+          type: string
+          format: uuid
+          description: UUID 图片唯一标识
+        user_id:
+          type: integer
+          format: int64
+          description: BIGINT 所属用户ID (FK users.id)
+        cid:
+          type: string
+          description: TEXT 项圈ID
+        path:
+          type: string
+          description: TEXT 图片路径
+        lo:
+          type: number
+          format: double
+          description: DOUBLE PRECISION 经度
+        la:
+          type: number
+          format: double
+          description: DOUBLE PRECISION 纬度
+        ts:
+          type: integer
+          format: int64
+          description: BIGINT 时间戳
+        created_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 创建时间
+
+    ChatMessage:
+      type: object
+      description: chat_messages 表实体（聊天消息 + 离线消息存储）。
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: BIGSERIAL 主键
+        mid:
+          type: string
+          description: TEXT 消息ID (snowflake/uuid)
+        sender_uid:
+          type: integer
+          format: int64
+          description: BIGINT 发送方用户ID (FK users.id)
+        sender_pid:
+          type: integer
+          format: int64
+          description: BIGINT 发送方宠物ID
+        recipient_uid:
+          type: integer
+          format: int64
+          description: BIGINT 接收方用户ID (FK users.id)
+        recipient_pid:
+          type: integer
+          format: int64
+          description: BIGINT 接收方宠物ID
+        msg_type:
+          type: string
+          description: TEXT 消息类型 text/image
+        msg:
+          type: object
+          description: JSONB 消息内容
+          additionalProperties: true
+        ts:
+          type: integer
+          format: int64
+          description: BIGINT 毫秒时间戳
+        delivered:
+          type: boolean
+          description: BOOLEAN 是否已投递
+          default: false
+        created_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 创建时间
+
+    ChatDialog:
+      type: object
+      description: chat_dialogs 表实体（会话列表缓存）。
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: BIGSERIAL 主键
+        user_id:
+          type: integer
+          format: int64
+          description: BIGINT 用户ID (FK users.id)
+        peer_uid:
+          type: integer
+          format: int64
+          description: BIGINT 对端用户ID (FK users.id)
+        latest_msg:
+          type: string
+          description: TEXT 最近一条消息
+        latest_ts:
+          type: integer
+          format: int64
+          description: BIGINT 最近消息时间戳
+          default: 0
+        unread_flag:
+          type: boolean
+          description: BOOLEAN 是否有未读消息
+          default: false
+        created_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 创建时间
+        updated_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 更新时间
+
+    Follow:
+      type: object
+      description: follows 表实体（社交：关注）。
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: BIGSERIAL 主键
+        pet_id:
+          type: integer
+          format: int64
+          description: BIGINT 关注方宠物ID (FK pets.id)
+        friend_pet_id:
+          type: integer
+          format: int64
+          description: BIGINT 被关注宠物ID (FK pets.id)
+        created_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 创建时间
+
+    Block:
+      type: object
+      description: blocks 表实体（社交：拉黑）。
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: BIGSERIAL 主键
+        pet_id:
+          type: integer
+          format: int64
+          description: BIGINT 拉黑方宠物ID (FK pets.id)
+        blocked_pet_id:
+          type: integer
+          format: int64
+          description: BIGINT 被拉黑宠物ID (FK pets.id)
+        created_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 创建时间
+
+    LostCollection:
+      type: object
+      description: lost_collections 表实体（走失宠物收藏）。
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: BIGSERIAL 主键
+        user_id:
+          type: integer
+          format: int64
+          description: BIGINT 用户ID (FK users.id)
+        pet_id:
+          type: integer
+          format: int64
+          description: BIGINT 宠物ID (FK pets.id)
+        created_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 创建时间
+
+    Device:
+      type: object
+      description: devices 表实体（用户设备：FCM token 等）。
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: BIGSERIAL 主键
+        user_id:
+          type: integer
+          format: int64
+          description: BIGINT 用户ID (FK users.id)
+        pid:
+          type: string
+          description: TEXT 手机唯一标识
+        platform:
+          type: integer
+          description: SMALLINT 1=android；2=ios
+        fcm_token:
+          type: string
+          description: TEXT FCM token
+        created_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 创建时间
+        updated_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 更新时间
+
+    PushMessage:
+      type: object
+      description: push_messages 表实体（官方推送消息）。
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: BIGSERIAL 主键
+        pid:
+          type: string
+          description: TEXT 设备标识
+        user_id:
+          type: integer
+          format: int64
+          description: BIGINT 用户ID (FK users.id)
+        title:
+          type: string
+          description: TEXT 标题
+        text:
+          type: string
+          description: TEXT 文本
+        image_url:
+          type: string
+          description: TEXT 图片 URL
+        ts:
+          type: integer
+          format: int64
+          description: BIGINT 时间戳
+        created_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 创建时间
+
+    VcodeRecord:
+      type: object
+      description: vcode_records 表实体（验证码记录，用于限流与校验）。
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: BIGSERIAL 主键
+        target:
+          type: string
+          description: TEXT 手机号或邮箱
+        code:
+          type: string
+          description: TEXT 验证码
+        pid:
+          type: string
+          description: TEXT 设备标识
+        ip:
+          type: string
+          description: TEXT 请求方 IP
+        created_at:
+          type: string
+          format: date-time
+          description: TIMESTAMPTZ 创建时间
+        consumed:
+          type: boolean
+          description: BOOLEAN 是否已消费
+          default: false
+
+    Breed:
+      type: object
+      description: breeds 表实体（品种）。
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: BIGSERIAL 主键
+        family:
+          type: integer
+          description: SMALLINT 0=猫；1=狗
+        breed_zh:
+          type: string
+          description: TEXT 中文品种名
+        breed_en:
+          type: string
+          description: TEXT 英文品种名
+
+    Zone:
+      type: object
+      description: zones 表实体（手机登录支持的地区）。
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: BIGSERIAL 主键
+        zone:
+          type: string
+          description: TEXT 区号 e.g. "1"、"86"
+        en:
+          type: string
+          description: TEXT 英文名称
+        zh:
+          type: string
+          description: TEXT 中文名称
+
+    Avatar:
+      type: object
+      description: avatars 表实体（系统头像）。
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: BIGSERIAL 主键
+        category:
+          type: string
+          description: TEXT 类别 e.g. cat/dog
+        path:
+          type: string
+          description: TEXT 头像路径

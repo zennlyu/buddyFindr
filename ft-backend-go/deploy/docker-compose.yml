@@ -1,0 +1,61 @@
+# ============================================================================
+# docker-compose for FurTrax Go backend.
+# 修复 PROJECT_REVIEW.md 问题13：不挂载不存在的 scripts/init.sql；
+# PostGIS 扩展通过 migrations/000001_init_schema.up.sql 创建，由应用迁移命令执行。
+# ============================================================================
+version: "3.9"
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: furtrax
+      POSTGRES_PASSWORD: furtrax
+      POSTGRES_DB: furtrax
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U furtrax -d furtrax"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    environment:
+      HTTP_ADDR: ":8080"
+      APP_ENV: prod
+      DB_DSN: postgres://furtrax:furtrax@postgres:5432/furtrax?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      # Secrets MUST be provided via a real env file or orchestrator secrets.
+      # They are intentionally NOT set here (修复问题4).
+    env_file:
+      - ../.env
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  redisdata:

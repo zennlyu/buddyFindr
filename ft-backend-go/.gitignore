@@ -1,0 +1,29 @@
+# Binaries
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test/coverage
+*.test
+*.out
+coverage.txt
+
+# Local env / secrets (修复 PROJECT_REVIEW.md 问题4：密钥绝不入仓库)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# Build / tmp
+/tmp/
