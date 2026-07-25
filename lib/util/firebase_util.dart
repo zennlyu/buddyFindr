@@ -57,7 +57,7 @@ class FirebaseUtil extends GetxService {
 
    Future<String> getFCMToken() async {
      //return 'eVQgZVvVRwmBSH009l6xQB:APA91bH8IcC74WstnL6cO-ZG3K75H7rYzc9WYXqMWE4thTMYTqa8UijiYPhG3hwtxr1QfjI35Y3FSpubHVdI2MyGJi7Yq78lrmhogY8p77PDz6jZfj-H91-gKyhrvJIY4pWR5vEpoP7b';
-     return await _firebaseMessaging.getToken();
+     return await _firebaseMessaging.getToken()!;
    }
 
    initLocalNotification() async {
@@ -73,7 +73,7 @@ class FirebaseUtil extends GetxService {
      );
      await _flutterLocalNotificationsPlugin.initialize(
        initializationSettings,
-       onSelectNotification: onSelectNotification,
+       onSelectNotification: onSelectNotification!,
      );
    }
 

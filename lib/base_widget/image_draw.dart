@@ -136,7 +136,7 @@ class ImageDraw {
     } else {
       var bd = await rootBundle.load(iconUrl ?? "assets/icons/cat.png");
       var uint8List = bd.buffer.asUint8List(bd.offsetInBytes, bd.lengthInBytes);
-      return uint8List.map((uint) => uint.toInt()).toList();
+      return uint8List.map((uint) => uint.toInt()).toList()!;
     }
     return byteData.buffer.asUint8List();
   }

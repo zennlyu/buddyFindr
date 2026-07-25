@@ -198,7 +198,7 @@ class _LoginWelcomePageState extends State<LoginWelcomePage> {
     }
 
     return GestureDetector(
-      onTap: function,
+      onTap: function!,
       child: Container(
         margin: EdgeInsets.only(top: 10, bottom: 10),
         height: 40.h,

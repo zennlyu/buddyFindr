@@ -10,7 +10,7 @@ import '../../network/service/f_service.dart';
 class CatFriendsLogic extends GetxController {
   var currentType = FollowType.following.obs;
 
-  String petId = null;
+  String petId = null!;
 
   setType(FollowType type) {
     currentType.value = type;

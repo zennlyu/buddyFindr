@@ -117,13 +117,13 @@ class _MessagePage extends State<MessagePage> {
   _listenChatInfo() {
     //监听他人发送的数据
     getMsgList = eventBus.on<GetChatListEvent>().listen((event) async {
-      if (FUtil.isNotEmptyList(event.chatList)) {
+      if (FUtil.isNotEmptyList(event.chatList!)) {
         if (page == 1) {
-          addDataFromEventList(event.chatList);
+          addDataFromEventList(event.chatList!);
         } else {
-          addDataFromEventList(event.chatList);
+          addDataFromEventList(event.chatList!);
         }
-        chatList = event.chatList;
+        chatList = event.chatList!;
         print('event.chatList?.length = ${event.chatList?.length}');
         if (event.chatList?.length < 20) {
           refreshController.loadNoData();
@@ -138,8 +138,8 @@ class _MessagePage extends State<MessagePage> {
 
     getMsgEventSubscription = eventBus.on<GetMsgEvent>().listen((event) async {
       BaseData().setHaveCatChat(false);
-      if (FUtil.isNotEmptyList(event.chatList)) {
-        addChatList(event.chatList);
+      if (FUtil.isNotEmptyList(event.chatList!)) {
+        addChatList(event.chatList!);
       }
     });
   }

@@ -16,11 +16,11 @@ abstract class FUtil {
 
   static String extractPhoneNumber(String string) {
     if (!containsPhoneNumber(string)) {
-      return null;
+      return null!;
     } else {
       String matchString = _containsPhoneNumberExp.stringMatch(string)!;
       if (matchString.length != 13) {
-        return null;
+        return null!;
       } else {
         return matchString.substring(1, matchString.length - 1);
       }
@@ -66,7 +66,7 @@ abstract class FUtil {
         [200, 0].contains(response.data['code']) &&
             (isEmptyString(response.data['message']) &&
                 isEmptyString(response.data['msg']))) {
-      return null;
+      return null!;
     }
     return isNotEmptyString(response.data['message'])
         ? response.data['message']
@@ -146,10 +146,10 @@ abstract class FUtil {
     /// 单位：米
     /// def ：地球半径
     num def = 6378137.0;
-    num radLat1 = _rad(lat1);
-    num radLat2 = _rad(lat2);
+    num radLat1 = _rad(lat1!);
+    num radLat2 = _rad(lat2!);
     num a = radLat1 - radLat2;
-    num b = _rad(lng1) - _rad(lng2);
+    num b = _rad(lng1!) - _rad(lng2!);
     num s = 2 *
         asin(sqrt(pow(sin(a / 2), 2) +
             cos(radLat1) * cos(radLat2) * pow(sin(b / 2), 2)));
@@ -163,10 +163,10 @@ abstract class FUtil {
     /// 单位：米
     /// def ：地球半径
     num def = 6378137.0;
-    num radLat1 = _rad(lat1);
-    num radLat2 = _rad(lat2);
+    num radLat1 = _rad(lat1!);
+    num radLat2 = _rad(lat2!);
     num a = radLat1 - radLat2;
-    num b = _rad(lng1) - _rad(lng2);
+    num b = _rad(lng1!) - _rad(lng2!);
     num s = 2 *
         asin(sqrt(pow(sin(a / 2), 2) +
             cos(radLat1) * cos(radLat2) * pow(sin(b / 2), 2)));

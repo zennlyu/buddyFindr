@@ -90,7 +90,7 @@ class AddPetBottomSheet {
   }
 
   List<Widget> content() {
-    return UserData().removeDefaultList.map((e) => _item(e));
+    return UserData().removeDefaultList.map((e) => _item(e))!;
   }
 
   Widget _item(PetInfo info) {

@@ -111,7 +111,7 @@ class FindLogic extends GetxController {
     final GoogleMapController mapCtrl = await gmapCtrl.future;
     mapCtrl.dispose();
     timer.cancel();
-    timer = null;
+    timer = null!;
   }
 
   onSocketEvent(RawSocketEvent e, RawDatagramSocket _bindSocket){
@@ -313,7 +313,7 @@ class FindLogic extends GetxController {
         snapshot();
         break;
       case FindType.hotspot:
-        if(FUtil.isEmptyList(UserData().defaultCollarInfo.hotspots)){
+        if(FUtil.isEmptyList(UserData!().defaultCollarInfo.hotspots)){
           FTips.toast('set hotspot'.tr);
           return;
         }
@@ -506,10 +506,10 @@ class FindLogic extends GetxController {
               onSuccess: (data) async {},
               parse: (data) {
                 if (data != null) return data['picId'];
-                return null;
+                return null!;
               }));
       pngTimer.cancel();
-      pngTimer = null;
+      pngTimer = null!;
       pngTimerNum = 0;
       await Future.delayed(Duration(seconds: 4), () async {
         pngTimer = Timer.periodic(Duration(seconds: 2), (timer) async {
@@ -530,7 +530,7 @@ class FindLogic extends GetxController {
             }
             FLoading.dismiss();
             pngTimer.cancel();
-            pngTimer = null;
+            pngTimer = null!;
             pngTimerNum = 0;
           }
         });

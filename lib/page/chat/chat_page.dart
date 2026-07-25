@@ -158,8 +158,8 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
     //监听他人发送的数据
     getMsgEventSubscription = eventBus.on<GetMsgEvent>().listen((event) async {
       BaseData().setHaveCatChat(false);
-      if (FUtil.isNotEmptyList(event.chatList)) {
-        addDataFromEventList(event.chatList);
+      if (FUtil.isNotEmptyList(event.chatList!)) {
+        addDataFromEventList(event.chatList!);
         saveChatList();
         setState(() {});
         Future.delayed(

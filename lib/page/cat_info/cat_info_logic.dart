@@ -139,7 +139,7 @@ class CatInfoLogic extends GetxController {
     weightCompany.value = UserData().confInfo.weightCompany;
     if (Get.arguments != null)
       petType = Get.arguments['petType'] ?? PetType.cat;
-    breedList.value = petType == PetType.cat
+    breedList.value = petType == PetType.cat!
         ? BaseData().breedInfo.cat
         : BaseData().breedInfo.dog;
 

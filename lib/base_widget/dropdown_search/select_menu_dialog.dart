@@ -194,18 +194,18 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
     }
 
     //load offline data for the first time
-    if (isFistLoad) _items.addAll(widget.items);
+    if (isFistLoad) _items.addAll(widget.items!);
 
     //manage offline items
     if ((widget.isFilteredOnline || isFistLoad)) {
       try {
-        final List<T> onlineItems = List();
-        onlineItems.addAll(await widget.onFind(filter) ?? List());
+        final List<T> onlineItems = List(!);
+        onlineItems.addAll(await! widget.onFind(filter) ?? List());
 
         //Remove all old data
         _items.clear();
         //add offline items
-        _items.addAll(widget.items);
+        _items.addAll(widget.items!);
         //add new online items to list
         _items.addAll(onlineItems);
 
@@ -289,6 +289,6 @@ class Debouncer {
 
   call(Function action) {
     _timer.cancel();
-    _timer = Timer(delay, action);
+    _timer = Timer(delay, action!);
   }
 }

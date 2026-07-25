@@ -67,7 +67,7 @@ class _AnimationDemoState extends State<AnimationDemo>  with SingleTickerProvide
                     //设置动画的旋转中心
                     alignment: Alignment.center,
                     //动画控制器
-                    turns: _animation,
+                    turns: _animation!,
                     child: Container(
                       width: ScreenUtil().setWidth(180),
                       height: ScreenUtil().setWidth(180),

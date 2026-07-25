@@ -87,7 +87,7 @@ class SettingCollarPage extends StatelessWidget {
   _item(String title, String title1, Function onTap) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: onTap,
+      onTap: onTap!,
       child: Container(
           padding: EdgeInsets.only(left: 20.w, right: 20.w),
           alignment: Alignment.centerLeft,

@@ -32,7 +32,7 @@ class GoogleUtil{
       orElse: () => null,
     ) as Map<String, dynamic>;
     return name['displayName'] as String;
-    return null;
+    return null!;
   }
 
   GoogleSignIn _googleSignIn = GoogleSignIn(

@@ -132,7 +132,7 @@ abstract class FService {
   static Future<Response> checkEmail(email) async {
     if(!FUtil.isValidEmail(email)){
       FTips.toast('EMail error');
-      return null;
+      return null!;
     }
     String pid = await DeviceId.platformUid;
     return post('/v1/check_email', data: {"email": email, 'pid': pid});
@@ -154,7 +154,7 @@ abstract class FService {
   static Future<Response> emailRegister(user, email, code) async {
     if(!FUtil.isValidEmail(email)){
       FTips.toast('EMail error');
-      return null;
+      return null!;
     }
     String pid = await DeviceId.platformUid;
     return post('/v1/register', data: {
@@ -169,7 +169,7 @@ abstract class FService {
   static Future<Response> emailRegisterSendCode(email) async {
     if(!FUtil.isValidEmail(email)){
       FTips.toast('EMail error');
-      return null;
+      return null!;
     }
     String pid = await DeviceId.platformUid;
     return post('/v1/vcode/register', data: {'pid': pid, 'email': email});
@@ -179,7 +179,7 @@ abstract class FService {
   static Future<Response> emailLoginSendCode(email) async {
     if(!FUtil.isValidEmail(email)){
       FTips.toast('EMail error');
-      return null;
+      return null!;
     }
     String pid = await DeviceId.platformUid;
     return post('/v1/vcode/login', data: {'pid': pid,'email': email });
@@ -194,7 +194,7 @@ abstract class FService {
   static Future<Response> email(email) async {
     if(!FUtil.isValidEmail(email)){
       FTips.toast('EMail error');
-      return null;
+      return null!;
     }
     String pid = await DeviceId.platformUid;
     return post('/v1/vcode/login', data: {'pid': pid,'email': email });
@@ -210,7 +210,7 @@ abstract class FService {
   static Future<Response> updateUserEmailSendCode(email) async {
     if(!FUtil.isValidEmail(email)){
       FTips.toast('EMail error');
-      return null;
+      return null!;
     }
     String pid = await DeviceId.platformUid;
     return post('/v1/vcode/update_email', data: {'pid': pid, 'userid': UserData().userInfo.userid,"email": email});
@@ -220,7 +220,7 @@ abstract class FService {
   static Future<Response> emailResetUserPwdSendCode(email) async {
     if(!FUtil.isValidEmail(email)){
       FTips.toast('EMail error');
-      return null;
+      return null!;
     }
     String pid = await DeviceId.platformUid;
     return post('/v1/vcode/reset_user_pwd', data: {'pid': pid, 'email': email});
@@ -230,7 +230,7 @@ abstract class FService {
   static Future<Response> emailResetUserPwd(email, code, pwd) async {
     if(!FUtil.isValidEmail(email)){
       FTips.toast('EMail error');
-      return null;
+      return null!;
     }
     return post('/v1/reset_user_pwd',
         data: {'vcode': code, 'pwd': pwd, 'email': email});
@@ -315,7 +315,7 @@ abstract class FService {
       Map data = json.decode(response.data);
       return data['path'];
     }
-    return null;
+    return null!;
   }
 
   /* 上传丢失宠物头像*/
@@ -342,7 +342,7 @@ abstract class FService {
       Map data = json.decode(response.data);
       return data['path'];
     }
-    return null;
+    return null!;
   }
 
   /* 刷新token*/

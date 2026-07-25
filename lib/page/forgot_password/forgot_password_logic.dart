@@ -62,7 +62,7 @@ class ForgotPasswordLogic extends GetxController {
                   timer.cancel();
                   codeLength = 60;
                   canSendCode = true;
-                  timer = null;
+                  timer = null!;
                 } else {
                   codeLength = codeLength - 1;
                   sendText.value = '$codeLength ${'Second'.tr}';
@@ -112,7 +112,7 @@ class ForgotPasswordLogic extends GetxController {
   @override
   void dispose() {
     timer.cancel();
-    timer = null;
+    timer = null!;
     super.dispose();
   }
 }

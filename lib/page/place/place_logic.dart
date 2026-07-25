@@ -270,7 +270,7 @@ class PlaceLogic extends GetxController {
         FService.neighbours(params),
         FRequestCallback(
             // 将周边所有猫的位置转化为 list，若 null 则空数组
-            parse: (data) {
+            parse: (data!) {
                   return GPSInfo.listFromJson(data['list']);
                 } ??
                 <GPSInfo>[]));
@@ -461,7 +461,7 @@ class PlaceLogic extends GetxController {
         FService.neighbours(params),
         FRequestCallback(
             // 将周边所有猫的位置转化为 list，若 null 则空数组
-            parse: (data) {
+            parse: (data!) {
                   return GPSInfo.listFromJson(data['list']);
                 } ??
                 <GPSInfo>[]));
@@ -564,7 +564,7 @@ class PlaceLogic extends GetxController {
         FService.getNeighborLost(lo.toString(), la.toString()),
         FRequestCallback(
             // 将周边所有猫的位置转化为 list，若 null 则空数组
-            parse: (data) {
+            parse: (data!) {
                   return LostPetGpsInfo.listFromJson(data['list']);
                 } ??
                 <GPSInfo>[]));

@@ -62,7 +62,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
     initPlatformState();
 
     BlufiPlugin.instance.onMessageReceived(
-        successCallback: (String data) async {
+        successCallback: (String! data) async {
           print("success data: $data");
           Map<String, dynamic> mapData = json.decode(data);
           BlufiResultInfo info = BlufiResultInfo.fromJson(mapData);
@@ -95,7 +95,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
               break;
           }
         },
-        errorCallback: (String error) {});
+        errorCallback: (String! error) {});
 
     super.initState();
   }
@@ -313,7 +313,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
 
   void _goTo() async {
     //更新项圈数据
-    if(FUtil.isNotEmptyList(UserData().userInfo.wifis)){
+    if(FUtil.isNotEmptyList(UserData!().userInfo.wifis)){
       if(!UserData().userInfo.wifis?.map((e) => e.name).contains(wifiName)){
         UserData().userInfo.wifis?.add(WifiInfo(name: wifiName, pwd: logic.password.value));
       }

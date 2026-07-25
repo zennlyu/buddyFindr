@@ -187,7 +187,7 @@ class DropdownSearch<T> extends StatefulWidget {
 }
 
 class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
-  final ValueNotifier<T> _selectedItemNotifier = ValueNotifier(null);
+  final ValueNotifier<T> _selectedItemNotifier = ValueNotifier(null!);
   final ValueNotifier<bool> _isFocused = ValueNotifier(false);
 
   @override
@@ -297,7 +297,7 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
         if (data != null && widget.showClearButton)
           IconButton(
             icon: widget.clearButton ?? const Icon(Icons.clear, size: 24),
-            onPressed: () => _handleOnChangeSelectedItem(null),
+            onPressed: () => _handleOnChangeSelectedItem(null!),
           ),
         GestureDetector(
           onTap: () => _selectSearchMode(data),
@@ -309,7 +309,7 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
 
   ///open dialog
   Future<T> _openSelectDialog(T data) {
-    return showGeneralDialog(
+    return showGeneralDialog(!
       barrierDismissible: true,
       barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
       transitionDuration: const Duration(milliseconds: 400),
@@ -328,7 +328,7 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
 
   ///open BottomSheet (Dialog mode)
   Future<T> _openBottomSheet(T data) {
-    return showModalBottomSheet<T>(
+    return showModalBottomSheet<T>(!
         barrierColor: widget.popupBarrierColor,
         isScrollControlled: true,
         backgroundColor: widget.popupBackgroundColor,
@@ -350,9 +350,9 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
   ///openMenu
   Future<T> _openMenu(T data) {
     // Here we get the render object of our physical button, later to get its size & position
-    final RenderBox popupButtonObject = context.findRenderObject()!;
+    final RenderBox popupButtonObject = context.findRenderObject(!)!;
     // Get the render object of the overlay used in `Navigator` / `MaterialApp`, i.e. screen size reference
-    final RenderBox overlay = Overlay.of(context).context.findRenderObject()!;
+    final RenderBox overlay = Overlay.of(context!).context.findRenderObject()!;
     // Calculate the show-up area for the dropdown using button's size & position based on the `overlay` used as the coordinate space.
     final RelativeRect position = RelativeRect.fromSize(
       Rect.fromPoints(

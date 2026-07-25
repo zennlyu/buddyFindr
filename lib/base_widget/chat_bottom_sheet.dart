@@ -133,8 +133,8 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
     //监听他人发送的数据
     getMsgEventSubscription = eventBus.on<GetMsgEvent>().listen((event) async {
       BaseData().setHaveCatChat(false);
-      if (FUtil.isNotEmptyList(event.chatList)) {
-        chatList.addAll(event.chatList);
+      if (FUtil.isNotEmptyList(event.chatList!)) {
+        chatList.addAll(event.chatList!);
         setState(() {});
       }
     });

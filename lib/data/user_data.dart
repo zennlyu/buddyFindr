@@ -154,7 +154,7 @@ class UserData {
       return UserPet.listFromJson(data['list']);
     })) ??
         [];
-    followingList = followList.map((e) => e.petId).toList();
+    followingList = followList.map((e!) => e.petId!).toList();
   }
 
   getUserLostSaveList() async {
@@ -163,7 +163,7 @@ class UserData {
       return LostPetGpsInfo.listFromJson(data['list']);
     })) ??
         [];
-    collectionLostPetInfo =  lostPet.map((e) => e.petId).toList();
+    collectionLostPetInfo =  lostPet.map((e!) => e.petId!).toList();
   }
 
   //初始化默认猫
@@ -191,7 +191,7 @@ class UserData {
   void initDefaultCollarInfo() {
     //先获取默认线圈
     if (FUtil.isEmptyList(collarList)) {
-      defaultCollarInfo = null;
+      defaultCollarInfo = null!;
     } else {
       defaultCollarInfo = collarList[0];
     }
@@ -245,7 +245,7 @@ class UserData {
     eventBus.fire(UpdateCollarEvent());
     //判断是否是解绑默认猫项圈
     if (deleteC?.cid == defaultCollarInfo.cid) {
-      defaultCollarInfo = null;
+      defaultCollarInfo = null!;
     }
   }
 

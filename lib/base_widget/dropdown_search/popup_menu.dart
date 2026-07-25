@@ -44,10 +44,10 @@ class _RenderMenuItem extends RenderShiftedBox {
     if (child == null) {
       size = Size.zero;
     } else {
-      child?.layout(constraints, parentUsesSize: true);
-      size = constraints.constrain(child?.size);
+      child!.layout(constraints, parentUsesSize: true);
+      size = constraints.constrain(child!.size);
     }
-    final BoxParentData childParentData = child?.parentData!;
+    final BoxParentData childParentData = child!.parentData as BoxParentData;
     childParentData.offset = Offset.zero;
     onLayout(size);
   }
@@ -241,7 +241,7 @@ class _PopupMenu<T> extends StatelessWidget {
         parent: route?.animation,
         curve: Interval(start, end),
       );
-      Widget item = route?.items[i];
+      Widget item = route?.items[i]!;
       if (route?.initialValue != null &&
           route?.items[i].represents(route?.initialValue)) {
         item = Container(
@@ -337,7 +337,7 @@ class _PopupMenuRouteLayout extends SingleChildLayoutDelegate {
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
     // The menu can be at most the size of the overlay minus 8.0 pixels in each
     // direction.
-    return BoxConstraints.loose(constraints.biggest -
+    return BoxConstraints.loose(constraints.biggest! -
         const Offset(_kMenuScreenPadding * 2.0, _kMenuScreenPadding * 2.0));
   }
 
@@ -528,7 +528,7 @@ Future<T> customShowMenu<T>({
           semanticLabel ?? MaterialLocalizations.of(context).popupMenuLabel;
   }
 
-  return Navigator.of(context, rootNavigator: useRootNavigator).push(
+  return Navigator.of(context!, rootNavigator: useRootNavigator).push(
     _PopupMenuRoute<T>(
       position: position,
       items: items,

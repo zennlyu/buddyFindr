@@ -374,10 +374,10 @@ class _FindPage extends State<FindPage> {
               onSuccess: (data) async {},
               parse: (data) {
                 if (data != null) return data['picId'];
-                return null;
+                return null!;
               }));
       pngTimer.cancel();
-      pngTimer = null;
+      pngTimer = null!;
       pngTimerNum = 0;
       await Future.delayed(Duration(seconds: 4), () async {
         pngTimer = Timer.periodic(Duration(seconds: 2), (timer) async {
@@ -400,7 +400,7 @@ class _FindPage extends State<FindPage> {
             }
             FLoading.dismiss();
             pngTimer.cancel();
-            pngTimer = null;
+            pngTimer = null!;
             pngTimerNum = 0;
           }
         });

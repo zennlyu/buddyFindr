@@ -46,7 +46,7 @@ class CatLostDetailLogic extends GetxController {
             parse: (data) {
       return data;
     }));
-    lostPetInfo.value = LostPet.fromJson(data) ?? LostPet();
+    lostPetInfo.value = LostPet.fromJson(data!) ?? LostPet();
     double la = double.parse(lostPetInfo.value.la ?? "0.0");
     double lo = double.parse(lostPetInfo.value.lo ?? "0.0");
     lostPetInfoLostTs.value = (double.parse(lostPetInfo.value.lostTs!)*1000).toInt();

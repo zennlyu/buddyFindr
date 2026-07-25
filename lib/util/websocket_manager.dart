@@ -102,7 +102,7 @@ class WebSocketManager {
           switchPet(UserData!().defaultPetInfo.petId);
           getUnreadFlagMsg();
           timer.cancel();
-          timer = null;
+          timer = null!;
         }
         break;
       case sendMsg:
@@ -208,7 +208,7 @@ class WebSocketManager {
 
   void dispose() {
     socketStatusController.close();
-    socketStatusController = null;
+    socketStatusController = null!;
   }
 }
 
@@ -303,7 +303,7 @@ class CollarWebSocketManager {
           
         } else {
           timer.cancel();
-          timer = null;
+          timer = null!;
         }
         break;
       case sendMsg:
@@ -443,6 +443,6 @@ class CollarWebSocketManager {
 
   void dispose() {
     socketStatusController.close();
-    socketStatusController = null;
+    socketStatusController = null!;
   }
 }

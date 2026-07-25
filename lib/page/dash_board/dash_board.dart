@@ -156,8 +156,8 @@ class _DashBoardPainter extends CustomPainter {
     canvas.drawArc(
         Rect.fromLTWH(_margin, _margin, size.width - _strokeSize,
             size.height - _strokeSize),
-        _toRadius(136),
-        _toRadius(270),
+        _toRadius!(136),
+        _toRadius!(270),
         false,
         _paint
     );
@@ -168,8 +168,8 @@ class _DashBoardPainter extends CustomPainter {
     canvas.drawArc(
         Rect.fromLTWH(_margin + 1, _margin + 1, size.width - _strokeSize - 2,
             size.height - _strokeSize - 2),
-        _toRadius(120),
-        progress * _toRadius(300 / (max - min)),
+        _toRadius!(120),
+        progress! * _toRadius(300 / (max - min)),
         false,
         _paint
     );

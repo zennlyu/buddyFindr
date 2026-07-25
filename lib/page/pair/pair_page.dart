@@ -52,7 +52,7 @@ class _PairPage extends State<PairPage> {
       FRoute.offAndToNamed(FRoute.home);
     };
     BlufiPlugin.instance.onMessageReceived(
-        successCallback: (String data) {
+        successCallback: (String! data) {
           print("success data: $data");
           Map<String, dynamic> mapData = json.decode(data);
           BlufiResultInfo info = BlufiResultInfo.fromJson(mapData);
@@ -138,7 +138,7 @@ class _PairPage extends State<PairPage> {
               break;
           }
         },
-        errorCallback: (String error) {});
+        errorCallback: (String! error) {});
     super.initState();
   }
 

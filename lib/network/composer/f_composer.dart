@@ -40,7 +40,7 @@ abstract class FComposer {
         t = callback.parse(callback.specifiedDataToParse(response));
       } catch (e) {
         callback.onComplete.call(false);
-        return null;
+        return null!;
       }
       callback.onComplete.call(true);
       callback.onSuccess.call(t);
@@ -48,7 +48,7 @@ abstract class FComposer {
     } else {
       callback.onComplete.call(false);
       FLoading.dismiss();
-      return null;
+      return null!;
     }
   }
 }

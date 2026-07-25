@@ -161,7 +161,7 @@ class FPickers {
   }
 
   static PDuration getPDuration(String date) {
-    if (FUtil.isEmptyString(date)) return null;
+    if (FUtil.isEmptyString(date)) return null!;
     return PDuration.parse(DateTime.parse(date));
   }
 
