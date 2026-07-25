@@ -197,21 +197,21 @@ class CatDetailLogic extends GetxController {
     controller.text = petInfo.name!;
     controller.selection = TextSelection.fromPosition(TextPosition(
         affinity: TextAffinity.downstream,
-        offset: FUtil.isEmptyString!(petInfo.name!) ? 0 : petInfo.name?.length));
+        offset: FUtil.isEmptyString(petInfo.name ?? "") ? 0 : (petInfo.name ?? "").length));
 
-    statusController.text = petInfo.status;
+    statusController.text = petInfo.status ?? "";
     statusController.selection = TextSelection.fromPosition(TextPosition(
         affinity: TextAffinity.downstream,
         offset:
-            FUtil.isEmptyString(petInfo.status) ? 0 : petInfo.status.length));
+            FUtil.isEmptyString(petInfo.status ?? "") ? 0 : (petInfo.status ?? "").length));
 
-    breeds.value = petInfo.breed!;
-    status.value = petInfo.status;
-    birthday.value = petInfo.birthday!;
-    spayed.value =  petInfo.gender > 2;
-    gender.value =  petInfo.gender >2 ?  petInfo.gender -2 : petInfo.gender!;
-    weight.value = '${FUtil.getPetWeight(petInfo.weight!)}';
-    petPhotos.value = petInfo.photos;
+    breeds.value = petInfo.breed ?? "";
+    status.value = petInfo.status ?? "";
+    birthday.value = petInfo.birthday ?? "";
+    spayed.value = (petInfo.gender ?? 0) > 2;
+    gender.value = (petInfo.gender ?? 0) > 2 ? (petInfo.gender ?? 0) - 2 : (petInfo.gender ?? 0);
+    weight.value = '${FUtil.getPetWeight(petInfo.weight ?? "")}';
+    petPhotos.value = petInfo.photos ?? [];
     weightController.text = weight.value;
     weightController.selection = TextSelection.fromPosition(TextPosition(
         affinity: TextAffinity.downstream,
