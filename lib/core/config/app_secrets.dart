@@ -67,7 +67,7 @@ class AppSecrets {
 
   /// Throws if any required secret is missing.
   static void ensureConfigured() {
-    if (!isConfigured) {
+    if (isConfigured) {
       throw StateError(
         'AppSecrets not configured. Provide secrets via --dart-define flags:\n'
         '  --dart-define=SIGN_SECRET=...\n'

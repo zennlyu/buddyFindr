@@ -318,7 +318,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
   }
 
   Widget _item(ChatInfo item) {
-    if (!item.isMy) {
+    if (item.isMy) {
       //他人
       return Padding(
           padding: EdgeInsets.symmetric(vertical: 5),

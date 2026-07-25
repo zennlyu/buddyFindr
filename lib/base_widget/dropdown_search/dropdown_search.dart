@@ -179,7 +179,7 @@ class DropdownSearch<T> extends StatefulWidget {
       this.popupBarrierColor,
       this.hintStyle,
       this.textStyle})
-      : assert(!showSelectedItem || T == String || compareFn != null),
+      : assert(showSelectedItem || T == String || compareFn != null),
         super(key: key);
 
   @override
@@ -416,7 +416,7 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
     if (isFocused && !_isFocused.value) {
       FocusScope.of(context).unfocus();
       _isFocused.value = true;
-    } else if (!isFocused && _isFocused.value) _isFocused.value = false;
+    } else if (isFocused && _isFocused.value) _isFocused.value = false;
   }
 
   ///handle on change value , if the validation is active , we validate the new selected item

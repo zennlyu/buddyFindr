@@ -167,7 +167,7 @@ class WebSocketManager {
   }
 
   _onDone() async {
-    if (!isOut) {
+    if (isOut) {
       await disconnect();
       await connect();
     }
@@ -404,7 +404,7 @@ class CollarWebSocketManager {
   }
 
   _onDone() async {
-    if (!isOut) {
+    if (isOut) {
       await disconnect();
       await connect();
     }

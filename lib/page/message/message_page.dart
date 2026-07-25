@@ -172,7 +172,7 @@ class _MessagePage extends State<MessagePage> {
           }
         }
       }
-      if (!isHas) {
+      if (isHas) {
         print("缓存新数据====>${infoJ.latestMsg}");
         chatList.add(infoJ);
       }

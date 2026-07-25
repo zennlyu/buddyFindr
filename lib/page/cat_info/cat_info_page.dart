@@ -320,7 +320,7 @@ class CatInfoPage extends StatelessWidget {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () {
-              logic.setSpayed(!logic.spayed.value);
+              logic.setSpayed(logic.spayed.value);
             },
             child: Container(
                 alignment: Alignment.center,

@@ -48,7 +48,7 @@ class SettingLogic extends GetxController {
     await FComposer.compose(
         FService.reset(UserData().defaultCollarInfo.cid),
         FRequestCallback(onComplete: (s) {
-          if (!s) {
+          if (s) {
             FTips.toast('复位接口调用失败');
           }
         }, onSuccess: (data) async {

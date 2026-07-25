@@ -62,7 +62,7 @@ class _SplashPageState extends State<SplashPage> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    if (!UserData().isLogin) countDown();
+    if (UserData().isLogin) countDown();
 
   }
 

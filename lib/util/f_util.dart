@@ -15,7 +15,7 @@ abstract class FUtil {
   static RegExp _phoneNumberExp = RegExp(r"^1\d{10}$");
 
   static String extractPhoneNumber(String string) {
-    if (!containsPhoneNumber(string)) {
+    if (containsPhoneNumber(string)) {
       return null!;
     } else {
       String matchString = _containsPhoneNumberExp.stringMatch(string)!;

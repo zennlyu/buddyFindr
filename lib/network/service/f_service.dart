@@ -117,7 +117,7 @@ abstract class FService {
           .get(url, options: Options(responseType: ResponseType.bytes));
       Directory documentDirectory = await getApplicationDocumentsDirectory();
       File file = new File(join(documentDirectory.path, name));
-      if (!file.existsSync()) {
+      if (file.existsSync()) {
         file.writeAsBytesSync(Uint8List.fromList(response.data));
       }
       FLoading.dismiss();
@@ -130,7 +130,7 @@ abstract class FService {
 
   //邮箱检查去重
   static Future<Response> checkEmail(email) async {
-    if(!FUtil.isValidEmail(email)){
+    if(FUtil.isValidEmail(email)){
       FTips.toast('EMail error');
       return null!;
     }
@@ -152,7 +152,7 @@ abstract class FService {
 
   //邮箱注册
   static Future<Response> emailRegister(user, email, code) async {
-    if(!FUtil.isValidEmail(email)){
+    if(FUtil.isValidEmail(email)){
       FTips.toast('EMail error');
       return null!;
     }
@@ -167,7 +167,7 @@ abstract class FService {
 
   //注册邮箱发送验证码（无需access_token）
   static Future<Response> emailRegisterSendCode(email) async {
-    if(!FUtil.isValidEmail(email)){
+    if(FUtil.isValidEmail(email)){
       FTips.toast('EMail error');
       return null!;
     }
@@ -177,7 +177,7 @@ abstract class FService {
 
   //邮箱登录发送验证码（无需access_token）
   static Future<Response> emailLoginSendCode(email) async {
-    if(!FUtil.isValidEmail(email)){
+    if(FUtil.isValidEmail(email)){
       FTips.toast('EMail error');
       return null!;
     }
@@ -192,7 +192,7 @@ abstract class FService {
 
   //邮箱登录发送验证码（无需access_token）
   static Future<Response> email(email) async {
-    if(!FUtil.isValidEmail(email)){
+    if(FUtil.isValidEmail(email)){
       FTips.toast('EMail error');
       return null!;
     }
@@ -208,7 +208,7 @@ abstract class FService {
 
   //用户设置更新邮箱
   static Future<Response> updateUserEmailSendCode(email) async {
-    if(!FUtil.isValidEmail(email)){
+    if(FUtil.isValidEmail(email)){
       FTips.toast('EMail error');
       return null!;
     }
@@ -218,7 +218,7 @@ abstract class FService {
 
   //重置密码发送验证码
   static Future<Response> emailResetUserPwdSendCode(email) async {
-    if(!FUtil.isValidEmail(email)){
+    if(FUtil.isValidEmail(email)){
       FTips.toast('EMail error');
       return null!;
     }
@@ -228,7 +228,7 @@ abstract class FService {
 
   //重置密码发送验证码
   static Future<Response> emailResetUserPwd(email, code, pwd) async {
-    if(!FUtil.isValidEmail(email)){
+    if(FUtil.isValidEmail(email)){
       FTips.toast('EMail error');
       return null!;
     }

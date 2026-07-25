@@ -269,7 +269,7 @@ class _CatDetailPageState extends State<CatDetailPage> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () {
-              logic.setSpayed(!logic.spayed.value);
+              logic.setSpayed(logic.spayed.value);
             },
             child: Container(
                 alignment: Alignment.center,

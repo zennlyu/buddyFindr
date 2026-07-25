@@ -25,7 +25,7 @@ class HotspotSocketManager{
         print('热点：有数据获取到');
         timer.cancel();
         timer = null!;
-      } else if (!receivedData.contains("AT") || receivedData.length > 100) {}
+      } else if (receivedData.contains("AT") || receivedData.length > 100) {}
     });
   }
 

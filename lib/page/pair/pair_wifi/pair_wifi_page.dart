@@ -111,7 +111,7 @@ class _PairWifiPage extends State<PairWifiPage> {
     // If the widget was removed from the tree while the asynchronous platform
     // message was in flight, we want to discard the reply rather than calling
     // setState to update our non-existent appearance.
-    if (!mounted) return;
+    if (mounted) return;
   }
 
   Future<bool> requestWifiInfoPermisson() async {
@@ -151,7 +151,7 @@ class _PairWifiPage extends State<PairWifiPage> {
     } on PlatformException {
       return;
     }
-    if (!mounted) {
+    if (mounted) {
       return Future.value(null);
     }
     return _updateConnectionStatus(result);
@@ -167,7 +167,7 @@ class _PairWifiPage extends State<PairWifiPage> {
   Future<void> _initNetworkInfo() async {
     bool isGranted = await requestWifiInfoPermisson();
     if (isGranted) {
-      wifiName = await info.getWifiName(!); // FooNetwork
+      wifiName = await info.getWifiName(); // FooNetwork
       var wifiBSSID = await info.getWifiBSSID(); // 11:22:33:44:55:66
       var wifiIP = await info.getWifiIP(); // 192.168.1.43
       var wifiIPv6 = await info.getWifiIPv6(); // 2001:0db8:85a3:0000:0000:8a2e:0370:7334
@@ -400,7 +400,7 @@ class _PairWifiPage extends State<PairWifiPage> {
   void _goTo() async {
     //更新项圈数据
     if(FUtil.isNotEmptyList(UserData!().userInfo.wifis)){
-      if(!UserData().userInfo.wifis?.map((e) => e.name).contains(wifiName)){
+      if(UserData().userInfo.wifis?.map((e) => e.name).contains(wifiName)){
         UserData().userInfo.wifis?.add(WifiInfo(name: wifiName, pwd: logic.password.value));
       }
     }

@@ -104,7 +104,7 @@ class AccountEditPageLogic extends GetxController {
             }, parse: (data) {
               return data;
             }, onComplete: (d) {
-              if (!d) {
+              if (d) {
                 canSendCode = true;
               }
             }));
@@ -145,7 +145,7 @@ class AccountEditPageLogic extends GetxController {
             }, parse: (data) {
               return data;
             }, onComplete: (d) {
-              if (!d) {
+              if (d) {
                 canSendCode = true;
               }
             }));
@@ -185,7 +185,7 @@ class AccountEditPageLogic extends GetxController {
           }, parse: (data) {
             return data;
           }, onComplete: (d) {
-            if (!d) {
+            if (d) {
               FLoading.dismiss();
             }
           }));
@@ -215,7 +215,7 @@ class AccountEditPageLogic extends GetxController {
           }, parse: (data) {
             return data;
           }, onComplete: (d) {
-            if (!d) {
+            if (d) {
               FLoading.dismiss();
             }
           }));

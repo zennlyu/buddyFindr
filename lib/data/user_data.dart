@@ -122,7 +122,7 @@ class UserData {
   //登陆成功后 加跳转逻辑
   loginAfter(UserToken token) async {
     await loginSuccess(token);
-    if (!serviceEnabled) {
+    if (serviceEnabled) {
       Get.dialog(TipDialog('Please turn on the mobile location service'.tr));
     } else {
       if (FUtil.isEmptyString(UserData().userInfo.email ?? '')) {
@@ -289,7 +289,7 @@ class UserData {
             }, parse: (data) {
               return data;
             }, onComplete: (s) {
-              if (!s) {
+              if (s) {
                 StorageManager.sharedPreferences
                     .remove(FStorageKey.accessToken);
 
@@ -330,7 +330,7 @@ class UserData {
   Future<bool> _handlePermission() async {
     LocationPermission permission;
     serviceEnabled = await _geolocatorPlatform.isLocationServiceEnabled();
-    if (!serviceEnabled) {
+    if (serviceEnabled) {
       print('Location services are disabled.');
       return false;
     }

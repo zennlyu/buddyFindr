@@ -237,7 +237,7 @@ class PlaceLogic extends GetxController {
   onMapCreated(GoogleMapController controller) {
     controller.setMapStyle(FStyle.mapStyle);
 
-    if (!isFirstStart) {
+    if (isFirstStart) {
       isFirstStart = true;
       manager.setMapId(controller.mapId);
       gMapCtrl.complete(controller);

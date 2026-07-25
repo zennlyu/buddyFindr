@@ -179,7 +179,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
           break;
         }
       }
-      if (!isHas) {
+      if (isHas) {
         print("缓存新数据====>${infoJ.latestMsg}");
         chatList.add(infoJ);
       }
@@ -381,7 +381,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
 
   Widget _item(ChatInfo item, bool nextMy) {
     // print("============> ${item.isMy}, $nextMy");
-    if (!item.isMy) {
+    if (item.isMy) {
       //他人
       return Padding(
           padding: EdgeInsets.symmetric(vertical: 5),

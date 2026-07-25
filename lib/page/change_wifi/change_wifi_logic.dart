@@ -87,7 +87,7 @@ class ChangeWifiLogic extends GetxController {
           FService.setCollarHotspot(
               wifiList.map((e) => e.toJson()).toList(), 3, collarInfo.cid),
           FRequestCallback(onComplete: (s) {
-            if (!s) {
+            if (s) {
               FLoading.dismiss();
             }
           }, onSuccess: (data) async {
@@ -121,7 +121,7 @@ class ChangeWifiLogic extends GetxController {
           FService.setCollarHotspot(
               hotspotList.map((e) => e.toJson()).toList(), 2, collarInfo.cid),
           FRequestCallback(onComplete: (s) {
-            if (!s) {
+            if (s) {
               FLoading.dismiss();
             }
           }, onSuccess: (data) async {

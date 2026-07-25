@@ -154,7 +154,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
                   width: 15,
                   height: 14,
                   child: FSvgImage(
-                    (!ctrl.isFollow.value
+                    (ctrl.isFollow.value
                         ? 'assets/icons_v2.1/map_heart.svg'
                         : 'assets/icons_v2.1/start_blue.svg'),
                   ),

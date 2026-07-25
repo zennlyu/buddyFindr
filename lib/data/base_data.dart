@@ -108,7 +108,7 @@ class BaseData {
   }
 
   int getPetBreedId(bool isDog,String petName){
-    List<PetIdInfo> petList = isDog ?  BaseData(!).breedInfo.dogModels : BaseData().breedInfo.catModels;
+    List<PetIdInfo> petList = isDog ?  BaseData().breedInfo.dogModels : BaseData().breedInfo.catModels;
     PetIdInfo info =  petList.firstWhere((element) => element.breed == petName);
     return info.id!;
   }

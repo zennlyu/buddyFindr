@@ -19,7 +19,7 @@ class SettingStatusDefaultNoCollarPage extends StatefulWidget {
 
 class _SettingStatusDefaultNoCollarPageState extends State<SettingStatusDefaultNoCollarPage> {
   final logic = Get.put(SettingStatusDefaultNoCollarLogic());
-  CollarInfo item = UserData(!).collarList.length == 0 ? null : UserData().collarList[0];
+  CollarInfo item = UserData().collarList.length == 0 ? null : UserData().collarList[0];
 
   @override
   Widget build(BuildContext context) {

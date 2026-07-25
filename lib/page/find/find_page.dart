@@ -68,7 +68,7 @@ class _FindPage extends State<FindPage> {
               style: FStyle.getBTS(24, color: Colors.white),
               textAlign: TextAlign.center,
             )
-        ): Obx(() => ((!UserData().defaultCollarInfo.online))
+        ): Obx(() => ((UserData().defaultCollarInfo.online))
             ? Stack (
           children: [
             ...ctrl.catInfo,

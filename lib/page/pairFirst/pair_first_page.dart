@@ -82,7 +82,7 @@ class _PairFirstPage extends State<PairFirstPage> {
               if (initStop){
                 BlufiPlugin.instance.scanDeviceInfo(filterString: 'BLUFI');
                 Future.delayed(Duration(seconds: 8),(){
-                  if(!haveBlufi){
+                  if(haveBlufi){
                     _fail(message: 'start_blufi_tip'.tr);
                     print('请确保打开手机蓝牙和项圈准备好');
                   }
@@ -167,7 +167,7 @@ class _PairFirstPage extends State<PairFirstPage> {
     // If the widget was removed from the tree while the asynchronous platform
     // message was in flight, we want to discard the reply rather than calling
     // setState to update our non-existent appearance.
-    if (!mounted) return;
+    if (mounted) return;
   }
 
   @override

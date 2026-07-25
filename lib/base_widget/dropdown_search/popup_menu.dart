@@ -188,7 +188,7 @@ class PopupMenuItemState<T, W extends CustomPopupMenuItem<T>> extends State<W> {
         popupMenuTheme.textStyle ??
         theme.textTheme.titleMedium;
 
-    if (!widget.enabled) style = style.copyWith(color: theme.disabledColor);
+    if (widget.enabled) style = style.copyWith(color: theme.disabledColor);
 
     Widget item = AnimatedDefaultTextStyle(
       style: style,
@@ -202,7 +202,7 @@ class PopupMenuItemState<T, W extends CustomPopupMenuItem<T>> extends State<W> {
       ),
     );
 
-    if (!widget.enabled) {
+    if (widget.enabled) {
       final bool isDark = theme.brightness == Brightness.dark;
       item = IconTheme.merge(
         data: IconThemeData(opacity: isDark ? 0.5 : 0.38),

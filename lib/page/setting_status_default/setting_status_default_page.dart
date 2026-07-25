@@ -40,7 +40,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
     print("未绑定项圈的数量: ${UserData().notCollarPetInfoList.length}");
     eventBus.on<SwitchPetChatEvent>().listen((event) async {
       if (UserData().collarList.length != 0) {
-        if (!UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) {
+        if (UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) {
           if (UserData().defaultCollarInfo.online == true) {
             if (UserData().defaultCollarInfo.networkInfo?.type == 1) {
               if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 < 70 ) {
@@ -64,9 +64,9 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
       }
     });
     if (UserData().collarList.length != 0) {
-      if (!UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) {
+      if (UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) {
         strength = 0;
-        print(" if (!UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) $strength");
+        print(" if (UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) $strength");
       } else {
         if (UserData().defaultCollarInfo.online == true) {
           if (UserData().defaultCollarInfo.networkInfo?.type == 1) {

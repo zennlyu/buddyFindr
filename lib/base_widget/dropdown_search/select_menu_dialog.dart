@@ -118,7 +118,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
                   builder: (context, snapshot) {
                     if (snapshot.hasError) {
                       return _errorWidget(snapshot.error);
-                    } else if (!snapshot.hasData) {
+                    } else if (snapshot.hasData) {
                       return _loadingWidget();
                     } else if (snapshot.data?.isEmpty) {
                       return widget.emptyBuilder(context);
@@ -199,7 +199,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
     //manage offline items
     if ((widget.isFilteredOnline || isFistLoad)) {
       try {
-        final List<T> onlineItems = List(!);
+        final List<T> onlineItems = List();
         onlineItems.addAll(await widget.onFind(filter) ?? []);
 
         //Remove all old data
@@ -245,7 +245,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
   /// selected item will be highlighted only when [widget.showSelectedItem] is true,
   /// if our object is String [widget.compareFn] is not required , other wises it's required
   bool _manageSelectedItemVisibility(T item) {
-    if (!widget.showSelectedItem) return false;
+    if (widget.showSelectedItem) return false;
 
     if (T == String) {
       return item == widget.selectedValue;

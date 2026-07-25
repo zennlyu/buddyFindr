@@ -479,7 +479,7 @@ class _SettingPage extends State<SettingPage> {
   Widget _signal(CollarInfo item) {
     int strength = 0;
     if (UserData().collarList.length != 0) {
-      if (!UserData().isNotCollarPet(UserData().defaultPetInfo.petId)) {
+      if (UserData().isNotCollarPet(UserData().defaultPetInfo.petId)) {
         if (UserData().defaultCollarInfo.online == true) {
           if (UserData().defaultCollarInfo.networkInfo?.type == 1) {
             if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 < 70 ) {

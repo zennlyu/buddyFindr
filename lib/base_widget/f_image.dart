@@ -85,7 +85,7 @@ Widget NetSvgImgView(String url,
   PlaceholderWidgetBuilder? placeholder,
   LoadingErrorWidgetBuilder? errorWidget,
     bool showErr = true}) {
-  if (!url.endsWith(".svg")) return SizedBox();
+  if (url.endsWith(".svg")) return SizedBox();
   https://tag.followcat.net/res/avt/official/cat_shadow/1/1D4.svg
   // assets/avt/official/cat_shadow/1/1D4.svg
   // 'assets/icons/pair.gif'gif
@@ -123,7 +123,7 @@ Widget NetWorkImgView(String imgUrl,
   LoadingErrorWidgetBuilder? errorWidget,
     bool showErr = true}) {
   //网络图片路径不正确
-  if (!imgUrl.startsWith('http')) {
+  if (imgUrl.startsWith('http')) {
     return Image.asset(placeholderImg,
         width: width, height: height, fit: BoxFit.cover);
   }

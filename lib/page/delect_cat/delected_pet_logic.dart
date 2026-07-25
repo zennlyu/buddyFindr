@@ -64,7 +64,7 @@ class DelectedPetLogic extends GetxController {
             }, parse: (data) {
               return data;
             }, onComplete: (d) {
-              if (!d) {
+              if (d) {
                 canSendCode = true;
               }
             }));

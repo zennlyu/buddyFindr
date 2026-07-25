@@ -60,7 +60,7 @@ class CreateAccountLogic extends GetxController {
           }, parse: (data) {
             return data;
           }, onComplete: (d) {
-            if (!d) {
+            if (d) {
               FLoading.dismiss();
             }
           }));
@@ -79,7 +79,7 @@ class CreateAccountLogic extends GetxController {
           }, parse: (data) {
             return data;
           }, onComplete: (d) {
-            if (!d) {
+            if (d) {
               FLoading.dismiss();
             }
           }));
@@ -114,7 +114,7 @@ class CreateAccountLogic extends GetxController {
             }, parse: (data) {
               return data;
             }, onComplete: (d) {
-              if (!d) {
+              if (d) {
                 canSendCode = true;
               }
             }));

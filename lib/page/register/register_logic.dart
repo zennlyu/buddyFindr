@@ -128,7 +128,7 @@ class RegisterLogic extends GetxController {
             }, parse: (data) {
               return data;
             }, onComplete: (d) {
-              if (!d) {
+              if (d) {
 
                 FLoading.dismiss();
               }

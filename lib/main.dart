@@ -29,7 +29,7 @@ main() async {
   await Firebase.initializeApp();
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
   await FirebaseCrashlytics.instance
-      .setCrashlyticsCollectionEnabled(!kDebugMode);
+      .setCrashlyticsCollectionEnabled(kDebugMode);
   await FirebaseAnalytics().setAnalyticsCollectionEnabled(true);
   await StorageManager.init();
   await UserData().getToken();

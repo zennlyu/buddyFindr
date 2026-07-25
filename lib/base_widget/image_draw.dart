@@ -36,7 +36,7 @@ class ImageDraw {
     print("首页聚合猫");
     final ui.PictureRecorder pictureRecorder = ui.PictureRecorder();
     final Canvas canvas = Canvas(pictureRecorder);
-    final Paint paint1 = Paint(!)..color = hexColor!;
+    final Paint paint1 = Paint()..color = hexColor!;
     // final Paint paint2 = Paint()..color = Colors.white;
 
     canvas.drawCircle(Offset(size / 2, size / 2), size / 2.0, paint1);
@@ -361,7 +361,7 @@ class ImageDraw {
 
 
   static Future<Uint8List> getUint8List(GlobalKey markerKey) async {
-    RenderRepaintBoundary boundary = markerKey.currentContext?.findRenderObject(!)!;
+    RenderRepaintBoundary boundary = markerKey.currentContext?.findRenderObject()!;
     var image = await boundary.toImage(pixelRatio: 2.0);
     ByteData byteData = await image.toByteData(format: ImageByteFormat.png!);
     print('byteData = ${byteData.lengthInBytes}');

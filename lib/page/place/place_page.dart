@@ -142,7 +142,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                             markers: Set<Marker>.of(ctrl.markers_main.values),
                             onMapCreated: (GoogleMapController controller) {
                               controller.setMapStyle(FStyle.mapStyle);
-                              if (!ctrl.gMapCtrl.isCompleted)
+                              if (ctrl.gMapCtrl.isCompleted)
                                 ctrl.gMapCtrl.complete(controller);
                               ctrl.manager.setMapId(controller.mapId);
                             },
@@ -910,7 +910,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                   width: 15,
                                   height: 14,
                                   child: FSvgImage(
-                                    (!logic.followPetStatus.value
+                                    (logic.followPetStatus.value
                                         ? 'assets/icons_v2.1/map_heart.svg'
                                         : 'assets/icons_v2.1/start_blue.svg'),
                                   ),

@@ -19,7 +19,7 @@ class SettingStatusDefaultOfflinePage extends StatefulWidget {
 
 class _SettingStatusDefaultOfflinePageState extends State<SettingStatusDefaultOfflinePage> {
   final logic = Get.put(SettingStatusDefaultOfflineLogic());
-  CollarInfo item = UserData(!).collarList.length == 0 ? null : UserData().collarList[0];
+  CollarInfo item = UserData().collarList.length == 0 ? null : UserData().collarList[0];
 
   @override
   Widget build(BuildContext context) {
