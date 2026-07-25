@@ -11,11 +11,12 @@ class PetInfo {
   double? la;
   String? weight;
   String? cert;
-  String status = "";
-  List photos = [];
+  String? status;
+  List? photos;
   int? reward;
   int? breed_id;
-  int? family; //种类，1:猫；2:狗? String userId;
+  int? family; //种类，1:猫；2:狗
+  String? userId;
   String? lostTs;
   int? following;
   int? follower;
@@ -89,6 +90,8 @@ class PetInfo {
     this.lostTs,
     this.follower,
     this.following,
+    this.status,
+    this.photos,
   });
 
   PetInfo.fromJson(Map<String, dynamic> json) {
