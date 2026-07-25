@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter_facebook_login/flutter_facebook_login.dart';
+import 'package:followcat/util/flutter_facebook_login_stub.dart';
 import 'package:logger/logger.dart';
 
 class FacebookUtil {
@@ -12,8 +12,8 @@ class FacebookUtil {
 
     switch (result.status) {
       case FacebookLoginStatus.loggedIn:
-        final token = result.accessToken.token;
-        print('result.accessToken.userId = ${result.accessToken.userId}');
+        final token = result.accessToken?.token ?? '';
+        print('result.accessToken.userId = ${result.accessToken?.userId}');
         FLoading.show();
         final graphResponse = await Dio().get(
             'https://graph.facebook.com/v2.12/me?fields=name,first_name,last_name,picture,email&access_token=$token');

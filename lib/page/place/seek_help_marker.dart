@@ -42,18 +42,18 @@ class _SeekHelpMarkerState extends State<SeekHelpMarker> {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       Future.delayed(const Duration(milliseconds: 80), () {
         getUint8List(markerKey)
-            .then((markerBitmap) => widget.getBitmapImage(markerBitmap));
+            .then((markerBitmap) => widget.getBitmapImage?.call(markerBitmap));
       });
     });
   }
 
   Future<Uint8List> getUint8List(GlobalKey markerKey) async {
-    RenderRepaintBoundary boundary =
-        markerKey.currentContext?.findRenderObject();
-    var image = await boundary.toImage(pixelRatio: 2.8);
+    RenderRepaintBoundary? boundary =
+        markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+    var image = await boundary!.toImage(pixelRatio: 2.8);
     ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
-    print('byteData = ${byteData.lengthInBytes}');
-    return byteData.buffer.asUint8List();
+    print('byteData = ${byteData?.lengthInBytes}');
+    return byteData!.buffer.asUint8List();
   }
 
   @override
@@ -95,9 +95,9 @@ class _SeekHelpMarkerState extends State<SeekHelpMarker> {
                   ],
                 ),
                 child: Text(
-                  widget.info?.reward ?? 0 > 0
-                      ? "Rewards ${"\$" + FUtil?.rewardShow(widget.info?.reward!)}"
-                      : widget.info?.title,
+                  (widget.info?.reward ?? 0) > 0
+                      ? "Rewards ${"\$" + FUtil.rewardShow(widget.info?.reward ?? 0)}"
+                      : (widget.info?.title ?? ''),
                   textAlign: TextAlign.center,
                   style: FStyle.getBTS(12, color: Colors.white),
                 )),
