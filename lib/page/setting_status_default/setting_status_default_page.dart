@@ -1,4 +1,3 @@
-import 'dart:math';
 
 import 'package:event_bus/event_bus.dart';
 import 'package:followcat/base_widget/f_image.dart';
@@ -6,18 +5,12 @@ import 'package:followcat/common/f_color.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/main.dart';
 import 'package:followcat/model/collar_info.dart';
-import 'package:followcat/page/setting/setting_page.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:percent_indicator/percent_indicator.dart';
-import '../../base_widget/f_tips.dart';
-import '../../model/wifi_info.dart';
-import '../../network/composer/f_composer.dart';
-import '../../network/composer/f_request_callback.dart';
-import '../../network/service/f_service.dart';
 import 'setting_status_default_logic.dart';
 
 EventBus eventBusCollarIndex = new EventBus();
@@ -48,7 +41,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
     eventBus.on<SwitchPetChatEvent>().listen((event) async {
       if (UserData().collarList.length != 0) {
         if (!UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) {
-          if (UserData().defaultCollarInfo.online == true && UserData().defaultCollarInfo.networkInfo != null) {
+          if (UserData().defaultCollarInfo.online == true) {
             if (UserData().defaultCollarInfo.networkInfo.type == 1) {
               if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi < 70 ) {
                 strength = 1;
@@ -75,7 +68,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
         strength = 0;
         print(" if (!UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) $strength");
       } else {
-        if (UserData().defaultCollarInfo.networkInfo != null && UserData().defaultCollarInfo.online == true) {
+        if (UserData().defaultCollarInfo.online == true) {
           if (UserData().defaultCollarInfo.networkInfo.type == 1) {
             if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi < 70 ) {
               strength = 1;
@@ -181,12 +174,12 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                     ),
                                     GestureDetector(
                                       onTap: () {
-                                        widget.openEndDrawer?.call();
+                                        widget.openEndDrawer.call();
                                       },
                                       child: FImage('assets/icons/cat.png',
                                           width: 42.w,
                                           height: 42.w,
-                                          url: UserData().defaultPetInfo?.avt,
+                                          url: UserData().defaultPetInfo.avt,
                                           radius: 100),
                                     ),
                                   ],
@@ -214,7 +207,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                   blurRadius: 10,
                                   offset: Offset.zero,
                                   color:
-                                  Colors.grey.withOpacity(0.3)
+                                  Colors.grey.withValues(alpha: 0.3)
                               )
                             ]
                         ),
@@ -303,12 +296,12 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                         ),
                                         GestureDetector(
                                           onTap: () {
-                                            widget.openEndDrawer?.call();
+                                            widget.openEndDrawer.call();
                                           },
                                           child: FImage('assets/icons/cat.png',
                                               width: 42.w,
                                               height: 42.w,
-                                              url: UserData().defaultPetInfo?.avt,
+                                              url: UserData().defaultPetInfo.avt,
                                               radius: 100),
                                         ),
                                       ],
@@ -336,7 +329,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                       blurRadius: 10,
                                       offset: Offset.zero,
                                       color:
-                                      Colors.grey.withOpacity(0.3)
+                                      Colors.grey.withValues(alpha: 0.3)
                                   )
                                 ]
                             ),
@@ -425,12 +418,12 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                         ),
                                         GestureDetector(
                                           onTap: () {
-                                            widget.openEndDrawer?.call();
+                                            widget.openEndDrawer.call();
                                           },
                                           child: FImage('assets/icons/cat.png',
                                               width: 42.w,
                                               height: 42.w,
-                                              url: UserData().defaultPetInfo?.avt,
+                                              url: UserData().defaultPetInfo.avt,
                                               radius: 100),
                                         ),
                                       ],
@@ -459,7 +452,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                       blurRadius: 10,
                                       offset: Offset.zero,
                                       color:
-                                      Colors.grey.withOpacity(0.3))
+                                      Colors.grey.withValues(alpha: 0.3))
                                 ]),
                             child: Column(
                               mainAxisAlignment:
@@ -505,7 +498,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                         blurRadius: 10,
                                         offset: Offset.zero,
                                         color:
-                                        Colors.grey.withOpacity(0.3))
+                                        Colors.grey.withValues(alpha: 0.3))
                                   ]
                               ),
                               child: GestureDetector(
@@ -575,7 +568,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                           radius: 28.0,
                                           lineWidth: 5.0,
                                           animation: true,
-                                          percent: UserData().defaultCollarInfo != null && UserData().defaultCollarInfo.online != false
+                                          percent: UserData().defaultCollarInfo.online != false
                                               ? UserData().defaultCollarInfo.battery*0.01
                                               : 0,
                                           circularStrokeCap:
@@ -584,12 +577,12 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                         ),
                                         GestureDetector(
                                           onTap: () {
-                                            widget.openEndDrawer?.call();
+                                            widget.openEndDrawer.call();
                                           },
                                           child: FImage('assets/icons/cat.png',
                                               width: 42.w,
                                               height: 42.w,
-                                              url: UserData().defaultPetInfo?.avt,
+                                              url: UserData().defaultPetInfo.avt,
                                               radius: 100),
                                         ),
                                       ],
@@ -620,7 +613,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                       blurRadius: 10,
                                       offset: Offset.zero,
                                       color:
-                                      Colors.grey.withOpacity(0.3))
+                                      Colors.grey.withValues(alpha: 0.3))
                                 ]),
                             child: Column(
                               mainAxisAlignment:
@@ -667,7 +660,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                       blurRadius: 10,
                                       offset: Offset.zero,
                                       color:
-                                      Colors.grey.withOpacity(0.3))
+                                      Colors.grey.withValues(alpha: 0.3))
                                 ]),
                             child: Column(
                               mainAxisAlignment:
@@ -703,9 +696,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                         : FSvgImage('assets/icons/cellular_low.svg', width: 100)
                                 ),
                                 SizedBox(height: 2,),
-                                UserData().defaultCollarInfo.networkInfo == null
-                                    ? Text("No Network", style: FStyle.getHTS(12),)
-                                    : UserData().defaultCollarInfo.networkInfo.type == 1
+                                UserData().defaultCollarInfo.networkInfo.type == 1
                                     ? Text("${UserData().defaultCollarInfo.networkInfo.collarWifiInfo.ssid}", style: FStyle.getHTS(12),)
                                     : UserData().defaultCollarInfo.networkInfo.type == 2
                                     ? Text("${UserData().defaultCollarInfo.networkInfo.cellularInfo.cell_id}", style: FStyle.getHTS(12),)
@@ -740,7 +731,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                       blurRadius: 10,
                                       offset: Offset.zero,
                                       color:
-                                      Colors.grey.withOpacity(0.3))
+                                      Colors.grey.withValues(alpha: 0.3))
                                 ]),
                             child: Column(
                               mainAxisAlignment:
@@ -785,7 +776,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                       blurRadius: 10,
                                       offset: Offset.zero,
                                       color:
-                                      Colors.grey.withOpacity(0.3))
+                                      Colors.grey.withValues(alpha: 0.3))
                                 ]),
                             child: Column(
                               mainAxisAlignment:

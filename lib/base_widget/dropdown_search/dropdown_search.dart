@@ -4,9 +4,7 @@ import 'dart:async';
 
 import 'package:followcat/base_widget/dropdown_search/popup_menu.dart';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 
 import 'select_menu_dialog.dart';
 
@@ -29,10 +27,10 @@ enum Mode { DIALOG, BOTTOM_SHEET, MENU }
 
 class DropdownSearch<T> extends StatefulWidget {
   ///DropDownSearch label
-  final String label;
+  final String? label;
 
   ///DropDownSearch hint
-  final String hint;
+  final String? hint;
 
   ///show/hide the search box
   final bool showSearchBox;
@@ -44,37 +42,37 @@ class DropdownSearch<T> extends StatefulWidget {
   final bool showClearButton;
 
   ///offline items list
-  final List<T> items;
+  final List<T>? items;
 
   ///selected item
-  final T selectedItem;
+  final T? selectedItem;
 
   ///function that returns item from API
-  final DropdownSearchOnFind<T> onFind;
+  final DropdownSearchOnFind<T>? onFind;
 
   ///called when a new item is selected
-  final ValueChanged<T> onChanged;
+  final ValueChanged<T>? onChanged;
 
   ///to customize list of items UI
-  final DropdownSearchBuilder<T> dropdownBuilder;
+  final DropdownSearchBuilder<T>? dropdownBuilder;
 
   ///to customize selected item
-  final DropdownSearchPopupItemBuilder<T> popupItemBuilder;
+  final DropdownSearchPopupItemBuilder<T>? popupItemBuilder;
 
   ///decoration for search box
-  final InputDecoration searchBoxDecoration;
+  final InputDecoration? searchBoxDecoration;
 
   ///the title for dialog/menu/bottomSheet
-  final Color popupBackgroundColor;
+  final Color? popupBackgroundColor;
 
   ///custom widget for the popup title
-  final Widget popupTitle;
+  final Widget? popupTitle;
 
   ///customize the fields the be shown
-  final DropdownSearchItemAsString<T> itemAsString;
+  final DropdownSearchItemAsString<T>? itemAsString;
 
   ///	custom filter function
-  final DropdownSearchFilterFn<T> filterFn;
+  final DropdownSearchFilterFn<T>? filterFn;
 
   ///enable/disable dropdownSearch
   final bool enabled;
@@ -83,50 +81,50 @@ class DropdownSearch<T> extends StatefulWidget {
   final Mode mode;
 
   ///the max height for dialog/bottomSheet/Menu
-  final double maxHeight;
+  final double? maxHeight;
 
   ///the max width for the dialog
-  final double dialogMaxWidth;
+  final double? dialogMaxWidth;
 
   ///select the selected item in the menu/dialog/bottomSheet of items
   final bool showSelectedItem;
 
   ///function that compares two object with the same type to detected if it's the selected item or not
-  final DropdownSearchCompareFn<T> compareFn;
+  final DropdownSearchCompareFn<T>? compareFn;
 
   ///dropdownSearch input decoration
-  final InputDecoration dropdownSearchDecoration;
+  final InputDecoration? dropdownSearchDecoration;
 
   ///custom layout for empty results
-  final WidgetBuilder emptyBuilder;
+  final WidgetBuilder? emptyBuilder;
 
   ///custom layout for loading items
-  final WidgetBuilder loadingBuilder;
+  final WidgetBuilder? loadingBuilder;
 
   ///custom layout for error
-  final ErrorBuilder errorBuilder;
+  final ErrorBuilder? errorBuilder;
 
   ///the search box will be focused if true
   final bool autoFocusSearchBox;
 
   ///custom shape for the popup
-  final ShapeBorder popupShape;
+  final ShapeBorder? popupShape;
 
   ///handle auto validation
   final bool autoValidate;
 
   /// An optional method to call with the final value when the form is saved via
-  final FormFieldSetter<T> onSaved;
+  final FormFieldSetter<T>? onSaved;
 
   /// An optional method that validates an input. Returns an error string to
   /// display if the input is invalid, or null otherwise.
-  final FormFieldValidator<T> validator;
+  final FormFieldValidator<T>? validator;
 
   ///custom dropdown clear button icon widget
-  final Widget clearButton;
+  final Widget? clearButton;
 
   ///custom dropdown icon button widget
-  final Widget dropDownButton;
+  final Widget? dropDownButton;
 
   ///If true, the dropdownBuilder will continue the uses of material behavior
   ///This will be useful if you want to handle a custom UI only if the item !=null
@@ -134,12 +132,12 @@ class DropdownSearch<T> extends StatefulWidget {
 
   ///defines if an item of the popup is enabled or not, if the item is disabled,
   ///it cannot be clicked
-  final DropdownSearchPopupItemEnabled<T> popupItemDisabled;
+  final DropdownSearchPopupItemEnabled<T>? popupItemDisabled;
 
   ///set a custom color for the popup barrier
-  final Color popupBarrierColor;
-  final TextStyle hintStyle;
-  final TextStyle textStyle;
+  final Color? popupBarrierColor;
+  final TextStyle? hintStyle;
+  final TextStyle? textStyle;
 
   DropdownSearch(
       {Key key,
@@ -181,16 +179,7 @@ class DropdownSearch<T> extends StatefulWidget {
       this.popupBarrierColor,
       this.hintStyle,
       this.textStyle})
-      : assert(autoValidate != null),
-
-        assert(isFilteredOnline != null),
-        assert(dropdownBuilderSupportsNullItem != null),
-        assert(enabled != null),
-        assert(showSelectedItem != null),
-        assert(autoFocusSearchBox != null),
-        assert(showClearButton != null),
-        assert(showSearchBox != null),
-        assert(!showSelectedItem || T == String || compareFn != null),
+      : assert(!showSelectedItem || T == String || compareFn != null),
         super(key: key);
 
   @override
@@ -234,15 +223,11 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: <Widget>[
         Expanded(
-          child: widget.dropdownBuilder != null
-              ? widget.dropdownBuilder(
+          child: widget.dropdownBuilder(
                   context,
                   data,
                   _selectedItemAsString(data),
-                )
-              : Text(_selectedItemAsString(data),
-                  style: widget.textStyle ??
-                      Theme.of(context).textTheme.subtitle1),
+                ),
 
         ),
         _manageTrailingIcons(data),
@@ -268,8 +253,7 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
             builder: (context, bool isFocused, w) {
               return InputDecorator(
                 isEmpty: value == null &&
-                    (widget.dropdownBuilder == null ||
-                        widget.dropdownBuilderSupportsNullItem),
+                    (widget.dropdownBuilderSupportsNullItem),
 
                 isFocused: isFocused,
                 decoration: _manageDropdownDecoration(state),
@@ -300,11 +284,8 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
   String _selectedItemAsString(T data) {
     if (data == null) {
       return "";
-    } else if (widget.itemAsString != null) {
-      return widget.itemAsString(data);
-    } else {
-      return data.toString();
-    }
+    } else    return widget.itemAsString(data);
+
   }
 
   ///function that manage Trailing icons(close, dropDown)
@@ -441,7 +422,7 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
   ///handle on change value , if the validation is active , we validate the new selected item
   void _handleOnChangeSelectedItem(T selectedItem) {
     _selectedItemNotifier.value = selectedItem;
-    if (widget.onChanged != null) widget.onChanged(selectedItem);
+    widget.onChanged(selectedItem);
     _handleFocus(false);
   }
 

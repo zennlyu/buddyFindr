@@ -3,16 +3,13 @@ import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/gps_info.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 
 import '../../base_widget/chat_bottom_sheet.dart';
 import '../../base_widget/f_tips.dart';
 import '../../model/pet_info.dart';
-import '../../model/user_pet.dart';
 import '../../network/composer/f_composer.dart';
 import '../../network/composer/f_request_callback.dart';
 import '../../network/service/f_service.dart';
-import '../../util/f_route.dart';
 
 class CatFriendsDetailLogic extends GetxController {
   var petInfo = PetInfo().obs;
@@ -36,7 +33,6 @@ class CatFriendsDetailLogic extends GetxController {
       FTips.toast("You can't do this with your own pet");
       return;
     }
-    if(petInfo == null) return;
       ChatBottomSheet.show(
           context,
           petInfo.value.petId,

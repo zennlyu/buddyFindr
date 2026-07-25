@@ -20,7 +20,7 @@ class ChangeWifiLogic extends GetxController {
   var pswd_hotspot2 = ''.obs;
   var hotspot2 = ''.obs;
 
-  CollarInfo collarInfo;
+  late CollarInfo collarInfo;
 
   inputWifiPassword(v, type) {
     switch (type) {

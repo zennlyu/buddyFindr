@@ -1,8 +1,5 @@
 import 'dart:convert';
-import 'dart:io';
-import 'dart:math';
 
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/gestures.dart';
 import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/base_widget/f_tips.dart';
@@ -10,7 +7,6 @@ import 'package:followcat/common/f_color.dart';
 import 'package:followcat/model/blufi_result_info.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:blufi_plugin/blufi_plugin.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';

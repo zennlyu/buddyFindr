@@ -8,9 +8,6 @@ import '../main.dart';
 class FirebaseUtil extends GetxService {
   static FirebaseUtil _instance;
   factory FirebaseUtil() {
-    if (_instance == null) {
-      _instance = FirebaseUtil._();
-    }
     return _instance;
   }
 
@@ -60,11 +57,7 @@ class FirebaseUtil extends GetxService {
 
    Future<String> getFCMToken() async {
      //return 'eVQgZVvVRwmBSH009l6xQB:APA91bH8IcC74WstnL6cO-ZG3K75H7rYzc9WYXqMWE4thTMYTqa8UijiYPhG3hwtxr1QfjI35Y3FSpubHVdI2MyGJi7Yq78lrmhogY8p77PDz6jZfj-H91-gKyhrvJIY4pWR5vEpoP7b';
-     if (_firebaseMessaging != null) {
-       return await _firebaseMessaging.getToken();
-     } else {
-       return '12345678';
-     }
+     return await _firebaseMessaging.getToken();
    }
 
    initLocalNotification() async {
@@ -85,10 +78,8 @@ class FirebaseUtil extends GetxService {
    }
 
    Future<void> onSelectNotification(String payload) async {
-     if (payload != null) {
-       print('notification payload: $payload');
-       //Get.offAllNamed('/dashboard');
-     }
+     print('notification payload: $payload');
+     //Get.offAllNamed('/dashboard');
    }
 
    Future<void> showLocalNotification(String title, String body, String payload) async {

@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:followcat/base_widget/border_widget.dart';
 import 'package:followcat/base_widget/button_widget.dart';
@@ -12,14 +11,11 @@ import 'package:followcat/model/wifi_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
-import 'package:followcat/page/home/home_page.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:blufi_plugin/blufi_plugin.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -41,8 +37,8 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
   final logic = Get.put(PairWifiFirstLogic());
   final NetworkInfo info = NetworkInfo();
   final Connectivity _connectivity = Connectivity();
-  StreamSubscription<ConnectivityResult> _connectivitySubscription;
-  String wifiName;
+  late StreamSubscription<ConnectivityResult> _connectivitySubscription;
+  late String wifiName;
   String cid = "";
   String pet_id = "";
   String device_id = "";
@@ -60,7 +56,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
       cid = Get.arguments['cid'];
       pet_id = Get.arguments['pet_id'];
       device_id = Get.arguments['device_id'];
-      print("从 pairPage 传来的 $cid $pet_id $device_id ${UserData()?.userToken?.userid}");
+      print("从 pairPage 传来的 $cid $pet_id $device_id ${UserData().userToken.userid}");
     }
     _connectivitySubscription = _connectivity.onConnectivityChanged.listen(_updateConnectionStatus);
     initPlatformState();
@@ -153,7 +149,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
     ConnectivityResult result;
     try {
       result = await _connectivity.checkConnectivity();
-    } on PlatformException catch (e) {
+    } on PlatformException {
       return;
     }
     if (!mounted) {
@@ -186,7 +182,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
 
   bindCollar(cid) async {
     await FComposer.compose(
-        FService.collar({'cid':device_id,'pet_id':pet_id,"userid":UserData()?.userToken?.userid}),
+        FService.collar({'cid':device_id,'pet_id':pet_id,"userid":UserData().userToken.userid}),
         FRequestCallback(
             onSuccess: (data) async {
               FTips.toast('blufi_success'.tr);
@@ -279,7 +275,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
                         FService.collar({
                           'cid':device_id,
                           'pet_id':pet_id,
-                          "userid":UserData()?.userToken?.userid
+                          "userid":UserData().userToken.userid
                         }),
                         FRequestCallback(
                             onSuccess: (data) async {

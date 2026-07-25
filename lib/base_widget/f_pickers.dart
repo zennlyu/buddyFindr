@@ -1,11 +1,8 @@
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/common/language.dart';
 import 'package:followcat/common/storage_manager.dart';
-import 'package:followcat/model/pic_info.dart';
 import 'package:followcat/util/date_time_util.dart';
 import 'package:followcat/util/f_util.dart';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:flutter_pickers/pickers.dart';
@@ -14,7 +11,6 @@ import 'package:flutter_pickers/time_picker/model/date_mode.dart';
 import 'package:flutter_pickers/time_picker/model/pduration.dart';
 import 'package:get/get.dart';
 
-import '../model/breed_info.dart';
 
 class FPickers {
   static show(BuildContext context, List<String> list, String initData,
@@ -124,9 +120,7 @@ class FPickers {
                 color: FColor.textHint,
               ),
             )), onConfirm: (p, position) async {
-      if (onResult != null) {
-        onResult(position == 0 ? 'Enlgish' : '简体中文');
-      }
+      onResult(position == 0 ? 'Enlgish' : '简体中文');
       if (position == 0) {
         StorageManager.sharedPreferences
             .setString(FStorageKey.language, 'en_US');
@@ -162,9 +156,7 @@ class FPickers {
                 color: FColor.textHint,
               ),
             )), onConfirm: (p, position) async {
-      if (onResult != null) {
-        onResult(position == 0 ? 'Imperial'.tr : 'Metric'.tr);
-      }
+      onResult(position == 0 ? 'Imperial'.tr : 'Metric'.tr);
     });
   }
 

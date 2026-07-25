@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:followcat/base_widget/f_tips.dart';
-import 'package:followcat/model/user_token.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
@@ -17,7 +16,7 @@ class LoginSetPwdLogic extends GetxController {
   var pwd1 = "".obs;
   var pwd2 = "".obs;
   // int type = 0 ; // 1 重设密码 0为修改密码
-  Timer timer;
+  late Timer timer;
   TextEditingController controller = TextEditingController();
   @override
   void onInit() {
@@ -68,7 +67,7 @@ class LoginSetPwdLogic extends GetxController {
 
   @override
   void dispose() {
-    timer?.cancel();
+    timer.cancel();
     timer = null;
     super.dispose();
   }

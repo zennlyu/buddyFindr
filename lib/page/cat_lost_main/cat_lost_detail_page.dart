@@ -1,7 +1,4 @@
-import 'dart:ffi';
 
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:date_format/date_format.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
@@ -10,16 +7,13 @@ import 'package:flutter_swiper/flutter_swiper.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../base_widget/button_widget.dart';
 import '../../base_widget/f_image.dart';
-import '../../base_widget/f_tips.dart';
 import '../../base_widget/popup_window.dart';
 import '../../data/user_data.dart';
 import '../../util/date_time_util.dart';
 import 'cat_lost_detail_logic.dart';
-import 'package:url_launcher/link.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class CatLostDetailPage extends StatefulWidget {
@@ -93,7 +87,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
             BoxShadow(
                 blurRadius: 10,
                 offset: Offset.zero,
-                color: Colors.black.withOpacity(0.2))
+                color: Colors.black.withValues(alpha: 0.2))
           ]),
       child: Column(
         children: [
@@ -336,10 +330,6 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
   }
 
   String getDistance(num la, num lo) {
-    if (UserData().currentPosition == null) {
-      FTips.toast("Failed to obtain the latitude and longitude");
-      return "";
-    }
     return FUtil.getDistanceUnit(la, lo, UserData().currentPosition.latitude,
         UserData().currentPosition.longitude);
   }

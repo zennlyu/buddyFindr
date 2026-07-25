@@ -3,24 +3,18 @@ import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:kumi_popup_window/kumi_popup_window.dart';
 
 import '../../base_widget/border_widget.dart';
 import '../../data/user_data.dart';
-import '../../main.dart';
-import '../../util/event_bus_action.dart';
 import 'setting_pop_up_logic.dart';
-import '../../network/composer/f_composer.dart';
-import '../../network/composer/f_request_callback.dart';
-import '../../network/service/f_service.dart';
 
 class DetachCollarBottomSheet {
   static void show(BuildContext context, String cId){
     showPopupWindow(
       context,
       gravity: KumiPopupGravity.center,
-      bgColor: Colors.grey.withOpacity(0.5),
+      bgColor: Colors.grey.withValues(alpha: 0.5),
       clickOutDismiss: false,
       clickBackDismiss: false,
       customAnimation: false,
@@ -70,7 +64,7 @@ class DetachCollarPage extends StatefulWidget {
 
 class _DetachCollarPageState extends State<DetachCollarPage> {
   final logic = Get.put(DetachCollarLogic());
-  String collarId;
+  late String collarId;
 
   @override
   void initState() {

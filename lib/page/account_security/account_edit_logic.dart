@@ -23,7 +23,7 @@ class AccountEditPageLogic extends GetxController {
   TextEditingController controller = TextEditingController();
   TextEditingController codeController = TextEditingController();
   var sendText = '${'Send'.tr}'.obs;
-  Timer timer;
+  late Timer timer;
   bool canSendCode = true;
   int codeLength = 60;
 
@@ -87,11 +87,11 @@ class AccountEditPageLogic extends GetxController {
             FRequestCallback(onSuccess: (data) {
               sendText.value = '$codeLength ${'Second'.tr}';
               print('sendText = ${sendText.value}');
-              timer?.cancel();
+              timer.cancel();
               timer = Timer.periodic(Duration(seconds: 1), (timer) {
                 if (codeLength == 0) {
                   sendText.value = 'Send'.tr;
-                  timer?.cancel();
+                  timer.cancel();
                   codeLength = 60;
                   canSendCode = true;
                   timer = null;
@@ -128,11 +128,11 @@ class AccountEditPageLogic extends GetxController {
             FRequestCallback(onSuccess: (data) {
               sendText.value = '$codeLength ${'Second'.tr}';
               print('sendText = ${sendText.value}');
-              timer?.cancel();
+              timer.cancel();
               timer = Timer.periodic(Duration(seconds: 1), (timer) {
                 if (codeLength == 0) {
                   sendText.value = 'Send'.tr;
-                  timer?.cancel();
+                  timer.cancel();
                   codeLength = 60;
                   canSendCode = true;
                   timer = null;
@@ -229,23 +229,23 @@ class AccountEditPageLogic extends GetxController {
     UserInfo userInfo = UserData().userInfo;
     Map data = {};
     if (navTitle.value == "Phone") {
-      if (controller.text != null) data['phone'] = controller.text;
+      data['phone'] = controller.text;
       data['zone'] = selectZone.value.zone;
     }
     if (navTitle.value == "My name") {
-      if (controller.text != null) data['name'] = controller.text;
+      data['name'] = controller.text;
       userInfo.name = controller.text;
     }
     if (navTitle.value == "Account ID") {
-      if (controller.text != null) data['user'] = controller.text;
+      data['user'] = controller.text;
       userInfo.user = controller.text;
     }
     if (navTitle.value == "Email") {
-      if (controller.text != null) data['email'] = controller.text;
+      data['email'] = controller.text;
       userInfo.email = controller.text;
     }
 
-    if (codeController.text != null) data['vcode'] = codeController.text;
+    data['vcode'] = codeController.text;
     await FComposer.compose(
         FService.updateUser(data),
         FRequestCallback(onSuccess: (data) async {

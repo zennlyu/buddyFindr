@@ -1,9 +1,7 @@
-import 'package:date_format/date_format.dart';
 import 'package:followcat/page/Rescue/rescue_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:followcat/util/f_route.dart';
-import 'package:get/get_state_manager/src/simple/get_state.dart';
 
 import '../../base_widget/f_appbar.dart';
 import '../../base_widget/f_image.dart';
@@ -134,7 +132,7 @@ class _RescuePageState extends State<RescuePage> {
               BoxShadow(
                   blurRadius: 10,
                   offset: Offset.zero,
-                  color: Colors.black.withOpacity(0.2))
+                  color: Colors.black.withValues(alpha: 0.2))
             ]),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -210,7 +208,7 @@ class _RescuePageState extends State<RescuePage> {
                 BoxShadow(
                     blurRadius: 10,
                     offset: Offset.zero,
-                    color: Colors.black.withOpacity(0.2))
+                    color: Colors.black.withValues(alpha: 0.2))
               ]),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,

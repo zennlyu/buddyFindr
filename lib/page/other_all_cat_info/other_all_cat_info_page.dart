@@ -1,7 +1,5 @@
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
-import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/pet_info.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';

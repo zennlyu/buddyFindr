@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
-import '../../data/user_data.dart';
 import '../../model/Lost_pet_deatil_info.dart';
 import '../../network/composer/f_composer.dart';
 import '../../network/composer/f_request_callback.dart';

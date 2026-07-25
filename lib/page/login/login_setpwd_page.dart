@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import '../../base_widget/border_widget.dart';
 import '../../base_widget/button_widget.dart';
 import '../../base_widget/f_appbar.dart';
 import '../../base_widget/f_image.dart';
 import '../../common/f_color.dart';
-import 'login_create_account_logic.dart';
 import 'login_setpwd_logic.dart';
 
 class CreateAccountSetPwdPage extends StatefulWidget {

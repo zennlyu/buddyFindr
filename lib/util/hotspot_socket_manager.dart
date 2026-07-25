@@ -7,9 +7,6 @@ import 'package:flutter/foundation.dart';
 class HotspotSocketManager{
   static HotspotSocketManager _instance;
   factory HotspotSocketManager() {
-    if (_instance == null) {
-      _instance = HotspotSocketManager._();
-    }
     return _instance;
   }
 
@@ -21,16 +18,14 @@ class HotspotSocketManager{
     udpSocket.broadcastEnabled = true;
     udpSocket.listen((e) {
       Datagram dg = udpSocket.receive();
-      if (dg != null) {
-        String receivedData = String.fromCharCodes(dg.data);
-        print(
-            "接收--> address: ${dg.address} , port: ${dg.port} , receivedData: $receivedData , CharCodes: ${dg.data}");
-        if(receivedData.contains('AT')){
-          print('热点：有数据获取到');
-          timer?.cancel();
-          timer = null;
-        } else if (!receivedData.contains("AT") || receivedData.length > 100) {}
-      }
+      String receivedData = String.fromCharCodes(dg.data);
+      print(
+          "接收--> address: ${dg.address} , port: ${dg.port} , receivedData: $receivedData , CharCodes: ${dg.data}");
+      if(receivedData.contains('AT')){
+        print('热点：有数据获取到');
+        timer.cancel();
+        timer = null;
+      } else if (!receivedData.contains("AT") || receivedData.length > 100) {}
     });
   }
 

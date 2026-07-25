@@ -2,12 +2,12 @@ import 'package:camerawesome/camerawesome_plugin.dart';
 import 'package:flutter/material.dart';
 
 class CameraButton extends StatefulWidget {
-  final CaptureModes captureMode;
-  final bool isRecording;
-  final Function onTap;
+  final CaptureModes? captureMode;
+  final bool? isRecording;
+  final Function? onTap;
 
   CameraButton({
-    Key key,
+  Key? key,
     this.captureMode,
     this.isRecording,
     this.onTap,
@@ -19,8 +19,8 @@ class CameraButton extends StatefulWidget {
 
 class _CameraButtonState extends State<CameraButton>
     with SingleTickerProviderStateMixin {
-  AnimationController _animationController;
-  double _scale;
+  late AnimationController _animationController;
+  late double _scale;
   Duration _duration = Duration(milliseconds: 100);
 
   @override
@@ -39,7 +39,7 @@ class _CameraButtonState extends State<CameraButton>
 
   @override
   void dispose() {
-    _animationController?.dispose();
+    _animationController.dispose();
     super.dispose();
   }
 
@@ -78,7 +78,7 @@ class _CameraButtonState extends State<CameraButton>
       _animationController.reverse();
     });
 
-    this.widget.onTap?.call();
+    this.widget.onTap.call();
   }
 
   _onTapCancel() {
@@ -87,8 +87,8 @@ class _CameraButtonState extends State<CameraButton>
 }
 
 class CameraButtonPainter extends CustomPainter {
-  final CaptureModes captureMode;
-  final bool isRecording;
+  final CaptureModes? captureMode;
+  final bool? isRecording;
 
   CameraButtonPainter(
       this.captureMode, {
@@ -102,7 +102,7 @@ class CameraButtonPainter extends CustomPainter {
       ..isAntiAlias = true;
     var radius = size.width / 2;
     var center = Offset(size.width / 2, size.height / 2);
-    bgPainter.color = Colors.white.withOpacity(.5);
+    bgPainter.color = Colors.white.withValues(alpha: .5);
     canvas.drawCircle(center, radius, bgPainter);
 
     if (this.captureMode == CaptureModes.VIDEO && this.isRecording) {

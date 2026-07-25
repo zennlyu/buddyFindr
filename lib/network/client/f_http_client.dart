@@ -26,7 +26,7 @@ abstract class FHttpClient {
 //      // return HttpClient();
 //    };
     _dio.interceptors.add(LogsInterceptors());
-    if (interceptors != null) _dio.interceptors.addAll(interceptors);
+    _dio.interceptors.addAll(interceptors);
   }
 
   Dio get dio {

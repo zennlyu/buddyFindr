@@ -47,7 +47,7 @@ class SettingLogic extends GetxController {
   setReset() async {
     FLoading.show();
     await FComposer.compose(
-        FService.reset(UserData().defaultCollarInfo?.cid),
+        FService.reset(UserData().defaultCollarInfo.cid),
         FRequestCallback(onComplete: (s) {
           if (!s) {
             FTips.toast('复位接口调用失败');

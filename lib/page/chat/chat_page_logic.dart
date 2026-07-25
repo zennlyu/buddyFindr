@@ -2,12 +2,12 @@ import 'package:get/get.dart';
 import '../../model/chat_info.dart';
 
 class ChatPageLogic extends GetxController {
-  String friendPetId;
-  String friendUserId;
-  String friendPetAvt;
-  String friendPetName;
-  Function updateFollow;
-  ChatUser sendUser;
+  late String friendPetId;
+  late String friendUserId;
+  late String friendPetAvt;
+  late String friendPetName;
+  late Function updateFollow;
+  late ChatUser sendUser;
 
   @override
   void onInit() {

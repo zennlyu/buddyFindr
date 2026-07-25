@@ -4,7 +4,6 @@ import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/model/collar_info.dart';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -32,7 +31,7 @@ class ToggleBottomSheet extends StatefulWidget {
 }
 
 class _ToggleBottomSheetState extends State<ToggleBottomSheet> {
-  ToggleType currentType;
+  late ToggleType currentType;
   @override
   void initState() {
     switch (widget.collarInfo.mode) {

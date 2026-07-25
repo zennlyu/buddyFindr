@@ -1,8 +1,6 @@
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/page/about/about_page.dart';
 import 'package:followcat/page/account_security/account_security_page.dart';
 import 'package:followcat/page/album/album_page.dart';
-import 'package:followcat/page/album_photo_taking/album_photo_taking_logic.dart';
 import 'package:followcat/page/album_photo_taking/album_photo_taking_page.dart';
 import 'package:followcat/page/all_cat_info/all_cat_info_page.dart';
 import 'package:followcat/page/bind_email/bind_email_page.dart';
@@ -36,7 +34,6 @@ import 'package:followcat/page/setting/setting_page.dart';
 import 'package:followcat/page/setting_collar/setting_collar_page.dart';
 import 'package:followcat/page/setting_finished_page.dart';
 import 'package:followcat/page/setting_pace/setting_pace_page.dart';
-import 'package:followcat/page/setting_pop_up/setting_pop_up_page.dart';
 import 'package:followcat/page/setting_status_default/setting_status_default_page.dart';
 import 'package:followcat/page/setting_tracking/setting_tracking_page.dart';
 import 'package:followcat/page/splash_page.dart';
@@ -48,7 +45,6 @@ import 'package:followcat/page/setting_cellular/setting_cellular_page.dart';
 import 'package:followcat/page/device_rename/device_rename.dart';
 import 'package:get/get.dart';
 
-import '../base_widget/chat_bottom_sheet.dart';
 import '../page/Rescue/rescue_page.dart';
 import '../page/account_security/account_edit_page.dart';
 import '../page/cat_lost_main/cat_lost_detail_page.dart';
@@ -61,10 +57,8 @@ import '../page/friends/my_details/my_details_page.dart';
 import '../page/friends/my_details/my_details_preview_page.dart';
 import '../page/login/login_create_account_page.dart';
 import '../page/login/login_setpwd_page.dart';
-import '../page/login/login_welcome_page.dart';
 import '../page/pair/pair_wifi_first/pair_wifi_first_page.dart';
 import '../page/pet_profile_picker/pet_profile_picker_page.dart';
-import '../page/place/map.dart';
 
 class FRoute {
   static const String login = '/login';
@@ -216,26 +210,26 @@ class FRoute {
 
   static push(String name, {arguments, Function result}) {
     Get.toNamed(name, arguments: arguments).then((value) {
-      result?.call(value);
+      result.call(value);
     });
   }
 
   static offNamed(String name, {arguments, Function result}) {
     Get.offNamed(name, arguments: arguments).then((value) {
-      result?.call(value);
+      result.call(value);
     });
   }
 
   static offAllNamed(String name, {arguments, Function result}) {
     Get.offAllNamed(name, arguments: arguments).then((value) {
-      result?.call(value);
+      result.call(value);
     });
   }
 
 
   static offAndToNamed(String name, {arguments, Function result}) {
     Get.offAndToNamed(name, arguments: arguments).then((value) {
-      result?.call(value);
+      result.call(value);
     });
   }
 

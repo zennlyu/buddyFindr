@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'dart:ui';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -13,8 +12,8 @@ class CatLostCard extends StatefulWidget {
   final String friendUserId;
   final String friendPetAvt;
   final String friendPetName;
-  final Function updateFollow;
-  final ChatUser sendUser;
+  final Function? updateFollow;
+  final ChatUser? sendUser;
   CatLostCard (this.friendPetId,this.friendUserId,this.friendPetAvt,this.friendPetName,{this.updateFollow,this.sendUser});
   static Future show(BuildContext context, String friendPetId,String friendUserId,String friendPetAvt,String friendPetName,{Function updateFollow, ChatUser sendUser}) async {
     return showModalBottomSheet(
@@ -82,7 +81,7 @@ class _CatLostCard extends State<CatLostCard> {
                             child: Row(
                               children: [
                                 Expanded(flex: 1,child: FImage('assets/icons/cat.png',
-                                    width: 50.w, height: 50.w, url: UserData().defaultPetInfo?.avt, radius: 100),),
+                                    width: 50.w, height: 50.w, url: UserData().defaultPetInfo.avt, radius: 100),),
                                 Expanded(
                                     flex: 1,
                                     child: Column(

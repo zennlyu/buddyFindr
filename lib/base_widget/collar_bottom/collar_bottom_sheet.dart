@@ -6,7 +6,6 @@ import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

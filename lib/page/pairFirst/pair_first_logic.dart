@@ -7,11 +7,11 @@ import 'package:followcat/util/f_route.dart';
 import 'package:get/get.dart';
 
 class PairFirstLogic extends GetxController {
-  String petId;
+  late String petId;
 
   bindCollar(cid) async {
     await FComposer.compose(
-        FService.collar({'cid':cid,'pet_id':petId,"userid":UserData()?.userToken?.userid}),
+        FService.collar({'cid':cid,'pet_id':petId,"userid":UserData().userToken.userid}),
         FRequestCallback(
             onSuccess: (data) async {
               FTips.toast('blufi_success'.tr);

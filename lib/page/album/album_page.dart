@@ -1,5 +1,3 @@
-import 'package:flutter/cupertino.dart';
-import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/network/service/f_service.dart';
@@ -10,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:photo_view/photo_view.dart';
-import 'package:share_plus/share_plus.dart';
 import 'album_logic.dart';
 
 class AlbumPage extends StatefulWidget {

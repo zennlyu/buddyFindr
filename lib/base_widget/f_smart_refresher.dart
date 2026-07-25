@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class FSmartRefresher extends StatefulWidget {
-  final Widget child;
-  final Function onLoading;
-  final Function onRefresh;
-  final RefreshController controller;
-  final bool enablePullDown;
-  final bool enablePullUp;
+  final Widget? child;
+  final Function? onLoading;
+  final Function? onRefresh;
+  final RefreshController? controller;
+  final bool? enablePullDown;
+  final bool? enablePullUp;
   const FSmartRefresher({this.child,this.controller,this.onLoading,this.onRefresh,this.enablePullDown,this.enablePullUp,Key key}) : super(key: key);
 
 

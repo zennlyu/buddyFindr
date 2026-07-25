@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/data/base_data.dart';
@@ -12,7 +11,6 @@ import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../main.dart';

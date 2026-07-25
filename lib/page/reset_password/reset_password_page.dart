@@ -4,7 +4,6 @@ import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/page/reset_password/reset_password_logic.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';

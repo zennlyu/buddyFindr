@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -7,9 +6,7 @@ import '../../base_widget/button_widget.dart';
 import '../../base_widget/f_appbar.dart';
 import '../../base_widget/f_image.dart';
 import '../../base_widget/f_pickers.dart';
-import '../../base_widget/logout_bottom_sheet.dart';
 import '../../common/f_color.dart';
-import '../cat_info/cat_info_logic.dart';
 import 'account_edit_logic.dart';
 
 class AccountEditPage extends StatefulWidget {

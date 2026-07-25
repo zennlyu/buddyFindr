@@ -1,5 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter_getuuid/flutter_getuuid.dart';
+import 'package:followcat/core/util/device_id.dart';
 import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../../data/user_data.dart';
@@ -28,7 +28,7 @@ class LoginWelcomeLogic extends GetxController {
         idToken: googleAuth.idToken,
       );
       final User user = (await _auth.signInWithCredential(credential)).user;
-      String pid = await FlutterGetuuid.platformUid;
+      String pid = await DeviceId.platformUid;
       print('pid  =$pid');
       otherLogin({
         "third_access_token": googleAuth.idToken, //第三方登录access_token
@@ -43,7 +43,7 @@ class LoginWelcomeLogic extends GetxController {
 
   signInWithFaceBook() {
     FacebookUtil.signInWithFacebook((token, avt) async {
-      String pid = await FlutterGetuuid.platformUid;
+      String pid = await DeviceId.platformUid;
       otherLogin({
         "third_access_token": token,
         //第三方登录access_token

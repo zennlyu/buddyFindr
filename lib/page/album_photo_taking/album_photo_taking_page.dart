@@ -45,15 +45,15 @@ class AlbumPhotoTakingPage extends StatefulWidget {
 class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage> with SingleTickerProviderStateMixin{
   final logic = Get.put(AlbumPhotoTakingLogic());
   var picInfo = PicInfo().obs; //抓拍图片
-  Timer pngTimer;
+  late Timer pngTimer;
   int pngTimerNum = 0;
   var flash1 = 2;
   var flash_color;
-  FToast fToast;
+  late FToast fToast;
   var timeout = const Duration(seconds: 4);
   final albumLogic = Get.put(AlbumLogic());
 
-  AnimationController _controller;
+  late AnimationController _controller;
   Tween<double> _tween = Tween(begin: 1, end: 0.7);
 
   @override
@@ -114,8 +114,8 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage> with Single
                         logic.onPhotoTap = !logic.onPhotoTap;
                         Get.appUpdate();
                         logic.snapshot(flash: flash1);
-                        Timer(const Duration(seconds: 10), () => {
-                          eventBus.fire(UpdateAlbumPics()),
+                        Timer(const Duration(seconds: 10), () {
+                          eventBus.fire(UpdateAlbumPics());
                         });
                         logic.anotherTimer = false;
                         Timer(timeout, () { //callback function

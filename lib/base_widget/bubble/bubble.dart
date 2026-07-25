@@ -3,22 +3,17 @@ import 'package:followcat/util/f_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_chat_bubble/bubble_type.dart';
 import 'package:flutter_chat_bubble/chat_bubble.dart';
-import 'package:flutter_chat_bubble/clippers/chat_bubble_clipper_1.dart';
-import 'package:flutter_chat_bubble/clippers/chat_bubble_clipper_3.dart';
 import 'package:flutter_chat_bubble/clippers/chat_bubble_clipper_4.dart';
-import 'package:flutter_chat_bubble/clippers/chat_bubble_clipper_5.dart';
-import 'package:flutter_chat_bubble/clippers/chat_bubble_clipper_6.dart';
 import 'package:flutter_chat_bubble/clippers/chat_bubble_clipper_9.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'FChatBubbleClipper.dart';
 
 class Bubble extends StatefulWidget {
   final String text;
-  final Color backGroundColor;
+  final Color? backGroundColor;
   final FBubbleType fBubbleType;
-  final ValueChanged<String> onChanged;
+  final ValueChanged<String>? onChanged;
   Bubble(this.text,
       {this.backGroundColor,
       this.fBubbleType = FBubbleType.top,

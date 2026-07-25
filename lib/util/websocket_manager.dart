@@ -41,9 +41,7 @@ class WebSocketManager {
   WebSocketManager._();
 
   static void init() async {
-    if (_singleton == null) {
-      _singleton = WebSocketManager._();
-    }
+    
   }
 
   StatusEnum isConnect = StatusEnum.close; //默认为未连接
@@ -58,11 +56,7 @@ class WebSocketManager {
         webSocket =
             await WebSocket.connect("ws://${FServiceConfig.host}/v1/chat/ws");
       } catch (e) {
-        if (timer == null) {
-          timer = Timer.periodic(Duration(seconds: 5), (timer) async {
-            _onDone();
-          });
-        }
+        
       }
       isConnect = StatusEnum.connect;
       webSocket.listen(_onReceive, onDone: () {
@@ -102,16 +96,12 @@ class WebSocketManager {
       case handshake:
         if (data['code'] != 0) {
           //服务端主动断链 需重连
-          if (timer == null) {
-            timer = Timer.periodic(Duration(seconds: 60), (timer) async {
-              _onDone();
-            });
-          }
+          
         } else {
           //握手成功 切换宠物
           switchPet(UserData().defaultPetInfo.petId);
           getUnreadFlagMsg();
-          timer?.cancel();
+          timer.cancel();
           timer = null;
         }
         break;
@@ -264,9 +254,7 @@ class CollarWebSocketManager {
   CollarWebSocketManager._();
 
   static void init() async {
-    if (_singleton == null) {
-      _singleton = CollarWebSocketManager._();
-    }
+    
   }
 
   StatusEnum isConnect = StatusEnum.close; //默认为未连接
@@ -281,11 +269,7 @@ class CollarWebSocketManager {
         webSocket =
             await WebSocket.connect("ws://${FServiceConfig.host}/v1/notify/ws");
       } catch (e) {
-        if (timer == null) {
-          timer = Timer.periodic(Duration(seconds: 60), (timer) async {
-            _onDone();
-          });
-        }
+        
       }
 
       isConnect = StatusEnum.connect;
@@ -316,13 +300,9 @@ class CollarWebSocketManager {
       case handshake:
         if (data['code'] != 0) {
           //服务端主动断链 需重连
-          if (timer == null) {
-            timer = Timer.periodic(Duration(seconds: 60), (timer) async {
-              _onDone();
-            });
-          }
+          
         } else {
-          timer?.cancel();
+          timer.cancel();
           timer = null;
         }
         break;
@@ -339,7 +319,7 @@ class CollarWebSocketManager {
         CollarInfo c = UserData().collarList.firstWhere(
             (element) => element.cid == cData['cid'],
             orElse: () => null);
-        if (c != null && cData['code'] == 0) {
+        if (cData['code'] == 0) {
           switch (cData['cmd']?.toString()) {
             case cmd1001:
               print('设备注册 = $cData');
@@ -378,14 +358,14 @@ class CollarWebSocketManager {
                   }
                   if (c.battery > 5 &&
                       c.battery <= 10 &&
-                      (c.batteryTip == null || c.batteryTip > 10)) {
+                      (c.batteryTip > 10)) {
                     c.batteryTip = 10;
                     print('batteryTip = ${c.batteryTip} ${c.battery}');
                     Get.dialog(TipDialog(
                         '${c.name}(${cData['cid']}) \n${c.battery} ${'of battery remaining'.tr}'));
                   }
                   if (c.battery <= 5 &&
-                      (c.batteryTip == null || c.batteryTip > 5)) {
+                      (c.batteryTip > 5)) {
                     c.batteryTip = 5;
                     print('batteryTip = ${c.batteryTip} ${c.battery}');
                     Get.dialog(TipDialog(

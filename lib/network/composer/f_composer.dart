@@ -1,7 +1,5 @@
-import 'dart:convert';
 
 import 'package:followcat/base_widget/f_tips.dart';
-import 'package:followcat/util/f_util.dart';
 import 'package:dio/dio.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
@@ -30,7 +28,7 @@ abstract class FComposer {
         }
       }
       print('error = $e');
-      callback.onFailedCode?.call(-1, callback.networkErrorToast);
+      callback.onFailedCode.call(-1, callback.networkErrorToast);
       return null;
     });
     print(
@@ -39,20 +37,16 @@ abstract class FComposer {
     if (callback.isSuccessful(response)) {
       T t;
       try {
-        if (callback.specifiedDataToParse == null) {
-          t = callback.parse(response.data);
-        } else {
-          t = callback.parse(callback.specifiedDataToParse(response));
-        }
-      } catch (e, s) {
-        callback.onComplete?.call(false);
+        t = callback.parse(callback.specifiedDataToParse(response));
+      } catch (e) {
+        callback.onComplete.call(false);
         return null;
       }
-      callback.onComplete?.call(true);
-      callback.onSuccess?.call(t);
+      callback.onComplete.call(true);
+      callback.onSuccess.call(t);
       return t;
     } else {
-      callback.onComplete?.call(false);
+      callback.onComplete.call(false);
       FLoading.dismiss();
       return null;
     }

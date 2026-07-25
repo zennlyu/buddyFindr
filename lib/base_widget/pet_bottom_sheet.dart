@@ -1,6 +1,4 @@
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/model/gps_info.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../data/user_data.dart';
@@ -14,7 +12,7 @@ class PetBottomSheet extends StatefulWidget {
   PetBottomSheet(
     this.petId,
     this.function, {
-    Key key,
+  Key? key,
   });
 
   static Future show(

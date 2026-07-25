@@ -1,30 +1,20 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:followcat/base_widget/border_widget.dart';
-import 'package:followcat/base_widget/bubble/bubble.dart';
 import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/f_pickers.dart';
-import 'package:followcat/base_widget/f_tips.dart';
-import 'package:followcat/base_widget/image_editor/f_image_editor.dart';
-import 'package:followcat/base_widget/take_picture_bottom_sheet.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
-import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_util.dart';
-import 'package:followcat/util/number_textInput_formatter_utils.dart';
 
 import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../util/f_route.dart';
 import '../delect_cat/delected_pet_page.dart';
-import '../delected_account/delected_accout_page.dart';
 import 'cat_detail_logic.dart';
 
 class CatDetailPage extends StatefulWidget {
@@ -192,13 +182,13 @@ class _CatDetailPageState extends State<CatDetailPage> {
               height: constraints.maxHeight,
               decoration: BoxDecoration(
                 color: Colors.white,
-                border: Border.all(color: Colors.grey.withOpacity(0.3)),
+                border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
                 borderRadius: BorderRadius.circular(15),
               ),
               child: logic.petPhotos.length < index + 1
                   ? Icon(
                       CupertinoIcons.plus,
-                      color: Colors.grey.withOpacity(0.5),
+                      color: Colors.grey.withValues(alpha: 0.5),
                     )
                   : getPhotosUrl(logic.petPhotos[index]),
             ),
@@ -217,7 +207,7 @@ class _CatDetailPageState extends State<CatDetailPage> {
                       width: 20,
                       height: 20,
                       decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.5),
+                          color: Colors.black.withValues(alpha: 0.5),
                           borderRadius: BorderRadius.only(
                             topRight: Radius.circular(15),
                           )),

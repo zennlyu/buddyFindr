@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_swiper/flutter_swiper.dart';
-import 'package:followcat/base_widget/bubble/bubble.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/common/f_color.dart';
@@ -13,7 +12,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../base_widget/button_widget.dart';
 import '../../../base_widget/f_image.dart';
-import '../cat_friends_detail_logic.dart';
 import '../delect_cat/set_pet_state/set_pet_page.dart';
 import 'my_details_logic.dart';
 
@@ -294,7 +292,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                           width: 20,
                           height: 20,
                           decoration: BoxDecoration(
-                              color: Colors.black.withOpacity(0.5),
+                              color: Colors.black.withValues(alpha: 0.5),
                               borderRadius: BorderRadius.only(
                                 topRight: Radius.circular(15),
                               )),

@@ -1,17 +1,14 @@
 import 'dart:typed_data';
 import 'dart:ui';
 
-import 'package:followcat/base_widget/bubble/bubble.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/model/collar_info.dart';
-import 'package:followcat/model/gps_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/widgets.dart';
 
 class VoiceCatInfo extends StatefulWidget {
-  final Function getBitmapImage;
-  final CollarInfo info;
+  final Function? getBitmapImage;
+  final CollarInfo? info;
 
   VoiceCatInfo({Key key, this.getBitmapImage, this.info}) : super(key: key);
 
@@ -21,7 +18,7 @@ class VoiceCatInfo extends StatefulWidget {
 
 class _VoiceCatInfoState extends State<VoiceCatInfo> {
   final markerKey = GlobalKey();
-  Widget image;
+  late Widget image;
   void initState() {
     super.initState();
 

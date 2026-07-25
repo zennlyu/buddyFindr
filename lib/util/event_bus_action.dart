@@ -15,14 +15,14 @@ class UpdateCollarEvent {
 
 //发消息结果监听
 class SentMsgResultEvent {
-  bool result;
-  Map data;
+  bool? result;
+  Map? data;
   SentMsgResultEvent({this.result, this.data});
 }
 
 //服务端回传消息监听
 class GetMsgEvent {
-  List<ChatInfo> chatList;
+  List<ChatInfo>? chatList;
   GetMsgEvent({this.chatList});
 }
 
@@ -32,12 +32,12 @@ class NewMessageEvent {
 
 class GetChatListEvent {
 
-  List<ChatInfo> chatList;
+  List<ChatInfo>? chatList;
   GetChatListEvent({this.chatList});
 }
 
 class RefreshTabEvent {
-  int tab;
+  int? tab;
   RefreshTabEvent({this.tab});
 }
 

@@ -6,25 +6,21 @@ import 'package:followcat/model/pet_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
-import 'package:followcat/page/setting/setting_page.dart';
-import 'package:followcat/page/setting_status_default/setting_status_default_page.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'dart:async';
-import 'dart:ui';
 
 import 'package:followcat/model/pic_info.dart';
 import 'package:flutter/material.dart' hide Image;
-import 'package:flutter/services.dart';
 
 import '../../main.dart';
 
 
 class SettingStatusDefaultLogic extends GetxController {
   var picInfo = PicInfo().obs; //抓拍图片
-  Timer pngTimer;
+  late Timer pngTimer;
   int pngTimerNum = 0;
 
   var name = ''.obs;
@@ -191,9 +187,7 @@ class SettingStatusDefaultLogic extends GetxController {
 
   //拍照
   snapshot({flash}) async {
-    if (pngTimer != null) {
-      return;
-    }
+    return;
     picInfo.value = PicInfo();
     try {
       FLoading.show();
@@ -205,38 +199,36 @@ class SettingStatusDefaultLogic extends GetxController {
                 if (data != null) return data['picId'];
                 return null;
               }));
-      if (picId != null) {
-        pngTimer?.cancel();
-        pngTimer = null;
-        pngTimerNum = 0;
-        await Future.delayed(Duration(seconds: 4), () async {
-          pngTimer = Timer.periodic(Duration(seconds: 2), (timer) async {
-            if (pngTimerNum < 8 && FUtil.isEmptyString(picInfo.value?.path)) {
-              pngTimerNum += 2;
-              picInfo.value = await FComposer.compose<PicInfo>(
-                  FService.getPic(picId),
-                  FRequestCallback(
-                      onSuccess: (data) async {},
-                      showNetworkErrorToast: false,
-                      parse: (data) {
-                        return PicInfo.fromJson(data);
-                      })) ??
-                  PicInfo();
-            } else {
-              print(
-                  '拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value?.path) ? '获取不到照片' : '获取到照片'}');
-              if (FUtil.isEmptyString(picInfo.value?.path)) {
-                FTips.toast('Photo taking failed'.tr);
-              }
-              FLoading.dismiss();
-              pngTimer?.cancel();
-              pngTimer = null;
-              pngTimerNum = 0;
+      pngTimer.cancel();
+      pngTimer = null;
+      pngTimerNum = 0;
+      await Future.delayed(Duration(seconds: 4), () async {
+        pngTimer = Timer.periodic(Duration(seconds: 2), (timer) async {
+          if (pngTimerNum < 8 && FUtil.isEmptyString(picInfo.value.path)) {
+            pngTimerNum += 2;
+            picInfo.value = await FComposer.compose<PicInfo>(
+                FService.getPic(picId),
+                FRequestCallback(
+                    onSuccess: (data) async {},
+                    showNetworkErrorToast: false,
+                    parse: (data) {
+                      return PicInfo.fromJson(data);
+                    })) ??
+                PicInfo();
+          } else {
+            print(
+                '拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value.path) ? '获取不到照片' : '获取到照片'}');
+            if (FUtil.isEmptyString(picInfo.value.path)) {
+              FTips.toast('Photo taking failed'.tr);
             }
-          });
-          update();
+            FLoading.dismiss();
+            pngTimer.cancel();
+            pngTimer = null;
+            pngTimerNum = 0;
+          }
         });
-      }
+        update();
+      });
     } catch (e) {}
   }
 

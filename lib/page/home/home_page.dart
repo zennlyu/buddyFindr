@@ -4,25 +4,19 @@ import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/data/base_data.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/page/end_drawer/end_drawer.dart';
 import 'package:followcat/page/find/find_page.dart';
 import 'package:followcat/page/home/home_logic.dart';
 import 'package:followcat/page/message/message_page.dart';
 import 'package:followcat/page/place/place_page.dart';
-import 'package:followcat/page/setting/setting_page.dart';
 import 'package:followcat/page/setting_status_default/setting_status_default_page.dart';
-import 'package:followcat/page/setting_status_default_no_collar/setting_status_default_no_collar_page.dart';
-import 'package:followcat/page/setting_status_default_offline/setting_status_default_offline_logic.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/firebase_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../main.dart';
-import '../setting_status_default_offline/setting_status_default_offline_page.dart';
 
 class HomePage extends StatefulWidget {
   @override
@@ -30,16 +24,16 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
-  TabController tabController;
-  DateTime _lastPressed;
+  late TabController tabController;
+  late DateTime _lastPressed;
 
   final logic = Get.put(HomeLogic());
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  StreamSubscription getNewEventSubscription;
+  late StreamSubscription getNewEventSubscription;
 
   @override
   void dispose() {
-    getNewEventSubscription?.cancel();
+    getNewEventSubscription.cancel();
     super.dispose();
   }
 
@@ -173,8 +167,7 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
               );
             })),
         onWillPop: () async {
-          if (_lastPressed == null ||
-              DateTime.now().difference(_lastPressed) >
+          if (DateTime.now().difference(_lastPressed) >
                   Duration(
                     milliseconds: 1500,
                   )) {

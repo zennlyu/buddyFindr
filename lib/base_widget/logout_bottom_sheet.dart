@@ -10,7 +10,7 @@ import 'package:get/get.dart';
 import '../util/f_route.dart';
 
 class LogoutBottomSheet {
-  static Future openModalBottomSheet({@required BuildContext context}) async {
+  static Future openModalBottomSheet({required BuildContext context}) async {
     return await showModalBottomSheet(
         context: context,
         builder: (BuildContext context) {
@@ -74,7 +74,7 @@ class LogoutBottomSheet {
 }
 
 class AddPetBottomSheet {
-  Future openModalBottomSheet({@required BuildContext context}) async {
+  Future openModalBottomSheet({required BuildContext context}) async {
     return await showModalBottomSheet(
         context: context,
         builder: (BuildContext context) {

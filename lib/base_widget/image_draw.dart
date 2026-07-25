@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'dart:ui';
 import 'package:flutter/rendering.dart';
@@ -10,7 +9,6 @@ import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
-import '../util/f_util.dart';
 
 class ImageDraw {
 
@@ -174,19 +172,17 @@ class ImageDraw {
         ),
         tagPaint);
 
-    if (status != null) {
-      // Add tag text
-      TextPainter textPainter = TextPainter(textDirection: TextDirection.ltr);
-      textPainter.text = TextSpan(
-        text: status,
-        style: FStyle.getBTS(36, color: Colors.black),
-      );
-      textPainter.layout();
-      textPainter.paint(
-          canvas,
-          Offset(
-              size.width / 2 + 10, tagWidth / 2 - textPainter.height / 2 + 25));
-    }
+    // Add tag text
+    TextPainter textPainter = TextPainter(textDirection: TextDirection.ltr);
+    textPainter.text = TextSpan(
+      text: status,
+      style: FStyle.getBTS(36, color: Colors.black),
+    );
+    textPainter.layout();
+    textPainter.paint(
+        canvas,
+        Offset(
+            size.width / 2 + 10, tagWidth / 2 - textPainter.height / 2 + 25));
 
     // Oval for the image
     Rect oval = Rect.fromLTWH(0, 80, 150, 150 / 1.7);
@@ -328,17 +324,15 @@ class ImageDraw {
         ),
         tagPaint);
 
-    if (status != null) {
-      // Add tag text
-      TextPainter textPainter = TextPainter(textDirection: TextDirection.ltr);
-      textPainter.text = TextSpan(
-        text: status,
-        style: TextStyle(fontSize: 35.0, color: Colors.white),
-      );
-      textPainter.layout();
-      textPainter.paint(
-          canvas, Offset(0, tagWidth / 2 - textPainter.height / 2));
-    }
+    // Add tag text
+    TextPainter textPainter = TextPainter(textDirection: TextDirection.ltr);
+    textPainter.text = TextSpan(
+      text: status,
+      style: TextStyle(fontSize: 35.0, color: Colors.white),
+    );
+    textPainter.layout();
+    textPainter.paint(
+        canvas, Offset(0, tagWidth / 2 - textPainter.height / 2));
 
     // Oval for the image
     Rect oval = Rect.fromLTWH(imageOffset / 2, imageOffset / 2 + spaceTop,

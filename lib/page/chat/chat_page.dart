@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/f_color.dart';
@@ -11,7 +10,6 @@ import 'package:followcat/common/storage_manager.dart';
 import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/chat_info.dart';
-import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/model/user_pet.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
@@ -20,16 +18,13 @@ import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:followcat/util/websocket_manager.dart';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:oktoast/oktoast.dart';
 
 import '../../base_widget/border_widget.dart';
 import '../../base_widget/f_appbar.dart';
 import '../../main.dart';
-import '../../base_widget/bubble/bubble.dart';
 import 'chat_page_logic.dart';
 
 class ChatPage extends StatefulWidget {
@@ -39,19 +34,19 @@ class ChatPage extends StatefulWidget {
 
 class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
   final logic = Get.put(ChatPageLogic());
-  String text;
-  TextEditingController controller;
+  late String text;
+  late TextEditingController controller;
   List<UserPet> petList = <UserPet>[];
 
   bool isFollow = false;
   List<ChatInfo> chatList = [];
-  StreamSubscription sentMsgResultSubscription;
-  StreamSubscription getMsgEventSubscription;
-  ChatInfo chatInfo;
-  ScrollController scrollController;
+  late StreamSubscription sentMsgResultSubscription;
+  late StreamSubscription getMsgEventSubscription;
+  late ChatInfo chatInfo;
+  late ScrollController scrollController;
 
   // 输入框的焦点实例
-  FocusNode _focusNode;
+  late FocusNode _focusNode;
   // 当前键盘是否是激活状态
   bool isKeyboardActived = false;
 
@@ -127,9 +122,9 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
       "cmd": WebSocketManager.getDialog,
       "sender": {
         'userid': '${UserData().userToken.userid}',
-        'pet_id': '${logic.sendUser?.petId ?? UserData().defaultPetInfo.petId}',
-        'name': '${logic.sendUser?.name ?? UserData().defaultPetInfo.name}',
-        'avt': '${logic.sendUser?.avt ?? UserData().defaultPetInfo.avt}',
+        'pet_id': '${logic.sendUser.petId ?? UserData().defaultPetInfo.petId}',
+        'name': '${logic.sendUser.name ?? UserData().defaultPetInfo.name}',
+        'avt': '${logic.sendUser.avt ?? UserData().defaultPetInfo.avt}',
       }, //int64
       "recipient": {
         'userid': logic.friendUserId,
@@ -252,9 +247,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
             return data;
           }));
     }
-    if (logic.updateFollow != null) {
-      logic.updateFollow(isFollow);
-    }
+    logic.updateFollow(isFollow);
     FLoading.dismiss();
   }
 
@@ -355,9 +348,9 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
     chatInfo = ChatInfo(
         sender: ChatUser(
             userid: UserData().userToken.userid,
-            petId: logic.sendUser?.petId ?? UserData().defaultPetInfo.petId,
-            name: logic.sendUser?.name ?? UserData().defaultPetInfo.name,
-            avt: logic.sendUser?.avt ?? UserData().defaultPetInfo.avt),
+            petId: logic.sendUser.petId ?? UserData().defaultPetInfo.petId,
+            name: logic.sendUser.name ?? UserData().defaultPetInfo.name,
+            avt: logic.sendUser.avt ?? UserData().defaultPetInfo.avt),
         recipient: ChatUser(
           userid: logic.friendUserId,
           petId: logic.friendPetId,
@@ -370,7 +363,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
       "cmd": WebSocketManager.sendMsg,
       "sender": {
         'userid': UserData().userToken.userid,
-        'pet_id': logic.sendUser?.petId ?? UserData().defaultPetInfo.petId,
+        'pet_id': logic.sendUser.petId ?? UserData().defaultPetInfo.petId,
         // 'name':'${UserData().defaultPetInfo.name}',
         // 'avt':'${UserData().defaultPetInfo.avt}',
       }, //int64
@@ -459,7 +452,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
               ],
             ),
             FImage(null,
-                url: logic.sendUser?.avt ?? UserData().defaultPetInfo.avt,
+                url: logic.sendUser.avt ?? UserData().defaultPetInfo.avt,
                 width: 50,
                 height: 50,
                 radius: 100)

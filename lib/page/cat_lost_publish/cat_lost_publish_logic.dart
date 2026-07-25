@@ -1,24 +1,13 @@
-import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/pet_info.dart';
-import 'package:followcat/model/user_pet.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
-import 'dart:io';
-import 'package:followcat/network/composer/f_composer.dart';
-import 'package:followcat/network/composer/f_request_callback.dart';
-import 'package:followcat/network/service/f_service.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
-import 'package:image_picker/image_picker.dart';
 
 import '../../model/Lost_pet_deatil_info.dart';
 import '../../model/zone_info.dart';
-import '../../util/f_route.dart';
 import '../../util/f_util.dart';
 
 class CatLostItemLogic extends GetxController {

@@ -1,13 +1,10 @@
 import 'package:animated_splash/animated_splash.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/data/user_data.dart';
-import 'package:followcat/page/login/login_page.dart';
 import 'package:followcat/page/login/login_welcome_page.dart';
-import 'package:followcat/util/f_util.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'home/home_page.dart';
 
 class SplashPage extends StatefulWidget {
   @override

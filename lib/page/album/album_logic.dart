@@ -13,7 +13,6 @@ import 'package:get/get.dart';
 import 'package:photo_view/photo_view.dart';
 
 import '../../main.dart';
-import '../../util/f_util.dart';
 
 class AlbumLogic extends GetxController {
   var picList = <PicInfo>[].obs;

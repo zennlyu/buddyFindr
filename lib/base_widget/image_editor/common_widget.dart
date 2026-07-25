@@ -4,29 +4,27 @@ import 'package:flutter/material.dart';
 
 class FlatButtonWithIcon extends FlatButton with MaterialButtonWithIconMixin {
   FlatButtonWithIcon({
-    Key key,
-    @required VoidCallback onPressed,
-    ValueChanged<bool> onHighlightChanged,
-    ButtonTextTheme textTheme,
-    Color textColor,
-    Color disabledTextColor,
-    Color color,
-    Color disabledColor,
-    Color focusColor,
-    Color hoverColor,
-    Color highlightColor,
-    Color splashColor,
-    Brightness colorBrightness,
-    EdgeInsetsGeometry padding,
-    ShapeBorder shape,
+  Key? key,
+    required VoidCallback onPressed,
+  ValueChanged<bool>? onHighlightChanged,
+  ButtonTextTheme? textTheme,
+  Color? textColor,
+  Color? disabledTextColor,
+  Color? color,
+  Color? disabledColor,
+  Color? focusColor,
+  Color? hoverColor,
+  Color? highlightColor,
+  Color? splashColor,
+  Brightness? colorBrightness,
+  EdgeInsetsGeometry? padding,
+  ShapeBorder? shape,
     Clip clipBehavior = Clip.none,
-    FocusNode focusNode,
-    MaterialTapTargetSize materialTapTargetSize,
-    @required Widget icon,
-    @required Widget label,
-  })  : assert(icon != null),
-        assert(label != null),
-        super(
+  FocusNode? focusNode,
+  MaterialTapTargetSize? materialTapTargetSize,
+    required Widget icon,
+    required Widget label,
+  })  : super(
           key: key,
           onPressed: onPressed,
           onHighlightChanged: onHighlightChanged,
@@ -58,15 +56,15 @@ class FlatButtonWithIcon extends FlatButton with MaterialButtonWithIconMixin {
 
 class AspectRatioItem {
   AspectRatioItem({this.value, this.text});
-  final String text;
-  final double value;
+  final String? text;
+  final double? value;
 }
 
 class AspectRatioWidget extends StatelessWidget {
   const AspectRatioWidget(
       {this.aspectRatioS, this.aspectRatio, this.isSelected = false});
-  final String aspectRatioS;
-  final double aspectRatio;
+  final String? aspectRatioS;
+  final double? aspectRatio;
   final bool isSelected;
   @override
   Widget build(BuildContext context) {
@@ -83,8 +81,8 @@ class AspectRatioWidget extends StatelessWidget {
 class AspectRatioPainter extends CustomPainter {
   AspectRatioPainter(
       {this.aspectRatioS, this.aspectRatio, this.isSelected = false});
-  final String aspectRatioS;
-  final double aspectRatio;
+  final String? aspectRatioS;
+  final double? aspectRatio;
   final bool isSelected;
   @override
   void paint(Canvas canvas, Size size) {
@@ -95,7 +93,7 @@ class AspectRatioPainter extends CustomPainter {
       ..color = color
       ..style = PaintingStyle.fill;
     final double aspectRatioResult =
-        (aspectRatio != null && aspectRatio > 0.0) ? aspectRatio : 1.0;
+        (aspectRatio > 0.0) ? aspectRatio : 1.0;
     canvas.drawRect(
         getDestinationRect(
             rect: const EdgeInsets.all(10.0).deflateRect(rect),

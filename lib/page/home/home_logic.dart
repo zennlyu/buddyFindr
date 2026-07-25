@@ -13,7 +13,7 @@ import '../../main.dart';
 
 class HomeLogic extends GetxController {
   var tabIndex = 0.obs;
-  int oldMode;
+  late int oldMode;
   Map<MarkerId, Marker> markers = <MarkerId, Marker>{}.obs;
 
   changeTabIndex(v) {
@@ -24,9 +24,7 @@ class HomeLogic extends GetxController {
     if (tabIndex.value == 0 && v != 0) {
       oldMode = StorageManager.sharedPreferences.getInt(FStorageKey.oldMode);
       print('oldMode = $oldMode');
-      if (oldMode != null) {
-        setMode();
-      }
+      setMode();
     }
     tabIndex.value = v;
 
@@ -35,10 +33,6 @@ class HomeLogic extends GetxController {
 
   uploadPetLocation() async {
     await UserData().getCurrentPosition();
-
-    if (UserData().currentPosition == null) {
-      return ;
-    }
     await FComposer.compose(
         FService.uploadPetNoCollarLocation(UserData().defaultPetInfo.petId,  UserData().currentPosition.longitude , UserData().currentPosition.latitude),
         FRequestCallback(onSuccess: (data) async {

@@ -1,9 +1,7 @@
-import 'dart:io';
 
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
-import 'package:followcat/model/breed_info.dart';
 import 'package:followcat/model/pet_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
@@ -13,8 +11,6 @@ import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:image_cropper/image_cropper.dart';
-import 'package:image_picker/image_picker.dart';
 
 class CatInfoLogic extends GetxController {
   var name = ''.obs;

@@ -5,10 +5,8 @@ import 'package:followcat/data/user_data.dart';
 import 'package:followcat/network/service/f_service_config.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:followcat/network/service/f_service_config.dart';
 import 'package:geocoding/geocoding.dart';
 
-import '../data/user_data.dart';
 
 abstract class FUtil {
   static RegExp _ipRegExp = RegExp(
@@ -21,7 +19,7 @@ abstract class FUtil {
       return null;
     } else {
       String matchString = _containsPhoneNumberExp.stringMatch(string);
-      if (matchString?.length != 13) {
+      if (matchString.length != 13) {
         return null;
       } else {
         return matchString.substring(1, matchString.length - 1);
@@ -35,9 +33,9 @@ abstract class FUtil {
   static bool containsPhoneNumber(String string) =>
       isNotEmptyString(string) && _containsPhoneNumberExp.hasMatch(string);
 
-  static int lengthOfString(String string) => (string?.length ?? 0);
+  static int lengthOfString(String string) => (string.length ?? 0);
 
-  static int lengthOfList(List list) => (list?.length ?? 0);
+  static int lengthOfList(List list) => (list.length ?? 0);
 
   static bool isEmptyString(String string) => lengthOfString(string) == 0;
 
@@ -55,7 +53,7 @@ abstract class FUtil {
       (_ipRegExp.hasMatch(address) || address.toLowerCase().startsWith("usb"));
 
   static bool isValidEmail(String email) {
-     if (email == null || email.isEmpty) return false;
+     if (email.isEmpty) return false;
      // 邮箱正则
      String regexEmail = "^\\w+([-+.]\\w+)*@\\w+([-.]\\w+)*\\.\\w+([-.]\\w+)*\$";
      return RegExp(regexEmail).hasMatch(email);
@@ -64,8 +62,7 @@ abstract class FUtil {
 
   /// null or valid error message
   static String getErrorMessage(Response response) {
-    if (response == null ||
-        response.data == null ||
+    if (response.data == null ||
         [200, 0].contains(response.data['code']) &&
             (isEmptyString(response.data['message']) &&
                 isEmptyString(response.data['msg']))) {
@@ -208,7 +205,6 @@ abstract class FUtil {
 
   //宠物重量带单位
   static String getPetWeightUnit(double Weight) {
-    if (Weight == null) return "";
     if (UserData().confInfo.measure == 0) {
       return "$Weight" + "Lb";
     } else {
@@ -285,9 +281,6 @@ abstract class FUtil {
   static Future<String> addressGeocoder(double la, double lo) async {
     List<Placemark> placemarks =
         await placemarkFromCoordinates(la, lo, localeIdentifier: "en");
-    if(placemarks==null){
-      return "Unknown address";
-    }
     if (placemarks.isEmpty) {
       return "Unknown address";
     }

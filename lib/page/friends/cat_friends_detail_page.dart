@@ -1,6 +1,5 @@
 import 'package:flutter_swiper/flutter_swiper.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
-import 'package:followcat/base_widget/f_pickers.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/util/f_util.dart';

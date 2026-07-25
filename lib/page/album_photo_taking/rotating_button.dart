@@ -13,8 +13,8 @@ class AnimationDemo extends StatefulWidget {
 class _AnimationDemoState extends State<AnimationDemo>  with SingleTickerProviderStateMixin{
 
   bool isStartTrain = false;
-  AnimationController _animationController;
-  Animation _animation;
+  late AnimationController _animationController;
+  late Animation _animation;
 
   @override
   void initState() {

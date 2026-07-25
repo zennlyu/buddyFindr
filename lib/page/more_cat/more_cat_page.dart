@@ -25,7 +25,7 @@ class MoreCatPage extends StatelessWidget {
           Container(
             height: 65.w,
             child: TextButton(onPressed: (){
-              FRoute.offAndToNamed(FRoute.pair,arguments: {'petId':UserData().defaultPetInfo?.petId});
+              FRoute.offAndToNamed(FRoute.pair,arguments: {'petId':UserData().defaultPetInfo.petId});
               }, child: Text('No'.tr,style: FStyle.getHTS(18.sp))),
           ),
           ButtonWidget(

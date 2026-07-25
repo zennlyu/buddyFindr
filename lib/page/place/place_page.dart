@@ -1,34 +1,22 @@
 import 'dart:async';
-import 'dart:math';
-import 'dart:typed_data';
-import 'dart:ui';
 
-import 'package:date_format/date_format.dart';
-import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:google_maps_cluster_manager/google_maps_cluster_manager.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
-import '../../base_widget/border_widget.dart';
 import '../../base_widget/f_image.dart';
 import '../../base_widget/image_draw.dart';
 import '../../common/f_color.dart';
 import '../../data/user_data.dart';
 import '../../main.dart';
-import '../../model/animal_type.dart';
 import '../../util/date_time_util.dart';
 import '../../util/event_bus_action.dart';
 import '../../util/f_util.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import '../../base_widget/f_tips.dart';
-import '../../base_widget/water_ripple.dart';
 import '../../util/f_route.dart';
 
 import '../delect_cat/set_pet_state/set_pet_page.dart';
-import 'marker_info.dart';
 import 'place_logic.dart';
 
 class PlacePage extends StatefulWidget {
@@ -108,9 +96,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
           }else if (logic.mapDisplayModeIndex == 2) {
             img = logic.iconLocationMap[cluster.items.last.petId];
           }
-          if (img != null) {
-            icon = img;
-          }
+          icon = img;
         };
 
         return Marker(
@@ -376,7 +362,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                                 blurRadius: 10,
                                                 offset: Offset.zero,
                                                 color: Color(0xFF6C7AF4)
-                                                    .withOpacity(0.5))
+                                                    .withValues(alpha: 0.5))
                                           ]),
                                       child: Image.asset(
                                         'assets/icons_v2.1/map_gps.png',
@@ -497,7 +483,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                   Stack(alignment: Alignment.center, children: [
                                 Container(
                                   decoration: BoxDecoration(
-                                    color: Color(0xFFF96D64).withOpacity(0.2),
+                                    color: Color(0xFFF96D64).withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(100),
                                   ),
                                   width: 200,
@@ -505,7 +491,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                 ),
                                 Container(
                                   decoration: BoxDecoration(
-                                    color: Color(0xFFF96D64).withOpacity(0.2),
+                                    color: Color(0xFFF96D64).withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(50),
                                   ),
                                   width: 100,
@@ -536,7 +522,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                   Stack(alignment: Alignment.center, children: [
                                 Container(
                                   decoration: BoxDecoration(
-                                    color: Color(0xFFD264F9).withOpacity(0.2),
+                                    color: Color(0xFFD264F9).withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(100),
                                   ),
                                   width: 200,
@@ -544,7 +530,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                 ),
                                 Container(
                                   decoration: BoxDecoration(
-                                    color: Color(0xFFFD681B).withOpacity(0.2),
+                                    color: Color(0xFFFD681B).withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(50),
                                   ),
                                   width: 100,
@@ -644,7 +630,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                   BoxShadow(
                       blurRadius: 20,
                       offset: Offset.zero,
-                      color: Colors.grey.withOpacity(0.5))
+                      color: Colors.grey.withValues(alpha: 0.5))
                 ]),
                 child: FSvgImage('assets/icons_v2.1/map_add.svg')));
         break;
@@ -666,8 +652,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
           radius: 28.0,
           lineWidth: 5.0,
           animation: true,
-          percent: UserData().defaultCollarInfo != null &&
-                  UserData().defaultCollarInfo.online != false
+          percent: UserData().defaultCollarInfo.online != false
               ? ctrl.percent * 0.01
               : 0,
           circularStrokeCap: CircularStrokeCap.round,
@@ -675,12 +660,12 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
         ),
         GestureDetector(
           onTap: () {
-            widget.openEndDrawer?.call();
+            widget.openEndDrawer.call();
           },
           child: FImage('assets/icons/cat.png',
               width: 42.w,
               height: 42.w,
-              url: UserData().defaultPetInfo?.avt,
+              url: UserData().defaultPetInfo.avt,
               radius: 100),
         ),
       ],
@@ -708,7 +693,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
               BoxShadow(
                   blurRadius: 10,
                   offset: Offset.zero,
-                  color: Colors.black.withOpacity(0.2))
+                  color: Colors.black.withValues(alpha: 0.2))
             ]),
         child: Column(
           children: [

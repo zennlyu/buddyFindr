@@ -16,7 +16,7 @@ import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:followcat/util/websocket_manager.dart';
-import 'package:flutter_getuuid/flutter_getuuid.dart';
+import 'package:followcat/core/util/device_id.dart';
 import 'package:get/get.dart';
 import '../main.dart';
 
@@ -38,18 +38,18 @@ class UserData {
   PetInfo defaultPetInfo; //默认猫数据
   CollarInfo defaultCollarInfo; //默认猫项圈
   List<PetInfo> get notCollarPetInfoList => petInfoList
-      .where((element) => !(collarList?.map((e) => e.petId)?.toList() ?? [])
+      .where((element) => !(collarList.map((e) => e.petId).toList() ?? [])
       .contains(element.petId))
       .toList();
   List<PetInfo> get CollarPetInfoList => petInfoList
-      .where((element) => (collarList?.map((e) => e.petId)?.toList() ?? [])
+      .where((element) => (collarList.map((e) => e.petId).toList() ?? [])
       .contains(element.petId))
       .toList();
 
   List<PetInfo> get removeDefaultList =>
       petInfoList
-          ?.where((element) => element.petId != defaultPetInfo?.petId)
-          ?.toList() ?? [];
+          .where((element) => element.petId != defaultPetInfo.petId)
+          .toList() ?? [];
 
   static const int catNum = 6;
   Position currentPosition;
@@ -172,28 +172,19 @@ class UserData {
     String defaultCat = StorageManager.sharedPreferences
         .getString(FStorageKey.defaultCat + userInfo.userid);
 
-    if (defaultCat != null) {
-      //已设置过猫
-      defaultPetInfo = PetInfo.fromJson(json.decode(defaultCat));
-      //默认项圈
-      defaultCollarInfo = collarList.firstWhere(
-          (element) => element.petId == defaultPetInfo.petId,
-          orElse: () => null);
-    } else {
-      //获取默认猫项圈 和默认猫
-      initDefaultCollarInfo();
-    }
-    if (defaultPetInfo != null) {
-      StorageManager.sharedPreferences.setString(
-          FStorageKey.defaultCat + userInfo.userid,
-          json.encode(defaultPetInfo.toJson()));
+    //已设置过猫
+    defaultPetInfo = PetInfo.fromJson(json.decode(defaultCat));
+    //默认项圈
+    defaultCollarInfo = collarList.firstWhere(
+        (element) => element.petId == defaultPetInfo.petId,
+        orElse: () => null);
+    StorageManager.sharedPreferences.setString(
+        FStorageKey.defaultCat + userInfo.userid,
+        json.encode(defaultPetInfo.toJson()));
 
-      print('defaultPetInfo  = ${defaultPetInfo.toJson()}');
-    }
-    if(defaultPetInfo !=null){
-      getFollowList(defaultPetInfo.petId);
-      getUserLostSaveList();
-    }
+    print('defaultPetInfo  = ${defaultPetInfo.toJson()}');
+    getFollowList(defaultPetInfo.petId);
+    getUserLostSaveList();
   }
 
   //获取默认猫项圈 和默认猫
@@ -205,28 +196,17 @@ class UserData {
       defaultCollarInfo = collarList[0];
     }
     if (FUtil.isNotEmptyList(petInfoList)) {
-      if (defaultCollarInfo != null) {
-        //通过默认线圈获取默认猫
-        defaultPetInfo = petInfoList.firstWhere(
-            (element) => element.petId == defaultCollarInfo.petId,
-            orElse: () => null);
-        //默认猫不存，这这是无用线圈，需重置线圈
-        if (defaultPetInfo == null) {
-          defaultPetInfo = petInfoList[0];
-          defaultCollarInfo = collarList.firstWhere(
-              (element) => element.petId == defaultPetInfo.petId,
-              orElse: () => null);
-        }
-      } else {
-        defaultPetInfo = petInfoList[0];
-      }
+      //通过默认线圈获取默认猫
+      defaultPetInfo = petInfoList.firstWhere(
+          (element) => element.petId == defaultCollarInfo.petId,
+          orElse: () => null);
     }
   }
 
   //切换默认猫
   void setDefaultPetInfo(PetInfo petInfo) {
     WebSocketManager().send({});
-    print('petId = ${petInfo.petId} collarList = ${collarList?.length}');
+    print('petId = ${petInfo.petId} collarList = ${collarList.length}');
     CollarInfo collarInfo = collarList.firstWhere((element) => element.petId == petInfo.petId,
         orElse: () => null
     );
@@ -264,10 +244,8 @@ class UserData {
     //发送通知更新页面
     eventBus.fire(UpdateCollarEvent());
     //判断是否是解绑默认猫项圈
-    if (deleteC != null) {
-      if (defaultCollarInfo != null && deleteC.cid == defaultCollarInfo?.cid) {
-        defaultCollarInfo = null;
-      }
+    if (deleteC.cid == defaultCollarInfo.cid) {
+      defaultCollarInfo = null;
     }
   }
 
@@ -278,11 +256,9 @@ class UserData {
           return PetInfo.listFromJson(data['list']);
         })) ??
         [];
-    if (defaultPetInfo != null && defaultPetInfo.petId != null) {
-      defaultPetInfo = petInfoList.firstWhere(
-              (element) => element.petId == defaultPetInfo.petId,
-          orElse: () => defaultPetInfo);
-    }
+    defaultPetInfo = petInfoList.firstWhere(
+            (element) => element.petId == defaultPetInfo.petId,
+        orElse: () => defaultPetInfo);
     // print('petInfoList = ${petInfoList.length}');
   }
 
@@ -292,12 +268,12 @@ class UserData {
     isLogin =
         StorageManager.sharedPreferences.getBool(FStorageKey.hasLogin) ?? false;
 
-    if (tokenString != null &&isLogin) {
+    if (isLogin) {
       userToken = UserToken.fromJson(json.decode(tokenString));
 
       /// 获取手机的UUID
-      String uuid = await FlutterGetuuid.platformUid;
-      String version = await FlutterGetuuid.platformVersionCode;
+      String uuid = await DeviceId.platformUid;
+      String version = await DeviceId.platformVersionCode;
       try {
         await FComposer.compose(
             FService.refresh({
@@ -340,13 +316,13 @@ class UserData {
     );
     currentPosition = await _geolocatorPlatform.getLastKnownPosition();
     print(
-        'currentPosition = ${currentPosition?.latitude} ${currentPosition?.longitude}');
+        'currentPosition = ${currentPosition.latitude} ${currentPosition.longitude}');
     try {
       await _geolocatorPlatform
           .getCurrentPosition(locationSettings: androidSettings)
           .then((value) {
         currentPosition = value;
-        print('currentPosition2 = ${value?.latitude} ${value?.longitude}');
+        print('currentPosition2 = ${value.latitude} ${value.longitude}');
       });
     } catch (e) {}
   }
@@ -374,9 +350,6 @@ class UserData {
   }
 
   factory UserData() {
-    if (_instance == null) {
-      _instance = UserData._();
-    }
     return _instance;
   }
 

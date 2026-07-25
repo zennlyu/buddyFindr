@@ -1,6 +1,5 @@
 import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 
 import '../../base_widget/f_tips.dart';
 import '../../model/user_pet.dart';

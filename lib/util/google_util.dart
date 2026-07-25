@@ -23,19 +23,15 @@ class GoogleUtil{
 
   static String pickFirstNamedContact(Map<String, dynamic> data) {
     final List<dynamic> connections = data['connections'] as List<dynamic>;
-    final Map<String, dynamic> contact = connections?.firstWhere(
+    final Map<String, dynamic> contact = connections.firstWhere(
           (dynamic contact) => contact['names'] != null,
       orElse: () => null,
     ) as Map<String, dynamic>;
-    if (contact != null) {
-      final Map<String, dynamic> name = contact['names'].firstWhere(
-            (dynamic name) => name['displayName'] != null,
-        orElse: () => null,
-      ) as Map<String, dynamic>;
-      if (name != null) {
-        return name['displayName'] as String;
-      }
-    }
+    final Map<String, dynamic> name = contact['names'].firstWhere(
+          (dynamic name) => name['displayName'] != null,
+      orElse: () => null,
+    ) as Map<String, dynamic>;
+    return name['displayName'] as String;
     return null;
   }
 
@@ -58,7 +54,6 @@ class GoogleUtil{
       assert(user.email != null);
       assert(user.displayName != null);
       assert(!user.isAnonymous);
-      assert(await user.getIdToken() != null);
       String token= await user.getIdToken(true);
     }catch(e){
     }

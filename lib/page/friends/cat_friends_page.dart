@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/simple/get_state.dart';
 import '../../base_widget/f_appbar.dart';
 import '../../base_widget/f_image.dart';
 import '../../base_widget/simple_confirm_dialog.dart';
@@ -151,7 +149,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                 BoxShadow(
                     blurRadius: 10,
                     offset: Offset.zero,
-                    color: Colors.black.withOpacity(0.2))
+                    color: Colors.black.withValues(alpha: 0.2))
               ]),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,

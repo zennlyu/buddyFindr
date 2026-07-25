@@ -6,32 +6,32 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 /// 公共的AppBar
 class FAppBar extends StatefulWidget implements PreferredSizeWidget {
   /// 返回的动作，默认是返回，如果实现了要在方法里pop
-  final VoidCallback backAction;
+  final VoidCallback? backAction;
 
   /// 背景颜色，默认为 Colors.white
-  final Color backgroundColor;
+  final Color? backgroundColor;
 
   /// 标题
-  final String title;
+  final String? title;
 
   /// 字体颜色和返回按钮icon的颜色，默认为ColorHelper.gBlackColor - #191919
-  final Color color;
+  final Color? color;
 
   /// 标题字体的权重，默认为 FontWeight.w500
-  final FontWeight fontWeight;
+  final FontWeight? fontWeight;
 
   /// 状态栏字体的白色或黑色 Brightness.light-字体黑色，Brightness.dark-字体白色
   /// 默认为 Brightness.light
-  final Brightness brightness;
+  final Brightness? brightness;
 
   /// 下横线
-  final double elevation;
+  final double? elevation;
 
   ///action
-  final List<Widget> actions;
-  final Widget leading;
+  final List<Widget>? actions;
+  final Widget? leading;
   final bool needLeading;
-  final Widget titleWidget;
+  final Widget? titleWidget;
   FAppBar({
     this.title,
     this.elevation,
@@ -66,24 +66,18 @@ class _FAppBarState extends State<FAppBar> {
       leading: widget.needLeading
           ? new IconButton(
               icon: widget.leading ?? FSvgImage('assets/icons_v2.1/back.svg'),
-              color: widget.color == null ? Colors.white : widget.color,
+              color: widget.color,
               onPressed: () {
-                if (widget.backAction != null) {
-                  widget.backAction();
-                } else {
-                  Navigator.of(context).pop();
-                }
+                widget.backAction();
               },
             )
           : Container(width: 0),
       brightness:
-          widget.brightness == null ? Brightness.light : widget.brightness,
+          widget.brightness,
 
       /// 为了适配安卓标题居中
       centerTitle: true,
-      backgroundColor: widget.backgroundColor == null
-          ? Colors.white
-          : widget.backgroundColor,
+      backgroundColor: widget.backgroundColor,
       iconTheme: IconThemeData(),
       actions: widget.actions,
     );
@@ -91,11 +85,11 @@ class _FAppBarState extends State<FAppBar> {
 }
 
 class TitleText extends StatelessWidget {
-  final String titleContent;
+  final String? titleContent;
   //默认标准黑色
-  final Color titleColor;
+  final Color? titleColor;
   //默认标准粗体
-  final FontWeight titleFontWeight;
+  final FontWeight? titleFontWeight;
 
   TitleText({this.titleContent, this.titleColor, this.titleFontWeight});
 
@@ -110,9 +104,9 @@ class TitleText extends StatelessWidget {
 }
 
 class NavBackItem extends StatefulWidget {
-  final VoidCallback backAction;
-  final String navTitle;
-  final Widget rightChild;
+  final VoidCallback? backAction;
+  final String? navTitle;
+  final Widget? rightChild;
   NavBackItem({
     this.backAction,
     this.navTitle,
@@ -141,23 +135,17 @@ class _NavBackItemState extends State<NavBackItem> {
                 ),
                 color: Colors.white,
                 onPressed: () {
-                  if (widget.backAction != null) {
-                    widget.backAction();
-                  } else {
-                    Navigator.of(context).pop();
-                  }
+                  widget.backAction();
                 },
               ),
             ),
             Align(
-              child: widget.navTitle != null
-                  ? Text(
+              child: Text(
                 widget.navTitle,
                 textAlign: TextAlign.center,
                 style: FStyle.getHTS(18,
                     color: Colors.black, fontWeight: FontWeight.bold),
-              )
-                  : SizedBox(),
+              ),
             ),
             Positioned(
               right: 0,
@@ -169,7 +157,7 @@ class _NavBackItemState extends State<NavBackItem> {
 }
 
 class BottomLine extends StatefulWidget {
-  final EdgeInsetsGeometry margin;
+  final EdgeInsetsGeometry? margin;
   BottomLine({this.margin});
 
   @override

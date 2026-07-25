@@ -6,38 +6,38 @@ import 'dropdown_search.dart';
 
 
 class SelectDialog<T> extends StatefulWidget {
-  final T selectedValue;
-  final List<T> items;
+  final T? selectedValue;
+  final List<T>? items;
   final bool showSearchBox;
   final bool isFilteredOnline;
-  final ValueChanged<T> onChanged;
-  final DropdownSearchOnFind<T> onFind;
-  final DropdownSearchPopupItemBuilder<T> itemBuilder;
-  final InputDecoration searchBoxDecoration;
-  final DropdownSearchItemAsString<T> itemAsString;
-  final DropdownSearchFilterFn<T> filterFn;
-  final String hintText;
-  final double maxHeight;
-  final double dialogMaxWidth;
-  final Widget popupTitle;
+  final ValueChanged<T>? onChanged;
+  final DropdownSearchOnFind<T>? onFind;
+  final DropdownSearchPopupItemBuilder<T>? itemBuilder;
+  final InputDecoration? searchBoxDecoration;
+  final DropdownSearchItemAsString<T>? itemAsString;
+  final DropdownSearchFilterFn<T>? filterFn;
+  final String? hintText;
+  final double? maxHeight;
+  final double? dialogMaxWidth;
+  final Widget? popupTitle;
   final bool showSelectedItem;
-  final DropdownSearchCompareFn<T> compareFn;
-  final DropdownSearchPopupItemEnabled<T> itemDisabled;
+  final DropdownSearchCompareFn<T>? compareFn;
+  final DropdownSearchPopupItemEnabled<T>? itemDisabled;
 
   ///custom layout for empty results
-  final WidgetBuilder emptyBuilder;
+  final WidgetBuilder? emptyBuilder;
 
   ///custom layout for loading items
-  final WidgetBuilder loadingBuilder;
+  final WidgetBuilder? loadingBuilder;
 
   ///custom layout for error
-  final ErrorBuilder errorBuilder;
+  final ErrorBuilder? errorBuilder;
 
   ///the search box will be focused if true
   final bool autoFocusSearchBox;
 
   const SelectDialog({
-    Key key,
+  Key? key,
     this.popupTitle,
     this.items,
     this.maxHeight,
@@ -117,16 +117,11 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
                   stream: _itemsStream.stream,
                   builder: (context, snapshot) {
                     if (snapshot.hasError) {
-                      return _errorWidget(snapshot?.error);
+                      return _errorWidget(snapshot.error);
                     } else if (!snapshot.hasData) {
                       return _loadingWidget();
                     } else if (snapshot.data.isEmpty) {
-                      if (widget.emptyBuilder != null)
-                        return widget.emptyBuilder(context);
-                      else
-                        return const Center(
-                          child: const Text("No data found"),
-                        );
+                      return widget.emptyBuilder(context);
                     }
                     return ListView.builder(
                       shrinkWrap: true,
@@ -167,17 +162,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
   }
 
   Widget _errorWidget(dynamic error) {
-    if (widget.errorBuilder != null)
-      return widget.errorBuilder(context, error);
-    else
-      return Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Center(
-          child: Text(
-            error?.toString(),
-          ),
-        ),
-      );
+    return widget.errorBuilder(context, error);
   }
 
   Widget _loadingWidget() {
@@ -185,15 +170,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
         valueListenable: _loadingNotifier,
         builder: (context, bool isLoading, wid) {
           if (isLoading) {
-            if (widget.loadingBuilder != null)
-              return widget.loadingBuilder(context);
-            else
-              return Padding(
-                padding: const EdgeInsets.all(24.0),
-                child: const Center(
-                  child: const CircularProgressIndicator(),
-                ),
-              );
+            return widget.loadingBuilder(context);
           }
           return Container();
         });
@@ -211,25 +188,16 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
 
     List<T> applyFilter(String filter) {
       return _items.where((i) {
-        if (widget.filterFn != null)
-          return (widget.filterFn(i, filter));
-        else if (i.toString().toLowerCase().contains(filter.toLowerCase()))
-          return true;
-        else if (widget.itemAsString != null) {
-          return (widget.itemAsString(i))
-                  ?.toLowerCase()
-                  ?.contains(filter.toLowerCase()) ??
-              false;
-        }
+        return (widget.filterFn(i, filter));
         return false;
       }).toList();
     }
 
     //load offline data for the first time
-    if (isFistLoad && widget.items != null) _items.addAll(widget.items);
+    if (isFistLoad) _items.addAll(widget.items);
 
     //manage offline items
-    if (widget.onFind != null && (widget.isFilteredOnline || isFistLoad)) {
+    if ((widget.isFilteredOnline || isFistLoad)) {
       try {
         final List<T> onlineItems = List();
         onlineItems.addAll(await widget.onFind(filter) ?? List());
@@ -237,7 +205,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
         //Remove all old data
         _items.clear();
         //add offline items
-        if (widget.items != null) _items.addAll(widget.items);
+        _items.addAll(widget.items);
         //add new online items to list
         _items.addAll(onlineItems);
 
@@ -246,7 +214,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
         _itemsStream.addError(e);
         //if offline items count > 0 , the error will be not visible for the user
         //As solution we show it in dialog
-        if (widget.items != null && widget.items.isNotEmpty) {
+        if (widget.items.isNotEmpty) {
           _showErrorDialog(e);
           _itemsStream.add(applyFilter(filter));
         }
@@ -259,37 +227,19 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
   }
 
   Widget _itemWidget(T item) {
-    if (widget.itemBuilder != null)
-      return InkWell(
-        child: widget.itemBuilder(
-          context,
-          item,
-          _manageSelectedItemVisibility(item),
-        ),
-        onTap: widget.itemDisabled != null &&
-                (widget.itemDisabled(item) ?? false) == true
-            ? null
-            : () {
-                Navigator.pop(context, item);
-                if (widget.onChanged != null) widget.onChanged(item);
-              },
-      );
-    else
-      return ListTile(
-        title: Text(
-          widget.itemAsString != null
-              ? (widget.itemAsString(item) ?? "")
-              : item.toString(),
-        ),
-        selected: _manageSelectedItemVisibility(item),
-        onTap: widget.itemDisabled != null &&
-                (widget.itemDisabled(item) ?? false) == true
-            ? null
-            : () {
-                Navigator.pop(context, item);
-                if (widget.onChanged != null) widget.onChanged(item);
-              },
-      );
+    return InkWell(
+      child: widget.itemBuilder(
+        context,
+        item,
+        _manageSelectedItemVisibility(item),
+      ),
+      onTap: (widget.itemDisabled(item) ?? false) == true
+          ? null
+          : () {
+              Navigator.pop(context, item);
+              widget.onChanged(item);
+            },
+    );
   }
 
   /// selected item will be highlighted only when [widget.showSelectedItem] is true,
@@ -338,7 +288,7 @@ class Debouncer {
   Debouncer({this.delay = const Duration(milliseconds: 500)});
 
   call(Function action) {
-    _timer?.cancel();
+    _timer.cancel();
     _timer = Timer(delay, action);
   }
 }

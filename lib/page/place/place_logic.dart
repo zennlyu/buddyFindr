@@ -1,22 +1,15 @@
 import 'dart:async';
-import 'dart:ffi';
-import 'dart:math';
-import 'dart:typed_data';
-import 'dart:ui';
 
 import 'package:common_utils/common_utils.dart';
 import 'package:flutter/material.dart' hide Image;
 import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:followcat/page/place/start_mark.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:google_maps_cluster_manager/google_maps_cluster_manager.dart';
 import '../../base_widget/chat_bottom_sheet.dart';
 import '../../base_widget/f_tips.dart';
-import '../../base_widget/image_draw.dart';
 import '../../base_widget/simple_confirm_dialog.dart';
 import '../../common/f_color.dart';
-import '../../data/base_data.dart';
 import '../../data/user_data.dart';
 import '../../main.dart';
 import '../../model/animal_type.dart';
@@ -31,15 +24,10 @@ import '../../util/date_time_util.dart';
 import '../../util/event_bus_action.dart';
 import '../../util/f_route.dart';
 import '../../util/f_util.dart';
-import 'package:fluster/fluster.dart';
 import 'package:flutter/cupertino.dart' hide Image;
-import 'package:flutter/services.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:intl/intl.dart';
 
-import '../find/cat_info.dart';
 import 'marker_info.dart';
 import 'seek_help_marker.dart';
 import '../../model/lost_pet_gps_info.dart';
@@ -100,7 +88,7 @@ class PlaceLogic extends GetxController {
 
   var isTouchMySelf = false.obs;
 
-  ClusterManager manager;
+  late ClusterManager manager;
   Set<Marker> markers = Set();
   var markers_main = <MarkerId, Marker>{}.obs;
 
@@ -127,9 +115,9 @@ class PlaceLogic extends GetxController {
   }
 
   String onTraceDraw = "";
-  BuildContext context;
+  late BuildContext context;
   Completer<GoogleMapController> gMapCtrl = Completer();
-  LatLng _currentMapPosition;
+  late LatLng _currentMapPosition;
 
   CameraPosition mapCenter = CameraPosition(
     target: LatLng(22.75398559, 113.9257981),
@@ -148,7 +136,6 @@ class PlaceLogic extends GetxController {
   var percent = 0;
 
   Future getBatteryPercentage(CollarInfo item) async {
-    if(item == null) return;
     percent = await FComposer.compose(
         FService.particularCollar(item.cid),
         FRequestCallback(
@@ -268,42 +255,38 @@ class PlaceLogic extends GetxController {
       return;
     }
 
-    if (UserData().defaultPetInfo != null) {
-      showSelectedInfo.value = false;
-      openFindLoveMode.value = 1;
-      PetInfo petInfo = UserData().defaultPetInfo;
-      Map<String, dynamic> params = {
-        'lo': _petLo,
-        'la': _petLa,
-        'family': petInfo.family,
-        'breed_id': petInfo.breed_id,
-        'gender': petInfo.gender == 1 ? 0 : 1,
-      };
+    showSelectedInfo.value = false;
+    openFindLoveMode.value = 1;
+    PetInfo petInfo = UserData().defaultPetInfo;
+    Map<String, dynamic> params = {
+      'lo': _petLo,
+      'la': _petLa,
+      'family': petInfo.family,
+      'breed_id': petInfo.breed_id,
+      'gender': petInfo.gender == 1 ? 0 : 1,
+    };
 
-      List<GPSInfo> lovePetList = await FComposer.compose<List<GPSInfo>>(
-          FService.neighbours(params),
-          FRequestCallback(
-              // 将周边所有猫的位置转化为 list，若 null 则空数组
-              parse: (data) {
-                    return GPSInfo.listFromJson(data['list']);
-                  } ??
-                  <GPSInfo>[]));
-      Future.delayed(const Duration(seconds: 1), () async {
-        openFindLoveMode.value = 2;
-        GPSInfo gpsInfo = lovePetList.last;
-        var la = gpsInfo.gps.la;
-        var lo = gpsInfo.gps.lo;
-        final GoogleMapController mapCtrl = await gMapCtrl.future;
-        mapCtrl.animateCamera(
-          CameraUpdate.newCameraPosition(CameraPosition(
-            target: LatLng(la, lo),
-            zoom: 20.0,
-          )),
-        );
-      });
-    } else {
-      FTips.toast("The current pet does not exist");
-    }
+    List<GPSInfo> lovePetList = await FComposer.compose<List<GPSInfo>>(
+        FService.neighbours(params),
+        FRequestCallback(
+            // 将周边所有猫的位置转化为 list，若 null 则空数组
+            parse: (data) {
+                  return GPSInfo.listFromJson(data['list']);
+                } ??
+                <GPSInfo>[]));
+    Future.delayed(const Duration(seconds: 1), () async {
+      openFindLoveMode.value = 2;
+      GPSInfo gpsInfo = lovePetList.last;
+      var la = gpsInfo.gps.la;
+      var lo = gpsInfo.gps.lo;
+      final GoogleMapController mapCtrl = await gMapCtrl.future;
+      mapCtrl.animateCamera(
+        CameraUpdate.newCameraPosition(CameraPosition(
+          target: LatLng(la, lo),
+          zoom: 20.0,
+        )),
+      );
+    });
   }
 
   getInfoList()  {
@@ -333,27 +316,14 @@ class PlaceLogic extends GetxController {
     }).toList();
     // infoList.clear();
 
-    if (UserData().defaultCollarInfo == null) {
-      nearPetItems.add(Place(
-          icon: UserData().defaultPetInfo.avt,
-          name: UserData().defaultPetInfo.name,
-          petId: UserData().defaultPetInfo.petId,
-          status: UserData().defaultPetInfo.status,
-          isChatItem: true,
-          isHelpItem: false,
-          latLng: LatLng(UserData().currentPosition.latitude, UserData().currentPosition.longitude)));
-    }else{
-      if(defaultPetInfo !=null){
-        nearPetItems.add(Place(
-            icon: defaultPetInfo.pet.avt,
-            name: defaultPetInfo.pet.name,
-            petId: defaultPetInfo.pet.petId,
-            status: defaultPetInfo.pet.status,
-            isChatItem: true,
-            isHelpItem: false,
-            latLng: LatLng(defaultPetInfo.gps.la, defaultPetInfo.gps.lo)));
-      }
-    }
+    nearPetItems.add(Place(
+        icon: defaultPetInfo.pet.avt,
+        name: defaultPetInfo.pet.name,
+        petId: defaultPetInfo.pet.petId,
+        status: defaultPetInfo.pet.status,
+        isChatItem: true,
+        isHelpItem: false,
+        latLng: LatLng(defaultPetInfo.gps.la, defaultPetInfo.gps.lo)));
 
     items =  defraggingArrayDuplication(nearPetItems);
 
@@ -419,18 +389,6 @@ class PlaceLogic extends GetxController {
               iconMap[element.pet.petId] = BitmapDescriptor.fromBytes(img);
             }))
         .toList();
-    if(UserData().defaultCollarInfo ==null){
-      infoList.add(MarkerInfo(
-          key: Key(
-              'MarkerInfo${selectId.value} ${chat.value} ${GPSInfo(pet: UserData().defaultPetInfo).pet.petId} $isNew'),
-          info: GPSInfo(pet: UserData().defaultPetInfo),
-          isChat: chat.value,
-          isSelect: (selectedPetInfo.value.petId ?? "") == GPSInfo(pet: UserData().defaultPetInfo).pet.petId,
-          getBitmapImage: (img) {
-            print('addMarker');
-            iconMap[GPSInfo(pet: UserData().defaultPetInfo).pet.petId] = BitmapDescriptor.fromBytes(img);
-          }));
-    }
 
 
     update();
@@ -478,27 +436,15 @@ class PlaceLogic extends GetxController {
     FLoading.show();
     double lo, la;
     print(UserData().defaultCollarInfo);
-    if (UserData().defaultCollarInfo != null &&
-        UserData().defaultCollarInfo.cid != null) {
-      gpsInfo.value = await FComposer.compose(
-          FService.myCatGps(UserData().defaultPetInfo.petId),
-          FRequestCallback(parse: (data) {
-        return GPSInfo.fromJson(data);
-      }));
-      print(gpsInfo.value);
-      Gps gps = gpsInfo.value.gps;
-      if (gps != null) {
-        lo = gpsInfo.value.gps.lo;
-        la = gpsInfo.value.gps.la;
-      } else {
-        lo = UserData().currentPosition.longitude;
-        la = UserData().currentPosition.latitude;
-      }
-    } else {
-      lo = UserData().currentPosition.longitude;
-      la = UserData().currentPosition.latitude;
-      print('项圈不存在，或者用户当前位置下的猫 lo = $lo la = $la');
-    }
+    gpsInfo.value = await FComposer.compose(
+        FService.myCatGps(UserData().defaultPetInfo.petId),
+        FRequestCallback(parse: (data) {
+      return GPSInfo.fromJson(data);
+    }));
+    print(gpsInfo.value);
+    Gps gps = gpsInfo.value.gps;
+    lo = gpsInfo.value.gps.lo;
+    la = gpsInfo.value.gps.la;
 
     Map<String, dynamic> params = {
       'lo': lo,
@@ -509,9 +455,7 @@ class PlaceLogic extends GetxController {
     _petLo = lo;
     _petLa = la;
 
-    if (data != null) {
-      params.addAll(data);
-    }
+    params.addAll(data);
 
     allGpsInfo.value = await FComposer.compose<List<GPSInfo>>(
         FService.neighbours(params),
@@ -611,10 +555,6 @@ class PlaceLogic extends GetxController {
 
   getHelpData({Map<String, dynamic> data}) async {
     FLoading.show();
-    if (UserData().currentPosition == null) {
-      FTips.toast("Failed to obtain the latitude and longitude");
-      return;
-    }
 
     double lo, la;
     lo = UserData().currentPosition.longitude;
@@ -630,7 +570,7 @@ class PlaceLogic extends GetxController {
                 <GPSInfo>[]));
     print(allHelpGpsInfo.value);
     print("Breakpoint Test ?????????");
-    print('allHelpGpsInfo = ${allHelpGpsInfo?.length}');
+    print('allHelpGpsInfo = ${allHelpGpsInfo.length}');
     if (FUtil.isNotEmptyList(allHelpGpsInfo)) {
       // 如果 allGpsInfo 不是空数组，则绘制每一个 marker；else 空地图自动定位
       getLostInfoList();
@@ -647,10 +587,6 @@ class PlaceLogic extends GetxController {
 
   clickFocusing() async {
     await UserData().getCurrentPosition();
-    if (UserData().currentPosition == null) {
-      FTips.toast("Failed to obtain the latitude and longitude");
-      return;
-    }
 
     if (focusing.value) {
       return;
@@ -658,7 +594,7 @@ class PlaceLogic extends GetxController {
     focusing.value = true;
     final GoogleMapController mapCtrl = await gMapCtrl.future;
 
-    if (UserData().defaultCollarInfo != null && UserData().defaultCollarInfo .lo!= 0 &&UserData().defaultCollarInfo .la!= 0)  {
+    if (UserData().defaultCollarInfo .lo!= 0 &&UserData().defaultCollarInfo .la!= 0)  {
       selectId.value = UserData().defaultCollarInfo.petId;
       mapCtrl.animateCamera(CameraUpdate.newCameraPosition(CameraPosition(
           target: LatLng(
@@ -693,7 +629,7 @@ class PlaceLogic extends GetxController {
   void cameraIdle() {
     manager.updateMap;
     print(
-        'onCameraMove = ${_currentMapPosition?.latitude} ${_currentMapPosition?.longitude}');
+        'onCameraMove = ${_currentMapPosition.latitude} ${_currentMapPosition.longitude}');
   }
 
 
@@ -948,7 +884,6 @@ class PlaceLogic extends GetxController {
       FTips.toast("You can't do this with your own pet");
       return;
     }
-    if (petInfo == null) return;
     if (mapDisplayModeIndex.value == 0) {
       ChatBottomSheet.show(
           context,
@@ -1040,10 +975,6 @@ class PlaceLogic extends GetxController {
   }
 
   String getDistance(num la, num lo) {
-    if (UserData().currentPosition == null) {
-      FTips.toast("Failed to obtain the latitude and longitude");
-      return "";
-    }
     return FUtil.getDistanceUnit(la, lo, UserData().currentPosition.latitude,
         UserData().currentPosition.longitude);
   }
@@ -1076,16 +1007,16 @@ class PlaceLogic extends GetxController {
 }
 
 class Place with ClusterItem {
-  final String name;
-  final LatLng latLng;
-  final String icon;
-  final String petId;
-  final String status;
-  final String title;
-  final int reward;
-  final bool isChatItem;
-  final bool isHelpItem;
-  final String color;
+  final String? name;
+  final LatLng? latLng;
+  final String? icon;
+  final String? petId;
+  final String? status;
+  final String? title;
+  final int? reward;
+  final bool? isChatItem;
+  final bool? isHelpItem;
+  final String? color;
 
   Place(
       {this.isChatItem,

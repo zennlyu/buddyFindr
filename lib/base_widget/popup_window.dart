@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:kumi_popup_window/kumi_popup_window.dart';
 
@@ -10,7 +9,7 @@ class PopupWindow {
     showPopupWindow(
       context,
       gravity: KumiPopupGravity.center,
-      bgColor: Colors.grey.withOpacity(0.5),
+      bgColor: Colors.grey.withValues(alpha: 0.5),
       clickOutDismiss: clickBackDismiss,
       clickBackDismiss: clickBackDismiss,
       customAnimation: false,
@@ -58,7 +57,7 @@ class PopupWindow {
     showPopupWindow(
       context,
       gravity: KumiPopupGravity.center,
-      bgColor: Colors.grey.withOpacity(0.5),
+      bgColor: Colors.grey.withValues(alpha: 0.5),
       clickOutDismiss: true,
       clickBackDismiss: true,
       customAnimation: false,

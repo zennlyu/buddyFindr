@@ -5,23 +5,23 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class SimpleConfirmDialog extends StatefulWidget {
-  final double width;
-  final String title;
+  final double? width;
+  final String? title;
   final String content;
-  final Function onOK;
-  final String okButtonString;
-  final Function onCancel;
-  final String cancelButtonString;
+  final Function? onOK;
+  final String? okButtonString;
+  final Function? onCancel;
+  final String? cancelButtonString;
   final bool needCancel;
   static show(
-      {@required BuildContext context,
-      double width,
-      String title,
-      @required String content,
-      Function onOK,
-      String okButtonString,
-      Function onCancel,
-      String cancelButtonString,
+      {required BuildContext context,
+  double? width,
+  String? title,
+      required String content,
+  Function? onOK,
+  String? okButtonString,
+  Function? onCancel,
+  String? cancelButtonString,
       bool needCancel = true}) {
     showDialog(
         context: context,
@@ -39,9 +39,9 @@ class SimpleConfirmDialog extends StatefulWidget {
   }
 
   SimpleConfirmDialog(
-      {@required this.width,
-      @required this.title,
-      @required this.content,
+      {required this.width,
+      required this.title,
+      required this.content,
       this.onOK,
       this.okButtonString,
       this.onCancel,
@@ -61,15 +61,14 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          if (widget.title != null)
-            Container(
-                padding: EdgeInsetsDirectional.only(top: 20, start: 20),
-                alignment: Alignment.center,
-                child: Text(
-                  widget.title,
-                  textScaleFactor: 1,
-                  style: FStyle.getBTS(20.sp),
-                )),
+          Container(
+              padding: EdgeInsetsDirectional.only(top: 20, start: 20),
+              alignment: Alignment.center,
+              child: Text(
+                widget.title,
+                textScaleFactor: 1,
+                style: FStyle.getBTS(20.sp),
+              )),
           Container(
             alignment: AlignmentDirectional.center,
             margin: EdgeInsetsDirectional.only(
@@ -101,7 +100,7 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
                         behavior: HitTestBehavior.opaque,
                         onTap: () {
                           Get.back();
-                          widget.onOK?.call();
+                          widget.onOK.call();
                         },
                         child: Container(
                           alignment: Alignment.center,
@@ -128,7 +127,7 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
                         behavior: HitTestBehavior.opaque,
                         onTap: () {
                           Get.back();
-                          widget.onCancel?.call();
+                          widget.onCancel.call();
                         },
                         child: Container(
                           alignment: Alignment.center,
@@ -149,7 +148,7 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
                   behavior: HitTestBehavior.opaque,
                   onTap: () {
                     Get.back();
-                    widget.onOK?.call();
+                    widget.onOK.call();
                   },
                   child: Container(
                     alignment: Alignment.center,

@@ -1,24 +1,15 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:extended_image/extended_image.dart';
 import 'package:followcat/base_widget/border_widget.dart';
 import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/f_pickers.dart';
-import 'package:followcat/base_widget/take_picture_bottom_sheet.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
-import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
-import 'package:followcat/util/number_textInput_formatter_utils.dart';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:image_picker/image_picker.dart';
 
 import 'cat_info_logic.dart';
 

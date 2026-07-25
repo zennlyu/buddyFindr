@@ -1,12 +1,8 @@
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-import '../../base_widget/f_tips.dart';
 import '../../data/user_data.dart';
 import '../../main.dart';
 import '../../model/lost_pet_gps_info.dart';
-import '../../model/user_pet.dart';
 import '../../network/composer/f_composer.dart';
 import '../../network/composer/f_request_callback.dart';
 import '../../network/service/f_service.dart';
@@ -57,10 +53,6 @@ class RescueLogic extends GetxController {
   }
 
   getDistance(num la, num lo) {
-    if (UserData().currentPosition == null) {
-      FTips.toast("Failed to obtain the latitude and longitude");
-      return;
-    }
     return FUtil.getDistanceUnit(
         la,
         lo,

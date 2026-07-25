@@ -1,12 +1,8 @@
 import 'dart:async';
 
-import 'package:followcat/data/user_data.dart';
-import 'package:followcat/util/event_bus_action.dart';
-import 'package:followcat/util/f_route.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
-import '../../main.dart';
 import '../../network/composer/f_composer.dart';
 import '../../network/composer/f_request_callback.dart';
 import '../../network/service/f_service.dart';
@@ -18,7 +14,7 @@ class DelectedAccountLogic extends GetxController {
   bool canSendCode = true;
   int codeLength = 60;
   var code = ''.obs;
-  Timer timer;
+  late Timer timer;
 
   @override
   void onInit() {
@@ -54,11 +50,11 @@ class DelectedAccountLogic extends GetxController {
             FRequestCallback(onSuccess: (data) {
               sendText.value = '$codeLength ${'Second'.tr}';
               print('sendText = ${sendText.value}');
-              timer?.cancel();
+              timer.cancel();
               timer = Timer.periodic(Duration(seconds: 1), (timer) {
                 if (codeLength == 0) {
                   sendText.value = 'Send'.tr;
-                  timer?.cancel();
+                  timer.cancel();
                   codeLength = 60;
                   canSendCode = true;
                   timer = null;
@@ -84,7 +80,7 @@ class DelectedAccountLogic extends GetxController {
 
   @override
   void dispose() {
-    timer?.cancel();
+    timer.cancel();
     timer = null;
     super.dispose();
   }

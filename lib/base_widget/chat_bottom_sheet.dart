@@ -1,6 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
 
 import 'package:followcat/base_widget/border_widget.dart';
 import 'package:followcat/base_widget/f_image.dart';
@@ -9,7 +7,6 @@ import 'package:followcat/common/f_color.dart';
 import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/chat_info.dart';
-import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/model/user_pet.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
@@ -18,7 +15,6 @@ import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:followcat/util/websocket_manager.dart';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -32,8 +28,8 @@ class ChatBottomSheet extends StatefulWidget {
   final String friendUserId;
   final String friendPetAvt;
   final String friendPetName;
-  final Function updateFollow;
-  final ChatUser sendUser;
+  final Function? updateFollow;
+  final ChatUser? sendUser;
 
   ChatBottomSheet(
       this.friendPetId,
@@ -74,16 +70,16 @@ class ChatBottomSheet extends StatefulWidget {
 }
 
 class _ChatBottomSheetState extends State<ChatBottomSheet> {
-  String text;
-  TextEditingController controller;
+  late String text;
+  late TextEditingController controller;
   List<UserPet> petList = <UserPet>[];
 
   bool isFollow = false;
   List<ChatInfo> chatList = [];
-  StreamSubscription sentMsgResultSubscription;
-  StreamSubscription getMsgEventSubscription;
-  ChatInfo chatInfo;
-  ScrollController scrollController;
+  late StreamSubscription sentMsgResultSubscription;
+  late StreamSubscription getMsgEventSubscription;
+  late ChatInfo chatInfo;
+  late ScrollController scrollController;
 
   @override
   void initState() {
@@ -103,9 +99,9 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
       "sender": {
         'userid': '${UserData().userToken.userid}',
         'pet_id':
-            '${widget.sendUser?.petId ?? UserData().defaultPetInfo.petId}',
-        'name': '${widget.sendUser?.name ?? UserData().defaultPetInfo.name}',
-        'avt': '${widget.sendUser?.avt ?? UserData().defaultPetInfo.avt}',
+            '${widget.sendUser.petId ?? UserData().defaultPetInfo.petId}',
+        'name': '${widget.sendUser.name ?? UserData().defaultPetInfo.name}',
+        'avt': '${widget.sendUser.avt ?? UserData().defaultPetInfo.avt}',
       }, //int64
       "recipient": {
         'userid': widget.friendUserId,
@@ -192,9 +188,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
             return data;
           }));
     }
-    if (widget.updateFollow != null) {
-      widget.updateFollow(isFollow);
-    }
+    widget.updateFollow(isFollow);
     FLoading.dismiss();
   }
 
@@ -269,11 +263,11 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
                         chatInfo = ChatInfo(
                             sender: ChatUser(
                                 userid: UserData().userToken.userid,
-                                petId: widget.sendUser?.petId ??
+                                petId: widget.sendUser.petId ??
                                     UserData().defaultPetInfo.petId,
-                                name: widget.sendUser?.name ??
+                                name: widget.sendUser.name ??
                                     UserData().defaultPetInfo.name,
-                                avt: widget.sendUser?.avt ??
+                                avt: widget.sendUser.avt ??
                                     UserData().defaultPetInfo.avt),
                             recipient: ChatUser(
                               userid: widget.friendUserId,
@@ -287,7 +281,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
                           "cmd": WebSocketManager.sendMsg,
                           "sender": {
                             'userid': UserData().userToken.userid,
-                            'pet_id': widget.sendUser?.petId ??
+                            'pet_id': widget.sendUser.petId ??
                                 UserData().defaultPetInfo.petId,
                             // 'name':'${UserData().defaultPetInfo.name}',
                             // 'avt':'${UserData().defaultPetInfo.avt}',
@@ -353,7 +347,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
             Bubble('${item.msg.text ?? ''}', fBubbleType: FBubbleType.right),
             SizedBox(width: 5),
             FImage(null,
-                url: widget.sendUser?.avt ?? UserData().defaultPetInfo.avt,
+                url: widget.sendUser.avt ?? UserData().defaultPetInfo.avt,
                 width: 36.w,
                 height: 36.w,
                 radius: 100),

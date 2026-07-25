@@ -1,4 +1,3 @@
-import 'package:followcat/page/home/home_page.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -10,7 +9,6 @@ import 'package:get/get.dart';
 import 'package:event_bus/event_bus.dart';
 import 'package:oktoast/oktoast.dart';
 
-import 'base_widget/f_tips.dart';
 import 'common/language.dart';
 import 'common/storage_manager.dart';
 import 'common/theme.dart';

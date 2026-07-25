@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:followcat/base_widget/f_tips.dart';
-import 'package:followcat/model/user_token.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
@@ -19,7 +18,7 @@ class ForgotPasswordLogic extends GetxController {
   bool canSendCode = true;
   int codeLength = 60;
   var code = ''.obs;
-  Timer timer;
+  late Timer timer;
   TextEditingController controller = TextEditingController();
   @override
   void onInit() {
@@ -56,11 +55,11 @@ class ForgotPasswordLogic extends GetxController {
             FRequestCallback(onSuccess: (data) {
               sendText.value = '$codeLength ${'Second'.tr}';
               print('sendText = ${sendText.value}');
-              timer?.cancel();
+              timer.cancel();
               timer = Timer.periodic(Duration(seconds: 1), (timer) {
                 if (codeLength == 0) {
                   sendText.value = 'send'.tr;
-                  timer?.cancel();
+                  timer.cancel();
                   codeLength = 60;
                   canSendCode = true;
                   timer = null;
@@ -112,7 +111,7 @@ class ForgotPasswordLogic extends GetxController {
 
   @override
   void dispose() {
-    timer?.cancel();
+    timer.cancel();
     timer = null;
     super.dispose();
   }

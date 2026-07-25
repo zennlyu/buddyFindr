@@ -1,11 +1,8 @@
-import 'package:flutter/cupertino.dart';
 import 'package:followcat/model/gps_info.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../../base_widget/chat_bottom_sheet.dart';
 import '../../../base_widget/f_tips.dart';
 import '../../../data/user_data.dart';
 import '../../../main.dart';

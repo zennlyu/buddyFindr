@@ -21,7 +21,7 @@ class CreateAccountLogic extends GetxController {
   bool canSendCode = true;
   int codeLength = 60;
 
-  Timer timer;
+  late Timer timer;
   TextEditingController controller = TextEditingController();
 
   @override
@@ -97,11 +97,11 @@ class CreateAccountLogic extends GetxController {
             FRequestCallback(onSuccess: (data) {
               sendText.value = '$codeLength ${'Second'.tr}';
               print('sendText = ${sendText.value}');
-              timer?.cancel();
+              timer.cancel();
               timer = Timer.periodic(Duration(seconds: 1), (timer) {
                 if (codeLength == 0) {
                   sendText.value = 'send'.tr;
-                  timer?.cancel();
+                  timer.cancel();
                   codeLength = 60;
                   canSendCode = true;
                   timer = null;
@@ -151,7 +151,7 @@ class CreateAccountLogic extends GetxController {
 
   @override
   void dispose() {
-    timer?.cancel();
+    timer.cancel();
     timer = null;
     super.dispose();
   }

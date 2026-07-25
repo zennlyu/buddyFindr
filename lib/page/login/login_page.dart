@@ -1,16 +1,12 @@
 import 'package:followcat/base_widget/border_widget.dart';
 import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/base_widget/f_image.dart';
-import 'package:followcat/base_widget/f_pickers.dart';
-import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/util/f_route.dart';
-import 'package:followcat/util/facebook_util.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_getuuid/flutter_getuuid.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -36,7 +32,7 @@ class _LoginPage extends State<LoginPage> {
     ],
   );
   FirebaseAuth _auth = FirebaseAuth.instance;
-  GoogleSignInAccount _currentUser;
+  late GoogleSignInAccount _currentUser;
 
   @override
   void initState() {
@@ -90,7 +86,7 @@ class _LoginPage extends State<LoginPage> {
   //       idToken: googleAuth.idToken,
   //     );
   //     final User user = (await _auth.signInWithCredential(credential)).user;
-  //     String pid = await FlutterGetuuid.platformUid;
+  //     String pid = await DeviceId.platformUid;
   //     print('pid  =$pid');
   //     logic.otherLogin({
   //       "third_access_token": googleAuth.idToken, //第三方登录access_token

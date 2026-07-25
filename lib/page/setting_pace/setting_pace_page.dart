@@ -2,13 +2,9 @@ import 'dart:math';
 
 import 'package:charts_painter/chart.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
-import 'package:followcat/base_widget/f_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:flutter/cupertino.dart' hide Image;
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/rendering.dart';
 import 'bar_chart.dart';
 
 import '../../common/f_color.dart';
@@ -115,7 +111,7 @@ class _SettingPacePage extends State<SettingPacePage> {
                     BoxShadow(
                         blurRadius: 10,
                         offset: Offset.zero,
-                        color: Colors.black.withOpacity(0)
+                        color: Colors.black.withValues(alpha: 0)
                     )
                   ]),
               child: Center(
@@ -244,8 +240,8 @@ class _SettingPacePage extends State<SettingPacePage> {
                         showTopHorizontalValue: _showValues,
                         horizontalAxisStep: 100,
                         verticalAxisStep: 6,
-                        textStyle: Theme.of(context).textTheme.caption,
-                        gridColor: Colors.grey.withOpacity(0.2),
+                        textStyle: Theme.of(context).textTheme.bodySmall,
+                        gridColor: Colors.grey.withValues(alpha: 0.2),
                       ),
                       _targetDecoration,
                     ],

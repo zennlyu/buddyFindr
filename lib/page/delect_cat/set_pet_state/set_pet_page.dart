@@ -4,7 +4,6 @@ import 'package:kumi_popup_window/kumi_popup_window.dart';
 
 import '../../../base_widget/border_widget.dart';
 import '../../../base_widget/button_widget.dart';
-import '../../../base_widget/f_tips.dart';
 import '../../../common/f_color.dart';
 
 class SetPetStateBottomSheet {
@@ -12,7 +11,7 @@ class SetPetStateBottomSheet {
     showPopupWindow(
       context,
       gravity: KumiPopupGravity.center,
-      bgColor: Colors.grey.withOpacity(0.5),
+      bgColor: Colors.grey.withValues(alpha: 0.5),
       clickOutDismiss: false,
       clickBackDismiss: false,
       customAnimation: false,

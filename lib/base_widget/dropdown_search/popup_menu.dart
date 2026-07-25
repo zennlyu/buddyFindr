@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/widgets.dart';
 
 const Duration _kMenuDuration = Duration(milliseconds: 300);
 const double _kMenuCloseIntervalEnd = 2.0 / 3.0;
@@ -15,11 +14,10 @@ const double _kMenuScreenPadding = 0.0;
 
 class _MenuItem extends SingleChildRenderObjectWidget {
   const _MenuItem({
-    Key key,
-    @required this.onLayout,
-    Widget child,
-  })  : assert(onLayout != null),
-        super(key: key, child: child);
+  Key? key,
+    required this.onLayout,
+  Widget? child,
+  })  : super(key: key, child: child);
 
   final ValueChanged<Size> onLayout;
 
@@ -37,8 +35,7 @@ class _MenuItem extends SingleChildRenderObjectWidget {
 
 class _RenderMenuItem extends RenderShiftedBox {
   _RenderMenuItem(this.onLayout, [RenderBox child])
-      : assert(onLayout != null),
-        super(child);
+      : super(child);
 
   ValueChanged<Size> onLayout;
 
@@ -102,18 +99,16 @@ class CustomPopupMenuItem<T> extends PopupMenuEntry<T> {
   ///
   /// The `enabled` and `height` arguments must not be null.
   const CustomPopupMenuItem({
-    Key key,
+  Key? key,
     this.value,
     this.enabled = true,
     this.height = kMinInteractiveDimension,
     this.textStyle,
-    @required this.child,
-  })  : assert(enabled != null),
-        assert(height != null),
-        super(key: key);
+    required this.child,
+  })  : super(key: key);
 
   /// The value that will be returned by [customShowMenu] if this entry is selected.
-  final T value;
+  final T? value;
 
   /// Whether the user is permitted to select this item.
   ///
@@ -131,14 +126,14 @@ class CustomPopupMenuItem<T> extends PopupMenuEntry<T> {
   ///
   /// If this property is null, then [PopupMenuThemeData.textStyle] is used.
   /// If [PopupMenuThemeData.textStyle] is also null, then [ThemeData.textTheme.subhead] is used.
-  final TextStyle textStyle;
+  final TextStyle? textStyle;
 
   /// The widget below this widget in the tree.
   ///
   /// Typically a single-line [ListTile] (for menus with icons) or a [Text]. An
   /// appropriate [DefaultTextStyle] is put in scope for the child. In either
   /// case, the text should be short enough that it won't wrap.
-  final Widget child;
+  final Widget? child;
 
   @override
   bool represents(T value) => value == this.value;
@@ -191,7 +186,7 @@ class PopupMenuItemState<T, W extends CustomPopupMenuItem<T>> extends State<W> {
     final PopupMenuThemeData popupMenuTheme = PopupMenuTheme.of(context);
     TextStyle style = widget.textStyle ??
         popupMenuTheme.textStyle ??
-        theme.textTheme.subtitle1;
+        theme.textTheme.titleMedium;
 
     if (!widget.enabled) style = style.copyWith(color: theme.disabledColor);
 
@@ -225,13 +220,13 @@ class PopupMenuItemState<T, W extends CustomPopupMenuItem<T>> extends State<W> {
 
 class _PopupMenu<T> extends StatelessWidget {
   const _PopupMenu({
-    Key key,
+  Key? key,
     this.route,
     this.semanticLabel,
   }) : super(key: key);
 
-  final _PopupMenuRoute<T> route;
-  final String semanticLabel;
+  final _PopupMenuRoute<T>? route;
+  final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -321,7 +316,7 @@ class _PopupMenuRouteLayout extends SingleChildLayoutDelegate {
       this.textDirection);
 
   // Rectangle of underlying button, relative to the overlay's dimensions.
-  final RelativeRect position;
+  final RelativeRect? position;
 
   // The sizes of each item are computed when the menu is laid out, and before
   // the route is laid out.
@@ -354,15 +349,13 @@ class _PopupMenuRouteLayout extends SingleChildLayoutDelegate {
 
     // Find the ideal vertical position.
     double y = position.top;
-    if (selectedItemIndex != null && itemSizes != null) {
-      double selectedItemOffset = _kMenuVerticalPadding;
-      for (int index = 0; index < selectedItemIndex; index += 1)
-        selectedItemOffset += itemSizes[index].height;
-      selectedItemOffset += itemSizes[selectedItemIndex].height / 2;
-      y = position.top +
-          (size.height - position.top - position.bottom) / 2.0 -
-          selectedItemOffset;
-    }
+    double selectedItemOffset = _kMenuVerticalPadding;
+    for (int index = 0; index < selectedItemIndex; index += 1)
+      selectedItemOffset += itemSizes[index].height;
+    selectedItemOffset += itemSizes[selectedItemIndex].height / 2;
+    y = position.top +
+        (size.height - position.top - position.bottom) / 2.0 -
+        selectedItemOffset;
 
     // Find the ideal horizontal position.
     double x;
@@ -374,7 +367,6 @@ class _PopupMenuRouteLayout extends SingleChildLayoutDelegate {
       x = position.left;
     } else {
       // Menu button is equidistant from both edges, so grow in reading direction.
-      assert(textDirection != null);
       switch (textDirection) {
         case TextDirection.rtl:
           x = size.width - position.right - childSize.width;
@@ -429,19 +421,19 @@ class _PopupMenuRoute<T> extends PopupRoute<T> {
     this.barrierColor,
   }) : itemSizes = List<Size>(items.length);
 
-  final RelativeRect position;
+  final RelativeRect? position;
   final List<PopupMenuEntry<T>> items;
   final List<Size> itemSizes;
   final dynamic initialValue;
-  final double elevation;
-  final ThemeData theme;
-  final String semanticLabel;
-  final ShapeBorder shape;
-  final Color color;
-  final PopupMenuThemeData popupMenuTheme;
-  final BuildContext showMenuContext;
-  final bool captureInheritedThemes;
-  final Color barrierColor;
+  final double? elevation;
+  final ThemeData? theme;
+  final String? semanticLabel;
+  final ShapeBorder? shape;
+  final Color? color;
+  final PopupMenuThemeData? popupMenuTheme;
+  final BuildContext? showMenuContext;
+  final bool? captureInheritedThemes;
+  final Color? barrierColor;
 
   @override
   Animation<double> createAnimation() {
@@ -459,7 +451,7 @@ class _PopupMenuRoute<T> extends PopupRoute<T> {
   bool get barrierDismissible => true;
 
   @override
-  final String barrierLabel;
+  final String? barrierLabel;
 
   @override
   Widget buildPage(BuildContext context, Animation<double> animation,
@@ -480,7 +472,7 @@ class _PopupMenuRoute<T> extends PopupRoute<T> {
       // For the sake of backwards compatibility. An (unlikely) app that relied
       // on having menus only inherit from the material Theme could set
       // captureInheritedThemes to false and get the original behavior.
-      if (theme != null) menu = Theme(data: theme, child: menu);
+      menu = Theme(data: theme, child: menu);
     }
 
     return MediaQuery.removePadding(
@@ -507,23 +499,19 @@ class _PopupMenuRoute<T> extends PopupRoute<T> {
 }
 
 Future<T> customShowMenu<T>({
-  @required BuildContext context,
-  @required RelativeRect position,
-  @required List<PopupMenuEntry<T>> items,
-  T initialValue,
-  double elevation,
-  String semanticLabel,
-  Color barrierColor,
-  ShapeBorder shape,
-  Color color,
+  required BuildContext context,
+  required RelativeRect position,
+  required List<PopupMenuEntry<T>> items,
+  T? initialValue,
+  double? elevation,
+  String? semanticLabel,
+  Color? barrierColor,
+  ShapeBorder? shape,
+  Color? color,
   bool captureInheritedThemes = true,
   bool useRootNavigator = false,
 }) {
-  assert(context != null);
-  assert(position != null);
-  assert(useRootNavigator != null);
-  assert(items != null && items.isNotEmpty);
-  assert(captureInheritedThemes != null);
+  assert(items.isNotEmpty);
   assert(debugCheckHasMaterialLocalizations(context));
 
   String label = semanticLabel;
@@ -537,7 +525,7 @@ Future<T> customShowMenu<T>({
     case TargetPlatform.linux:
     case TargetPlatform.windows:
       label =
-          semanticLabel ?? MaterialLocalizations.of(context)?.popupMenuLabel;
+          semanticLabel ?? MaterialLocalizations.of(context).popupMenuLabel;
   }
 
   return Navigator.of(context, rootNavigator: useRootNavigator).push(

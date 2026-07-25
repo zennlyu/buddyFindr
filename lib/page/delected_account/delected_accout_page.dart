@@ -3,7 +3,6 @@ import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:kumi_popup_window/kumi_popup_window.dart';
 
 import '../../base_widget/border_widget.dart';
@@ -15,7 +14,7 @@ class DelectedAccountBottomSheet {
     showPopupWindow(
       context,
       gravity: KumiPopupGravity.center,
-      bgColor: Colors.grey.withOpacity(0.5),
+      bgColor: Colors.grey.withValues(alpha: 0.5),
       clickOutDismiss: false,
       clickBackDismiss: false,
       customAnimation: false,

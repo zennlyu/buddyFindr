@@ -9,7 +9,7 @@ class FRequestCallback<@required T> {
   final Iterable<int> successCode;
 
   bool isSuccessful(Response response) {
-    return response?.statusCode == 200 &&
+    return response.statusCode == 200 &&
         response.data != null && additionalCheck(response);
   }
 
@@ -28,7 +28,7 @@ class FRequestCallback<@required T> {
   FRequestCallback({
     this.onComplete,
     this.onSuccess,
-    @required this.parse,
+    required this.parse,
     this.showErrorMessageFromServer = true,
     this.additionalCheck = _defaultAdditionalCheck,
     this.successCode = const [200, 0],

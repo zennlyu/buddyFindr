@@ -1,11 +1,9 @@
-import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/user_token.dart';
 import 'package:followcat/model/zone_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
-import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 
 import 'package:get/get.dart';

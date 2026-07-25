@@ -9,13 +9,13 @@ class CustomDialog extends Dialog {
   final TextAlign messageAlign;
   final int maxLines;
   final bool hideTopWidget;
-  final String message;
-  final String cancleText;
-  final Color cancleTextColor;
-  final String sureText;
-  final Color sureTextColor;
-  final Function onCloseEvent;
-  final Function onSuresEvent;
+  final String? message;
+  final String? cancleText;
+  final Color? cancleTextColor;
+  final String? sureText;
+  final Color? sureTextColor;
+  final Function? onCloseEvent;
+  final Function? onSuresEvent;
   CustomDialog(
       {this.title = '服务协议和隐私政策',
       this.messageAlign = TextAlign.center,

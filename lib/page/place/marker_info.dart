@@ -1,27 +1,22 @@
 import 'dart:typed_data';
 import 'dart:ui';
 
-import 'package:flutter_svg/svg.dart';
 
 import '../../base_widget/f_image.dart';
 import '../../common/f_color.dart';
 import '../../data/user_data.dart';
 import '../../model/collar_info.dart';
 import '../../model/gps_info.dart';
-import '../../util/f_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/widgets.dart';
 
-import '../../base_widget/water_ripple.dart';
-import '../../model/gps_info.dart';
 
 class MarkerInfo extends StatefulWidget {
-  final Function getBitmapImage;
-  final GPSInfo info;
+  final Function? getBitmapImage;
+  final GPSInfo? info;
   final bool isChat;
-  final bool isSearch;
-  final bool isHospital;
+  final bool? isSearch;
+  final bool? isHospital;
   final bool isSelect;
 
   MarkerInfo(
@@ -40,7 +35,7 @@ class MarkerInfo extends StatefulWidget {
 
 class _MarkerInfoState extends State<MarkerInfo> {
   final markerKey = GlobalKey();
-  Widget image;
+  late Widget image;
 
   void initState() {
     super.initState();

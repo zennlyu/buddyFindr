@@ -1,27 +1,23 @@
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/model/gps_info.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 import '../data/user_data.dart';
 import '../model/pet_info.dart';
-import '../util/f_route.dart';
 import '../util/websocket_manager.dart';
 import 'f_image.dart';
 
 class UserPetBottomSheet extends StatefulWidget {
   String petId;
-  final Function selFunction;
-  final Function addFunction;
+  final Function? selFunction;
+  final Function? addFunction;
 
   UserPetBottomSheet(
     this.petId,
     this.selFunction,
     this.addFunction, {
-    Key key,
+  Key? key,
   });
 
   static Future show(String petId, BuildContext context,
@@ -175,7 +171,7 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
                     width: 50,
                     height: 50,
                     decoration: BoxDecoration(
-                      color: Colors.grey.withOpacity(0.5),
+                      color: Colors.grey.withValues(alpha: 0.5),
                       borderRadius: BorderRadius.circular(25),
                     ),
                     child: Icon(

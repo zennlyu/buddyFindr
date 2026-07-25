@@ -1,8 +1,5 @@
 import 'dart:async';
-import 'dart:developer';
 import 'dart:io';
-import 'dart:math';
-import 'dart:ui';
 
 import 'package:common_utils/common_utils.dart';
 import 'package:followcat/common/f_color.dart';
@@ -21,7 +18,6 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../base_widget/border_widget.dart';
 import '../../base_widget/button_widget.dart';
-import '../../base_widget/cat_lost_card.dart';
 import '../../base_widget/f_image.dart';
 import '../../base_widget/f_pickers.dart';
 import '../../base_widget/f_tips.dart';
@@ -30,7 +26,6 @@ import '../../base_widget/popup_window.dart';
 import '../../base_widget/take_picture_bottom_sheet.dart';
 import '../../data/user_data.dart';
 import '../../model/Lost_pet_deatil_info.dart';
-import '../../util/date_time_util.dart';
 import '../../util/event_bus_action.dart';
 import '../../util/f_util.dart';
 import 'cat_lost_publish_logic.dart';
@@ -73,27 +68,25 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      if (logic.lostPetInfo.value.petId != null) {
-        LostPet lost = logic.lostPetInfo.value;
-        logic.petId = lost.petId;
-        ownerController.text = lost.owner;
-        logic.selectZone.value.zone = lost.zone;
-        logic.avt.value = lost.avt;
-        petTitleInputController.text = lost.title;
-        mobileInputController.text = lost.phone;
-        emailInputController.text = lost.email;
-        petTitleInputController.text = lost.title;
-        nameInputController.text = lost.name;
-        images = lost.photos;
-        petDescribeInputController.text = lost.info;
-        logic.lostDate.value = DateUtil.formatDate(
-            DateUtil.getDateTimeByMs(int.parse(lost.lostTs)),
-            format: 'yyyy-MM-dd');
-        logic.reward.value = int.parse(lost.reward);
-        logic.lostPlace.value = lost.address;
-        lo = lost.lo;
-        la = lost.la;
-      }
+      LostPet lost = logic.lostPetInfo.value;
+      logic.petId = lost.petId;
+      ownerController.text = lost.owner;
+      logic.selectZone.value.zone = lost.zone;
+      logic.avt.value = lost.avt;
+      petTitleInputController.text = lost.title;
+      mobileInputController.text = lost.phone;
+      emailInputController.text = lost.email;
+      petTitleInputController.text = lost.title;
+      nameInputController.text = lost.name;
+      images = lost.photos;
+      petDescribeInputController.text = lost.info;
+      logic.lostDate.value = DateUtil.formatDate(
+          DateUtil.getDateTimeByMs(int.parse(lost.lostTs)),
+          format: 'yyyy-MM-dd');
+      logic.reward.value = int.parse(lost.reward);
+      logic.lostPlace.value = lost.address;
+      lo = lost.lo;
+      la = lost.la;
     });
   }
 
@@ -393,9 +386,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
               behavior: HitTestBehavior.opaque,
               onTap: () async {
                 int family;
-                if (logic.selectPetInfo != null) {
-                  family = logic.selectPetInfo.isDog ? 2 : 1;
-                }
+                family = logic.selectPetInfo.isDog ? 2 : 1;
 
                 FRoute.push(FRoute.petProfilePickerPage,
                     arguments: {"family": family ?? 1}, result: (v) {
@@ -489,13 +480,13 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
               height: constraints.maxHeight,
               decoration: BoxDecoration(
                 color: Colors.white,
-                border: Border.all(color: Colors.grey.withOpacity(0.3)),
+                border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
                 borderRadius: BorderRadius.circular(15),
               ),
               child: images.length < index + 1
                   ? Icon(
                       CupertinoIcons.plus,
-                      color: Colors.grey.withOpacity(0.5),
+                      color: Colors.grey.withValues(alpha: 0.5),
                     )
                   : getPhotosUrl(images[index]),
             ),
@@ -516,7 +507,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                       width: 20,
                       height: 20,
                       decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.5),
+                          color: Colors.black.withValues(alpha: 0.5),
                           borderRadius: BorderRadius.only(
                             topRight: Radius.circular(15),
                           )),
@@ -708,10 +699,6 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                     child: TextField(
                       keyboardType: TextInputType.number,
                       onSubmitted: (v) {
-                        if (int.parse(v) == null) {
-                          FTips.toast('Check the input');
-                          return;
-                        }
                         f(int.parse(v));
                         Navigator.of(context).pop();
                       },
@@ -737,10 +724,6 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
               width: 100,
               child: ButtonWidget(
                   onTap: () {
-                    if (int.parse(value) == null) {
-                      FTips.toast('Check the input');
-                      return;
-                    }
                     f(int.parse(value));
                     Navigator.of(context).pop();
                   },
@@ -794,7 +777,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
     ];
 
     for (TextEditingController c in textControllers) {
-      if (c.text.isEmpty || c.text == null) {
+      if (c.text.isEmpty) {
         FTips.toast('Check the input');
         return;
       }

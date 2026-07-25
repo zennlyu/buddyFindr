@@ -4,12 +4,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BorderWidget extends StatefulWidget {
   final Widget child;
-  final double height;
-  final EdgeInsetsGeometry margin;
-  final double width;
-  final BoxDecoration decoration;
+  final double? height;
+  final EdgeInsetsGeometry? margin;
+  final double? width;
+  final BoxDecoration? decoration;
   BorderWidget(
-      {@required this.child,
+      {required this.child,
       this.margin,
       this.width,
       this.height,

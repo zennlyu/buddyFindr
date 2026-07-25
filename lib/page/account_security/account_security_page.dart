@@ -1,15 +1,10 @@
 import '../../base_widget/f_appbar.dart';
 import '../../common/f_color.dart';
 import '../../data/user_data.dart';
-import '../../network/service/f_service.dart';
 import '../../util/f_route.dart';
-import '../../util/f_util.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../base_widget/f_tips.dart';
-import '../../base_widget/logout_bottom_sheet.dart';
 import '../delected_account/delected_accout_page.dart';
 import 'account_security_logic.dart';
 

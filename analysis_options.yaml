@@ -1,4 +1,16 @@
 include: package:flutter_lints/flutter.yaml
 
+analyzer:
+  exclude:
+    # Local fork copies of packages no longer referenced from pubspec.yaml.
+    # Kept on disk for reference; excluded from analysis because their
+    # pre-null-safety code would otherwise produce many errors.
+    - animated_splash-1.0.0/**
+    - flutter_datetime_picker-1.5.1/**
+    - flutter_pickers-2.1.9/**
+    - flutter-charts/**
+    - geolocator/**
+    - flutter_getuuid/**
+
 linter:
   rules:

@@ -1,11 +1,9 @@
-import 'package:followcat/common/f_color.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
 class RemoveItem extends StatefulWidget {
   final Widget child;
-  final Function remove;
+  final Function? remove;
   final int index;
   RemoveItem(this.child, this.index, {this.remove});
 
@@ -30,7 +28,7 @@ class _RemoveItemState extends State<RemoveItem> {
           icon: Icons.delete_outline,
           color: Colors.red,
           onTap: () {
-            widget.remove?.call(widget.index);
+            widget.remove.call(widget.index);
           },
           closeOnTap: true,
         ),

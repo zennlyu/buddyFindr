@@ -11,8 +11,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-import '../../base_widget/button_widget.dart';
-import '../../base_widget/collar_bottom/collar_bottom_sheet.dart';
 import '../../base_widget/simple_confirm_dialog.dart';
 import '../../base_widget/toggle_bottom_sheet.dart';
 import 'package:percent_indicator/percent_indicator.dart';
@@ -23,7 +21,7 @@ class SettingStatusPage extends StatelessWidget {
   final logic = Get.put(SettingStatusLogic());
   CollarInfo item =
       UserData().collarList.length == 0 ? null : UserData().collarList[0];
-  int percent;
+  late int percent;
 
   getBatteryPercentage(cid) async {
     percent = await FComposer.compose(FService.particularCollar(cid),
@@ -62,7 +60,7 @@ class SettingStatusPage extends StatelessWidget {
                                 BoxShadow(
                                     blurRadius: 10,
                                     offset: Offset.zero,
-                                    color: Colors.grey.withOpacity(0.6))
+                                    color: Colors.grey.withValues(alpha: 0.6))
                               ]),
                           child: Column(
                             mainAxisAlignment:
@@ -115,7 +113,7 @@ class SettingStatusPage extends StatelessWidget {
                                               blurRadius: 10,
                                               offset: Offset.zero,
                                               color:
-                                                  Colors.grey.withOpacity(0.6))
+                                                  Colors.grey.withValues(alpha: 0.6))
                                         ]),
                                     child: Column(
                                       mainAxisAlignment:
@@ -175,7 +173,7 @@ class SettingStatusPage extends StatelessWidget {
                                               blurRadius: 10,
                                               offset: Offset.zero,
                                               color:
-                                                  Colors.grey.withOpacity(0.6))
+                                                  Colors.grey.withValues(alpha: 0.6))
                                         ]),
                                     child: FSvgImage(
                                         'assets/icons/setting_links.svg',
@@ -219,7 +217,7 @@ class SettingStatusPage extends StatelessWidget {
                                           blurRadius: 10,
                                           offset: Offset.zero,
                                           color:
-                                              Colors.grey.withOpacity(0.6))
+                                              Colors.grey.withValues(alpha: 0.6))
                                     ]),
                                 child: Column(
                                   mainAxisAlignment:
@@ -303,7 +301,7 @@ class SettingStatusPage extends StatelessWidget {
                                           blurRadius: 10,
                                           offset: Offset.zero,
                                           color:
-                                              Colors.grey.withOpacity(0.6))
+                                              Colors.grey.withValues(alpha: 0.6))
                                     ]),
                                 child: Column(
                                   mainAxisAlignment:
@@ -360,7 +358,7 @@ class SettingStatusPage extends StatelessWidget {
                                           blurRadius: 10,
                                           offset: Offset.zero,
                                           color:
-                                              Colors.grey.withOpacity(0.6))
+                                              Colors.grey.withValues(alpha: 0.6))
                                     ]),
                                 child: Column(
                                   mainAxisAlignment:
@@ -405,7 +403,7 @@ class SettingStatusPage extends StatelessWidget {
                                           blurRadius: 10,
                                           offset: Offset.zero,
                                           color:
-                                              Colors.grey.withOpacity(0.6))
+                                              Colors.grey.withValues(alpha: 0.6))
                                     ]),
                                 child: Column(
                                   mainAxisAlignment:

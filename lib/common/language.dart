@@ -6,7 +6,6 @@ class Language extends Translations {
   static Locale getLocale() {
     String language =
     StorageManager.sharedPreferences.getString(FStorageKey.language);
-    if (language == null) language = 'en_US';
     if (language == 'en_US') {
       List<String> code = language.split('_');
       return Locale(code[0], code[1]);

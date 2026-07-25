@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 
@@ -7,11 +6,11 @@ class WaterRipple extends StatefulWidget {
   final Color color;
   final Duration duration;
   final Curve curve;
-  final double radius;
+  final double? radius;
   final int count;
-  final double childWidth; //中心头像的宽
-  final double opacity; //透明度，设置值时固定。为null时透明度渐变
-  final String uid;
+  final double? childWidth; //中心头像的宽
+  final double? opacity; //透明度，设置值时固定。为null时透明度渐变
+  final String? uid;
   final bool isLoop; //是否循环播放动画
 
   const WaterRipple(
@@ -32,9 +31,9 @@ class WaterRipple extends StatefulWidget {
 
 class _WaterRippleState extends State<WaterRipple>
     with SingleTickerProviderStateMixin {
-  AnimationController _controller;
-  Animation _animation;
-  StreamSubscription eventSubscription;
+  late AnimationController _controller;
+  late Animation _animation;
+  late StreamSubscription eventSubscription;
   bool isPlay = false;
 
   @override
@@ -60,7 +59,7 @@ class _WaterRippleState extends State<WaterRipple>
   @override
   void dispose() {
     _controller.dispose();
-    eventSubscription?.cancel();
+    eventSubscription.cancel();
     super.dispose();
   }
 
@@ -88,9 +87,9 @@ class WaterRipplePainter extends CustomPainter {
   final double progress;
   final int count;
   final Color color;
-  final double radius;
-  final double childWidth;
-  final double opacity;
+  final double? radius;
+  final double? childWidth;
+  final double? opacity;
   final Paint _paint = Paint()..style = PaintingStyle.fill;
 
   WaterRipplePainter(
@@ -106,7 +105,7 @@ class WaterRipplePainter extends CustomPainter {
     for (int i = count; i >= 0; i--) {
       //透明度，设置值时固定。为null时透明度渐变
       final double _opacity = opacity ?? (1.0 - ((i + progress) / (count + 1)));
-      _paint.color = color.withOpacity(_opacity);
+      _paint.color = color.withValues(alpha: _opacity);
       double _radius = radius * ((i + progress) / (count + 1)) + childWidth / 2;
       canvas.drawCircle(
           Offset(size.width / 2, size.height / 2), _radius, _paint);

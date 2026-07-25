@@ -1,7 +1,5 @@
 import 'dart:typed_data';
-import 'dart:ui';
 import 'package:extended_image/extended_image.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'common_widget.dart';
@@ -27,10 +25,10 @@ class _ImageEditorDemoState extends State<ImageEditorDemo> {
     AspectRatioItem(text: '16*9', value: CropAspectRatios.ratio16_9),
     AspectRatioItem(text: '9*16', value: CropAspectRatios.ratio9_16)
   ];
-  AspectRatioItem _aspectRatio;
+  late AspectRatioItem _aspectRatio;
   bool _cropping = false;
 
-  EditorCropLayerPainter _cropLayerPainter;
+  late EditorCropLayerPainter _cropLayerPainter;
 
   @override
   void initState() {
@@ -55,8 +53,7 @@ class _ImageEditorDemoState extends State<ImageEditorDemo> {
       ),
       body: Column(children: <Widget>[
         Expanded(
-          child: _memoryImage != null
-              ? ExtendedImage.memory(
+          child: ExtendedImage.memory(
             _memoryImage,
             fit: BoxFit.contain,
             mode: ExtendedImageMode.editor,
@@ -69,23 +66,6 @@ class _ImageEditorDemoState extends State<ImageEditorDemo> {
                 hitTestSize: 20.0,
                 cropLayerPainter: _cropLayerPainter,
                 initCropRectType: InitCropRectType.imageRect,
-                cropAspectRatio: _aspectRatio.value,
-              );
-            },
-          )
-              : ExtendedImage.file(
-            File(widget.file),
-            fit: BoxFit.contain,
-            mode: ExtendedImageMode.editor,
-            enableLoadState: true,
-            extendedImageEditorKey: editorKey,
-            initEditorConfigHandler: (ExtendedImageState state) {
-              return EditorConfig(
-                maxScale: 8.0,
-                cropRectPadding: const EdgeInsets.all(20.0),
-                hitTestSize: 20.0,
-                cropLayerPainter: _cropLayerPainter,
-                initCropRectType: InitCropRectType.layoutRect,
                 cropAspectRatio: _aspectRatio.value,
               );
             },
@@ -359,7 +339,7 @@ class _ImageEditorDemoState extends State<ImageEditorDemo> {
   }
 
 
-  Uint8List _memoryImage;
+  late Uint8List _memoryImage;
 }
 
 class CustomEditorCropLayerPainter extends EditorCropLayerPainter {

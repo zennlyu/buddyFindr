@@ -3,20 +3,15 @@ import 'dart:async';
 import 'package:followcat/base_widget/border_widget.dart';
 import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
-import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/data/user_data.dart';
-import 'package:followcat/util/f_util.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import '../../base_widget/f_image.dart';
 import 'change_wifi_logic.dart';
 
 class ChangeWifiPage extends StatefulWidget {
@@ -27,10 +22,10 @@ class ChangeWifiPage extends StatefulWidget {
 class _ChangeWifiPage extends State<ChangeWifiPage> {
   final logic = Get.put(ChangeWifiLogic());
   final Connectivity _connectivity = Connectivity();
-  StreamSubscription<ConnectivityResult> _connectivitySubscription;
+  late StreamSubscription<ConnectivityResult> _connectivitySubscription;
   final NetworkInfo info = NetworkInfo();
 
-  String wifiName;
+  late String wifiName;
 
   @override
   void initState() {
@@ -171,9 +166,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                           Expanded(
                               child: Text(
                             'Wi-Fi1: Connecting. -${
-                                UserData().defaultCollarInfo.networkInfo == null
-                                    ? 0
-                                    : UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi
+                                UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi
                             } db'.tr,
                             // 'Wi-Fi1: Connecting. 62 db'.tr,
                             style: FStyle.getBTS(18.sp,

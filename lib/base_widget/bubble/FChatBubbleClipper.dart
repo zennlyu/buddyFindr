@@ -3,7 +3,7 @@ import 'package:flutter_chat_bubble/bubble_type.dart';
 
 
 class FChatBubbleClipper extends CustomClipper<Path> {
-  final BubbleType type;
+  final BubbleType? type;
   final double radius;
   final double nipSize;
   final double sizeRatio;

@@ -1,7 +1,5 @@
 //基础数据 使用方式 BaseData().
 import 'package:followcat/common/storage_manager.dart';
-import 'package:followcat/data/user_data.dart';
-import 'package:followcat/model/animal_type.dart';
 import 'package:followcat/model/breed_info.dart';
 import 'package:followcat/util/event_bus_action.dart';
 
@@ -117,9 +115,6 @@ class BaseData {
 
 
   factory BaseData() {
-    if (_instance == null) {
-      _instance = BaseData._();
-    }
     return _instance;
   }
 

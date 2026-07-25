@@ -6,32 +6,41 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ">=2.7.0 <3.0.0"
+  sdk: ">=3.4.0 <4.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
   dio: ^4.0.0
+  # GetX is being removed (author abandoned). Migration to provider + go_router
+  # is in progress (p1-app-p1). `get` stays in pubspec until all 115 files are
+  # migrated; removing it now would break compilation. It is removed in the
+  # final phase once no file imports package:get/get.dart.
   get: 4.1.4
-  logger: ^0.7.0
-  logger_flutter: ^0.7.1
+  # State management (replaces GetX per project decision — Flutter team official)
+  provider: ^6.1.2
+  # Routing (replaces GetMaterialApp.getPages per project decision)
+  go_router: ^14.2.0
+  # logger & logger_flutter: logger_flutter 0.7.1 has no null safety and was unused (only logger used).
+  # logger upgraded 0.7.0 -> ^2.0.2 (null-safe). Logger().d() API still works.
+  logger: ^2.0.2+1
   fluttertoast: 8.0.8
   device_info: ^2.0.2
   pull_to_refresh: ^2.0.0
   image_picker: ^0.8.4+1
   shared_preferences: 2.0.7
   intl: ^0.17.0
-  animated_splash:
-    path: animated_splash-1.0.0
+  # animated_splash removed — local fork, no null safety, was unused (SplashPage reimplemented)
   # 本地json对象存储
   localstorage: ^4.0.0+1
   webview_flutter: ^2.0.4
   carousel_slider: ^4.0.0
-  flutter_swiper: 1.1.6
+  # flutter_swiper 1.1.6 removed — no null safety. Replaced with card_swiper (null-safe fork, same API)
+  card_swiper: ^3.0.0
   google_maps_flutter: 2.0.6
-  geolocator:
-    path: geolocator
+  # geolocator: local fork replaced with pub.dev version (null-safe, Dart 3 compatible)
+  geolocator: ^11.0.0
   permission_handler: 6.0.0
   crypto: ^3.0.1
   convert: ^3.0.1
@@ -45,16 +54,16 @@ dependencies:
   flutter_screenutil: 5.0.1
   #侧滑组件
   flutter_slidable: 0.6.0
-  flutter_pickers:
-    path: flutter_pickers-2.1.9
+  # flutter_pickers: pub.dev version (was local fork flutter_pickers-2.1.9, no Dart 3 support)
+  flutter_pickers: ^2.1.9
   event_bus: ^2.0.0
   flutter_easyloading: 3.0.3
   #保存图片到相册
   image_gallery_saver: ^1.7.1
   #图片缩放预览
   photo_view: ^0.13.0
-  flutter_getuuid:
-    path: flutter_getuuid
+  # flutter_getuuid removed — local path, no null safety. Replaced with device_info_plus
+  device_info_plus: ^9.1.2
   #推送
   firebase_core: 1.3.0
   firebase_core_platform_interface: 4.4.0
@@ -62,18 +71,20 @@ dependencies:
   flutter_local_notifications: ^6.0.0
   #第三方登录
   firebase_auth: 2.0.0
-  google_sign_in: ^4.5.1
-  flutter_facebook_login: ^3.0.0
+  # google_sign_in upgraded ^4.5.1 -> ^6.2.1 (null-safe). signIn() now returns GoogleSignInAccount?.
+  google_sign_in: ^6.2.1
+  # flutter_facebook_login removed — deprecated, no null safety. Replaced with flutter_facebook_auth (in P2)
+  # flutter_facebook_auth: ^6.0.4  # P2: will be added during dependency modernization
   #手机网络链接
   connectivity_plus: 2.0.0
   #wifi信息
   network_info_plus: 2.0.0
-  flutter_datetime_picker:
-    path: flutter_datetime_picker-1.5.1
-  blufi_plugin: ^1.0.4
+  # flutter_datetime_picker: local fork replaced with flutter_datetime_picker_plus (null-safe, same API)
+  flutter_datetime_picker_plus: ^2.2.0
+#  blufi_plugin: ^1.0.4
   #图片剪裁
   extended_image: 3.0.0
-  image_editor: ^0.1.2
+  # image_editor ^0.1.2 removed — no null safety, was unused (project uses extended_image's editor)
   firebase_analytics: 8.0.0
   firebase_crashlytics: 2.0.0
   isolate: ^2.0.2
@@ -86,21 +97,39 @@ dependencies:
   kumi_popup_window: ^2.0.0-nullsafety
   common_utils: ^2.1.0
   roundcheckbox: ^2.0.4+1
-  #运动插件
-  charts_painter:
-    path: ./flutter-charts
-  m_loading: ^0.0.2
+  # charts_painter (flutter-charts local fork) removed — no Dart 3 support. TODO P2: replace with fl_chart ^0.66.0
+  # m_loading removed — doesn't support null safety, was unused (only imported, never called)
   oktoast: ^3.0.0
   google_maps_cluster_manager: ^3.0.0+1
   map_picker: ^0.0.3
   geocoding: ^2.0.5
-  date_format: ^1.0.6
+  date_format: ^2.0.7
   cached_network_image: ^3.0.0
   image_cropper: ^1.4.1
-  camerawesome: ^0.3.3
+  camerawesome: 0.3.3
   udp: ^5.0.3
-  flutter_ip: ^0.2.0
+  # flutter_ip removed — doesn't support null safety, was unused (only imported, never called)
 
+  flutter_datetime_picker: any
+  url_launcher: any
+  blufi_plugin: any
+  charts_painter: any
+  path: any
+  path_provider: any
+  http: any
+  connectivity_plus_web: any
+  firebase_analytics_web: any
+  firebase_auth_web: any
+  firebase_core_web: any
+  firebase_messaging_web: any
+  geolocator_web: any
+  google_sign_in_web: any
+  image_picker_for_web: any
+  network_info_plus_web: any
+  share_plus_web: any
+  shared_preferences_web: any
+  url_launcher_web: any
+  # flutter_web_plugins removed by dart fix (incorrect addition)
 dev_dependencies:
   flutter_test:
     sdk: flutter

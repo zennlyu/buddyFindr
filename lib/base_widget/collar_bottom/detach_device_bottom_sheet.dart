@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/collar_info.dart';
@@ -9,7 +8,6 @@ import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -43,7 +41,7 @@ class DetachDeviceBottomSheet extends StatefulWidget {
 }
 
 class _DetachDeviceBottomSheetState extends State<DetachDeviceBottomSheet> {
-  String code;
+  late String code;
   @override
   Widget build(BuildContext context) {
     return SizedBox(

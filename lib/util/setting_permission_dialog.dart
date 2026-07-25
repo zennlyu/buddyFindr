@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class SettingPermission extends StatefulWidget {
-  final String title;
+  final String? title;
   SettingPermission({this.title});
-  static show({@required BuildContext context,@required String title}) {
+  static show({required BuildContext context,required String title}) {
     showDialog(
         context: context,
         barrierDismissible: false,

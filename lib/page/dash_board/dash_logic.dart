@@ -1,8 +1,6 @@
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/collar_info.dart';
-import 'package:followcat/model/pet_info.dart';
-import 'package:followcat/model/user_pet.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';

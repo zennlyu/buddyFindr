@@ -7,13 +7,10 @@ import 'package:followcat/model/user_token.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
-import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../base_widget/popup_window.dart';
 import '../../common/f_color.dart';
 import '../../model/zone_info.dart';
 
@@ -31,7 +28,7 @@ class LoginLogic extends GetxController {
   int codeLength = 60;
   var code = ''.obs;
   bool loginStatusTip = false;
-  Timer timer;
+  late Timer timer;
   TextEditingController codePwdController = TextEditingController();
   var selectZone = ZoneInfo().obs;
   var zoneList = <ZoneInfo>[].obs;
@@ -91,11 +88,11 @@ class LoginLogic extends GetxController {
             FRequestCallback(onSuccess: (data) {
               sendText.value = '$codeLength ${'Second'.tr}';
               print('sendText = ${sendText.value}');
-              timer?.cancel();
+              timer.cancel();
               timer = Timer.periodic(Duration(seconds: 1), (timer) {
                 if (codeLength == 0) {
                   sendText.value = 'Send'.tr;
-                  timer?.cancel();
+                  timer.cancel();
                   codeLength = 60;
                   canSendCode = true;
                   timer = null;
@@ -219,7 +216,7 @@ class LoginLogic extends GetxController {
 
   @override
   void dispose() {
-    timer?.cancel();
+    timer.cancel();
     timer = null;
     codePwdController = null;
     super.dispose();

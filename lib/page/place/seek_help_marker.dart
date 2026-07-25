@@ -1,23 +1,20 @@
 import 'dart:typed_data';
 import 'dart:ui';
 import 'package:followcat/base_widget/f_image.dart';
-import 'package:followcat/data/user_data.dart';
-import 'package:followcat/model/collar_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/widgets.dart';
 
 import '../../common/f_color.dart';
 import '../../model/lost_pet_gps_info.dart';
 import '../../util/f_util.dart';
 
 class SeekHelpMarker extends StatefulWidget {
-  final Function getBitmapImage;
-  final LostPetGpsInfo info;
+  final Function? getBitmapImage;
+  final LostPetGpsInfo? info;
   final bool isSelect;
 
   SeekHelpMarker({
-    Key key,
+  Key? key,
     this.getBitmapImage,
     this.info,
     this.isSelect = false,
@@ -29,7 +26,7 @@ class SeekHelpMarker extends StatefulWidget {
 
 class _SeekHelpMarkerState extends State<SeekHelpMarker> {
   final markerKey = GlobalKey();
-  Widget image;
+  late Widget image;
 
   void initState() {
     super.initState();

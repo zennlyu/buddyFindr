@@ -1,7 +1,6 @@
 import 'package:followcat/base_widget/collar_bottom/collar_bottom_sheet.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
-import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/base_widget/simple_confirm_dialog.dart';
 import 'package:followcat/base_widget/toggle_bottom_sheet.dart';
 import 'package:followcat/common/f_color.dart';
@@ -12,7 +11,6 @@ import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -54,12 +52,12 @@ class _SettingPage extends State<SettingPage> {
             Builder(builder: (context) {
               return GestureDetector(
                 onTap: () {
-                  widget.openEndDrawer?.call();
+                  widget.openEndDrawer.call();
                 },
                 child: FImage('assets/icons/cat.png',
                     width: 36.w,
                     height: 36.w,
-                    url: UserData().defaultPetInfo?.avt,
+                    url: UserData().defaultPetInfo.avt,
                     radius: 100),
 
               );

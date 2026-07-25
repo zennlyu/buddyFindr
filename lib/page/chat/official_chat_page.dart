@@ -1,35 +1,13 @@
-import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:math';
 
-import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:followcat/base_widget/f_image.dart';
-import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/common/storage_manager.dart';
-import 'package:followcat/data/base_data.dart';
-import 'package:followcat/data/user_data.dart';
-import 'package:followcat/model/chat_info.dart';
-import 'package:followcat/model/collar_info.dart';
-import 'package:followcat/model/user_pet.dart';
-import 'package:followcat/network/composer/f_composer.dart';
-import 'package:followcat/network/composer/f_request_callback.dart';
-import 'package:followcat/network/service/f_service.dart';
-import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_util.dart';
-import 'package:followcat/util/websocket_manager.dart';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:oktoast/oktoast.dart';
 
-import '../../base_widget/border_widget.dart';
 import '../../base_widget/f_appbar.dart';
-import '../../main.dart';
-import '../../base_widget/bubble/bubble.dart';
 import 'chat_page_logic.dart';
 
 class OfficialChatPage extends StatefulWidget {
@@ -39,10 +17,10 @@ class OfficialChatPage extends StatefulWidget {
 
 class _OfficialChatPageState extends State<OfficialChatPage> {
   final logic = Get.put(ChatPageLogic());
-  String text;
-  TextEditingController controller;
+  late String text;
+  late TextEditingController controller;
   List<String> chatList = ['Hello! Yes, there are kittens, Age 1.5months. will be ready to move in lateoctober or erly november','Your device has charged!'];
-  ScrollController scrollController;
+  late ScrollController scrollController;
 
   @override
   void initState() {

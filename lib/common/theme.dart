@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'f_color.dart';
 
@@ -8,26 +9,16 @@ final ThemeData amsTheme = ThemeData(
     primaryColor: FColor.textClick,
     primaryColorLight: Color(0xffbbdefb),
     primaryColorDark: FColor.textClick,
-    accentColor: FColor.textClick,
-    accentColorBrightness: Brightness.dark,
     canvasColor: Color(0xfffafafa),
     scaffoldBackgroundColor: Color(0xfffafafa),
-    bottomAppBarColor: Color(0xffffffff),
     cardColor: Color(0xffffffff),
     dividerColor: Color(0x1f000000),
     highlightColor: Color(0x66bcbcbc),
     splashColor: Color(0x66c8c8c8),
-    selectedRowColor: Color(0xfff5f5f5),
     unselectedWidgetColor: Color(0x8a000000),
     disabledColor: Color(0x61000000),
-    buttonColor: Color(0xffe0e0e0),
-    toggleableActiveColor: Color(0xff1e88e5),
     secondaryHeaderColor: Color(0xffe3f2fd),
-    backgroundColor: Color(0xff90caf9),
-    dialogBackgroundColor: Color(0xffffffff),
-    indicatorColor: Color(0xff2196f3),
     hintColor: Color(0x8a000000),
-    errorColor: Color(0xffd32f2f),
     buttonTheme: ButtonThemeData(
       textTheme: ButtonTextTheme.normal,
       minWidth: 88,
@@ -50,62 +41,58 @@ final ThemeData amsTheme = ThemeData(
       hoverColor: Color(0x0a000000),
       colorScheme: ColorScheme(
         primary: FColor.textClick,
-        primaryVariant: FColor.textClick,
         secondary: Color(0xff2196f3),
-        secondaryVariant: Color(0xff1976d2),
         surface: Color(0xffffffff),
-        background: Color(0xff90caf9),
         error: Color(0xffd32f2f),
         onPrimary: Color(0xffffffff),
         onSecondary: Color(0xffffffff),
         onSurface: Color(0xff000000),
-        onBackground: Color(0xffffffff),
         onError: Color(0xffffffff),
         brightness: Brightness.light,
       ),
     ),
     textTheme: TextTheme(
-      headline1: TextStyle(
+      displayLarge: TextStyle(
         color: Color(0x8a000000),
         fontSize: 20.0,
         fontWeight: FontWeight.bold,
         fontStyle: FontStyle.normal,
       ),
-      headline2: TextStyle(
+      displayMedium: TextStyle(
         color: Color(0x8a000000),
         fontSize: 18.0,
         fontStyle: FontStyle.normal,
       ),
-      headline3: TextStyle(
+      displaySmall: TextStyle(
         color: Color(0x8a000000),
         fontSize: 16.0,
         fontStyle: FontStyle.normal,
       ),
-      caption: TextStyle(
+      bodySmall: TextStyle(
         color: Color(0x8a000000),
         fontSize: 16,
         fontWeight: FontWeight.w400,
         fontStyle: FontStyle.normal,
       ),
-      button: TextStyle(
+      labelLarge: TextStyle(
         color: Color(0xdd000000),
         fontSize: 18,
         fontWeight: FontWeight.w400,
         fontStyle: FontStyle.normal,
       ),
-      subtitle1: TextStyle(
+      titleMedium: TextStyle(
         color: Color(0x8a000000),
         fontSize: 14,
         fontWeight: FontWeight.w400,
         fontStyle: FontStyle.normal,
       ),
-      subtitle2: TextStyle(
+      titleSmall: TextStyle(
         color: Color(0x8a000000),
         fontSize: 12,
         fontWeight: FontWeight.w400,
         fontStyle: FontStyle.normal,
       ),
-      bodyText1: TextStyle(
+      bodyLarge: TextStyle(
         color: Color(0x8a000000),
         fontSize: 16,
         fontWeight: FontWeight.w400,
@@ -113,41 +100,21 @@ final ThemeData amsTheme = ThemeData(
       ),
     ),
     primaryTextTheme: TextTheme(
-      caption: TextStyle(
+      bodySmall: TextStyle(
         color: Color(0xb3ffffff),
         fontSize: 16,
         fontWeight: FontWeight.w400,
         fontStyle: FontStyle.normal,
       ),
-      button: TextStyle(
+      labelLarge: TextStyle(
         color: Color(0xffffffff),
         fontSize: 16,
         fontWeight: FontWeight.w400,
         fontStyle: FontStyle.normal,
       ),
-      overline: TextStyle(
+      labelSmall: TextStyle(
         color: Color(0xffffffff),
         fontSize: 18,
-        fontWeight: FontWeight.w400,
-        fontStyle: FontStyle.normal,
-      ),
-    ),
-    accentTextTheme: TextTheme(
-      caption: TextStyle(
-        color: Color(0xb3ffffff),
-        fontSize: null,
-        fontWeight: FontWeight.w400,
-        fontStyle: FontStyle.normal,
-      ),
-      button: TextStyle(
-        color: Color(0xffffffff),
-        fontSize: null,
-        fontWeight: FontWeight.w400,
-        fontStyle: FontStyle.normal,
-      ),
-      overline: TextStyle(
-        color: Color(0xffffffff),
-        fontSize: null,
         fontWeight: FontWeight.w400,
         fontStyle: FontStyle.normal,
       ),
@@ -260,11 +227,6 @@ final ThemeData amsTheme = ThemeData(
       opacity: 1,
       size: 24,
     ),
-    accentIconTheme: IconThemeData(
-      color: Color(0xffffffff),
-      opacity: 1,
-      size: 24,
-    ),
     sliderTheme: SliderThemeData(
       activeTrackColor: null,
       inactiveTrackColor: null,
@@ -330,4 +292,27 @@ final ThemeData amsTheme = ThemeData(
       ),
       borderRadius: BorderRadius.all(Radius.circular(0.0)),
     )),
-    appBarTheme: AppBarTheme(brightness: Brightness.dark));
+    appBarTheme: AppBarTheme(systemOverlayStyle: SystemUiOverlayStyle.light), colorScheme: ColorScheme.fromSwatch().copyWith(secondary: FColor.textClick), checkboxTheme: CheckboxThemeData(
+ fillColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
+ if (states.contains(WidgetState.disabled)) { return null; }
+ if (states.contains(WidgetState.selected)) { return Color(0xff1e88e5); }
+ return null;
+ }),
+ ), radioTheme: RadioThemeData(
+ fillColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
+ if (states.contains(WidgetState.disabled)) { return null; }
+ if (states.contains(WidgetState.selected)) { return Color(0xff1e88e5); }
+ return null;
+ }),
+ ), switchTheme: SwitchThemeData(
+ thumbColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
+ if (states.contains(WidgetState.disabled)) { return null; }
+ if (states.contains(WidgetState.selected)) { return Color(0xff1e88e5); }
+ return null;
+ }),
+ trackColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
+ if (states.contains(WidgetState.disabled)) { return null; }
+ if (states.contains(WidgetState.selected)) { return Color(0xff1e88e5); }
+ return null;
+ }),
+ ), colorScheme: ColorScheme(surface: Color(0xff90caf9)), colorScheme: ColorScheme(error: Color(0xffd32f2f)), bottomAppBarTheme: BottomAppBarTheme(color: Color(0xffffffff)));

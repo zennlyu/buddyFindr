@@ -1,4 +1,3 @@
-import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/data/user_data.dart';
@@ -8,11 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:percent_indicator/percent_indicator.dart';
-import '../../base_widget/collar_bottom/collar_bottom_sheet.dart';
-import '../../network/composer/f_composer.dart';
-import '../../network/composer/f_request_callback.dart';
-import '../../network/service/f_service.dart';
-import '../../util/f_util.dart';
 import 'setting_status_default_offline_logic.dart';
 
 //自己的猫，可以编辑
@@ -84,12 +78,12 @@ class _SettingStatusDefaultOfflinePageState extends State<SettingStatusDefaultOf
                                     ),
                                     GestureDetector(
                                       onTap: () {
-                                        widget.openEndDrawer?.call();
+                                        widget.openEndDrawer.call();
                                       },
                                       child: FImage('assets/icons/cat.png',
                                           width: 42.w,
                                           height: 42.w,
-                                          url: UserData().defaultPetInfo?.avt,
+                                          url: UserData().defaultPetInfo.avt,
                                           radius: 100),
                                     ),
                                   ],
@@ -117,7 +111,7 @@ class _SettingStatusDefaultOfflinePageState extends State<SettingStatusDefaultOf
                                   blurRadius: 10,
                                   offset: Offset.zero,
                                   color:
-                                  Colors.grey.withOpacity(0.3))
+                                  Colors.grey.withValues(alpha: 0.3))
                             ]),
                           child: GestureDetector(
                             behavior: HitTestBehavior.opaque,
@@ -147,7 +141,7 @@ class _SettingStatusDefaultOfflinePageState extends State<SettingStatusDefaultOf
                                   blurRadius: 10,
                                   offset: Offset.zero,
                                   color:
-                                  Colors.grey.withOpacity(0.3))
+                                  Colors.grey.withValues(alpha: 0.3))
                             ]),
                         child: Column(
                           mainAxisAlignment:

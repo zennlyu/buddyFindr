@@ -1,18 +1,16 @@
 import 'dart:typed_data';
 import 'dart:ui';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
 import '../../base_widget/f_image.dart';
 import '../../common/f_color.dart';
-import '../../model/collar_info.dart';
 
 class StartMark extends StatefulWidget {
-  final Function getBitmapImage;
-  final String date;
-  final String image;
+  final Function? getBitmapImage;
+  final String? date;
+  final String? image;
 
   StartMark({Key key, this.getBitmapImage, this.date, this.image})
       : super(key: key);
@@ -23,7 +21,7 @@ class StartMark extends StatefulWidget {
 
 class _StartMarkState extends State<StartMark> {
   final markerKey = GlobalKey();
-  Widget image;
+  late Widget image;
 
   void initState() {
     super.initState();

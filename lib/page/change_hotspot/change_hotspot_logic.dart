@@ -19,7 +19,7 @@ class ChangeHotspotLogic extends GetxController {
   var pswd_hotspot3 = ''.obs;
   var eys_hotspot3 = true.obs;
   var hotspot3 = ''.obs;
-  CollarInfo collarInfo;
+  late CollarInfo collarInfo;
 
   inputHotspotPassword(v, type) {
     switch (type) {

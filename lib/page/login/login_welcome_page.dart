@@ -1,17 +1,13 @@
-import 'package:extended_image/extended_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_getuuid/flutter_getuuid.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 import '../../base_widget/button_widget.dart';
 import '../../base_widget/f_image.dart';
-import '../../util/facebook_util.dart';
 import '../web_page.dart';
 import 'login_welcome_logic.dart';
 

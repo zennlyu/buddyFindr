@@ -1,18 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/page/pet_profile_picker/pet_profile_picker_logic.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
-import 'package:get/get_state_manager/src/simple/get_state.dart';
 
 import '../../base_widget/button_widget.dart';
 
 class PetProfilePickerPage extends StatefulWidget {
-  Function function;
+  late Function function;
 
   @override
   State<PetProfilePickerPage> createState() => _PetProfilePickerPageState();

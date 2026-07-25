@@ -1,15 +1,12 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 import 'dart:ui';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:udp/udp.dart';
 
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/base_widget/image_draw.dart';
-import 'package:followcat/base_widget/simple_confirm_dialog.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/common/storage_manager.dart';
 import 'package:followcat/data/base_data.dart';
@@ -18,16 +15,12 @@ import 'package:followcat/model/pic_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
-import 'package:followcat/page/place/marker_info.dart';
 import 'package:followcat/util/event_bus_action.dart';
-import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart' hide Image;
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:flutter_ip/flutter_ip.dart';
 
@@ -51,8 +44,8 @@ class FindLogic extends GetxController {
 
   int pngTimerNum = 0;
   String userMapId = 'UserFindLogicId';
-  Timer timer;
-  Timer pngTimer;
+  late Timer timer;
+  late Timer pngTimer;
   var isAgree = false.obs;
   var currentType = FindType.finish.obs;
   var distance = 0.0.obs;
@@ -66,12 +59,12 @@ class FindLogic extends GetxController {
   final info = NetworkInfo();
   bool areWeInOfflineMode = false;
   int portIListenOn = 8081; //0 is random
-  FToast fToast;
+  late FToast fToast;
   String wifi_name = "";
   String wifi_ip = "";
   String wifi_ipv6 = "";
-  String _netType;
-  int caller;
+  late String _netType;
+  late int caller;
 
   var addressAfterListen;
   var portAfterListen;
@@ -79,8 +72,8 @@ class FindLogic extends GetxController {
   var secondUDPSocket;
   var secondUDPPort;
 
-  RawDatagramSocket socket1;
-  RawDatagramSocket socket2;
+  late RawDatagramSocket socket1;
+  late RawDatagramSocket socket2;
 
   @override
   onInit() async {
@@ -100,15 +93,13 @@ class FindLogic extends GetxController {
         if (BaseData().findRefresh) {
           print('--------开始刷新RefreshFindEvent------------');
           BaseData().findRefresh = false;
-          if (UserData().defaultCollarInfo != null) {
-            initData();
-            update();
-          }
+          initData();
+          update();
         }
         //进入页面在开始轮询
         _timer();
       } else {
-        timer?.cancel();
+        timer.cancel();
       }
     });
   }
@@ -119,7 +110,7 @@ class FindLogic extends GetxController {
     socket2.close();
     final GoogleMapController mapCtrl = await gmapCtrl.future;
     mapCtrl.dispose();
-    timer?.cancel();
+    timer.cancel();
     timer = null;
   }
 
@@ -160,14 +151,12 @@ class FindLogic extends GetxController {
       }
       udpSocket.listen((e) {
         Datagram dg = udpSocket.receive();
-        if (dg != null) {
-          // FTips.toast("得到广播地址 ${String.fromCharCodes(dg.data)} from ${dg.address}: ${dg.port}");
-          if(String.fromCharCodes(dg.data).contains("follow cat broadCast data")) {
-            FTips.toast("得到followcat设备的地址 ${String.fromCharCodes(dg.data)} from ${dg.address}: ${dg.port}");
-            secondUDPPort = dg;
-            udpSocket.close();
-            FTips.toast("得到广播地址后关闭第一个 socketClosed udpsocket");
-          }
+        // FTips.toast("得到广播地址 ${String.fromCharCodes(dg.data)} from ${dg.address}: ${dg.port}");
+        if(String.fromCharCodes(dg.data).contains("follow cat broadCast data")) {
+          FTips.toast("得到followcat设备的地址 ${String.fromCharCodes(dg.data)} from ${dg.address}: ${dg.port}");
+          secondUDPPort = dg;
+          udpSocket.close();
+          FTips.toast("得到广播地址后关闭第一个 socketClosed udpsocket");
         }
       });
       List<int> data =utf8.encode('TEST');
@@ -219,7 +208,7 @@ class FindLogic extends GetxController {
 
   _timer(){
     return;
-    timer?.cancel();
+    timer.cancel();
     timer = Timer.periodic(Duration(seconds: 5), (timer) async{
       if(currentType.value == FindType.focusing || currentType.value == FindType.voice){
         //重新获取位置
@@ -266,7 +255,7 @@ class FindLogic extends GetxController {
           FService.buzz(UserData().defaultCollarInfo.cid,open),
           FRequestCallback(
               onSuccess: (data) async {
-                onSuccess?.call();
+                onSuccess.call();
               },
               parse: (data) {
                 return data;
@@ -496,8 +485,8 @@ class FindLogic extends GetxController {
     }
 
     LatLngBounds bounds = LatLngBounds(
-      southwest: LatLng(minLat?.toDouble(), minLng?.toDouble()),
-      northeast: LatLng(maxLat?.toDouble(), maxLng?.toDouble()),
+      southwest: LatLng(minLat.toDouble(), minLng.toDouble()),
+      northeast: LatLng(maxLat.toDouble(), maxLng.toDouble()),
     );
     mapCtrl.animateCamera(
       CameraUpdate.newLatLngBounds(bounds, 30),
@@ -507,9 +496,7 @@ class FindLogic extends GetxController {
 
   //拍照
   snapshot({flash}) async {
-    if(pngTimer != null){
-      return;
-    }
+    return;
     picInfo.value = PicInfo();
     try{
       FLoading.show();
@@ -521,43 +508,40 @@ class FindLogic extends GetxController {
                 if (data != null) return data['picId'];
                 return null;
               }));
-      if (picId != null) {
-        pngTimer?.cancel();
-        pngTimer = null;
-        pngTimerNum = 0;
-        await Future.delayed(Duration(seconds: 4), () async {
-          pngTimer = Timer.periodic(Duration(seconds: 2), (timer) async {
-            if (pngTimerNum < 8 && FUtil.isEmptyString(picInfo.value?.path)) {
-              pngTimerNum += 2;
-              picInfo.value = await FComposer.compose<PicInfo>(
-                  FService.getPic(picId),
-                  FRequestCallback(
-                      onSuccess: (data) async {},
-                      showNetworkErrorToast: false,
-                      parse: (data) {
-                        return PicInfo.fromJson(data);
-                      })) ?? PicInfo();
-            } else {
-              print('拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value?.path) ? '获取不到照片':'获取到照片'}');
-              if(FUtil.isEmptyString(picInfo.value?.path)){
-                FTips.toast('Photo taking failed'.tr);
-              }
-              FLoading.dismiss();
-              pngTimer?.cancel();
-              pngTimer = null;
-              pngTimerNum = 0;
+      pngTimer.cancel();
+      pngTimer = null;
+      pngTimerNum = 0;
+      await Future.delayed(Duration(seconds: 4), () async {
+        pngTimer = Timer.periodic(Duration(seconds: 2), (timer) async {
+          if (pngTimerNum < 8 && FUtil.isEmptyString(picInfo.value.path)) {
+            pngTimerNum += 2;
+            picInfo.value = await FComposer.compose<PicInfo>(
+                FService.getPic(picId),
+                FRequestCallback(
+                    onSuccess: (data) async {},
+                    showNetworkErrorToast: false,
+                    parse: (data) {
+                      return PicInfo.fromJson(data);
+                    })) ?? PicInfo();
+          } else {
+            print('拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value.path) ? '获取不到照片':'获取到照片'}');
+            if(FUtil.isEmptyString(picInfo.value.path)){
+              FTips.toast('Photo taking failed'.tr);
             }
-          });
-          update();
+            FLoading.dismiss();
+            pngTimer.cancel();
+            pngTimer = null;
+            pngTimerNum = 0;
+          }
         });
-      }
+        update();
+      });
 
     }catch(e){
     }
   }
 
   Future getBatteryPercentage(CollarInfo item) async {
-    if(item == null)return;
     percent = await FComposer.compose(
         FService.particularCollar(item.cid),
         FRequestCallback(

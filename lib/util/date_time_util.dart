@@ -1,4 +1,3 @@
-import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
 import 'package:intl/intl.dart';
 
 class DateTimeUtil {
@@ -15,9 +14,6 @@ class DateTimeUtil {
 
   static String transforDateFormat(String intputdate,
       {intputformat = "yyyy-MM-dd HH:mm:ss", outputformat = "yyyy-MM-dd"}) {
-    if (intputdate == null) {
-      return "";
-    }
     final input = new DateFormat(intputformat);
     DateTime date = input.parse(intputdate);
 
@@ -80,10 +76,6 @@ class DateTimeUtil {
 
 
   static bool isToday(String timeString) {
-    if (timeString == null) {
-      return false;
-    }
-
     DateTime now = DateTime.now();
     DateTime todayTime = DateTime(
       now.year,
@@ -96,10 +88,6 @@ class DateTimeUtil {
   }
 
   static bool isOverToday(String timeString) {
-    if (timeString == null) {
-      return false;
-    }
-
     DateTime now = DateTime.now();
     DateTime todayTime = DateTime(
       now.year,

@@ -4,7 +4,7 @@ import 'package:image_picker/image_picker.dart';
 
 class TakePictureOrVideoBottomSheet {
   static Future openModalBottomSheet(
-      {@required BuildContext context, Function result}) async {
+      {required BuildContext context,Function? result}) async {
     final _picker = ImagePicker();
 
     return await showModalBottomSheet(
@@ -24,7 +24,7 @@ class TakePictureOrVideoBottomSheet {
                     PickedFile image = await _picker.getVideo(
                         source: ImageSource.camera,
                         maxDuration: Duration(seconds: 30));
-                    result(image?.path, VoucherType.video);
+                    result(image.path, VoucherType.video);
 
                     Navigator.pop(context);
                   },
@@ -38,9 +38,9 @@ class TakePictureOrVideoBottomSheet {
                         source: ImageSource.camera,
                         maxHeight: 1920,
                         maxWidth: 1080);
-                    result(image?.path, VoucherType.image);
+                    result(image.path, VoucherType.image);
 
-                    Navigator.pop(context, image?.path);
+                    Navigator.pop(context, image.path);
                   },
                 ),
                 ListTile(
@@ -52,9 +52,9 @@ class TakePictureOrVideoBottomSheet {
                         source: ImageSource.gallery,
                         maxHeight: 1920,
                         maxWidth: 1080);
-                    result(image?.path, VoucherType.image);
+                    result(image.path, VoucherType.image);
 
-                    Navigator.pop(context, image?.path);
+                    Navigator.pop(context, image.path);
                   },
                 ),
                 GestureDetector(

@@ -9,9 +9,6 @@ class FServiceClient extends FHttpClient {
   static FServiceClient instance;
 
   factory FServiceClient() {
-    if (instance == null) {
-      instance = FServiceClient._();
-    }
     return instance;
   }
 

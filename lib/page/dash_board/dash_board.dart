@@ -1,7 +1,6 @@
 import 'dart:math' as Math;
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/page/dash_board/dash_logic.dart';
-import 'package:followcat/page/setting_status_default/setting_status_default_logic.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
@@ -18,7 +17,7 @@ class DashBoard extends StatefulWidget {
   final double progress;
 
   DashBoard({
-    Key key,
+  Key? key,
     this.width = 180,
     this.height = 180,
     this.min = 0,
@@ -67,7 +66,7 @@ class _DashBoardState extends State<DashBoard> {
                         BoxShadow(
                             blurRadius: 10,
                             offset: Offset.zero,
-                            color: Colors.grey.withOpacity(0.1)
+                            color: Colors.grey.withValues(alpha: 0.1)
                         )
                       ]
                   ),
@@ -116,13 +115,12 @@ class _DashBoardPainter extends CustomPainter {
   num min;
   num max;
 
-  _DashBoardPainter(double strokeSize, this.progress,
-      {this.min = 0, this.max = 100}) {
+  _DashBoardPainter(double strokeSize, this.progress) : max = 100, min = 0 {
     this._strokeSize = strokeSize;
-    if (progress == null || progress < min) progress = 0;
+    if (progress < min) progress = 0;
     if (progress > max) progress = max;
-    if (min == null || min <= 0) min = 0;
-    if (max == null || max <= min) max = 100;
+    if (min <= 0) min = 0;
+    if (max <= min) max = 100;
   }
 
   @override

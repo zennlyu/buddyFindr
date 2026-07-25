@@ -10,7 +10,6 @@ import '../../data/user_data.dart';
 import '../../main.dart';
 import '../../model/chat_info.dart';
 import '../../model/collar_info.dart';
-import '../../util/websocket_manager.dart';
 
 class MessageLogic extends GetxController {
   var currentType = MessageType.official.obs;
@@ -21,7 +20,6 @@ class MessageLogic extends GetxController {
   var percent = 0;
 
   Future getBatteryPercentage(CollarInfo item) async {
-    if(item == null)return;
     percent = await FComposer.compose(
         FService.particularCollar(item.cid),
         FRequestCallback(

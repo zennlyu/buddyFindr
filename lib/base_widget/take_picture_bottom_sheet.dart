@@ -28,7 +28,7 @@ class TakePictureBottomSheet {
   }
 
   Future openModalBottomSheet(
-      {@required BuildContext context, Function result}) async {
+      {required BuildContext context,Function? result}) async {
     final _picker = ImagePicker();
     return await showModalBottomSheet(
         context: context,
@@ -47,7 +47,7 @@ class TakePictureBottomSheet {
                         source: ImageSource.camera,
                         maxHeight: 1920,
                         maxWidth: 1080);
-                    Navigator.pop(context, image?.path);
+                    Navigator.pop(context, image.path);
                     result(await cropImage(image.path));
                   },
                 ),
@@ -60,7 +60,7 @@ class TakePictureBottomSheet {
                         source: ImageSource.gallery,
                         maxHeight: 1920,
                         maxWidth: 1080);
-                    Navigator.pop(context, image?.path);
+                    Navigator.pop(context, image.path);
                     result(await cropImage(image.path));
                   },
                 ),

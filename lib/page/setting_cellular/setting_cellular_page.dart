@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/common/f_color.dart';
@@ -143,7 +142,7 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
                                 BoxShadow(
                                     blurRadius: 10,
                                     offset: Offset.zero,
-                                    color: FColor.colorBlue108.withOpacity(0.2))
+                                    color: FColor.colorBlue108.withValues(alpha: 0.2))
                               ],
                             ),
                             child: Row(

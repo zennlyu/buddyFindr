@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 ///Widget that draw a beautiful checkbox rounded. Provided with animation if wanted
 class RoundCheckBox extends StatefulWidget {
   const RoundCheckBox({
-    Key key,
+  Key? key,
     this.isChecked,
     this.checkedWidget,
     this.uncheckedWidget,
@@ -19,38 +19,38 @@ class RoundCheckBox extends StatefulWidget {
   }) : super(key: key);
 
   ///Define wether the checkbox is marked or not
-  final bool isChecked;
+  final bool? isChecked;
 
   ///Define the widget that is shown when Widgets is checked
-  final Widget checkedWidget;
+  final Widget? checkedWidget;
 
   ///Define the widget that is shown when Widgets is unchecked
-  final Widget uncheckedWidget;
+  final Widget? uncheckedWidget;
 
   ///Define the color that is shown when Widgets is checked
-  final Color checkedColor;
+  final Color? checkedColor;
 
   ///Define the color that is shown when Widgets is unchecked
-  final Color uncheckedColor;
+  final Color? uncheckedColor;
 
   ///Define the color that is shown when Widgets is disabled
-  final Color disabledColor;
+  final Color? disabledColor;
 
   ///Define the border of the widget
-  final Border border;
+  final Border? border;
 
   ///Define the border color  of the widget
-  final Color borderColor;
+  final Color? borderColor;
 
   ///Define the size of the checkbox
-  final double size;
+  final double? size;
 
   ///Define Function that os executed when user tap on checkbox
   ///If onTap is given a null callack, it will be disabled
   final Function(bool) onTap;
 
   ///Define the duration of the animation. If any
-  final Duration animationDuration;
+  final Duration? animationDuration;
 
   final bool isRound;
 
@@ -59,15 +59,15 @@ class RoundCheckBox extends StatefulWidget {
 }
 
 class _RoundCheckBoxState extends State<RoundCheckBox> {
-  bool isChecked;
-  Duration animationDuration;
-  double size;
-  Widget checkedWidget;
-  Widget uncheckedWidget;
-  Color checkedColor;
-  Color uncheckedColor;
-  Color disabledColor;
-  Color borderColor;
+  late bool isChecked;
+  late Duration animationDuration;
+  late double size;
+  late Widget checkedWidget;
+  late Widget uncheckedWidget;
+  late Color checkedColor;
+  late Color uncheckedColor;
+  late Color disabledColor;
+  late Color borderColor;
 
   @override
   void initState() {
@@ -115,7 +115,7 @@ class _RoundCheckBoxState extends State<RoundCheckBox> {
 
   @override
   Widget build(BuildContext context) {
-    return widget.onTap != null ? GestureDetector(
+    return GestureDetector(
       onTap: () {
         setState(() => isChecked = !isChecked);
         widget.onTap(isChecked);
@@ -136,23 +136,6 @@ class _RoundCheckBoxState extends State<RoundCheckBox> {
           ),
           child: isChecked ? checkedWidget : uncheckedWidget,
         ),
-      ),
-    ) : ClipRRect(
-      borderRadius: borderRadius,
-      child: AnimatedContainer(
-        duration: animationDuration,
-        height: size,
-        width: size,
-        decoration: BoxDecoration(
-          // color: widget.disabledColor ?? Theme.of(context).disabledColor,
-          color: isChecked ? checkedColor : uncheckedColor,
-          border: widget.border ??
-              Border.all(
-                color: borderColor,
-              ),
-          borderRadius: borderRadius,
-        ),
-        child: isChecked ? checkedWidget : uncheckedWidget,
       ),
     );
   }

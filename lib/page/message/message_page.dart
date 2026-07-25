@@ -1,13 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/widgets.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:followcat/base_widget/chat_bottom_sheet.dart';
-import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/f_smart_refresher.dart';
-import 'package:followcat/base_widget/remove_item.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
@@ -42,9 +38,9 @@ class MessagePage extends StatefulWidget {
 
 class _MessagePage extends State<MessagePage> {
   final logic = Get.put(MessageLogic());
-  StreamSubscription getMsgList;
-  StreamSubscription getMsgEventSubscription;
-  RefreshController refreshController;
+  late StreamSubscription getMsgList;
+  late StreamSubscription getMsgEventSubscription;
+  late RefreshController refreshController;
 
   List<ChatInfo> chatList = [];
   int page = 1;
@@ -85,8 +81,8 @@ class _MessagePage extends State<MessagePage> {
   @override
   void dispose() {
     Get.delete<MessageLogic>();
-    getMsgList?.cancel();
-    getMsgEventSubscription?.cancel();
+    getMsgList.cancel();
+    getMsgEventSubscription.cancel();
     super.dispose();
   }
 
@@ -241,7 +237,7 @@ class _MessagePage extends State<MessagePage> {
                         ),
                         GestureDetector(
                             onTap: () {
-                              widget.openEndDrawer?.call();
+                              widget.openEndDrawer.call();
                             },
                             child: Stack(
                               alignment: Alignment.center,
@@ -250,7 +246,7 @@ class _MessagePage extends State<MessagePage> {
                                   radius: 28.0,
                                   lineWidth: 5.0,
                                   animation: true,
-                                  percent: UserData().defaultCollarInfo != null && UserData().defaultCollarInfo.online != false
+                                  percent: UserData().defaultCollarInfo.online != false
                                       ? ctrl.percent * 0.01
                                       : 0,
                                   circularStrokeCap: CircularStrokeCap.round,
@@ -258,12 +254,12 @@ class _MessagePage extends State<MessagePage> {
                                 ),
                                 GestureDetector(
                                   onTap: () {
-                                    widget.openEndDrawer?.call();
+                                    widget.openEndDrawer.call();
                                   },
                                   child: FImage('assets/icons/cat.png',
                                       width: 42.w,
                                       height: 42.w,
-                                      url: UserData().defaultPetInfo?.avt,
+                                      url: UserData().defaultPetInfo.avt,
                                       radius: 100),
                                 ),
                               ],
@@ -471,7 +467,7 @@ class _MessagePage extends State<MessagePage> {
                   Text(chatUser.name ?? '', style: FStyle.getBTS(16.sp)),
                   Container(
                     padding: EdgeInsets.symmetric(vertical: 5),
-                    child: Text(item?.latestMsg ?? '',
+                    child: Text(item.latestMsg ?? '',
                         overflow: TextOverflow.ellipsis,
                         style: FStyle.getHTS(12.sp)),
                   )

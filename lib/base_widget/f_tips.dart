@@ -6,7 +6,7 @@ import 'package:oktoast/oktoast.dart';
 
 class FTips{
   static void toast(String title, {int durationTime = 2,Color backgroundColor, Color textColor, ToastGravity gravity = ToastGravity.CENTER}) {
-    if (title.isEmpty || title == null) {
+    if (title.isEmpty) {
       return;
     }
     showToast(
@@ -49,7 +49,7 @@ class FLoading{
       ..backgroundColor = Colors.black
       ..indicatorColor = Colors.white
       ..textColor = Colors.white
-      ..maskColor = Colors.blue.withOpacity(0.5)
+      ..maskColor = Colors.blue.withValues(alpha: 0.5)
       ..userInteractions = true
       ..dismissOnTap = false;
   }

@@ -6,9 +6,7 @@ import 'package:followcat/common/f_color.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:image_picker/image_picker.dart';
 import '../../../base_widget/f_image.dart';
-import '../cat_friends_detail_logic.dart';
 import 'my_details_preview_logic.dart';
 
 class MyDetailPreviewPage extends StatefulWidget {

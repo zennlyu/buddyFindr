@@ -1,16 +1,14 @@
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 
 import '../../base_widget/f_tips.dart';
-import '../../data/user_data.dart';
 import '../../network/composer/f_composer.dart';
 import '../../network/composer/f_request_callback.dart';
 import '../../network/service/f_service.dart';
 
 class PetProfilePickerLogic extends GetxController {
-  String petId;
+  late String petId;
   var images = [].obs;
-  int family;
+  late int family;
   var iconIndex = 1.obs;
   var imagesUrl = "".obs;
 

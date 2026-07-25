@@ -6,11 +6,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class FSvgImage extends StatelessWidget {
   final String name;
-  final double width;
-  final double height;
-  final Color color;
+  final double? width;
+  final double? height;
+  final Color? color;
   final double radius;
-  final String url;
+  final String? url;
 
   FSvgImage(this.name,
       {this.width, this.height, this.color, this.radius = 0, this.url});
@@ -39,11 +39,11 @@ class FSvgImage extends StatelessWidget {
 
 class FImage extends StatelessWidget {
   final String name;
-  final double width;
-  final double height;
-  final Color color;
+  final double? width;
+  final double? height;
+  final Color? color;
   final double radius;
-  final String url;
+  final String? url;
   final BoxFit fit;
 
   FImage(this.name,
@@ -68,13 +68,11 @@ class FImage extends StatelessWidget {
                         fit: fit, width: width, height: height, color: color)
                     : NetWorkImgView(url,
                         fit: fit, width: width, height: height, color: color)
-                : name != null
-                    ? Image.asset(name,
+                : Image.asset(name,
                         width: width,
                         height: height,
                         color: color,
-                        fit: BoxFit.fill)
-                    : Container()));
+                        fit: BoxFit.fill)));
   }
 }
 
@@ -82,11 +80,11 @@ Widget NetSvgImgView(String url,
     {String placeholderImg = 'assets/icons_v2.1/placeholder_image.png',
     String resize = '', //oss图片压缩
     BoxFit fit = BoxFit.cover, //oss图片压缩
-    double height,
-    double width,
-    Color color,
-    PlaceholderWidgetBuilder placeholder,
-    LoadingErrorWidgetBuilder errorWidget,
+  double? height,
+  double? width,
+  Color? color,
+  PlaceholderWidgetBuilder? placeholder,
+  LoadingErrorWidgetBuilder? errorWidget,
     bool showErr = true}) {
   if (!url.endsWith(".svg")) return SizedBox();
   https://tag.followcat.net/res/avt/official/cat_shadow/1/1D4.svg
@@ -119,14 +117,14 @@ Widget NetWorkImgView(String imgUrl,
     {String placeholderImg = 'assets/icons_v2.1/placeholder_image.png',
     String resize = '', //oss图片压缩
     BoxFit fit = BoxFit.cover, //oss图片压缩
-    double height,
-    double width,
-    Color color,
-    PlaceholderWidgetBuilder placeholder,
-    LoadingErrorWidgetBuilder errorWidget,
+  double? height,
+  double? width,
+  Color? color,
+  PlaceholderWidgetBuilder? placeholder,
+  LoadingErrorWidgetBuilder? errorWidget,
     bool showErr = true}) {
   //网络图片路径不正确
-  if (imgUrl == null || !imgUrl.startsWith('http')) {
+  if (!imgUrl.startsWith('http')) {
     return Image.asset(placeholderImg,
         width: width, height: height, fit: BoxFit.cover);
   }

@@ -1,13 +1,10 @@
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_pickers.dart';
-import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/common/storage_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../base_widget/logout_bottom_sheet.dart';
 import '../../util/f_route.dart';
 import 'general_logic.dart';
 

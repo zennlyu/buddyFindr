@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ButtonWidget extends StatefulWidget {
-  final Widget child;
-  final String title;
-  final EdgeInsetsGeometry margin;
-  final GestureTapCallback onTap;
-  final double radius;
-  final double height;
-  final Color color;
-  final TextStyle style;
+  final Widget? child;
+  final String? title;
+  final EdgeInsetsGeometry? margin;
+  final GestureTapCallback? onTap;
+  final double? radius;
+  final double? height;
+  final Color? color;
+  final TextStyle? style;
   final bool showShadow;
 
   ButtonWidget(
@@ -44,7 +44,7 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                     BoxShadow(
                         blurRadius: 10,
                         offset: Offset.zero,
-                        color: FColor.colorBlue108.withOpacity(0.3))
+                        color: FColor.colorBlue108.withValues(alpha: 0.3))
                   ]
                 : []),
         margin: widget.margin ?? EdgeInsets.only(left: 36.w, right: 36.w),

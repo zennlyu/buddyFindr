@@ -1,13 +1,7 @@
-import 'dart:ui';
 
 import 'package:followcat/base_widget/f_appbar.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../base_widget/cat_lost_card.dart';
-import '../../base_widget/f_image.dart';
-import '../../data/user_data.dart';
 import 'cat_lost_item_logic.dart';
 
 

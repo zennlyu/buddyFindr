@@ -1,4 +1,3 @@
-import 'package:event_bus/event_bus.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
@@ -8,9 +7,7 @@ import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/page/find/find_logic.dart';
 import 'package:followcat/util/event_bus_action.dart';
-import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -20,7 +17,6 @@ import 'package:percent_indicator/percent_indicator.dart';
 import '../../main.dart';
 import '../../model/pet_info.dart';
 import 'setting_logic.dart';
-import 'package:followcat/page/setting_status_default/setting_status_default_page.dart';
 import 'package:followcat/page/setting_status_default/setting_status_default_logic.dart';
 
 
@@ -33,9 +29,9 @@ class SettingPage extends StatefulWidget {
 }
 
 class _SettingPage extends State<SettingPage> {
-  Function openEndDrawer;
-  FToast fToast;
-  String toast;
+  late Function openEndDrawer;
+  late FToast fToast;
+  late String toast;
   final logic = Get.put(SettingLogic());
   TapGestureRecognizer recognizerLogin = TapGestureRecognizer();
   Color c = Color(0xff6A6AAF);
@@ -97,7 +93,7 @@ class _SettingPage extends State<SettingPage> {
           actions: [
             GestureDetector(
                 onTap: () {
-                  widget.openEndDrawer?.call();
+                  widget.openEndDrawer.call();
                 },
                 child:Stack(
                   alignment: Alignment.center,
@@ -105,7 +101,7 @@ class _SettingPage extends State<SettingPage> {
                     FImage('assets/icons/cat.png',
                         width: 42.w,
                         height: 42.w,
-                        url: UserData().defaultPetInfo?.avt,
+                        url: UserData().defaultPetInfo.avt,
                         radius: 100
                     ),
                     CircularPercentIndicator(
@@ -114,7 +110,7 @@ class _SettingPage extends State<SettingPage> {
                       animation: true,
                       percent: UserData().isNotCollarPet(UserData().defaultPetInfo.petId)
                           ? 0
-                          : UserData().defaultCollarInfo != null && UserData().defaultCollarInfo.online != false
+                          : UserData().defaultCollarInfo.online != false
                           ? (UserData().defaultCollarInfo.battery) *0.01
                           : 0,
                       // percent: ctrl.percent*0.01,
@@ -161,7 +157,7 @@ class _SettingPage extends State<SettingPage> {
                   BoxShadow(
                       blurRadius: 10,
                       offset: Offset.zero,
-                      color: Colors.grey.withOpacity(0.2)
+                      color: Colors.grey.withValues(alpha: 0.2)
                   )
                 ]
             ),
@@ -222,7 +218,7 @@ class _SettingPage extends State<SettingPage> {
             children: [
               Container(
                 decoration: BoxDecoration(
-                  color: Colors.grey.withOpacity(0.4), // 背景色
+                  color: Colors.grey.withValues(alpha: 0.4), // 背景色
                   borderRadius: BorderRadius.circular((30)),
                 ),
                 margin: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 20.w, top: 1.w),
@@ -295,7 +291,7 @@ class _SettingPage extends State<SettingPage> {
                     BoxShadow(
                         blurRadius: 10,
                         offset: Offset.zero,
-                        color: Colors.grey.withOpacity(0.2)
+                        color: Colors.grey.withValues(alpha: 0.2)
                     )
                   ]),
               margin: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 20.w, top: 1.w),
@@ -354,7 +350,7 @@ class _SettingPage extends State<SettingPage> {
   Widget _pet(avt, petId, cId, item) {
     return GestureDetector(
         onTap: () {
-          widget.openEndDrawer?.call();
+          widget.openEndDrawer.call();
         },
         child:Stack(
 
@@ -364,7 +360,7 @@ class _SettingPage extends State<SettingPage> {
             FImage('assets/icons/cat.png',
                 width: 42.w,
                 height: 42.w,
-                url: UserData().defaultPetInfo?.avt,
+                url: UserData().defaultPetInfo.avt,
                 radius: 100
             ),
             CircularPercentIndicator(
@@ -485,7 +481,7 @@ class _SettingPage extends State<SettingPage> {
     int strength = 0;
     if (UserData().collarList.length != 0) {
       if (!UserData().isNotCollarPet(UserData().defaultPetInfo.petId)) {
-        if (UserData().defaultCollarInfo.online == true && UserData().defaultCollarInfo.networkInfo != null) {
+        if (UserData().defaultCollarInfo.online == true) {
           if (UserData().defaultCollarInfo.networkInfo.type == 1) {
             if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi < 70 ) {
               strength = 1;

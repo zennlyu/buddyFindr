@@ -3,18 +3,16 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:followcat/util/firebase_util.dart';
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter_getuuid/flutter_getuuid.dart';
+import 'package:followcat/core/util/device_id.dart';
 import 'package:get/get.dart' as Get;
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 
-import '../../util/f_util.dart';
 import 'f_service_client.dart';
 import 'f_service_config.dart';
 import 'package:path/path.dart';
@@ -136,19 +134,19 @@ abstract class FService {
       FTips.toast('EMail error');
       return null;
     }
-    String pid = await FlutterGetuuid.platformUid;
+    String pid = await DeviceId.platformUid;
     return post('/v1/check_email', data: {"email": email, 'pid': pid});
   }
 
   //用户ID检查去重
   static Future<Response> checkUser(user) async {
-    String pid = await FlutterGetuuid.platformUid;
+    String pid = await DeviceId.platformUid;
     return post('/v1/check_user', data: {"user": user, 'pid': pid});
   }
 
   //用户手机号检查去重
   static Future<Response> checkUserIphone(phone,zone) async {
-    String pid = await FlutterGetuuid.platformUid;
+    String pid = await DeviceId.platformUid;
     return post('/v1/check_phone', data: {"zone":zone,"phone": phone, 'pid': pid});
   }
 
@@ -158,7 +156,7 @@ abstract class FService {
       FTips.toast('EMail error');
       return null;
     }
-    String pid = await FlutterGetuuid.platformUid;
+    String pid = await DeviceId.platformUid;
     return post('/v1/register', data: {
       "email": email,
       "vcode": code,
@@ -173,7 +171,7 @@ abstract class FService {
       FTips.toast('EMail error');
       return null;
     }
-    String pid = await FlutterGetuuid.platformUid;
+    String pid = await DeviceId.platformUid;
     return post('/v1/vcode/register', data: {'pid': pid, 'email': email});
   }
 
@@ -183,12 +181,12 @@ abstract class FService {
       FTips.toast('EMail error');
       return null;
     }
-    String pid = await FlutterGetuuid.platformUid;
+    String pid = await DeviceId.platformUid;
     return post('/v1/vcode/login', data: {'pid': pid,'email': email });
   }
 
   static Future<Response> delectUserSendCode() async {
-    String pid = await FlutterGetuuid.platformUid;
+    String pid = await DeviceId.platformUid;
     return post('/v1/vcode/delete_user', data: {'pid': pid,'userid': UserData().userInfo.userid });
   }
 
@@ -198,13 +196,13 @@ abstract class FService {
       FTips.toast('EMail error');
       return null;
     }
-    String pid = await FlutterGetuuid.platformUid;
+    String pid = await DeviceId.platformUid;
     return post('/v1/vcode/login', data: {'pid': pid,'email': email });
   }
 
   //用户设置更新ID（无需access_token）
   static Future<Response> updateUserAccountSendCode() async {
-    String pid = await FlutterGetuuid.platformUid;
+    String pid = await DeviceId.platformUid;
     return post('/v1/vcode/update_user_account', data: {'pid': pid, 'userid': UserData().userInfo.userid});
   }
 
@@ -214,7 +212,7 @@ abstract class FService {
       FTips.toast('EMail error');
       return null;
     }
-    String pid = await FlutterGetuuid.platformUid;
+    String pid = await DeviceId.platformUid;
     return post('/v1/vcode/update_email', data: {'pid': pid, 'userid': UserData().userInfo.userid,"email": email});
   }
 
@@ -224,7 +222,7 @@ abstract class FService {
       FTips.toast('EMail error');
       return null;
     }
-    String pid = await FlutterGetuuid.platformUid;
+    String pid = await DeviceId.platformUid;
     return post('/v1/vcode/reset_user_pwd', data: {'pid': pid, 'email': email});
   }
 
@@ -245,12 +243,12 @@ abstract class FService {
 
   //删除宠物发送验证码
   static Future<Response> deletePetCode(String petId) async {
-    String pid = await FlutterGetuuid.platformUid;
+    String pid = await DeviceId.platformUid;
     return post('/v1/vcode/delete_pet', data: {'pid': pid, 'pet_id': petId});
   }
   //解绑设备发送验证码
   static Future<Response> detach(cid) async {
-    String pid = await FlutterGetuuid.platformUid;
+    String pid = await DeviceId.platformUid;
     return post('/v1/vcode/detach', data: {'cid': cid, 'pid': pid});
   }
 
@@ -261,7 +259,7 @@ abstract class FService {
 
   /* 邮箱登陆*/
   static Future<Response> emailLogin({String user, String code}) async {
-    String uuid = await FlutterGetuuid.platformUid;
+    String uuid = await DeviceId.platformUid;
 
     return post('/v1/login/vcode',
         data: {'email': user, 'vcode': code, 'pid': uuid});
@@ -269,7 +267,7 @@ abstract class FService {
 
   /* 登陆*/
   static Future<Response> login({String user, String pwd}) async {
-    String uuid = await FlutterGetuuid.platformUid;
+    String uuid = await DeviceId.platformUid;
 
     return post('/v1/login', data: {'user': user, 'pwd': pwd, 'pid': uuid});
   }
@@ -280,7 +278,7 @@ abstract class FService {
 
   /* 发送验证码*/
   static Future<Response> smsSend(phone, zone) async {
-    String uuid = await FlutterGetuuid.platformUid;
+    String uuid = await DeviceId.platformUid;
     return post('/v1/sms/send',
         data: {'pid': uuid, 'lang': "EN", 'zone': zone, 'phone': phone});
   }
@@ -417,7 +415,7 @@ abstract class FService {
   }
 
   static Future<Response> fcmToken() async {
-    String pid = await FlutterGetuuid.platformUid;
+    String pid = await DeviceId.platformUid;
     FirebaseUtil firebaseUtil = Get.Get.put(FirebaseUtil());
     String fcmToken = await firebaseUtil.getFCMToken();
     return put('/v1/fcm_token', data: {'pid': pid, 'fcm_token': fcmToken});
@@ -600,7 +598,7 @@ abstract class FService {
 
   //B). 聊天（使用websocket实现）
   static Future<Response> officalList() async {
-    String pid = await FlutterGetuuid.platformUid;
+    String pid = await DeviceId.platformUid;
     return get('/v1/push_msg/$pid', data: {'page': 1, "size": 10});
   }
 
