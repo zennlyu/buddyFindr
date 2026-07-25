@@ -240,7 +240,7 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
       enabled: widget.enabled,
       onSaved: widget.onSaved,
       validator: widget.validator,
-      autovalidate: widget.autoValidate,
+      autovalidateMode: widget.autoValidate ? AutovalidateMode.always : AutovalidateMode.disabled,
       initialValue: widget.selectedItem,
       builder: (FormFieldState<T> state) {
         if (state.value != value) {

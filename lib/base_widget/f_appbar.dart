@@ -1,6 +1,7 @@
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// 公共的AppBar
@@ -72,8 +73,9 @@ class _FAppBarState extends State<FAppBar> {
               },
             )
           : Container(width: 0),
-      brightness:
-          widget.brightness,
+      systemOverlayStyle: widget.brightness == Brightness.dark
+          ? SystemUiOverlayStyle.light
+          : SystemUiOverlayStyle.dark,
 
       /// 为了适配安卓标题居中
       centerTitle: true,
