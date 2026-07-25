@@ -77,8 +77,8 @@ class _DashBoardState extends State<DashBoard> {
                         child: Icon(Icons.remove),
                         onTap: () {
                           setState(() {
-                            if(ctrl.item.mode<=2 && ctrl.item.mode >= 1 ) {
-                              ctrl.item.mode--;
+                            if(ctrl.item.mode!<=2 && ctrl.item.mode! >= 1 ) {
+                              ctrl.item.mode = ctrl.item.mode! - 1;
                               ctrl.setMode(ctrl.item, ctrl.item.mode!);
                             }
                           });
@@ -90,7 +90,7 @@ class _DashBoardState extends State<DashBoard> {
                         child: Icon(Icons.add),
                         onTap: () {
                           setState(() {
-                            if(ctrl.item.mode<=1 && ctrl.item.mode >= 0 ) {ctrl.item.mode++;}
+                            if(ctrl.item.mode!<=1 && ctrl.item.mode! >= 0 ) {ctrl.item.mode = ctrl.item.mode! + 1;}
                             ctrl.setMode(ctrl.item, ctrl.item.mode!);
                             eventBus.fire(UpdateFrequencyEvent());
                             print("eventBusUpdateFrequencyEvent started");
@@ -112,8 +112,8 @@ class _DashBoardPainter extends CustomPainter {
   double _strokeSize;
   double get _margin => _strokeSize / 2;
   num progress = 0;
-  num min;
-  num max;
+  late num min;
+  late num max;
 
   _DashBoardPainter(double strokeSize, this.progress) : max = 100, min = 0 {
     this._strokeSize = strokeSize;
@@ -156,8 +156,8 @@ class _DashBoardPainter extends CustomPainter {
     canvas.drawArc(
         Rect.fromLTWH(_margin, _margin, size.width - _strokeSize,
             size.height - _strokeSize),
-        _toRadius!(136),
-        _toRadius!(270),
+        _toRadius(136),
+        _toRadius(270),
         false,
         _paint
     );
@@ -168,8 +168,8 @@ class _DashBoardPainter extends CustomPainter {
     canvas.drawArc(
         Rect.fromLTWH(_margin + 1, _margin + 1, size.width - _strokeSize - 2,
             size.height - _strokeSize - 2),
-        _toRadius!(120),
-        progress! * _toRadius(300 / (max - min)),
+        _toRadius(120),
+        progress * _toRadius(300 / (max - min)),
         false,
         _paint
     );

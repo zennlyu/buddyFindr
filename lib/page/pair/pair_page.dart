@@ -52,9 +52,9 @@ class _PairPage extends State<PairPage> {
       FRoute.offAndToNamed(FRoute.home);
     };
     BlufiPlugin.instance.onMessageReceived(
-        successCallback: (String! data) {
+        successCallback: (String? data) {
           print("success data: $data");
-          Map<String, dynamic> mapData = json.decode(data);
+          Map<String, dynamic> mapData = json.decode(data ?? '');
           BlufiResultInfo info = BlufiResultInfo.fromJson(mapData);
           pairInfo = info.key;
           pairInfo = data;
@@ -138,7 +138,7 @@ class _PairPage extends State<PairPage> {
               break;
           }
         },
-        errorCallback: (String! error) {});
+        errorCallback: (String? error) {});
     super.initState();
   }
 
@@ -159,7 +159,7 @@ class _PairPage extends State<PairPage> {
     String platformVersion;
     // Platform messages may fail, so we use a try/catch PlatformException.
     try {
-      platformVersion = await BlufiPlugin.instance.platformVersion!;
+      platformVersion = (await BlufiPlugin.instance.platformVersion)!;
     } on PlatformException {
       platformVersion = 'Failed to get platform version.';
     }

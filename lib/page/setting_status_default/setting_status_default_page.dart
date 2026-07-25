@@ -43,19 +43,19 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
         if (UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) {
           if (UserData().defaultCollarInfo.online == true) {
             if (UserData().defaultCollarInfo.networkInfo?.type == 1) {
-              if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 < 70 ) {
+              if ((UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0) < 70 ) {
                 strength = 1;
-              } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 >= 70 && UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 < 85) {
+              } else if ((UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0) >= 70 && (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0) < 85) {
                 strength = 2;
-              } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 >= 85) {
+              } else if ((UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0) >= 85) {
                 strength = 3;
               }
             } else {
-              if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 < 75) {
+              if ((UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0) < 75) {
                 strength = 4;
-              } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 >= 75 && UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 < 90){
+              } else if ((UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0) >= 75 && (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0) < 90){
                 strength = 5;
-              } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 >=90 ){
+              } else if ((UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0) >=90 ){
                 strength = 6;
               }
             };
@@ -70,19 +70,19 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
       } else {
         if (UserData().defaultCollarInfo.online == true) {
           if (UserData().defaultCollarInfo.networkInfo?.type == 1) {
-            if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 < 70 ) {
+            if ((UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0) < 70 ) {
               strength = 1;
-            } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 >= 70 && UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 < 85) {
+            } else if ((UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0) >= 70 && (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0) < 85) {
               strength = 2;
-            } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 >= 85) {
+            } else if ((UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0) >= 85) {
               strength = 3;
             }
           } else {
-            if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 < 75) {
+            if ((UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0) < 75) {
               strength = 4;
-            } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 >= 75 && UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 < 90){
+            } else if ((UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0) >= 75 && (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0) < 90){
               strength = 5;
-            } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 >=90 ){
+            } else if ((UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0) >=90 ){
               strength = 6;
             }
           };
@@ -569,7 +569,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                           lineWidth: 5.0,
                                           animation: true,
                                           percent: UserData().defaultCollarInfo.online != false
-                                              ? UserData().defaultCollarInfo.battery*0.01
+                                              ? (UserData().defaultCollarInfo.battery ?? 0)*0.01
                                               : 0,
                                           circularStrokeCap:
                                           CircularStrokeCap.round,

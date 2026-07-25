@@ -62,9 +62,9 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
     initPlatformState();
 
     BlufiPlugin.instance.onMessageReceived(
-        successCallback: (String! data) async {
+        successCallback: (String? data) async {
           print("success data: $data");
-          Map<String, dynamic> mapData = json.decode(data);
+          Map<String, dynamic> mapData = json.decode(data ?? '');
           BlufiResultInfo info = BlufiResultInfo.fromJson(mapData);
           switch (info.key) {
             case BlufiKey.deviceStatus:
@@ -95,7 +95,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
               break;
           }
         },
-        errorCallback: (String! error) {});
+        errorCallback: (String? error) {});
 
     super.initState();
   }
@@ -104,7 +104,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
     String platformVersion;
     // Platform messages may fail, so we use a try/catch PlatformException.
     try {
-      platformVersion = await BlufiPlugin.instance.platformVersion!;
+      platformVersion = (await BlufiPlugin.instance.platformVersion)!;
     } on PlatformException {
       platformVersion = 'Failed to get platform version.';
     }
@@ -168,7 +168,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
   Future<void> _initNetworkInfo() async {
     bool isGranted = await requestWifiInfoPermisson();
     if (isGranted) {
-      wifiName = await info.getWifiName(); // FooNetwork
+      wifiName = (await info.getWifiName()) ?? ''; // FooNetwork
       var wifiBSSID = await info.getWifiBSSID(); // 11:22:33:44:55:66
       var wifiIP = await info.getWifiIP(); // 192.168.1.43
       var wifiIPv6 = await info.getWifiIPv6(); // 2001:0db8:85a3:0000:0000:8a2e:0370:7334
@@ -313,8 +313,8 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
 
   void _goTo() async {
     //更新项圈数据
-    if(FUtil.isNotEmptyList(UserData!().userInfo.wifis)){
-      if(UserData().userInfo.wifis?.map((e) => e.name).contains(wifiName)){
+    if(FUtil.isNotEmptyList(UserData().userInfo.wifis ?? [])){
+      if((UserData().userInfo.wifis ?? []).map((e) => e.name).contains(wifiName)){
         UserData().userInfo.wifis?.add(WifiInfo(name: wifiName, pwd: logic.password.value));
       }
     }

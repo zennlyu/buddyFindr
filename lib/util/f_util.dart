@@ -146,10 +146,10 @@ abstract class FUtil {
     /// 单位：米
     /// def ：地球半径
     num def = 6378137.0;
-    num radLat1 = _rad(lat1!);
-    num radLat2 = _rad(lat2!);
+    num radLat1 = _rad(lat1.toDouble());
+    num radLat2 = _rad(lat2.toDouble());
     num a = radLat1 - radLat2;
-    num b = _rad(lng1!) - _rad(lng2!);
+    num b = _rad(lng1.toDouble()) - _rad(lng2.toDouble());
     num s = 2 *
         asin(sqrt(pow(sin(a / 2), 2) +
             cos(radLat1) * cos(radLat2) * pow(sin(b / 2), 2)));
@@ -163,10 +163,10 @@ abstract class FUtil {
     /// 单位：米
     /// def ：地球半径
     num def = 6378137.0;
-    num radLat1 = _rad(lat1!);
-    num radLat2 = _rad(lat2!);
+    num radLat1 = _rad(lat1.toDouble());
+    num radLat2 = _rad(lat2.toDouble());
     num a = radLat1 - radLat2;
-    num b = _rad(lng1!) - _rad(lng2!);
+    num b = _rad(lng1.toDouble()) - _rad(lng2.toDouble());
     num s = 2 *
         asin(sqrt(pow(sin(a / 2), 2) +
             cos(radLat1) * cos(radLat2) * pow(sin(b / 2), 2)));
@@ -276,6 +276,7 @@ abstract class FUtil {
         return (NumUtil.getNumByValueDouble(monthBirth / 12, 1)).toString();
       }
     }
+    return age.toString();
   }
 
   static Future<String> addressGeocoder(double la, double lo) async {
