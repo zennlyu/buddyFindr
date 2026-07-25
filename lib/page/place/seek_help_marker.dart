@@ -51,7 +51,7 @@ class _SeekHelpMarkerState extends State<SeekHelpMarker> {
     RenderRepaintBoundary boundary =
         markerKey.currentContext?.findRenderObject();
     var image = await boundary.toImage(pixelRatio: 2.8);
-    ByteData byteData = await image.toByteData(format: ImageByteFormat.png!);
+    ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
     print('byteData = ${byteData.lengthInBytes}');
     return byteData.buffer.asUint8List();
   }

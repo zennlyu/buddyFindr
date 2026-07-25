@@ -168,11 +168,11 @@ class SettingStatusLogic extends GetxController {
         affinity: TextAffinity.downstream,
         offset: FUtil.isEmptyString(petInfo.name ?? '') ? 0 : (petInfo.name?.length ?? 0)));
 
-    statusController.text = petInfo.status;
+    statusController.text = petInfo.status ?? '';
     statusController.selection = TextSelection.fromPosition(TextPosition(
         affinity: TextAffinity.downstream,
         offset:
-            FUtil.isEmptyString(petInfo.status) ? 0 : petInfo.status.length));
+            FUtil.isEmptyString(petInfo.status ?? '') ? 0 : (petInfo.status?.length ?? 0)));
 
     breeds.value = petInfo.breed ?? '';
     status.value = petInfo.status;
@@ -184,9 +184,9 @@ class SettingStatusLogic extends GetxController {
     weightController.selection = TextSelection.fromPosition(TextPosition(
         affinity: TextAffinity.downstream,
         offset: FUtil.isEmptyString(weight.value) ? 0 : weight.value.length));
-    url.value = petInfo.avt!;
+    url.value = petInfo.avt ?? '';
     breedList.value =
-        petInfo.isDog ? BaseData().breedInfo.dog : BaseData().breedInfo.cat;
+        petInfo.isDog ? (BaseData().breedInfo.dog ?? <String>[]) : (BaseData().breedInfo.cat ?? <String>[]);
     update();
     super.onInit();
   }

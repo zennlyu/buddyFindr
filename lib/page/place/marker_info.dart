@@ -60,7 +60,7 @@ class _MarkerInfoState extends State<MarkerInfo> {
     RenderRepaintBoundary boundary =
         markerKey.currentContext?.findRenderObject();
     var image = await boundary.toImage(pixelRatio: 2.8);
-    ByteData byteData = await image.toByteData(format: ImageByteFormat.png!);
+    ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
     print('byteData = ${byteData.lengthInBytes}');
     return byteData.buffer.asUint8List();
   }
@@ -80,7 +80,7 @@ class _MarkerInfoState extends State<MarkerInfo> {
         constraints: BoxConstraints(
           maxWidth: 240,
         ),
-        // height: widget.info.pet.status.isNotEmpty ? 230:170,
+        // height: widget.info.pet.status?.isNotEmpty == true ? 230:170,
         child: Stack(
           alignment: Alignment.center,
           children: [
@@ -146,7 +146,7 @@ class _MarkerInfoState extends State<MarkerInfo> {
                   ],
                 ),
                 child: Text(
-                  widget.info?.pet?.status.isNotEmpty
+                  widget.info?.pet?.status?.isNotEmpty == true
                       ? widget.info?.pet?.status
                       : "Hello",
                   textAlign: TextAlign.center,
