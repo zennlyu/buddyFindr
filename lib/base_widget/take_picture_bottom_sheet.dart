@@ -24,7 +24,7 @@ class TakePictureBottomSheet {
         title: 'Cropper',
       ),
     );
-    return file.path;
+    return file?.path ?? '';
   }
 
   Future openModalBottomSheet(
@@ -48,7 +48,9 @@ class TakePictureBottomSheet {
                         maxHeight: 1920,
                         maxWidth: 1080);
                     Navigator.pop(context, image?.path);
-                    result(if (image == null) return; await cropImage(image.path));
+                    if (image != null) {
+                      result?.call(await cropImage(image.path));
+                    }
                   },
                 ),
                 ListTile(
@@ -61,7 +63,9 @@ class TakePictureBottomSheet {
                         maxHeight: 1920,
                         maxWidth: 1080);
                     Navigator.pop(context, image?.path);
-                    result(if (image == null) return; await cropImage(image.path));
+                    if (image != null) {
+                      result?.call(await cropImage(image.path));
+                    }
                   },
                 ),
                 GestureDetector(

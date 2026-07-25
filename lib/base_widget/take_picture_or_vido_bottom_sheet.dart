@@ -24,7 +24,7 @@ class TakePictureOrVideoBottomSheet {
                     XFile? image = await _picker.pickVideo(
                         source: ImageSource.camera,
                         maxDuration: Duration(seconds: 30));
-                    result(image?.path, VoucherType.video);
+                    result?.call(image != null ? image.path : "", VoucherType.video);
 
                     Navigator.pop(context);
                   },
@@ -38,7 +38,7 @@ class TakePictureOrVideoBottomSheet {
                         source: ImageSource.camera,
                         maxHeight: 1920,
                         maxWidth: 1080);
-                    result(image?.path, VoucherType.image);
+                    result?.call(image != null ? image.path : "", VoucherType.image);
 
                     Navigator.pop(context, image?.path);
                   },
@@ -52,7 +52,7 @@ class TakePictureOrVideoBottomSheet {
                         source: ImageSource.gallery,
                         maxHeight: 1920,
                         maxWidth: 1080);
-                    result(image?.path, VoucherType.image);
+                    result?.call(image != null ? image.path : "", VoucherType.image);
 
                     Navigator.pop(context, image?.path);
                   },
