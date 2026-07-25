@@ -10,7 +10,7 @@ import '../../util/f_route.dart';
 import 'cat_friends_detail_logic.dart';
 
 class CatFriendsDetailPage extends StatefulWidget {
-  CatFriendsDetailPage({Key key}) : super(key: key);
+  CatFriendsDetailPage({Key? key}) : super(key: key);
 
   @override
   State<CatFriendsDetailPage> createState() => _CatFriendsDetailPageState();

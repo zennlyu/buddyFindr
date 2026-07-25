@@ -10,7 +10,7 @@ import '../../../base_widget/f_image.dart';
 import 'my_details_preview_logic.dart';
 
 class MyDetailPreviewPage extends StatefulWidget {
-  MyDetailPreviewPage({Key key}) : super(key: key);
+  MyDetailPreviewPage({Key? key}) : super(key: key);
   final logic = Get.put(MyDetailPreviewPageLogic());
 
   @override

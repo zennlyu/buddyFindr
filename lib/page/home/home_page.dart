@@ -66,7 +66,7 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
   }
 
   openEndDrawer() {
-    _scaffoldKey.currentState.openEndDrawer();
+    _scaffoldKey.currentState?.openEndDrawer();
   }
 
   @override

@@ -14,7 +14,7 @@ class WaterRipple extends StatefulWidget {
   final bool isLoop; //是否循环播放动画
 
   const WaterRipple(
-      {Key key,
+      {Key? key,
       this.color = Colors.white,
       this.count = 4, this.radius,
       this.childWidth = 0,

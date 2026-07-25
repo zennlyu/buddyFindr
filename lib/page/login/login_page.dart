@@ -459,7 +459,7 @@ class _LoginPage extends State<LoginPage> {
                 child: RichText(
                   text: TextSpan(children: [
                     TextSpan(
-                        text: ' Don’t have an account? '.tr,
+                        text: ' Don’t have an? account '.tr,
                         style: FStyle.getBTS(12.sp, color: Colors.black)),
                     TextSpan(
                         text: 'Register.'.tr,

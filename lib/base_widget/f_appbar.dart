@@ -141,7 +141,7 @@ class _NavBackItemState extends State<NavBackItem> {
             ),
             Align(
               child: Text(
-                widget.navTitle,
+                widget.navTitle!,
                 textAlign: TextAlign.center,
                 style: FStyle.getHTS(18,
                     color: Colors.black, fontWeight: FontWeight.bold),

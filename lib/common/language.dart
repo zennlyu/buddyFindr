@@ -17,7 +17,7 @@ class Language extends Translations {
   @override
   Map<String, Map<String, String>> get keys => {
     'en_US': {
-      'Don’t have an account? ': 'Don’t have an account? ',
+      'Don’t have an? account ': 'Don’t have an? account ',
       'Sign up.': 'Sign up.',
       'Login': 'Login',
       'Logout': 'Logout',
@@ -32,14 +32,14 @@ class Language extends Translations {
       ' and ': ' and ',
       'I agree to Followcat’s ': 'I agree to Followcat’s ',
       'Get help loggin in': 'Get help loggin in',
-      'Forgot your login details? ': 'Forgot your login details? ',
+      'Forgot your login? details ': 'Forgot your login? details ',
       'Password': 'Password',
       'User name, Phone number or Email':
       'User name, Phone number or Email',
       'Phone number or Email': 'Phone number or Email',
 
       'Log in.': 'Log in.',
-      'Already have an account? ': 'Already have an account? ',
+      'Already have an? account ': 'Already have an? account ',
       'SIGN UP': 'SIGN UP',
       'you may receive SMS updates from followcat \nand can opt out at any time.':
       'you may receive SMS updates from followcat \nand can opt out at any time.',
@@ -49,7 +49,7 @@ class Language extends Translations {
       'Hello !\nPlease register\n your first pet',
 
       'OK': 'OK',
-      'Don’t have a cat? ': 'Don’t have a cat? ',
+      'Don’t have a? cat ': 'Don’t have a? cat ',
       'Skip.': 'Skip.',
       'PROFILE': 'PROFILE',
       'Please Select': 'Please Select',
@@ -244,7 +244,7 @@ class Language extends Translations {
 
     },
     'zh_CN': {
-      'Don’t have an account? ': '没有账户？',
+      'Don’t have an? account ': '没有账户？',
       'Sign up.': '注册',
       'Login': '登录',
       'Logout': '登出',
@@ -259,13 +259,13 @@ class Language extends Translations {
       ' and ': '和 ',
       'I agree to Followcat’s ': '我同意Followcat的',
       'Get help loggin in': '获取帮助登录',
-      'Forgot your login details? ': '忘记了您的登录信息？',
+      'Forgot your login? details ': '忘记了您的登录信息？',
       'Password': '密码',
       'User name, Phone number or Email': '用户名，电话号码或电子邮件',
       'Phone number or Email': '电话号码或电子邮件',
 
       'Log in.': '登录',
-      'Already have an account? ': '已经有账号了？ ',
+      'Already have an? account ': '已经有账号了？ ',
       'SIGN UP': '注册',
       'you may receive SMS updates from followcat \nand can opt out at any time.':
       '您可能会收到来自 followcat \n 的短信更新，并且可以随时选择退出。',
@@ -274,7 +274,7 @@ class Language extends Translations {
       'PHONE': '电话',
       'Hello !\nPlease register your \nfirst pet': '你好！\n请注册\n你的第一只猫',
       'OK': 'OK',
-      'Don’t have a cat? ': '没有猫吗？ ',
+      'Don’t have a? cat ': '没有猫吗？ ',
       'Skip.': '跳过。',
       'PROFILE': '简介',
       'Please Select': '请选择',

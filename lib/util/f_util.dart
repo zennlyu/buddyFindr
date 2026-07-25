@@ -18,7 +18,7 @@ abstract class FUtil {
     if (!containsPhoneNumber(string)) {
       return null;
     } else {
-      String matchString = _containsPhoneNumberExp.stringMatch(string);
+      String matchString = _containsPhoneNumberExp.stringMatch(string)!;
       if (matchString.length != 13) {
         return null;
       } else {

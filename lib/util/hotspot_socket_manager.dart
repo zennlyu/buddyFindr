@@ -17,7 +17,7 @@ class HotspotSocketManager{
     udpSocket = await RawDatagramSocket.bind(InternetAddress.anyIPv4, 8080);
     udpSocket.broadcastEnabled = true;
     udpSocket.listen((e) {
-      Datagram dg = udpSocket.receive();
+      Datagram dg = udpSocket.receive()!;
       String receivedData = String.fromCharCodes(dg.data);
       print(
           "接收--> address: ${dg.address} , port: ${dg.port} , receivedData: $receivedData , CharCodes: ${dg.data}");

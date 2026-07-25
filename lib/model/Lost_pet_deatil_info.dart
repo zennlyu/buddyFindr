@@ -1,21 +1,35 @@
 class LostPet {
-  String petId;
-  String owner;
-  String zone;
-  String phone;
-  String email;
-  String avt;
-  String name;
+  String? petId;
+  String? owner;
+  String? zone;
+  String? phone;
+  String? email;
+  String? avt;
+  String? name;
   List<dynamic> photos = [];
-  String title;
-  String info;
-  String reward;
-  String lostTs;
-  String address;
-  String lo;
-  String la;
+  String? title;
+  String? info;
+  String? reward;
+  String? lostTs;
+  String? address;
+  String? lo;
+  String? la;
 
-  LostPet({this.petId,this.address, this.owner, this.zone, this.phone, this.email,this.avt, this.name, this.photos , this.title, this.info, this.reward, this.lostTs,this.la,this.lo});
+  LostPet(
+      {this.petId,
+      this.address,
+      this.owner,
+      this.zone,
+      this.phone,
+      this.email,
+      this.avt,
+      this.name,
+      this.title,
+      this.info,
+      this.reward,
+      this.lostTs,
+      this.la,
+      this.lo});
 
   LostPet.fromJson(Map<String, dynamic> json) {
     petId = json['petId'];
@@ -36,7 +50,9 @@ class LostPet {
   }
 
   static List<LostPet> listFromJson(List jsonList) {
-    return (jsonList?.length ?? 0) == 0 ? [] : jsonList.map((e) => LostPet.fromJson(e)).toList();
+    return (jsonList.length ?? 0) == 0
+        ? []
+        : jsonList.map((e) => LostPet.fromJson(e)).toList();
   }
 
   Map<String, dynamic> toJson() {

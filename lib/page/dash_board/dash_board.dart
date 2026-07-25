@@ -79,7 +79,7 @@ class _DashBoardState extends State<DashBoard> {
                           setState(() {
                             if(ctrl.item.mode<=2 && ctrl.item.mode >= 1 ) {
                               ctrl.item.mode--;
-                              ctrl.setMode(ctrl.item, ctrl.item.mode);
+                              ctrl.setMode(ctrl.item, ctrl.item.mode!);
                             }
                           });
                           eventBus.fire(UpdateFrequencyEvent());
@@ -91,7 +91,7 @@ class _DashBoardState extends State<DashBoard> {
                         onTap: () {
                           setState(() {
                             if(ctrl.item.mode<=1 && ctrl.item.mode >= 0 ) {ctrl.item.mode++;}
-                            ctrl.setMode(ctrl.item, ctrl.item.mode);
+                            ctrl.setMode(ctrl.item, ctrl.item.mode!);
                             eventBus.fire(UpdateFrequencyEvent());
                             print("eventBusUpdateFrequencyEvent started");
                           });

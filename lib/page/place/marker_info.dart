@@ -20,7 +20,7 @@ class MarkerInfo extends StatefulWidget {
   final bool isSelect;
 
   MarkerInfo(
-      {Key key,
+      {Key? key,
       this.getBitmapImage,
       this.info,
       this.isChat = false,
@@ -41,7 +41,7 @@ class _MarkerInfoState extends State<MarkerInfo> {
     super.initState();
     image = FImage(
       '',
-      url: widget.info.pet.avt,
+      url: widget.info?.pet?.avt,
       radius: 0,
       width: 60,
       height: 60,
@@ -58,9 +58,9 @@ class _MarkerInfoState extends State<MarkerInfo> {
 
   Future<Uint8List> getUint8List(GlobalKey markerKey) async {
     RenderRepaintBoundary boundary =
-        markerKey.currentContext.findRenderObject();
+        markerKey.currentContext?.findRenderObject();
     var image = await boundary.toImage(pixelRatio: 2.8);
-    ByteData byteData = await image.toByteData(format: ImageByteFormat.png);
+    ByteData byteData = await image.toByteData(format: ImageByteFormat.png!);
     print('byteData = ${byteData.lengthInBytes}');
     return byteData.buffer.asUint8List();
   }
@@ -68,11 +68,11 @@ class _MarkerInfoState extends State<MarkerInfo> {
   @override
   Widget build(BuildContext context) {
     CollarInfo collarInfo = UserData().collarList.firstWhere(
-        (element) => element.petId == widget.info.pet.petId,
+        (element) => element?.petId == widget.info?.pet?.petId,
         orElse: () => null);
     bool isNotVisible = false; //不可见
     print(
-        'MarkerInfo ${widget.info.pet.petId == UserData().defaultPetInfo.petId} isNotVisible = $isNotVisible');
+        'MarkerInfo ${widget.info?.pet?.petId == UserData().defaultPetInfo.petId} isNotVisible = $isNotVisible');
     return RepaintBoundary(
       key: markerKey,
       child: Container(
@@ -84,7 +84,7 @@ class _MarkerInfoState extends State<MarkerInfo> {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            if (widget.info.pet.petId == UserData().defaultPetInfo.petId)
+            if (widget.info?.pet?.petId == UserData().defaultPetInfo.petId)
               Container(
                 margin: EdgeInsets.only(top: 30),
                 child: Stack(
@@ -116,7 +116,7 @@ class _MarkerInfoState extends State<MarkerInfo> {
                   ],
                 ),
               ),
-            if (widget.info.pet.petId != UserData().defaultPetInfo.petId)
+            if (widget.info?.pet?.petId != UserData().defaultPetInfo.petId)
               Container(
                 margin: EdgeInsets.only(top: 30),
                 child: ClipRRect(
@@ -146,8 +146,8 @@ class _MarkerInfoState extends State<MarkerInfo> {
                   ],
                 ),
                 child: Text(
-                  widget.info.pet.status.isNotEmpty
-                      ? widget.info.pet.status
+                  widget.info?.pet?.status.isNotEmpty
+                      ? widget.info?.pet?.status
                       : "Hello",
                   textAlign: TextAlign.center,
                   style: FStyle.getBTS(14,

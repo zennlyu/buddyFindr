@@ -37,7 +37,7 @@ class _RegisterPage extends State<RegisterPage> {
             child: RichText(
               text: TextSpan(children: [
                 TextSpan(
-                    text: 'Already have an account? '.tr,
+                    text: 'Already have an? account '.tr,
                     style: TextStyle(fontSize: 12.sp, color: FColor.textHint)),
                 TextSpan(
                     text: 'Log in.'.tr,
@@ -125,7 +125,7 @@ class _RegisterPage extends State<RegisterPage> {
                                 ctrl.zoneList
                                     .map((element) => element.toString())
                                     .toList(),
-                                ctrl.selectZone.value.zone, (s) {
+                                ctrl.selectZone.value.zone!, (s) {
                               ctrl.changeZone(ctrl.zoneList.firstWhere(
                                   (element) => element.toString() == s));
                             });

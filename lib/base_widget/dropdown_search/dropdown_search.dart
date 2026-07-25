@@ -140,7 +140,7 @@ class DropdownSearch<T> extends StatefulWidget {
   final TextStyle? textStyle;
 
   DropdownSearch(
-      {Key key,
+      {Key? key,
       this.onSaved,
       this.validator,
       this.autoValidate = false,
@@ -193,13 +193,13 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
   @override
   void initState() {
     super.initState();
-    _selectedItemNotifier.value = widget.selectedItem;
+    _selectedItemNotifier.value = widget.selectedItem!;
   }
 
   @override
   void didUpdateWidget(DropdownSearch<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _selectedItemNotifier.value = widget.selectedItem;
+    _selectedItemNotifier.value = widget.selectedItem!;
   }
 
   @override
@@ -350,9 +350,9 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
   ///openMenu
   Future<T> _openMenu(T data) {
     // Here we get the render object of our physical button, later to get its size & position
-    final RenderBox popupButtonObject = context.findRenderObject();
+    final RenderBox popupButtonObject = context.findRenderObject()!;
     // Get the render object of the overlay used in `Navigator` / `MaterialApp`, i.e. screen size reference
-    final RenderBox overlay = Overlay.of(context).context.findRenderObject();
+    final RenderBox overlay = Overlay.of(context).context.findRenderObject()!;
     // Calculate the show-up area for the dropdown using button's size & position based on the `overlay` used as the coordinate space.
     final RelativeRect position = RelativeRect.fromSize(
       Rect.fromPoints(
@@ -384,7 +384,7 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
         ]);
   }
 
-  SelectDialog<T> _selectDialogInstance(T data, {double defaultHeight}) {
+  SelectDialog<T> _selectDialogInstance(T data, {double? defaultHeight}) {
     return SelectDialog<T>(
       popupTitle: widget.popupTitle,
       maxHeight: widget.maxHeight ?? defaultHeight,

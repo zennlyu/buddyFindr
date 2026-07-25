@@ -1,22 +1,23 @@
 import 'package:followcat/data/user_data.dart';
 
 class ChatInfo {
-  String mid;
-  ChatUser sender;
-  ChatUser recipient;
-  String msgType;
-  Msg msg;
-  int ts;
-  String latestMsg;
-  bool unreadFlag;
+  String? mid;
+  ChatUser? sender;
+  ChatUser? recipient;
+  String? msgType;
+  Msg? msg;
+  int? ts;
+  String? latestMsg;
+  bool? unreadFlag;
   bool get isMy {
-    if ('${sender.userid}' == UserData().userToken.userid) {
+    if ('${sender?.userid}' == UserData().userToken.userid) {
       return true;
     }
     return false;
   }
 
-  ChatInfo({this.mid, this.sender, this.msgType, this.msg, this.ts, this.recipient});
+  ChatInfo(
+      {this.mid, this.sender, this.msgType, this.msg, this.ts, this.recipient});
 
   ChatInfo.fromJson(Map<String, dynamic> json) {
     mid = json['mid'];
@@ -29,7 +30,7 @@ class ChatInfo {
     ts = json['ts'];
   }
   static List<ChatInfo> listFromJson(List jsonList) {
-    return (jsonList?.length ?? 0) == 0
+    return (jsonList.length ?? 0) == 0
         ? []
         : jsonList.map((e) => ChatInfo.fromJson(e)).toList();
   }
@@ -42,7 +43,7 @@ class ChatInfo {
     data['latest_msg'] = this.latestMsg;
     data['msg_type'] = this.msgType;
     if (this.msg != null) {
-      data['msg'] = this.msg.toJson();
+      data['msg'] = this.msg?.toJson();
     }
     data['ts'] = this.ts;
     return data;
@@ -50,7 +51,7 @@ class ChatInfo {
 }
 
 class Msg {
-  String text;
+  String? text;
 
   Msg({this.text});
 
@@ -68,8 +69,8 @@ class Msg {
 class ChatUser {
   dynamic userid;
   dynamic petId;
-  String name;
-  String avt;
+  String? name;
+  String? avt;
 
   ChatUser({this.userid, this.petId, this.name, this.avt});
 

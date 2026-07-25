@@ -10,7 +10,7 @@ import 'package:flutter/rendering.dart';
 class CatInfo extends StatefulWidget {
   final Function? getBitmapImage;
   final CollarInfo? info;
-  CatInfo({Key key, this.getBitmapImage, this.info}) : super(key: key);
+  CatInfo({Key? key, this.getBitmapImage, this.info}) : super(key: key);
 
   @override
   _CatInfoState createState() => _CatInfoState();
@@ -22,7 +22,7 @@ class _CatInfoState extends State<CatInfo> {
   void initState() {
     super.initState();
 
-    image = FImage('assets/icons/cat.png', url: widget.info.avt, radius: 100, width: 60, height: 60);
+    image = FImage('assets/icons/cat.png', url: widget.info?.avt, radius: 100, width: 60, height: 60);
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       Future.delayed(const Duration(milliseconds: 80), () {
         getUint8List(markerKey)
@@ -32,9 +32,9 @@ class _CatInfoState extends State<CatInfo> {
   }
 
   Future<Uint8List> getUint8List(GlobalKey markerKey) async {
-    RenderRepaintBoundary boundary = markerKey.currentContext.findRenderObject();
+    RenderRepaintBoundary boundary = markerKey.currentContext?.findRenderObject(!)!;
     var image = await boundary.toImage(pixelRatio: 2.0);
-    ByteData byteData = await image.toByteData(format: ImageByteFormat.png);
+    ByteData byteData = await image.toByteData(format: ImageByteFormat.png!);
     print('byteData = ${byteData.lengthInBytes}');
     return byteData.buffer.asUint8List();
   }

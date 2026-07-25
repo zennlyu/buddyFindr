@@ -1,7 +1,7 @@
 class WifiInfo {
-  String name;
-  String ssid;
-  String pwd;
+  String? name;
+  String? ssid;
+  String? pwd;
 
   WifiInfo({this.name, this.ssid, this.pwd});
 

@@ -9,7 +9,7 @@ import '../../common/f_color.dart';
 import '../../base_widget/border_widget.dart';
 
 class LocationSelectedPage extends StatefulWidget {
-  const LocationSelectedPage({Key key}) : super(key: key);
+  const LocationSelectedPage({Key? key}) : super(key: key);
 
   @override
   _LocationSelectedPageState createState() => _LocationSelectedPageState();

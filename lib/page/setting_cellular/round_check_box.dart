@@ -46,7 +46,7 @@ class RoundCheckBox extends StatefulWidget {
   final double? size;
 
   ///Define Function that os executed when user tap on checkbox
-  ///If onTap is given a null callack, it will be disabled
+  ///If? onTap is given a null callack, it will be disabled
   final Function(bool) onTap;
 
   ///Define the duration of the animation. If any
@@ -75,7 +75,7 @@ class _RoundCheckBoxState extends State<RoundCheckBox> {
     animationDuration = widget.animationDuration ?? Duration(milliseconds: 500);
     size = widget.size ?? 40.0;
     checkedColor = widget.checkedColor ?? Colors.green;
-    uncheckedColor = widget.uncheckedColor;
+    uncheckedColor = widget.uncheckedColor!;
     borderColor = widget.borderColor ?? Colors.grey;
     checkedWidget =
         widget.checkedWidget ?? Icon(Icons.check, color: Colors.white);

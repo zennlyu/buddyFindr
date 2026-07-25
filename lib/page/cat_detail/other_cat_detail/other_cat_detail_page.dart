@@ -51,7 +51,7 @@ class OtherCatDetailPage extends StatelessWidget {
                                     MediaQuery.of(context).size.width / 2 - 65),
                             child: Bubble(ctrl.petInfo.value.status,
                                 fBubbleType: FBubbleType.bottom)),
-                        FImage(null,
+                        FImage('',
                             width: 90.w,
                             height: 90.w,
                             url: ctrl.petInfo.value.avt,
@@ -71,10 +71,10 @@ class OtherCatDetailPage extends StatelessWidget {
                         ),
                         _inputItem('Gender'.tr, ctrl.petInfo.value.genderString,
                             context),
-                        _inputItem('Birthday'.tr, ctrl.petInfo.value.birthday,
+                        _inputItem('Birthday'.tr, ctrl.petInfo.value.birthday!,
                             context),
                         _inputItem(
-                            'Breeds'.tr, ctrl.petInfo.value.breed, context),
+                            'Breeds'.tr, ctrl.petInfo.value.breed!, context),
                         _inputItem(
                             'Weight'.tr,
                             '${ctrl.petInfo.value.weight} ${UserData().confInfo.weightCompany}',
@@ -87,8 +87,8 @@ class OtherCatDetailPage extends StatelessWidget {
                                   context,
                                   ctrl.friendPetId.value,
                                   ctrl.userId.value,
-                                  ctrl.petInfo.value.avt,
-                                  ctrl.petInfo.value.name,
+                                  ctrl.petInfo.value.avt!,
+                                  ctrl.petInfo.value.name!,
                                   updateFollow: ctrl.updateFollow);
                             },
 

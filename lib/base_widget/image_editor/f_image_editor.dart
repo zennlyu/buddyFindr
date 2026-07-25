@@ -137,7 +137,7 @@ class _ImageEditorDemoState extends State<ImageEditorDemo> {
                 ),
                 textColor: Colors.white,
                 onPressed: () {
-                  editorKey.currentState.flip();
+                  editorKey.currentState?.flip();
                 },
               ),
               FlatButtonWithIcon(
@@ -148,7 +148,7 @@ class _ImageEditorDemoState extends State<ImageEditorDemo> {
                 ),
                 textColor: Colors.white,
                 onPressed: () {
-                  editorKey.currentState.rotate(right: false);
+                  editorKey.currentState?.rotate(right: false);
                 },
               ),
               FlatButtonWithIcon(
@@ -159,7 +159,7 @@ class _ImageEditorDemoState extends State<ImageEditorDemo> {
                 ),
                 textColor: Colors.white,
                 onPressed: () {
-                  editorKey.currentState.rotate(right: true);
+                  editorKey.currentState?.rotate(right: true);
                 },
               ),
               FlatButtonWithIcon(
@@ -218,7 +218,7 @@ class _ImageEditorDemoState extends State<ImageEditorDemo> {
                 ),
                 textColor: Colors.white,
                 onPressed: () {
-                  popupMenuKey.currentState.showButtonMenu();
+                  popupMenuKey.currentState?.showButtonMenu();
                 },
               ),
               FlatButtonWithIcon(
@@ -229,7 +229,7 @@ class _ImageEditorDemoState extends State<ImageEditorDemo> {
                 ),
                 textColor: Colors.white,
                 onPressed: () {
-                  editorKey.currentState.reset();
+                  editorKey.currentState?.reset();
                 },
               ),
             ],

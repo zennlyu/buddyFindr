@@ -208,7 +208,7 @@ class SettingStatusDefaultNoCollarLogic extends GetxController {
       pngTimerNum = 0;
       await Future.delayed(Duration(seconds: 4), () async {
         pngTimer = Timer.periodic(Duration(seconds: 2), (timer) async {
-          if (pngTimerNum < 8 && FUtil.isEmptyString(picInfo.value.path)) {
+          if (pngTimerNum < 8 && FUtil.isEmptyString(picInfo.value.path!)) {
             pngTimerNum += 2;
             picInfo.value = await FComposer.compose<PicInfo>(
                 FService.getPic(picId),
@@ -221,8 +221,8 @@ class SettingStatusDefaultNoCollarLogic extends GetxController {
                 PicInfo();
           } else {
             print(
-                '拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value.path) ? '获取不到照片' : '获取到照片'}');
-            if (FUtil.isEmptyString(picInfo.value.path)) {
+                '拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value.path!) ? '获取不到照片' : '获取到照片'}');
+            if (FUtil.isEmptyString(picInfo.value.path!)) {
               FTips.toast('Photo taking failed'.tr);
             }
             FLoading.dismiss();
@@ -265,28 +265,28 @@ class SettingStatusDefaultNoCollarLogic extends GetxController {
 
     print('petInfo = ${petInfo.toJson()}');
     weightList.value = petInfo.petWightList;
-    name.value = petInfo.name;
-    controller.text = petInfo.name;
+    name.value = petInfo.name!;
+    controller.text = petInfo.name!;
     controller.selection = TextSelection.fromPosition(TextPosition(
         affinity: TextAffinity.downstream,
-        offset: FUtil.isEmptyString(petInfo.name) ? 0 : petInfo.name.length));
+        offset: FUtil.isEmptyString!(petInfo.name!) ? 0 : petInfo.name?.length));
 
     statusController.text = petInfo.status;
     statusController.selection = TextSelection.fromPosition(TextPosition(
         affinity: TextAffinity.downstream,
         offset:
         FUtil.isEmptyString(petInfo.status) ? 0 : petInfo.status.length));
-    breeds.value = petInfo.breed;
+    breeds.value = petInfo.breed!;
     status.value = petInfo.status;
 
-    birthday.value = petInfo.birthday;
+    birthday.value = petInfo.birthday!;
     gender.value = genderList[petInfo.gender - 1];
     weight.value = '${petInfo.weight}';
     weightController.text = weight.value;
     weightController.selection = TextSelection.fromPosition(TextPosition(
         affinity: TextAffinity.downstream,
         offset: FUtil.isEmptyString(weight.value) ? 0 : weight.value.length));
-    url.value = petInfo.avt;
+    url.value = petInfo.avt!;
     breedList.value =
     petInfo.isDog ? BaseData().breedInfo.dog : BaseData().breedInfo.cat;
     update();

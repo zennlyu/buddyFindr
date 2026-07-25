@@ -159,7 +159,7 @@ class _PairFirstPage extends State<PairFirstPage> {
     String platformVersion;
     // Platform messages may fail, so we use a try/catch PlatformException.
     try {
-      platformVersion = await BlufiPlugin.instance.platformVersion;
+      platformVersion = await BlufiPlugin.instance.platformVersion!;
     } on PlatformException {
       platformVersion = 'Failed to get platform version.';
     }

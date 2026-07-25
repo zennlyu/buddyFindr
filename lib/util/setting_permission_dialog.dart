@@ -33,7 +33,7 @@ class _SettingPermission extends State<SettingPermission> {
             child: Container(
           alignment: Alignment.center,
           padding: EdgeInsets.all(20),
-          child: Text(widget.title,
+          child: Text(widget.title!,
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 18, color: Colors.black, fontWeight: FontWeight.w500)),
         )),

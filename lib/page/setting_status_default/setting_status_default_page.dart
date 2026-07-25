@@ -29,7 +29,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
 
   int strength = 1;
 
-  CollarInfo item = UserData().collarList.length == 0 ? null : UserData().collarList[0];
+  CollarInfo item = UserData(!).collarList.length == 0 ? null : UserData().collarList[0];
 
   @override
   initState() {
@@ -42,20 +42,20 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
       if (UserData().collarList.length != 0) {
         if (!UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) {
           if (UserData().defaultCollarInfo.online == true) {
-            if (UserData().defaultCollarInfo.networkInfo.type == 1) {
-              if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi < 70 ) {
+            if (UserData().defaultCollarInfo.networkInfo?.type == 1) {
+              if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi < 70 ) {
                 strength = 1;
-              } else if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi >= 70 && UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi < 85) {
+              } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi >= 70 && UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi < 85) {
                 strength = 2;
-              } else if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi >= 85) {
+              } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi >= 85) {
                 strength = 3;
               }
             } else {
-              if (UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp < 75) {
+              if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp < 75) {
                 strength = 4;
-              } else if (UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp >= 75 && UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp < 90){
+              } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp >= 75 && UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp < 90){
                 strength = 5;
-              } else if (UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp >=90 ){
+              } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp >=90 ){
                 strength = 6;
               }
             };
@@ -69,20 +69,20 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
         print(" if (!UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) $strength");
       } else {
         if (UserData().defaultCollarInfo.online == true) {
-          if (UserData().defaultCollarInfo.networkInfo.type == 1) {
-            if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi < 70 ) {
+          if (UserData().defaultCollarInfo.networkInfo?.type == 1) {
+            if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi < 70 ) {
               strength = 1;
-            } else if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi >= 70 && UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi < 85) {
+            } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi >= 70 && UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi < 85) {
               strength = 2;
-            } else if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi >= 85) {
+            } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi >= 85) {
               strength = 3;
             }
           } else {
-            if (UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp < 75) {
+            if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp < 75) {
               strength = 4;
-            } else if (UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp >= 75 && UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp < 90){
+            } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp >= 75 && UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp < 90){
               strength = 5;
-            } else if (UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp >=90 ){
+            } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp >=90 ){
               strength = 6;
             }
           };
@@ -696,10 +696,10 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                         : FSvgImage('assets/icons/cellular_low.svg', width: 100)
                                 ),
                                 SizedBox(height: 2,),
-                                UserData().defaultCollarInfo.networkInfo.type == 1
-                                    ? Text("${UserData().defaultCollarInfo.networkInfo.collarWifiInfo.ssid}", style: FStyle.getHTS(12),)
-                                    : UserData().defaultCollarInfo.networkInfo.type == 2
-                                    ? Text("${UserData().defaultCollarInfo.networkInfo.cellularInfo.cell_id}", style: FStyle.getHTS(12),)
+                                UserData().defaultCollarInfo.networkInfo?.type == 1
+                                    ? Text("${UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.ssid}", style: FStyle.getHTS(12),)
+                                    : UserData().defaultCollarInfo.networkInfo?.type == 2
+                                    ? Text("${UserData().defaultCollarInfo.networkInfo?.cellularInfo?.cell_id}", style: FStyle.getHTS(12),)
                                     : Text("No Network", style: FStyle.getHTS(12),),
                               ],
                             ),

@@ -45,7 +45,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
   Future<void> _initNetworkInfo() async {
     bool isGranted = await requestWifiInfoPermisson();
     if (isGranted) {
-      wifiName = await info.getWifiName(); // FooNetwork
+      wifiName = await info.getWifiName(!); // FooNetwork
       setState(() {});
     }
   }
@@ -69,7 +69,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
       }
     } else {
       // ignore: avoid_print
-      print('Permission already granted (previous execution?)');
+      print('Permission already granted (previous? execution)');
       return true;
     }
   }
@@ -166,7 +166,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                           Expanded(
                               child: Text(
                             'Wi-Fi1: Connecting. -${
-                                UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi
+                                UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi
                             } db'.tr,
                             // 'Wi-Fi1: Connecting. 62 db'.tr,
                             style: FStyle.getBTS(18.sp,

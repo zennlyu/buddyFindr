@@ -11,7 +11,7 @@ import 'package:photo_view/photo_view.dart';
 import 'album_logic.dart';
 
 class AlbumPage extends StatefulWidget {
-  const AlbumPage({Key key}) : super(key: key);
+  const AlbumPage({Key? key}) : super(key: key);
 
   @override
   State<AlbumPage> createState() => _AlbumPageState();
@@ -63,7 +63,7 @@ class _AlbumPageState extends State<AlbumPage> {
                               backgroundDecoration:
                                   BoxDecoration(color: Colors.black),
                               imageProvider: NetworkImage(FUtil.getUrl(
-                                  ctrl.picList.reversed.toList()[index].path)),
+                                  ctrl.picList.reversed.toList!()[index].path)),
                               enableRotation: false,
                               maxScale: PhotoViewComputedScale.covered * 0.8,
                               minScale: PhotoViewComputedScale.contained * 0.8,
@@ -87,8 +87,8 @@ class _AlbumPageState extends State<AlbumPage> {
                                         child: Container(
                                             margin: EdgeInsets.only(right: 1),
                                             child: FImage(
-                                              null,
-                                              url: FUtil.getUrl(ctrl
+                                              '',
+                                              url: FUtil.getUrl(ctrl!
                                                   .picList.reversed
                                                   .toList()[index]
                                                   .path),
@@ -110,7 +110,7 @@ class _AlbumPageState extends State<AlbumPage> {
                             ),
                             onPressed: () async {
                               print('sss');
-                              await FService.savePic(FUtil.getUrl(ctrl
+                              await FService.savePic(FUtil.getUrl(ctrl!
                                   .picList.reversed
                                   .toList()[ctrl.index.value]
                                   .path));

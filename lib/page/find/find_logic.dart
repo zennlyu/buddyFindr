@@ -118,7 +118,7 @@ class FindLogic extends GetxController {
     switch(e){
       case RawSocketEvent.read:
         {
-          Datagram dg = _bindSocket.receive();
+          Datagram dg = _bindSocket.receive()!;
           var decoder = Utf8Decoder();
           String msg = decoder.convert(dg.data); // 将UTF8数据解码
           print('收到来自${dg.address.toString()}:${dg.port}的数据：${dg.data.length}字节数据 内容:$msg');
@@ -150,7 +150,7 @@ class FindLogic extends GetxController {
         FTips.toast("关闭 udpSocket1");
       }
       udpSocket.listen((e) {
-        Datagram dg = udpSocket.receive();
+        Datagram dg = udpSocket.receive()!;
         // FTips.toast("得到广播地址 ${String.fromCharCodes(dg.data)} from ${dg.address}: ${dg.port}");
         if(String.fromCharCodes(dg.data).contains("follow cat broadCast data")) {
           FTips.toast("得到followcat设备的地址 ${String.fromCharCodes(dg.data)} from ${dg.address}: ${dg.port}");
@@ -184,8 +184,8 @@ class FindLogic extends GetxController {
 
   void getDistance() {
     distance.value = FUtil.getDistance(
-        UserData().defaultCollarInfo.la,
-        UserData().defaultCollarInfo.lo,
+        UserData!().defaultCollarInfo.la,
+        UserData!().defaultCollarInfo.lo,
         UserData().currentPosition.latitude,
         UserData().currentPosition.longitude);
   }
@@ -228,7 +228,7 @@ class FindLogic extends GetxController {
     initData();
     update();
     print('oldMode = ${UserData().defaultCollarInfo.mode}');
-    StorageManager.sharedPreferences.setInt(FStorageKey.oldMode,UserData().defaultCollarInfo.mode);
+    StorageManager.sharedPreferences.setInt(FStorageKey.oldMode,UserData!().defaultCollarInfo.mode);
     print('clickAgree2');
     setMode();
   }
@@ -248,14 +248,14 @@ class FindLogic extends GetxController {
     }
   }
 
-  buzz(open,{Function onSuccess}) async {
+  buzz(open,{Function? onSuccess}) async {
     try{
       FLoading.show();
       await FComposer.compose(
           FService.buzz(UserData().defaultCollarInfo.cid,open),
           FRequestCallback(
               onSuccess: (data) async {
-                onSuccess.call();
+                onSuccess?.call();
               },
               parse: (data) {
                 return data;
@@ -360,11 +360,11 @@ class FindLogic extends GetxController {
           getBitmapImage: (img) {
             print('CatInfo addMarker');
             LatLng latLng = LatLng(
-              gpsInfo.gps.la,
-              gpsInfo.gps.lo,
+              gpsInfo.gps?.la,
+              gpsInfo.gps?.lo,
             );
 
-            addMarker(latLng, UserData().defaultCollarInfo.petId, BitmapDescriptor.fromBytes(img));
+            addMarker(latLng, UserData!().defaultCollarInfo.petId, BitmapDescriptor.fromBytes(img));
           })
     ];
     update();
@@ -379,11 +379,11 @@ class FindLogic extends GetxController {
           getBitmapImage: (img) {
             print('CatInfo addMarker');
             LatLng latLng = LatLng(
-              UserData().defaultCollarInfo.la,
-              UserData().defaultCollarInfo.lo,
+              UserData!().defaultCollarInfo.la,
+              UserData!().defaultCollarInfo.lo,
             );
 
-            addMarker(latLng, UserData().defaultCollarInfo.petId, BitmapDescriptor.fromBytes(img));
+            addMarker(latLng, UserData!().defaultCollarInfo.petId, BitmapDescriptor.fromBytes(img));
           })
     ];
     update();
@@ -398,11 +398,11 @@ class FindLogic extends GetxController {
           getBitmapImage: (img) {
             print('CatInfo addMarker');
             LatLng latLng = LatLng(
-              UserData().defaultCollarInfo.la,
-              UserData().defaultCollarInfo.lo,
+              UserData!().defaultCollarInfo.la,
+              UserData!().defaultCollarInfo.lo,
             );
 
-            addMarker(latLng, UserData().defaultCollarInfo.petId, BitmapDescriptor.fromBytes(img));
+            addMarker(latLng, UserData!().defaultCollarInfo.petId, BitmapDescriptor.fromBytes(img));
           })
     ];
     update();
@@ -411,13 +411,13 @@ class FindLogic extends GetxController {
   addCat() async {
     //添加猫
     LatLng latLng = LatLng(
-      UserData().defaultCollarInfo.la,
-      UserData().defaultCollarInfo.lo,
+      UserData!().defaultCollarInfo.la,
+      UserData!().defaultCollarInfo.lo,
     );
 
-    Image image = await ImageDraw.getImageFromPath(FUtil.getUrl(UserData().defaultCollarInfo.avt));
+    Image image = await ImageDraw.getImageFromPath(FUtil.getUrl(UserData!().defaultCollarInfo.avt));
     BitmapDescriptor icon = await ImageDraw.getMarkerIcon(image, Size(120, 120));
-    addMarker(latLng, UserData().defaultCollarInfo.petId, icon);
+    addMarker(latLng, UserData!().defaultCollarInfo.petId, icon);
     //添加用户
     addUser();
   }
@@ -448,8 +448,8 @@ class FindLogic extends GetxController {
   List<LatLng> _createPoints() {
     final List<LatLng> points = <LatLng>[];
     points.add(LatLng(
-      UserData().defaultCollarInfo.la,
-      UserData().defaultCollarInfo.lo,
+      UserData!().defaultCollarInfo.la,
+      UserData!().defaultCollarInfo.lo,
     ));
     points.add(LatLng(
       UserData().currentPosition.latitude,
@@ -473,15 +473,15 @@ class FindLogic extends GetxController {
     num minLng = UserData().currentPosition.longitude;
     num maxLat = UserData().currentPosition.latitude;
     num maxLng = UserData().currentPosition.longitude;
-    if (minLng > UserData().defaultCollarInfo.lo) {
-      minLng = UserData().defaultCollarInfo.lo;
+    if (minLng > UserData!().defaultCollarInfo.lo) {
+      minLng = UserData().defaultCollarInfo.lo!;
     } else {
-      maxLng = UserData().defaultCollarInfo.lo;
+      maxLng = UserData().defaultCollarInfo.lo!;
     }
-    if (minLat > UserData().defaultCollarInfo.la) {
-      minLat = UserData().defaultCollarInfo.la;
+    if (minLat > UserData!().defaultCollarInfo.la) {
+      minLat = UserData().defaultCollarInfo.la!;
     } else {
-      maxLat = UserData().defaultCollarInfo.la;
+      maxLat = UserData().defaultCollarInfo.la!;
     }
 
     LatLngBounds bounds = LatLngBounds(
@@ -513,7 +513,7 @@ class FindLogic extends GetxController {
       pngTimerNum = 0;
       await Future.delayed(Duration(seconds: 4), () async {
         pngTimer = Timer.periodic(Duration(seconds: 2), (timer) async {
-          if (pngTimerNum < 8 && FUtil.isEmptyString(picInfo.value.path)) {
+          if (pngTimerNum < 8 && FUtil.isEmptyString(picInfo.value.path!)) {
             pngTimerNum += 2;
             picInfo.value = await FComposer.compose<PicInfo>(
                 FService.getPic(picId),
@@ -524,8 +524,8 @@ class FindLogic extends GetxController {
                       return PicInfo.fromJson(data);
                     })) ?? PicInfo();
           } else {
-            print('拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value.path) ? '获取不到照片':'获取到照片'}');
-            if(FUtil.isEmptyString(picInfo.value.path)){
+            print('拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value.path!) ? '获取不到照片':'获取到照片'}');
+            if(FUtil.isEmptyString(picInfo.value.path!)){
               FTips.toast('Photo taking failed'.tr);
             }
             FLoading.dismiss();

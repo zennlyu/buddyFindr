@@ -1,7 +1,7 @@
 class UserToken {
-  String userid;
-  String accessToken;
-  String refreshToken;
+  String? userid;
+  String? accessToken;
+  String? refreshToken;
 
   UserToken({this.userid, this.accessToken, this.refreshToken});
 

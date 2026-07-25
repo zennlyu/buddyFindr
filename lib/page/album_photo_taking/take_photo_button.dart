@@ -78,7 +78,7 @@ class _CameraButtonState extends State<CameraButton>
       _animationController.reverse();
     });
 
-    this.widget.onTap.call();
+    this.widget.onTap?.call();
   }
 
   _onTapCancel() {

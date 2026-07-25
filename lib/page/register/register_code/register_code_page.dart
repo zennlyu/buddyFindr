@@ -36,7 +36,7 @@ class _RegisterCodePage extends State<RegisterCodePage> {
                   child: RichText(
                     text: TextSpan(children: [
                       TextSpan(
-                          text: 'Already have an account? '.tr,
+                          text: 'Already have an? account '.tr,
                           style: TextStyle(
                               fontSize: 12.sp, color: FColor.textHint)),
                       TextSpan(

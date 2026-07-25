@@ -56,8 +56,8 @@ class MyDetailPageLogic extends GetxController {
     }));
 
     List<Placemark> placemarks = await placemarkFromCoordinates(
-        double.parse("${gpsInfo.gps.la ?? "0.0"}"),
-        double.parse("${gpsInfo.gps.lo ?? "0.0"}"),
+        double.parse("${gpsInfo.gps?.la ?? "0.0"}"),
+        double.parse("${gpsInfo.gps?.lo ?? "0.0"}"),
         localeIdentifier: "en");
     if (placemarks.isNotEmpty)
       (selectedPetInfoAddress.value =

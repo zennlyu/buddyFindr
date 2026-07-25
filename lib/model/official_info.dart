@@ -1,10 +1,10 @@
 class OfficialInfo {
-  String pid;
-  String mid;
-  String title;
-  String body;
-  String imageUrl;
-  String ts;
+  String? pid;
+  String? mid;
+  String? title;
+  String? body;
+  String? imageUrl;
+  String? ts;
 
   OfficialInfo(
       {this.pid, this.mid, this.title, this.body, this.imageUrl, this.ts});
@@ -30,6 +30,8 @@ class OfficialInfo {
   }
 
   static List<OfficialInfo> listFromJson(List jsonList) {
-    return (jsonList?.length ?? 0) == 0 ? [] : jsonList.map((e) => OfficialInfo.fromJson(e)).toList();
+    return (jsonList.length ?? 0) == 0
+        ? []
+        : jsonList.map((e) => OfficialInfo.fromJson(e)).toList();
   }
 }

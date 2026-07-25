@@ -21,7 +21,7 @@ class TakePictureOrVideoBottomSheet {
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Color(0xff979797))),
                   onTap: () async {
-                    PickedFile image = await _picker.getVideo(
+                    PickedFile image = await _picker.getVideo(!
                         source: ImageSource.camera,
                         maxDuration: Duration(seconds: 30));
                     result(image.path, VoucherType.video);
@@ -34,7 +34,7 @@ class TakePictureOrVideoBottomSheet {
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Color(0xff979797))),
                   onTap: () async {
-                    PickedFile image = await _picker.getImage(
+                    PickedFile image = await _picker.getImage(!
                         source: ImageSource.camera,
                         maxHeight: 1920,
                         maxWidth: 1080);
@@ -48,7 +48,7 @@ class TakePictureOrVideoBottomSheet {
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Color(0xff979797))),
                   onTap: () async {
-                    PickedFile image = await _picker.getImage(
+                    PickedFile image = await _picker.getImage(!
                         source: ImageSource.gallery,
                         maxHeight: 1920,
                         maxWidth: 1080);

@@ -10,7 +10,7 @@ import '../../common/f_color.dart';
 import 'account_edit_logic.dart';
 
 class AccountEditPage extends StatefulWidget {
-  const AccountEditPage({Key key}) : super(key: key);
+  const AccountEditPage({Key? key}) : super(key: key);
 
   @override
   State<AccountEditPage> createState() => _AccountEditPageState();
@@ -165,7 +165,7 @@ class _AccountEditPageState extends State<AccountEditPage> {
                               ctrl.zoneList
                                   .map((element) => element.toString())
                                   .toList(),
-                              ctrl.selectZone.value.zone, (s) {
+                              ctrl.selectZone.value.zone!, (s) {
                             ctrl.changeZone(ctrl.zoneList.firstWhere(
                                 (element) => element.toString() == s));
                           });

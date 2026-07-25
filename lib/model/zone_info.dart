@@ -1,6 +1,6 @@
 class ZoneInfo {
-  String country;
-  String zone;
+  String? country;
+  String? zone;
 
   ZoneInfo({this.country, this.zone});
 
@@ -9,8 +9,11 @@ class ZoneInfo {
     zone = json['zone'];
   }
   static List<ZoneInfo> listFromJson(List jsonList) {
-    return (jsonList?.length ?? 0) == 0 ? [] : jsonList.map((e) => ZoneInfo.fromJson(e)).toList();
+    return (jsonList.length ?? 0) == 0
+        ? []
+        : jsonList.map((e) => ZoneInfo.fromJson(e)).toList();
   }
+
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['country'] = this.country;

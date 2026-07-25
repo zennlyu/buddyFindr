@@ -53,7 +53,7 @@ class SettingCollarPage extends StatelessWidget {
                       padding: EdgeInsets.only(left: 20.w, right: 20.w),
                       child: TextButton(
                         onPressed: () {
-                          DetachCollarBottomSheet.show(context, item.cid);
+                          DetachCollarBottomSheet.show(context, item.cid!);
                           },
                         child: Text("Reset", style: FStyle.getBTS(12, color: FColor.colorBlue4D5DFA)),
                       ),

@@ -99,7 +99,7 @@ class WebSocketManager {
           
         } else {
           //握手成功 切换宠物
-          switchPet(UserData().defaultPetInfo.petId);
+          switchPet(UserData!().defaultPetInfo.petId);
           getUnreadFlagMsg();
           timer.cancel();
           timer = null;
@@ -379,7 +379,7 @@ class CollarWebSocketManager {
             case cmd1004:
               print('设备联网状态 = $cData');
               if (cData['msg'] != null && int.tryParse(cData['msg']) != -1) {
-                c.networkInfo.type = int.parse(cData['msg']);
+                c.networkInfo?.type = int.parse(cData['msg']);
                 eventBus.fire(UpdateCollarListEvent());
               }
               break;

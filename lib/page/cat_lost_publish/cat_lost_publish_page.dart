@@ -69,24 +69,24 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       LostPet lost = logic.lostPetInfo.value;
-      logic.petId = lost.petId;
-      ownerController.text = lost.owner;
+      logic.petId = lost.petId!;
+      ownerController.text = lost.owner!;
       logic.selectZone.value.zone = lost.zone;
-      logic.avt.value = lost.avt;
-      petTitleInputController.text = lost.title;
-      mobileInputController.text = lost.phone;
-      emailInputController.text = lost.email;
-      petTitleInputController.text = lost.title;
-      nameInputController.text = lost.name;
+      logic.avt.value = lost.avt!;
+      petTitleInputController.text = lost.title!;
+      mobileInputController.text = lost.phone!;
+      emailInputController.text = lost.email!;
+      petTitleInputController.text = lost.title!;
+      nameInputController.text = lost.name!;
       images = lost.photos;
-      petDescribeInputController.text = lost.info;
+      petDescribeInputController.text = lost.info!;
       logic.lostDate.value = DateUtil.formatDate(
-          DateUtil.getDateTimeByMs(int.parse(lost.lostTs)),
+          DateUtil.getDateTimeByMs(int.parse(lost.lostTs!)),
           format: 'yyyy-MM-dd');
-      logic.reward.value = int.parse(lost.reward);
-      logic.lostPlace.value = lost.address;
-      lo = lost.lo;
-      la = lost.la;
+      logic.reward.value = int.parse(lost.reward!);
+      logic.lostPlace.value = lost.address!;
+      lo = lost.lo!;
+      la = lost.la!;
     });
   }
 
@@ -160,9 +160,9 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
               Text("Contacts", style: FStyle.getBTS(18)),
               InkWell(
                   onTap: () {
-                    ownerController.text = UserData().userInfo.name;
-                    mobileInputController.text = UserData().userInfo.phone;
-                    emailInputController.text = UserData().userInfo.email;
+                    ownerController.text = UserData().userInfo.name!;
+                    mobileInputController.text = UserData().userInfo.phone!;
+                    emailInputController.text = UserData().userInfo.email!;
                   },
                   child: Container(
                     alignment: Alignment.center,
@@ -603,7 +603,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                                       logic.zoneList
                                           .map((element) => element.toString())
                                           .toList(),
-                                      logic.selectZone.value.zone, (s) {
+                                      logic.selectZone.value.zone!, (s) {
                                     logic.changeZone(logic.zoneList.firstWhere(
                                         (element) => element.toString() == s));
                                   });
@@ -764,7 +764,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
     }
   }
 
-  publishLostData({Map<String, dynamic> data}) async {
+  publishLostData({Map<String, dynamic> data?}) async {
     List<TextEditingController> textControllers = [
       ownerController,
       petTitleInputController,
@@ -832,7 +832,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
       }
     }
 
-    Map<String, dynamic> data = {
+    Map<String, dynamic> data? = {
       "pet_id": petid,
       "name": name,
       "owner": owner,

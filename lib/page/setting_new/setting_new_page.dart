@@ -121,7 +121,7 @@ class _SettingPage extends State<SettingPage> {
                 },
                 child: _img('app_icon', color: c)),
             _img('signal_cellular_alt_black',
-                color: item.networkInfo.type == 2 ? c : c2),
+                color: item.networkInfo?.type == 2 ? c : c2),
 
             GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -140,7 +140,7 @@ class _SettingPage extends State<SettingPage> {
 
                     });
               },
-              child: _img('wifi_black', color: item.networkInfo.type == 1 ? c : c2),
+              child: _img('wifi_black', color: item.networkInfo?.type == 1 ? c : c2),
             ),
             GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -151,7 +151,7 @@ class _SettingPage extends State<SettingPage> {
                   }
                 });
               },
-              child: getToggle(item.mode, c),
+              child: getToggle(item.mode!, c),
             ),
             GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -159,11 +159,11 @@ class _SettingPage extends State<SettingPage> {
                 ctrl.updateBattery(item);
 
               },
-              child: getBattery(item.battery, c),
+              child: getBattery(item.battery!, c),
             ),
             GestureDetector(
               behavior: HitTestBehavior.opaque,
-              child: getVisibility(item.visible, c),
+              child: getVisibility(item.visible!, c),
               onTap: () {
                 ctrl.setVisible(item, item.visible == 1 ? 0 : 1);
               },
@@ -259,7 +259,7 @@ class _SettingPage extends State<SettingPage> {
 
   Widget _pet(avt, petId) {
     return GestureDetector(
-      child: FImage(null, width: 36, height: 36, url: avt, radius: 100),
+      child: FImage('', width: 36, height: 36, url: avt, radius: 100),
       behavior: HitTestBehavior.opaque,
       onTap: () {
         FRoute.push(FRoute.catDetail, arguments: petId);
@@ -267,7 +267,7 @@ class _SettingPage extends State<SettingPage> {
     );
   }
 
-  Widget _img(String img, {Color color}) {
+  Widget _img(String img, {Color? color}) {
     return Container(
       decoration: BoxDecoration(color: color ?? c1, borderRadius: BorderRadius.circular(100)),
       width: 36.w,
@@ -280,12 +280,12 @@ class _SettingPage extends State<SettingPage> {
     );
   }
 
-  Widget getVisibility(int type, Color color) {
+  Widget getVisibility(int type, Color? color) {
     if (type == 0) return _img('visibility_off_black', color: color);
     return _img('visibility_black', color: color);
   }
 
-  Widget getToggle(int mode, Color color) {
+  Widget getToggle(int mode, Color? color) {
     print('mode  = $mode');
     switch (mode) {
       case 0:
@@ -299,7 +299,7 @@ class _SettingPage extends State<SettingPage> {
     }
   }
 
-  Widget getBattery(int size, Color color) {
+  Widget getBattery(int size, Color? color) {
     Widget battery;
     if (size == 100) {
       battery = _img('battery_std_black', color: color);

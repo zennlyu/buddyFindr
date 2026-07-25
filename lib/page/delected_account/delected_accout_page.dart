@@ -52,7 +52,7 @@ class DelectedAccountBottomSheet {
 }
 
 class DelectedAccountPage extends StatefulWidget {
-  const DelectedAccountPage({Key key}) : super(key: key);
+  const DelectedAccountPage({Key? key}) : super(key: key);
 
   @override
   State<DelectedAccountPage> createState() => _DelectedAccountPageState();

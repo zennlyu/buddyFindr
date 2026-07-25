@@ -42,7 +42,7 @@ class ChatBottomSheet extends StatefulWidget {
 
   static Future show(BuildContext context, String friendPetId,
       String friendUserId, String friendPetAvt, String friendPetName,
-      {Function updateFollow, ChatUser sendUser}) async {
+      {Function? updateFollow, ChatUser? sendUser}) async {
     FRoute.push(FRoute.chatPage, arguments: {
       "friendPetId": friendPetId,
       "friendUserId": friendUserId,
@@ -99,9 +99,9 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
       "sender": {
         'userid': '${UserData().userToken.userid}',
         'pet_id':
-            '${widget.sendUser.petId ?? UserData().defaultPetInfo.petId}',
-        'name': '${widget.sendUser.name ?? UserData().defaultPetInfo.name}',
-        'avt': '${widget.sendUser.avt ?? UserData().defaultPetInfo.avt}',
+            '${widget.sendUser?.petId ?? UserData().defaultPetInfo.petId}',
+        'name': '${widget.sendUser?.name ?? UserData().defaultPetInfo.name}',
+        'avt': '${widget.sendUser?.avt ?? UserData().defaultPetInfo.avt}',
       }, //int64
       "recipient": {
         'userid': widget.friendUserId,
@@ -119,7 +119,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
         eventBus.on<SentMsgResultEvent>().listen((event) async {
       if (event.result) {
         controller.clear();
-        chatInfo.mid = event.data['mid'];
+        chatInfo.mid = event.data?['mid'];
         chatList.add(chatInfo);
         setState(() {});
         Future.delayed(
@@ -263,11 +263,11 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
                         chatInfo = ChatInfo(
                             sender: ChatUser(
                                 userid: UserData().userToken.userid,
-                                petId: widget.sendUser.petId ??
+                                petId: widget.sendUser?.petId ??
                                     UserData().defaultPetInfo.petId,
-                                name: widget.sendUser.name ??
+                                name: widget.sendUser?.name ??
                                     UserData().defaultPetInfo.name,
-                                avt: widget.sendUser.avt ??
+                                avt: widget.sendUser?.avt ??
                                     UserData().defaultPetInfo.avt),
                             recipient: ChatUser(
                               userid: widget.friendUserId,
@@ -281,7 +281,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
                           "cmd": WebSocketManager.sendMsg,
                           "sender": {
                             'userid': UserData().userToken.userid,
-                            'pet_id': widget.sendUser.petId ??
+                            'pet_id': widget.sendUser?.petId ??
                                 UserData().defaultPetInfo.petId,
                             // 'name':'${UserData().defaultPetInfo.name}',
                             // 'avt':'${UserData().defaultPetInfo.avt}',
@@ -325,13 +325,13 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              FImage(null,
+              FImage('',
                   url: widget.friendPetAvt,
                   width: 36.w,
                   height: 36.w,
                   radius: 100),
               SizedBox(width: 5),
-              Bubble('${item.msg.text ?? ''}',
+              Bubble('${item.msg?.text ?? ''}',
                   fBubbleType: FBubbleType.left,
                   backGroundColor: FColor.primeColor),
             ],
@@ -344,10 +344,10 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            Bubble('${item.msg.text ?? ''}', fBubbleType: FBubbleType.right),
+            Bubble('${item.msg?.text ?? ''}', fBubbleType: FBubbleType.right),
             SizedBox(width: 5),
-            FImage(null,
-                url: widget.sendUser.avt ?? UserData().defaultPetInfo.avt,
+            FImage('',
+                url: widget.sendUser?.avt ?? UserData().defaultPetInfo.avt,
                 width: 36.w,
                 height: 36.w,
                 radius: 100),

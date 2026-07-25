@@ -23,8 +23,8 @@ class FSvgImage extends StatelessWidget {
         alignment: Alignment.center,
         child: ClipRRect(
             borderRadius: BorderRadius.circular(radius), //弧度
-            child: FUtil.isNotEmptyString(url)
-                ? NetWorkImgView(url,
+            child: FUtil.isNotEmptyString(url!)
+                ? NetWorkImgView(url!,
                     width: width,
                     height: height,
                     color: color,
@@ -62,11 +62,11 @@ class FImage extends StatelessWidget {
         alignment: Alignment.center,
         child: ClipRRect(
             borderRadius: BorderRadius.circular(radius), //弧度
-            child: FUtil.isNotEmptyString(url)
-                ? url.endsWith(".svg")
-                    ? NetSvgImgView(url,
+            child: FUtil.isNotEmptyString(url!)
+                ? url?.endsWith(".svg")
+                    ? NetSvgImgView(url!,
                         fit: fit, width: width, height: height, color: color)
-                    : NetWorkImgView(url,
+                    : NetWorkImgView(url!,
                         fit: fit, width: width, height: height, color: color)
                 : Image.asset(name,
                         width: width,
@@ -79,8 +79,7 @@ class FImage extends StatelessWidget {
 Widget NetSvgImgView(String url,
     {String placeholderImg = 'assets/icons_v2.1/placeholder_image.png',
     String resize = '', //oss图片压缩
-    BoxFit fit = BoxFit.cover, //oss图片压缩
-  double? height,
+    BoxFit fit = BoxFit.cover, //oss图片压缩? double height,
   double? width,
   Color? color,
   PlaceholderWidgetBuilder? placeholder,
@@ -116,8 +115,7 @@ Widget NetSvgImgView(String url,
 Widget NetWorkImgView(String imgUrl,
     {String placeholderImg = 'assets/icons_v2.1/placeholder_image.png',
     String resize = '', //oss图片压缩
-    BoxFit fit = BoxFit.cover, //oss图片压缩
-  double? height,
+    BoxFit fit = BoxFit.cover, //oss图片压缩? double height,
   double? width,
   Color? color,
   PlaceholderWidgetBuilder? placeholder,

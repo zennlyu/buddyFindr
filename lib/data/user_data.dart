@@ -74,7 +74,7 @@ class UserData {
   //登陆成功操作 刷也会使用，没跳转逻辑
   loginSuccess(UserToken token) async {
     userToken = token;
-    if (FUtil.isEmptyString(userToken.accessToken)) {
+    if (FUtil.isEmptyString(userToken.accessToken!)) {
       print('token缺失');
       return;
     }
@@ -125,7 +125,7 @@ class UserData {
     if (!serviceEnabled) {
       Get.dialog(TipDialog('Please turn on the mobile location service'.tr));
     } else {
-      if (FUtil.isEmptyString(UserData().userInfo.email)) {
+      if (FUtil.isEmptyString(UserData!().userInfo.email)) {
         // FRoute.offAndToNamed(FRoute.bindEmail);
         return;
       } else if (!UserData().userInfo.hasPwd) {
@@ -169,8 +169,8 @@ class UserData {
   //初始化默认猫
   void initDefaultPetInfo() {
     //获取本地存储的默认猫
-    String defaultCat = StorageManager.sharedPreferences
-        .getString(FStorageKey.defaultCat + userInfo.userid);
+    String defaultCat = StorageManager.sharedPreferences!
+        .getString(FStorageKey.defaultCat + userInfo.userid!);
 
     //已设置过猫
     defaultPetInfo = PetInfo.fromJson(json.decode(defaultCat));
@@ -179,7 +179,7 @@ class UserData {
         (element) => element.petId == defaultPetInfo.petId,
         orElse: () => null);
     StorageManager.sharedPreferences.setString(
-        FStorageKey.defaultCat + userInfo.userid,
+        FStorageKey.defaultCat + userInfo.userid!,
         json.encode(defaultPetInfo.toJson()));
 
     print('defaultPetInfo  = ${defaultPetInfo.toJson()}');
@@ -215,7 +215,7 @@ class UserData {
     defaultPetInfo = petInfo;
     //存储默认猫
     StorageManager.sharedPreferences.setString(
-        FStorageKey.defaultCat + userInfo.userid,
+        FStorageKey.defaultCat + userInfo.userid!,
         json.encode(petInfo.toJson())
     );
 
@@ -238,13 +238,13 @@ class UserData {
     print('collarList = ${collarList.length}');
   }
 
-  updateCollars({CollarInfo deleteC}) async {
+  updateCollars({CollarInfo? deleteC}) async {
     //更新项圈数据
     await userCollars();
     //发送通知更新页面
     eventBus.fire(UpdateCollarEvent());
     //判断是否是解绑默认猫项圈
-    if (deleteC.cid == defaultCollarInfo.cid) {
+    if (deleteC?.cid == defaultCollarInfo.cid) {
       defaultCollarInfo = null;
     }
   }
@@ -314,7 +314,7 @@ class UserData {
       forceLocationManager: true,
       timeLimit: const Duration(seconds: 4),
     );
-    currentPosition = await _geolocatorPlatform.getLastKnownPosition();
+    currentPosition = await _geolocatorPlatform.getLastKnownPosition(!);
     print(
         'currentPosition = ${currentPosition.latitude} ${currentPosition.longitude}');
     try {

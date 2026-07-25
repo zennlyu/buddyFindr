@@ -193,11 +193,11 @@ class CatDetailLogic extends GetxController {
 
     print('petInfo = ${petInfo.toJson()}');
     weightList.value = petInfo.petWightList;
-    name.value = petInfo.name;
-    controller.text = petInfo.name;
+    name.value = petInfo.name!;
+    controller.text = petInfo.name!;
     controller.selection = TextSelection.fromPosition(TextPosition(
         affinity: TextAffinity.downstream,
-        offset: FUtil.isEmptyString(petInfo.name) ? 0 : petInfo.name.length));
+        offset: FUtil.isEmptyString!(petInfo.name!) ? 0 : petInfo.name?.length));
 
     statusController.text = petInfo.status;
     statusController.selection = TextSelection.fromPosition(TextPosition(
@@ -205,18 +205,18 @@ class CatDetailLogic extends GetxController {
         offset:
             FUtil.isEmptyString(petInfo.status) ? 0 : petInfo.status.length));
 
-    breeds.value = petInfo.breed;
+    breeds.value = petInfo.breed!;
     status.value = petInfo.status;
-    birthday.value = petInfo.birthday;
+    birthday.value = petInfo.birthday!;
     spayed.value =  petInfo.gender > 2;
-    gender.value =  petInfo.gender >2 ?  petInfo.gender -2 : petInfo.gender;
-    weight.value = '${FUtil.getPetWeight(petInfo.weight)}';
+    gender.value =  petInfo.gender >2 ?  petInfo.gender -2 : petInfo.gender!;
+    weight.value = '${FUtil.getPetWeight(petInfo.weight!)}';
     petPhotos.value = petInfo.photos;
     weightController.text = weight.value;
     weightController.selection = TextSelection.fromPosition(TextPosition(
         affinity: TextAffinity.downstream,
         offset: FUtil.isEmptyString(weight.value) ? 0 : weight.value.length));
-    url.value = petInfo.avt;
+    url.value = petInfo.avt!;
     breedList.value =
         petInfo.isDog ? BaseData().breedInfo.dog : BaseData().breedInfo.cat;
 

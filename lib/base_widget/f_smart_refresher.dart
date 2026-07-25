@@ -8,7 +8,7 @@ class FSmartRefresher extends StatefulWidget {
   final RefreshController? controller;
   final bool? enablePullDown;
   final bool? enablePullUp;
-  const FSmartRefresher({this.child,this.controller,this.onLoading,this.onRefresh,this.enablePullDown,this.enablePullUp,Key key}) : super(key: key);
+  const FSmartRefresher({this.child,this.controller,this.onLoading,this.onRefresh,this.enablePullDown,this.enablePullUp,Key? key}) : super(key: key);
 
 
   @override
@@ -68,9 +68,9 @@ class _FSmartRefresherState extends State<FSmartRefresher> {
           );
         },
       ),
-      onLoading: widget.onLoading,
-      onRefresh: widget.onRefresh,
-      controller: widget.controller,
+      onLoading: widget.onLoading!,
+      onRefresh: widget.onRefresh!,
+      controller: widget.controller!,
       child: widget.child,
     );
   }

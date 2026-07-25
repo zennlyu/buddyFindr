@@ -242,7 +242,7 @@ abstract class FService {
   }
 
   //删除宠物发送验证码
-  static Future<Response> deletePetCode(String petId) async {
+  static Future<Response> deletePetCode(String? petId) async {
     String pid = await DeviceId.platformUid;
     return post('/v1/vcode/delete_pet', data: {'pid': pid, 'pet_id': petId});
   }
@@ -258,16 +258,16 @@ abstract class FService {
   }
 
   /* 邮箱登陆*/
-  static Future<Response> emailLogin({String user, String code}) async {
-    String uuid = await DeviceId.platformUid;
+  static Future<Response> emailLogin({String? user, String? code}) async {
+    String? uuid = await DeviceId.platformUid;
 
     return post('/v1/login/vcode',
         data: {'email': user, 'vcode': code, 'pid': uuid});
   }
 
   /* 登陆*/
-  static Future<Response> login({String user, String pwd}) async {
-    String uuid = await DeviceId.platformUid;
+  static Future<Response> login({String? user, String? pwd}) async {
+    String? uuid = await DeviceId.platformUid;
 
     return post('/v1/login', data: {'user': user, 'pwd': pwd, 'pid': uuid});
   }
@@ -278,7 +278,7 @@ abstract class FService {
 
   /* 发送验证码*/
   static Future<Response> smsSend(phone, zone) async {
-    String uuid = await DeviceId.platformUid;
+    String? uuid = await DeviceId.platformUid;
     return post('/v1/sms/send',
         data: {'pid': uuid, 'lang': "EN", 'zone': zone, 'phone': phone});
   }
@@ -290,7 +290,7 @@ abstract class FService {
   }
 
   /* 上传头像*/
-  static Future<String> updateAvt(String path, {String uuid}) async {
+  static Future<String> updateAvt(String path, {String? uuid}) async {
     var name = path.substring(path.lastIndexOf("/") + 1, path.length);
     var image = await MultipartFile.fromFile(
       path,
@@ -366,7 +366,7 @@ abstract class FService {
   }
 
   //移除
-  static Future<Response> removePet(data, String code) async {
+  static Future<Response> removePet(data, String? code) async {
     return delete('/v1/pet/$data?vcode=$code');
   }
 
@@ -557,28 +557,28 @@ abstract class FService {
   }
 
   //3、关注列表
-  static Future<Response> followList({String petId}) async {
-    if ((petId ?? "").isEmpty) { petId = UserData().defaultPetInfo.petId; }
+  static Future<Response> followList({String? petId}) async {
+    if ((petId ?? "").isEmpty) { petId = UserData().defaultPetInfo.petId!; }
     return get('/v1/following/$petId');
   }
 
   //3、关注列表
-  static Future<Response> followListCount(String petId) async { return get('/v1/following/$petId'); }
+  static Future<Response> followListCount(String? petId) async { return get('/v1/following/$petId'); }
 
   //4、注销账号
-  static Future<Response> accountCancellation(String code) async {
+  static Future<Response> accountCancellation(String? code) async {
     return delete('/v1/user/${UserData().userInfo.userid}?vcode=$code');
   }
 
   //4、粉丝列表
-  static Future<Response> followerListCount(String petId) async {
+  static Future<Response> followerListCount(String? petId) async {
     return get('/v1/follower/$petId');
   }
 
   //4、粉丝列表
-  static Future<Response> followerList({String petId}) async {
+  static Future<Response> followerList({String? petId}) async {
     if ((petId ?? "").isEmpty) {
-      petId = UserData().defaultPetInfo.petId;
+      petId = UserData().defaultPetInfo.petId!;
     }
     return get('/v1/follower/$petId');
   }
@@ -645,11 +645,11 @@ abstract class FService {
   }
 
   // 打开/关闭丢失开关
-  static Future<Response> changeLostPetStatus(String petId, int off) async {
+  static Future<Response> changeLostPetStatus(String? petId, int off) async {
     return put('/v1/lost/$petId/is_lost', data: {'is_lost': off});
   }
   // 删除丢猫信息
-  static Future<Response> delectedLostPet(String petId, ) async {
+  static Future<Response> delectedLostPet(String? petId, ) async {
     return delete('/v1/lost/$petId');
   }
 

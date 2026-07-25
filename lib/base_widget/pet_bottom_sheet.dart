@@ -65,7 +65,7 @@ class _PetBottomSheetState extends State<PetBottomSheet> {
         onTap: () {
           widget.function(petInfo.petId);
           setState(() {
-            widget.petId = petInfo.petId;
+            widget.petId = petInfo.petId!;
           });
         },
         child: Column(
@@ -90,7 +90,7 @@ class _PetBottomSheetState extends State<PetBottomSheet> {
                   ),
                   Expanded(
                     // height: 50,
-                    child: Text(petInfo.name, style: FStyle.getPTS(12)),
+                    child: Text(petInfo.name!, style: FStyle.getPTS(12)),
                   ),
                   Visibility(
                       visible: show,

@@ -23,7 +23,7 @@ class AccountSecurityPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // NavBackItem(navTitle: 'Account Security',),
-                  _item('Account ID'.tr, UserData().userInfo.user, () {
+                  _item('Account ID'.tr, UserData!().userInfo.user, () {
                     FRoute.push(FRoute.accountEditPage, arguments: {
                       "type": "Account ID",
                       "text": UserData().userInfo.user
@@ -35,7 +35,7 @@ class AccountSecurityPage extends StatelessWidget {
                   _item('Password', "", () {
                     FRoute.push(FRoute.resetPassword);
                   }),
-                  _item('My name'.tr, UserData().userInfo.name, () {
+                  _item('My name'.tr, UserData!().userInfo.name, () {
                     FRoute.push(FRoute.accountEditPage, arguments: {
                       "type": "My name",
                       "text": UserData().userInfo.name
@@ -44,7 +44,7 @@ class AccountSecurityPage extends StatelessWidget {
                       logic.update();
                     });
                   }),
-                  _item('Phone'.tr, UserData().userInfo.phone, () {
+                  _item('Phone'.tr, UserData!().userInfo.phone, () {
                     FRoute.push(FRoute.accountEditPage, arguments: {
                       "type": "Phone",
                       "text": UserData().userInfo.phone
@@ -53,7 +53,7 @@ class AccountSecurityPage extends StatelessWidget {
                       logic.update();
                     });
                   }),
-                  _item('Email'.tr, UserData().userInfo.email, () {
+                  _item('Email'.tr, UserData!().userInfo.email, () {
                     FRoute.push(FRoute.accountEditPage, arguments: {
                       "type": "Email",
                       "text": UserData().userInfo.email

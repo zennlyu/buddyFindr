@@ -27,16 +27,16 @@ class ImageDraw {
         .endRecording()
         .toImage(size.width.toInt(), size.height.toInt());
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
-    return BitmapDescriptor.fromBytes(data.buffer.asUint8List());
+    return BitmapDescriptor.fromBytes(data?.buffer.asUint8List());
   }
 
   //聚合状态
   static Future<BitmapDescriptor> getMarkerBitmap(int size,
-      {String text,Color hexColor,String subTitle}) async {
+      {String? text,Color? hexColor,String? subTitle}) async {
     print("首页聚合猫");
     final ui.PictureRecorder pictureRecorder = ui.PictureRecorder();
     final Canvas canvas = Canvas(pictureRecorder);
-    final Paint paint1 = Paint()..color = hexColor;
+    final Paint paint1 = Paint(!)..color = hexColor!;
     // final Paint paint2 = Paint()..color = Colors.white;
 
     canvas.drawCircle(Offset(size / 2, size / 2), size / 2.0, paint1);
@@ -68,7 +68,7 @@ class ImageDraw {
     }
     final img = await pictureRecorder.endRecording().toImage(size, size);
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
-    return BitmapDescriptor.fromBytes(data.buffer.asUint8List());
+    return BitmapDescriptor.fromBytes(data?.buffer.asUint8List());
   }
 
   static Future<BitmapDescriptor> getMarkerIcon(ui.Image image, Size size,
@@ -111,10 +111,10 @@ class ImageDraw {
         .endRecording()
         .toImage(size.width.toInt(), size.height.toInt());
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
-    return BitmapDescriptor.fromBytes(data.buffer.asUint8List());
+    return BitmapDescriptor.fromBytes(data?.buffer.asUint8List());
   }
 
-  static Future<ui.Image> getImageFromPath(String url, {String iconUrl}) async {
+  static Future<ui.Image> getImageFromPath(String url, {String? iconUrl}) async {
 //    File imageFile = File(imagePath);
 
     Uint8List imageBytes = await getHttpMarker(url);
@@ -128,7 +128,7 @@ class ImageDraw {
     return completer.future;
   }
 
-  static Future<Uint8List> getHttpMarker(url, {String iconUrl}) async {
+  static Future<Uint8List> getHttpMarker(url, {String? iconUrl}) async {
     var byteData;
     if (url != null) {
       http.Response response = await http.get(Uri.parse(url));
@@ -172,7 +172,7 @@ class ImageDraw {
         ),
         tagPaint);
 
-    // Add tag text
+    // Add tag? text
     TextPainter textPainter = TextPainter(textDirection: TextDirection.ltr);
     textPainter.text = TextSpan(
       text: status,
@@ -246,7 +246,7 @@ class ImageDraw {
         tagPaint);
 
     if (status.isNotEmpty) {
-      // Add tag text
+      // Add tag? text
       TextPainter textPainter = TextPainter(textDirection: TextDirection.ltr);
       textPainter.text = TextSpan(
         text: status,
@@ -324,7 +324,7 @@ class ImageDraw {
         ),
         tagPaint);
 
-    // Add tag text
+    // Add tag? text
     TextPainter textPainter = TextPainter(textDirection: TextDirection.ltr);
     textPainter.text = TextSpan(
       text: status,
@@ -361,9 +361,9 @@ class ImageDraw {
 
 
   static Future<Uint8List> getUint8List(GlobalKey markerKey) async {
-    RenderRepaintBoundary boundary = markerKey.currentContext.findRenderObject();
+    RenderRepaintBoundary boundary = markerKey.currentContext?.findRenderObject(!)!;
     var image = await boundary.toImage(pixelRatio: 2.0);
-    ByteData byteData = await image.toByteData(format: ImageByteFormat.png);
+    ByteData byteData = await image.toByteData(format: ImageByteFormat.png!);
     print('byteData = ${byteData.lengthInBytes}');
     return byteData.buffer.asUint8List();
   }

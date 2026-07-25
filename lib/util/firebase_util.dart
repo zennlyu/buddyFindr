@@ -49,7 +49,7 @@ class FirebaseUtil extends GetxService {
        print("onMessage: ${message.notification?.title}");
        if (message.notification != null) {
          var notification = message.notification;
-         showLocalNotification(notification.title, notification.body, '');
+         showLocalNotification(notification?.title, notification?.body, '');
          eventBus.fire(message);
        }
      });

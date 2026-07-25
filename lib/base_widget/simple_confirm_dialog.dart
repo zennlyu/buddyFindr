@@ -65,7 +65,7 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
               padding: EdgeInsetsDirectional.only(top: 20, start: 20),
               alignment: Alignment.center,
               child: Text(
-                widget.title,
+                widget.title!,
                 textScaleFactor: 1,
                 style: FStyle.getBTS(20.sp),
               )),
@@ -100,7 +100,7 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
                         behavior: HitTestBehavior.opaque,
                         onTap: () {
                           Get.back();
-                          widget.onOK.call();
+                          widget.onOK?.call();
                         },
                         child: Container(
                           alignment: Alignment.center,
@@ -127,7 +127,7 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
                         behavior: HitTestBehavior.opaque,
                         onTap: () {
                           Get.back();
-                          widget.onCancel.call();
+                          widget.onCancel?.call();
                         },
                         child: Container(
                           alignment: Alignment.center,
@@ -148,7 +148,7 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
                   behavior: HitTestBehavior.opaque,
                   onTap: () {
                     Get.back();
-                    widget.onOK.call();
+                    widget.onOK?.call();
                   },
                   child: Container(
                     alignment: Alignment.center,

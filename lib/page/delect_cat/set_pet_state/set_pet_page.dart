@@ -60,7 +60,7 @@ class SetPetState extends StatelessWidget {
   Function callbackT;
   String value;
 
-  SetPetState(this.callbackT, {Key key}) : super(key: key);
+  SetPetState(this.callbackT, {Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

@@ -8,7 +8,7 @@ import 'package:image_cropper/image_cropper.dart';
 
 class TakePictureBottomSheet {
   Future<String> cropImage(String path) async {
-    File file =  await ImageCropper().cropImage(
+    File file =  await ImageCropper(!).cropImage(!
       sourcePath: path,
       // compressFormat: ImageCompressFormat.jpg,
       compressQuality: 100,
@@ -43,7 +43,7 @@ class TakePictureBottomSheet {
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Color(0xff979797))),
                   onTap: () async {
-                    PickedFile image = await _picker.getImage(
+                    PickedFile image = await _picker.getImage(!
                         source: ImageSource.camera,
                         maxHeight: 1920,
                         maxWidth: 1080);
@@ -56,7 +56,7 @@ class TakePictureBottomSheet {
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Color(0xff979797))),
                   onTap: () async {
-                    PickedFile image = await _picker.getImage(
+                    PickedFile image = await _picker.getImage(!
                         source: ImageSource.gallery,
                         maxHeight: 1920,
                         maxWidth: 1080);

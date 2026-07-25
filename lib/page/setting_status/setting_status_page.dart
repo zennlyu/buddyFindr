@@ -90,7 +90,7 @@ class SettingStatusPage extends StatelessWidget {
                                         print('onLongPress 长按事件');
                                         FRoute.push(FRoute.album);
                                       },
-                                      child: FImage(null,
+                                      child: FImage('',
                                           width: 70.w,
                                           height: 70.w,
                                           url: ctrl.url.value,

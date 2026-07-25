@@ -104,7 +104,7 @@ class _CatRegisterPage extends State<CatRegisterPage> {
               //     child: RichText(
               //       text: TextSpan(children: [
               //         TextSpan(
-              //             text: 'Don’t have a cat? '.tr,
+              //             text: 'Don’t have a? cat '.tr,
               //             style: TextStyle(
               //                 fontSize: 12.sp, color: FColor.textHint)),
               //         TextSpan(

@@ -17,7 +17,7 @@ import 'cat_lost_detail_logic.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class CatLostDetailPage extends StatefulWidget {
-  const CatLostDetailPage({Key key}) : super(key: key);
+  const CatLostDetailPage({Key? key}) : super(key: key);
 
   @override
   State<CatLostDetailPage> createState() => _CatLostDetailPageState();

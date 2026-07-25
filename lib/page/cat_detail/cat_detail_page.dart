@@ -18,7 +18,7 @@ import '../delect_cat/delected_pet_page.dart';
 import 'cat_detail_logic.dart';
 
 class CatDetailPage extends StatefulWidget {
-  const CatDetailPage({Key key}) : super(key: key);
+  const CatDetailPage({Key? key}) : super(key: key);
 
   @override
   State<CatDetailPage> createState() => _CatDetailPageState();
@@ -127,7 +127,7 @@ class _CatDetailPageState extends State<CatDetailPage> {
                         TextButton(
                           onPressed: () {
                             DelectedPetBottomSheet.show(
-                                context, logic.name.value, logic.petInfo.petId);
+                                context, logic.name.value, logic.petInfo.petId!);
                           },
                           child: Text("       Remove pet",
                               style: FStyle.getBTS(12,

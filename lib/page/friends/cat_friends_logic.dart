@@ -69,12 +69,12 @@ class CatFriendsLogic extends GetxController {
 
   addAllAddress() {
     followingList.map((element) async {
-      element.address = await addressGeocoder(element.lo,element.la);
+      element.address = await addressGeocoder(element.lo!,element.la!);
      }
     );
 
     followerList.map((element) async {
-      element.address = await addressGeocoder(element.lo,element.la);
+      element.address = await addressGeocoder(element.lo!,element.la!);
     }
     );
   }

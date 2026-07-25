@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:oktoast/oktoast.dart';
 
 class FTips{
-  static void toast(String title, {int durationTime = 2,Color backgroundColor, Color textColor, ToastGravity gravity = ToastGravity.CENTER}) {
+  static void toast(String title, {int durationTime = 2,Color? backgroundColor, Color? textColor, ToastGravity gravity = ToastGravity.CENTER}) {
     if (title.isEmpty) {
       return;
     }
@@ -53,7 +53,7 @@ class FLoading{
       ..userInteractions = true
       ..dismissOnTap = false;
   }
-  static void show({String msg}){
+  static void show({String? msg}){
 return;
     EasyLoading.show(status: 'Loading...'.tr);
   }

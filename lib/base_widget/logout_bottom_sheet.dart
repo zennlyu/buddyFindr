@@ -104,7 +104,7 @@ class AddPetBottomSheet {
           url: info.avt,
         ),
         Text(
-          info.name,
+          info.name!,
           style: FStyle.getPTS(12),
         ),
         Image.asset(

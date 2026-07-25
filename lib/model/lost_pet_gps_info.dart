@@ -1,19 +1,19 @@
 class LostPetGpsInfo {
-  String petId;
-  int family;
-  String name;
-  String avt;
-  String phone;
-  String userId;
-  String title;
-  String breed;
-  String lostTs;
-  int gender;
-  int reward;
-  double lo;
-  double la;
-  int is_lost;
-  double distance;
+  String? petId;
+  int? family;
+  String? name;
+  String? avt;
+  String? phone;
+  String? userId;
+  String? title;
+  String? breed;
+  String? lostTs;
+  int? gender;
+  int? reward;
+  double? lo;
+  double? la;
+  int? is_lost;
+  double? distance;
 
   LostPetGpsInfo({
     this.petId,
@@ -53,7 +53,7 @@ class LostPetGpsInfo {
   }
 
   static List<LostPetGpsInfo> listFromJson(List jsonList) {
-    return (jsonList?.length ?? 0) == 0
+    return (jsonList.length ?? 0) == 0
         ? []
         : jsonList.map((e) => LostPetGpsInfo.fromJson(e)).toList();
   }

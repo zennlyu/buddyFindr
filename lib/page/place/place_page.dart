@@ -88,13 +88,13 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
             text: cluster.count == 1 ? "" : cluster.count.toString());
 
         if (cluster.count == 1) {
-          BitmapDescriptor img = logic.iconMap[cluster.items.last.petId];
+          BitmapDescriptor img = logic.iconMap[cluster.items.last.petId]!;
           if (logic.mapDisplayModeIndex == 0) {
-            img = logic.iconMap[cluster.items.last.petId];
+            img = logic.iconMap[cluster.items.last.petId]!;
           } else if (logic.mapDisplayModeIndex == 1) {
-            img = logic.iconLostMap[cluster.items.last.petId];
+            img = logic.iconLostMap[cluster.items.last.petId]!;
           }else if (logic.mapDisplayModeIndex == 2) {
-            img = logic.iconLocationMap[cluster.items.last.petId];
+            img = logic.iconLocationMap[cluster.items.last.petId]!;
           }
           icon = img;
         };
@@ -107,9 +107,9 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
             onTap: () {
               if (cluster.items.length == 1) {
                 if (logic.mapDisplayModeIndex == 0) {
-                  logic.onMarkerTapped(MarkerId(cluster.items.last.petId));
+                  logic.onMarkerTapped(MarkerId(cluster.items.last.petId!));
                 } else if (logic.mapDisplayModeIndex == 1) {
-                  logic.onHelpMarkerTapped(MarkerId(cluster.items.last.petId));
+                  logic.onHelpMarkerTapped(MarkerId(cluster.items.last.petId!));
                 }
               }
               print('cluster---- $cluster');
@@ -823,7 +823,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                             height: 5,
                           ),
                           Text(
-                            "\$ ${FUtil.rewardShow(logic.selectedPetInfo.value.reward)}",
+                            "\$ ${FUtil.rewardShow(logic.selectedPetInfo.value.reward!)}",
                             style: FStyle.getHTS(18,
                                 color: FColor.colorYellowFFB40C,
                                 fontWeight: FontWeight.bold),

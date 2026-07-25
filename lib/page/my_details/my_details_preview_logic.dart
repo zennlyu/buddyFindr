@@ -28,10 +28,10 @@ class MyDetailPreviewPageLogic extends GetxController {
   itemChatClick(BuildContext context){
     ChatBottomSheet.show(
         context,
-        petInfo.value.petId,
-        petInfo.value.userId,
-        petInfo.value.avt,
-        petInfo.value.name
+        petInfo.value.petId!,
+        petInfo.value.userId!,
+        petInfo.value.avt!,
+        petInfo.value.name!
     );
   }
 
@@ -43,8 +43,8 @@ class MyDetailPreviewPageLogic extends GetxController {
         }));
 
     List<Placemark> placemarks = await placemarkFromCoordinates(
-        double.parse("${gpsInfo.gps.la??"0.0"}"),
-        double.parse("${gpsInfo.gps.lo??"0.0"}"),
+        double.parse("${gpsInfo.gps?.la??"0.0"}"),
+        double.parse("${gpsInfo.gps?.lo??"0.0"}"),
         localeIdentifier: "en");
     if (placemarks.isNotEmpty)
       (selectedPetInfoAddress.value =

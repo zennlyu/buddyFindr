@@ -44,13 +44,13 @@ class GoogleUtil{
   FirebaseAuth _auth = FirebaseAuth.instance;
   void signInWithGoogle() async {
     try{
-      final GoogleSignInAccount googleUser = await _googleSignIn.signIn();
+      final GoogleSignInAccount googleUser = await _googleSignIn.signIn(!);
       final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
       final AuthCredential credential = GoogleAuthProvider.credential(
         accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,
       );
-      final User user = (await _auth.signInWithCredential(credential)).user;
+      final User user = (await _auth.signInWithCredential(credential)).user!;
       assert(user.email != null);
       assert(user.displayName != null);
       assert(!user.isAnonymous);

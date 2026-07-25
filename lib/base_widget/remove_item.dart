@@ -28,7 +28,7 @@ class _RemoveItemState extends State<RemoveItem> {
           icon: Icons.delete_outline,
           color: Colors.red,
           onTap: () {
-            widget.remove.call(widget.index);
+            widget.remove?.call(widget.index);
           },
           closeOnTap: true,
         ),

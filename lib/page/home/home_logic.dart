@@ -22,7 +22,7 @@ class HomeLogic extends GetxController {
     }
     if (v == tabIndex.value) return;
     if (tabIndex.value == 0 && v != 0) {
-      oldMode = StorageManager.sharedPreferences.getInt(FStorageKey.oldMode);
+      oldMode = StorageManager.sharedPreferences.getInt(FStorageKey.oldMode)!;
       print('oldMode = $oldMode');
       setMode();
     }

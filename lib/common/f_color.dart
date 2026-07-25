@@ -150,15 +150,15 @@ abstract class FStyle {
     }
   ]);
 
-  static const String fontFamily = 'Inter';
+  static const String? fontFamily = 'Inter';
   static const String fontFamilyy = 'Inter';
   //默认字体
-  static TextStyle getPTS(double size, {TextDecoration decoration}){
+  static TextStyle getPTS(double size, {TextDecoration? decoration}){
     return TextStyle(color: FColor.primeColor,fontSize: size,fontFamily: fontFamily, decoration: decoration);
   }
 
   //灰色字体
-  static TextStyle getHTS(double size,{Color color, String fontFamily,FontWeight fontWeight, TextDecoration decoration}){
+  static TextStyle getHTS(double size,{Color? color, String? fontFamily,FontWeight? fontWeight, TextDecoration? decoration}){
     return TextStyle(color: color??FColor.textHint,fontSize: size,fontFamily: fontFamily??fontFamilyy,decoration: decoration,fontWeight:fontWeight?? FontWeight.w400);
   }
 
@@ -168,7 +168,7 @@ abstract class FStyle {
   }
 
   //加粗字体
-  static TextStyle getBTS(double size,{Color color, FontWeight fontWeight,TextDecoration decoration}){
+  static TextStyle getBTS(double size,{Color? color, FontWeight? fontWeight,TextDecoration? decoration}){
     return TextStyle(color: color??FColor.primeColor,fontSize: size,fontFamily: fontFamily,fontWeight: fontWeight?? FontWeight.w700,decoration: decoration);
   }
 }

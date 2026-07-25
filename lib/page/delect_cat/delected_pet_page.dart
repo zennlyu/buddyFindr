@@ -56,7 +56,7 @@ class DelectedPetBottomSheet {
 class DelectedPetPage extends StatefulWidget {
   final String petName;
   final String petId;
-   DelectedPetPage(this.petName,this.petId,{Key key}) : super(key: key);
+   DelectedPetPage(this.petName,this.petId,{Key? key}) : super(key: key);
 
   @override
   State<DelectedPetPage> createState() => _DelectedPetPageState();
@@ -257,7 +257,7 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
                 onTap: () async {
                   UserData().petInfoList.removeWhere((element) => element.petId == widget.petId);
                   UserData().setDefaultPetInfo(UserData().petInfoList.first);
-                  await WebSocketManager().switchPet(UserData().petInfoList.first.petId);
+                  await WebSocketManager().switchPet(UserData!().petInfoList.first.petId);
                   FRoute.offAll(FRoute.home);
                 },
                 radius: 30,

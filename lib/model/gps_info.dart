@@ -3,11 +3,11 @@ import 'dart:ui';
 import 'package:followcat/model/pet_info.dart';
 
 class GPSInfo {
-  PetInfo pet;
-  Gps gps;
+  PetInfo? pet;
+  Gps? gps;
 
-  User user;
-  Image image;
+  User? user;
+  Image? image;
   GPSInfo({this.pet, this.gps, this.user, this.image});
 
   GPSInfo.fromJson(Map<String, dynamic> json) {
@@ -19,29 +19,29 @@ class GPSInfo {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     if (this.pet != null) {
-      data['pet'] = this.pet.toJson();
+      data['pet'] = this.pet?.toJson();
     }
     if (this.gps != null) {
-      data['gps'] = this.gps.toJson();
+      data['gps'] = this.gps?.toJson();
     }
     if (this.user != null) {
-      data['user'] = this.user.toJson();
+      data['user'] = this.user?.toJson();
     }
     return data;
   }
 
   static List<GPSInfo> listFromJson(List jsonList) {
-    return (jsonList?.length ?? 0) == 0
+    return (jsonList.length ?? 0) == 0
         ? []
         : jsonList.map((e) => GPSInfo.fromJson(e)).toList();
   }
 }
 
 class Gps {
-  String cid;
-  double lo;
-  double la;
-  String ts;
+  String? cid;
+  double? lo;
+  double? la;
+  String? ts;
 
   Gps({this.cid, this.lo, this.la, this.ts});
 
@@ -53,7 +53,7 @@ class Gps {
   }
 
   static List<Gps> listFromJson(List jsonList) {
-    return (jsonList?.length ?? 0) == 0
+    return (jsonList.length ?? 0) == 0
         ? []
         : jsonList.map((e) => Gps.fromJson(e)).toList();
   }
@@ -69,8 +69,8 @@ class Gps {
 }
 
 class User {
-  String userid;
-  int recvChat;
+  String? userid;
+  int? recvChat;
 
   User({this.userid, this.recvChat});
 

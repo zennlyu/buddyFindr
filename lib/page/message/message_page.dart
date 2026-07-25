@@ -124,8 +124,8 @@ class _MessagePage extends State<MessagePage> {
           addDataFromEventList(event.chatList);
         }
         chatList = event.chatList;
-        print('event.chatList.length = ${event.chatList.length}');
-        if (event.chatList.length < 20) {
+        print('event.chatList?.length = ${event.chatList?.length}');
+        if (event.chatList?.length < 20) {
           refreshController.loadNoData();
         }
       } else {
@@ -158,11 +158,11 @@ class _MessagePage extends State<MessagePage> {
     for (ChatInfo infoJ in list) {
       bool isHas = false;
       for (ChatInfo infoK in chatList) {
-        if(infoJ.recipient.petId == UserData().defaultPetInfo.petId || infoJ.sender.petId == UserData().defaultPetInfo.petId){
-          String petIdK =  infoK.recipient.petId == UserData().defaultPetInfo.petId ? infoK.sender.petId: infoK.recipient.petId;
-          String petIdJ =  infoJ.recipient.petId == UserData().defaultPetInfo.petId ? infoJ.sender.petId: infoJ.recipient.petId;
+        if(infoJ.recipient?.petId == UserData().defaultPetInfo?.petId || infoJ.sender?.petId == UserData().defaultPetInfo.petId){
+          String petIdK =  infoK.recipient?.petId == UserData().defaultPetInfo?.petId ? infoK.sender?.petId: infoK.recipient?.petId;
+          String petIdJ =  infoJ.recipient?.petId == UserData().defaultPetInfo?.petId ? infoJ.sender?.petId: infoJ.recipient?.petId;
           if (petIdK == petIdJ) {
-            if (infoK.ts < infoJ.ts) {
+            if (infoK.ts < infoJ.ts!) {
               infoK.latestMsg = infoJ.latestMsg;
               infoK.ts = infoJ.ts;
               infoK.unreadFlag = infoJ.unreadFlag;
@@ -184,12 +184,12 @@ class _MessagePage extends State<MessagePage> {
   void addChatList(List<ChatInfo> list) {
     for (ChatInfo infoJ in list) {
       for (ChatInfo infoK in chatList) {
-        if(infoJ.recipient.petId == UserData().defaultPetInfo.petId || infoJ.sender.petId == UserData().defaultPetInfo.petId){
-          String petIdK =  infoK.recipient.petId == UserData().defaultPetInfo.petId ? infoK.sender.petId: infoK.recipient.petId;
-          String petIdJ =  infoJ.recipient.petId == UserData().defaultPetInfo.petId ? infoJ.sender.petId: infoJ.recipient.petId;
+        if(infoJ.recipient?.petId == UserData().defaultPetInfo?.petId || infoJ.sender?.petId == UserData().defaultPetInfo.petId){
+          String petIdK =  infoK.recipient?.petId == UserData().defaultPetInfo?.petId ? infoK.sender?.petId: infoK.recipient?.petId;
+          String petIdJ =  infoJ.recipient?.petId == UserData().defaultPetInfo?.petId ? infoJ.sender?.petId: infoJ.recipient?.petId;
           if (petIdK == petIdJ) {
-            if (infoK.ts < infoJ.ts) {
-              infoK.latestMsg = infoJ.msg.text;
+            if (infoK.ts < infoJ.ts!) {
+              infoK.latestMsg = infoJ.msg?.text;
               infoK.ts = infoJ.ts;
               infoK.unreadFlag = true;
             }
@@ -392,24 +392,24 @@ class _MessagePage extends State<MessagePage> {
 
   Widget _item(ChatInfo item, int index) {
     ChatUser chatUser, my;
-    if (item.sender.userid == UserData().userInfo.userid) {
-      chatUser = item.recipient;
-      my = item.sender;
+    if (item.sender?.userid == UserData().userInfo.userid) {
+      chatUser = item.recipient!;
+      my = item.sender!;
     } else {
-      chatUser = item.sender;
-      my = item.recipient;
+      chatUser = item.sender!;
+      my = item.recipient!;
     }
     return GestureDetector(
       onTap: () {
         item.unreadFlag = false;
         print('userId = ${UserData().userInfo.userid}');
-        if (item.sender.userid == UserData().userInfo.userid) {
+        if (item.sender?.userid == UserData().userInfo.userid) {
           ChatBottomSheet.show(context, chatUser.petId, chatUser.userid,
-              chatUser.avt, chatUser.name,
+              chatUser.avt!, chatUser.name!,
               sendUser: my);
         } else {
           ChatBottomSheet.show(context, chatUser.petId, chatUser.userid,
-              chatUser.avt, chatUser.name,
+              chatUser.avt!, chatUser.name!,
               sendUser: my);
         }
       },
@@ -478,7 +478,7 @@ class _MessagePage extends State<MessagePage> {
               crossAxisAlignment: CrossAxisAlignment.end,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(TimeUtil.convertTime(item.ts),
+                Text(TimeUtil.convertTime(item.ts!),
                     style: FStyle.getHTS(12.sp)),
               ],
             )
@@ -574,7 +574,7 @@ class _MessagePage extends State<MessagePage> {
             child: Container(
                 margin: EdgeInsets.only(left: 28, right: 28),
                 alignment: Alignment.center,
-                child: FUtil.isEmptyString(item.imageUrl)
+                child: FUtil.isEmptyString(item.imageUrl!)
                     ? SizedBox()
                     : ClipRRect(
                         borderRadius: BorderRadius.circular(20),
@@ -595,7 +595,7 @@ class _MessagePage extends State<MessagePage> {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(TimeUtil.convertTime(int.parse(item.ts)),
+                    Text(TimeUtil.convertTime(int.parse(item.ts!)),
                         textAlign: TextAlign.left, style: FStyle.getHTS(12.sp)),
                     SizedBox(height: 5),
                     Text("Followcat",

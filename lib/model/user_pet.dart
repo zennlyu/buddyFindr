@@ -1,17 +1,26 @@
 class UserPet {
-  String userid;
-  String userName;
-  String petId;
-  String name;
-  String avt;
-  String breed;
-  int gender;
-  String lo;
-  String address;
-  String la;
+  String? userid;
+  String? userName;
+  String? petId;
+  String? name;
+  String? avt;
+  String? breed;
+  int? gender;
+  String? lo;
+  String? address;
+  String? la;
 
-
-  UserPet({this.userid, this.userName, this.petId, this.name, this.avt, this.address, this.breed, this.gender, this.lo, this.la});
+  UserPet(
+      {this.userid,
+      this.userName,
+      this.petId,
+      this.name,
+      this.avt,
+      this.address,
+      this.breed,
+      this.gender,
+      this.lo,
+      this.la});
 
   UserPet.fromJson(Map<String, dynamic> json) {
     userid = json['userid'];
@@ -26,7 +35,9 @@ class UserPet {
   }
 
   static List<UserPet> listFromJson(List jsonList) {
-    return (jsonList?.length ?? 0) == 0 ? [] : jsonList.map((e) => UserPet.fromJson(e)).toList();
+    return (jsonList.length ?? 0) == 0
+        ? []
+        : jsonList.map((e) => UserPet.fromJson(e)).toList();
   }
 
   Map<String, dynamic> toJson() {

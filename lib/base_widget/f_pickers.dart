@@ -97,7 +97,7 @@ class FPickers {
     );
   }
 
-  static showLanguage(BuildContext context, {Function onResult}) {
+  static showLanguage(BuildContext context, {Function? onResult}) {
     Pickers.showSinglePicker(context,
         data: ['English'.tr, 'Chinese(Simplified)'.tr],
 
@@ -133,7 +133,7 @@ class FPickers {
     });
   }
 
-  static showUnit(BuildContext context, {Function onResult}) {
+  static showUnit(BuildContext context, {Function? onResult}) {
     Pickers.showSinglePicker(context,
         data: ['Imperial'.tr, 'Metric'.tr],
 

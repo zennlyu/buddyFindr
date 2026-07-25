@@ -10,7 +10,7 @@ import 'package:flutter/rendering.dart';
 class HotspotCatInfo extends StatefulWidget {
   final Function? getBitmapImage;
   final CollarInfo? info;
-  HotspotCatInfo({Key key, this.getBitmapImage, this.info}) : super(key: key);
+  HotspotCatInfo({Key? key, this.getBitmapImage, this.info}) : super(key: key);
 
   @override
   _HotspotCatInfoState createState() => _HotspotCatInfoState();
@@ -22,15 +22,15 @@ class _HotspotCatInfoState extends State<HotspotCatInfo> {
   void initState() {
     super.initState();
 
-    image = FImage('assets/icons/cat.png', url: widget.info.avt, radius: 100, width: 60, height: 60);
+    image = FImage('assets/icons/cat.png', url: widget.info?.avt, radius: 100, width: 60, height: 60);
     WidgetsBinding.instance.addPostFrameCallback(
         (_) => getUint8List(markerKey).then((markerBitmap) => widget.getBitmapImage(markerBitmap)));
   }
 
   Future<Uint8List> getUint8List(GlobalKey markerKey) async {
-    RenderRepaintBoundary boundary = markerKey.currentContext.findRenderObject();
+    RenderRepaintBoundary boundary = markerKey.currentContext?.findRenderObject(!)!;
     var image = await boundary.toImage(pixelRatio: 2.0);
-    ByteData byteData = await image.toByteData(format: ImageByteFormat.png);
+    ByteData byteData = await image.toByteData(format: ImageByteFormat.png!);
     print('byteData = ${byteData.lengthInBytes}');
     return byteData.buffer.asUint8List();
   }

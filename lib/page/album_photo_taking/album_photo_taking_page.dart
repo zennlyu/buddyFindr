@@ -36,7 +36,7 @@ import '../../util/f_util.dart';
 
 //图库
 class AlbumPhotoTakingPage extends StatefulWidget {
-  AlbumPhotoTakingPage({Key key}) : super(key: key);
+  AlbumPhotoTakingPage({Key? key}) : super(key: key);
 
   @override
   State<AlbumPhotoTakingPage> createState() => _AlbumPhotoTakingPageState();
@@ -209,7 +209,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage> with Single
               logic.anotherTimer == true ? Expanded(
                   child: FUtil.lengthOfList(albumLogic.picList) > 1 ? PhotoView(
                     // backgroundDecoration: BoxDecoration(color: Colors.white),
-                    imageProvider: NetworkImage(FUtil.getUrl(ctrl.picInfo.value.path)),
+                    imageProvider: NetworkImage(FUtil.getUrl(ctrl.picInfo.value.path!)),
                     // imageProvider: NetworkImage(FUtil.getUrl(ctrl.picList[ctrl.picList.length-1].path)),
                     enableRotation: false,
                     maxScale: PhotoViewComputedScale.covered * 0.8,
@@ -230,7 +230,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage> with Single
                     textAlign: TextAlign.center,
                   ) : PhotoView(
                     // backgroundDecoration: BoxDecoration(color: Colors.white),
-                    imageProvider: NetworkImage(FUtil.getUrl(ctrl.picList.reversed.toList()[0].path)),
+                    imageProvider: NetworkImage(FUtil.getUrl(ctrl.picList.reversed.toList!()[0].path)),
                     // imageProvider: NetworkImage(FUtil.getUrl(ctrl.picList[ctrl.picList.length-1].path)),
                     enableRotation: false,
                     maxScale: PhotoViewComputedScale.covered * 0.8,

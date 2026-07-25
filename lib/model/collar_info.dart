@@ -1,25 +1,25 @@
 import 'package:followcat/model/wifi_info.dart';
 
 class CollarInfo {
-  String cid;
-  String userid;
-  String petId;
-  int mode;
-  int status;
-  int battery;
-  num lo;
-  num la;
-  String updateTs;
-  int visible;
-  int registered;
-  List<WifiInfo> wifis;
-  List<WifiInfo> hotspots;
-  CollarNetworkInfo networkInfo;
-  String avt;
-  String name;
-  String version;
-  bool online;
-  int batteryTip;
+  String? cid;
+  String? userid;
+  String? petId;
+  int? mode;
+  int? status;
+  int? battery;
+  num? lo;
+  num? la;
+  String? updateTs;
+  int? visible;
+  int? registered;
+  List<WifiInfo>? wifis;
+  List<WifiInfo>? hotspots;
+  CollarNetworkInfo? networkInfo;
+  String? avt;
+  String? name;
+  String? version;
+  bool? online;
+  int? batteryTip;
 
   CollarInfo({
     this.cid,
@@ -61,13 +61,13 @@ class CollarInfo {
     if (json['wifis'] != null) {
       wifis = <WifiInfo>[];
       json['wifis'].forEach((v) {
-        wifis.add(new WifiInfo.fromJson(v));
+        wifis?.add(new WifiInfo.fromJson(v));
       });
     }
     if (json['hotspots'] != null) {
       hotspots = <WifiInfo>[];
       json['hotspots'].forEach((v) {
-        hotspots.add(new WifiInfo.fromJson(v));
+        hotspots?.add(new WifiInfo.fromJson(v));
       });
     }
     networkInfo = json['network'] != null
@@ -93,7 +93,7 @@ class CollarInfo {
     data['online'] = this.online;
     data['registered'] = this.registered;
     if (this.networkInfo != null) {
-      data['network'] = this.networkInfo.toJson();
+      data['network'] = this.networkInfo?.toJson();
     }
 
     // data['network'] = this.network;
@@ -101,46 +101,44 @@ class CollarInfo {
     // data['rssp'] = this.rssp;
 
     if (this.wifis != null) {
-      data['wifi'] = this.wifis.map((v) => v.toJson()).toList();
+      data['wifi'] = this.wifis?.map((v) => v.toJson()).toList();
     }
     if (this.hotspots != null) {
-      data['hotspots'] = this.hotspots.map((v) => v.toJson()).toList();
+      data['hotspots'] = this.hotspots?.map((v) => v.toJson()).toList();
     }
     return data;
   }
 
   static List<CollarInfo> listFromJson(List jsonList) {
-    return (jsonList?.length ?? 0) == 0
+    return (jsonList.length ?? 0) == 0
         ? []
         : jsonList.map((e) => CollarInfo.fromJson(e)).toList();
   }
 }
 
 class CollarNetworkInfo {
-  int type;
-  CollarWifiInfo collarWifiInfo;
-  CellularInfo cellularInfo;
+  int? type;
+  CollarWifiInfo? collarWifiInfo;
+  CellularInfo? cellularInfo;
 
-  CollarNetworkInfo({
-    this.type,
-    this.collarWifiInfo,
-    this.cellularInfo
-  });
+  CollarNetworkInfo({this.type, this.collarWifiInfo, this.cellularInfo});
 
   CollarNetworkInfo.fromJson(Map<String, dynamic> json) {
     type = json['type'];
-    collarWifiInfo = json['wifi'] != null ? CollarWifiInfo.fromJson(json['wifi']) : null;
-    cellularInfo = json['bs'] != null ? CellularInfo.fromJson(json['bs']) : null;
+    collarWifiInfo =
+        json['wifi'] != null ? CollarWifiInfo.fromJson(json['wifi']) : null;
+    cellularInfo =
+        json['bs'] != null ? CellularInfo.fromJson(json['bs']) : null;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['type'] = this.type;
     if (this.collarWifiInfo != null) {
-      data['wifi'] = this.collarWifiInfo.toJson();
+      data['wifi'] = this.collarWifiInfo?.toJson();
     }
-    if (this.cellularInfo != null ) {
-      data['bs'] = this.cellularInfo.toJson();
+    if (this.cellularInfo != null) {
+      data['bs'] = this.cellularInfo?.toJson();
     }
 
     return data;
@@ -148,13 +146,10 @@ class CollarNetworkInfo {
 }
 
 class CollarWifiInfo {
-  String ssid;
-  int rssi;
+  String? ssid;
+  int? rssi;
 
-  CollarWifiInfo ({
-    this.ssid,
-    this.rssi
-  });
+  CollarWifiInfo({this.ssid, this.rssi});
 
   CollarWifiInfo.fromJson(Map<String, dynamic> json) {
     ssid = json['ssid'];
@@ -170,13 +165,10 @@ class CollarWifiInfo {
 }
 
 class CellularInfo {
-  String cell_id;
-  int rsrp;
+  String? cell_id;
+  int? rsrp;
 
-  CellularInfo({
-    this.cell_id,
-    this.rsrp
-  });
+  CellularInfo({this.cell_id, this.rsrp});
 
   CellularInfo.fromJson(Map<String, dynamic> json) {
     cell_id = json['cell_id'];

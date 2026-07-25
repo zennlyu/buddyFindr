@@ -120,15 +120,15 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
                       return _errorWidget(snapshot.error);
                     } else if (!snapshot.hasData) {
                       return _loadingWidget();
-                    } else if (snapshot.data.isEmpty) {
+                    } else if (snapshot.data?.isEmpty) {
                       return widget.emptyBuilder(context);
                     }
                     return ListView.builder(
                       shrinkWrap: true,
-                      itemCount: snapshot.data.length,
+                      itemCount: snapshot.data?.length,
                       itemBuilder: (context, index) {
-                        var item = snapshot.data[index];
-                        return _itemWidget(item);
+                        var item = snapshot.data?[index];
+                        return _itemWidget(item!);
                       },
                     );
                   },
@@ -214,7 +214,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
         _itemsStream.addError(e);
         //if offline items count > 0 , the error will be not visible for the user
         //As solution we show it in dialog
-        if (widget.items.isNotEmpty) {
+        if (widget.items?.isNotEmpty) {
           _showErrorDialog(e);
           _itemsStream.add(applyFilter(filter));
         }
@@ -250,7 +250,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
     if (T == String) {
       return item == widget.selectedValue;
     } else {
-      return widget.compareFn(item, widget.selectedValue);
+      return widget.compareFn(item, widget.selectedValue!);
     }
   }
 

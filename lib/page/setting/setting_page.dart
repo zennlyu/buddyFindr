@@ -237,7 +237,7 @@ class _SettingPage extends State<SettingPage> {
                             UserData().setDefaultPetInfo(UserData().petInfoList[index],);
                             eventBus.fire(
                                 UpdateBatteryPercent(
-                                    UserData().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery,
+                                    UserData!().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery,
                                     false
                                 )
                             );
@@ -309,7 +309,7 @@ class _SettingPage extends State<SettingPage> {
                           onTap: () {
                             UserData().setDefaultPetInfo(UserData().petInfoList[index],);
                             eventBus.fire(UpdateBatteryPercent(
-                                UserData().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery,
+                                UserData!().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery,
                                 false
                             ));
                             print("EventBus = " + '$index' + " and " + "${ UserData().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery}");
@@ -440,7 +440,7 @@ class _SettingPage extends State<SettingPage> {
     return Stack(
       alignment: Alignment.center,
       children: [
-        FImage(null, width: 44, height: 44, url: avt, radius: 100),
+        FImage('', width: 44, height: 44, url: avt, radius: 100),
         CircularPercentIndicator(
           radius: 28.0,
           lineWidth: 5.0,
@@ -482,20 +482,20 @@ class _SettingPage extends State<SettingPage> {
     if (UserData().collarList.length != 0) {
       if (!UserData().isNotCollarPet(UserData().defaultPetInfo.petId)) {
         if (UserData().defaultCollarInfo.online == true) {
-          if (UserData().defaultCollarInfo.networkInfo.type == 1) {
-            if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi < 70 ) {
+          if (UserData().defaultCollarInfo.networkInfo?.type == 1) {
+            if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi < 70 ) {
               strength = 1;
-            } else if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi >= 70 && UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi < 85) {
+            } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi >= 70 && UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi < 85) {
               strength = 2;
-            } else if (UserData().defaultCollarInfo.networkInfo.collarWifiInfo.rssi >= 85) {
+            } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi >= 85) {
               strength = 3;
             }
           } else {
-            if (UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp < 75) {
+            if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp < 75) {
               strength = 4;
-            } else if (UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp >= 75 && UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp < 90){
+            } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp >= 75 && UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp < 90){
               strength = 5;
-            } else if (UserData().defaultCollarInfo.networkInfo.cellularInfo.rsrp >=90 ){
+            } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp >=90 ){
               strength = 6;
             }
           };
@@ -551,7 +551,7 @@ class _SettingPage extends State<SettingPage> {
     );
   }
 
-  Widget _img(String img, {Color color}) {
+  Widget _img(String img, {Color? color}) {
     return Container(
       decoration: BoxDecoration(
           color: color ?? c1, borderRadius: BorderRadius.circular(100)),
@@ -565,7 +565,7 @@ class _SettingPage extends State<SettingPage> {
     );
   }
 
-  Widget _imgSmall(String img, {Color color}) {
+  Widget _imgSmall(String img, {Color? color}) {
     return Container(
       decoration: BoxDecoration(
           color: color ?? c1, borderRadius: BorderRadius.circular(100)),
@@ -579,12 +579,12 @@ class _SettingPage extends State<SettingPage> {
     );
   }
 
-  Widget getVisibility(int type, Color color) {
+  Widget getVisibility(int type, Color? color) {
     if (type == 0) return _img('visibility_off_black', color: color);
     return _img('visibility_black', color: color);
   }
 
-  Widget getToggle(int mode, Color color) {
+  Widget getToggle(int mode, Color? color) {
     print('mode  = $mode');
     switch (mode) {
       case 0:
@@ -598,7 +598,7 @@ class _SettingPage extends State<SettingPage> {
     }
   }
 
-  Widget getBattery(int size, Color color) {
+  Widget getBattery(int size, Color? color) {
     Widget battery;
     if (size == 100) {
       battery = _img('battery_std_black', color: color);

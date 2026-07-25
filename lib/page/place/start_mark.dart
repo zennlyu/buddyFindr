@@ -12,7 +12,7 @@ class StartMark extends StatefulWidget {
   final String? date;
   final String? image;
 
-  StartMark({Key key, this.getBitmapImage, this.date, this.image})
+  StartMark({Key? key, this.getBitmapImage, this.date, this.image})
       : super(key: key);
 
   @override
@@ -25,7 +25,7 @@ class _StartMarkState extends State<StartMark> {
 
   void initState() {
     super.initState();
-    if (widget.image.isNotEmpty) {
+    if (widget.image?.isNotEmpty) {
       image = FImage(
         '',
         url: widget.image,
@@ -65,16 +65,16 @@ class _StartMarkState extends State<StartMark> {
 
   Future<Uint8List> getUint8List(GlobalKey markerKey) async {
     RenderRepaintBoundary boundary =
-        markerKey.currentContext.findRenderObject();
+        markerKey.currentContext?.findRenderObject();
     var image = await boundary.toImage(pixelRatio: 2.8);
-    ByteData byteData = await image.toByteData(format: ImageByteFormat.png);
+    ByteData byteData = await image.toByteData(format: ImageByteFormat.png!);
     print('byteData = ${byteData.lengthInBytes}');
     return byteData.buffer.asUint8List();
   }
 
   @override
   Widget build(BuildContext context) {
-    bool isStyle = widget.image.isNotEmpty;
+    bool isStyle = widget.image?.isNotEmpty!;
     return RepaintBoundary(
       key: markerKey,
       child: Container(
@@ -121,7 +121,7 @@ class _StartMarkState extends State<StartMark> {
                     color: isStyle ? Colors.white : FColor.colorBlue6C8AF4,
                   ),
                   Text(
-                    widget.date,
+                    widget.date!,
                     textAlign: TextAlign.center,
                     style: FStyle.getBTS(
                       12,

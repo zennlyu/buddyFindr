@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AnimationDemo extends StatefulWidget {
-  AnimationDemo({Key key}) : super(key: key);
+  AnimationDemo({Key? key}) : super(key: key);
 
   @override
   _AnimationDemoState createState() {

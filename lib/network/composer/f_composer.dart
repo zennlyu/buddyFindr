@@ -14,10 +14,10 @@ abstract class FComposer {
         if (callback.showNetworkErrorToast) {
           Map data = {};
           if (dioError.response != null &&
-              dioError.response.data != null &&
-              dioError.response.data is String) {
+              dioError.response?.data != null &&
+              dioError.response?.data is String) {
             // data = json.decode(dioError.response.data);
-            data = {'message': dioError.response.data};
+            data = {'message': dioError.response?.data};
           } else {
             data = dioError.response?.data ?? {};
           }

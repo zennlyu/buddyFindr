@@ -141,19 +141,19 @@ class ChangeWifiLogic extends GetxController {
   void onInit() {
     collarInfo = Get.arguments;
     if (FUtil.lengthOfList(collarInfo.wifis) > 0) {
-      wifi.value = collarInfo.wifis[0].ssid;
-      password.value = collarInfo.wifis[0].pwd;
+      wifi.value = collarInfo.wifis?[0].ssid!;
+      password.value = collarInfo.wifis?[0].pwd!;
       if (FUtil.lengthOfList(collarInfo.wifis) > 1) {
-        wifi2.value = collarInfo.wifis[1].ssid;
-        password2.value = collarInfo.wifis[1].pwd;
+        wifi2.value = collarInfo.wifis?[1].ssid!;
+        password2.value = collarInfo.wifis?[1].pwd!;
       }
     }
     if (FUtil.lengthOfList(collarInfo.hotspots) > 0) {
-      hotspot.value = collarInfo.hotspots[0].ssid;
-      pswd_hotspot1.value = collarInfo.hotspots[0].pwd;
+      hotspot.value = collarInfo.hotspots?[0].ssid!;
+      pswd_hotspot1.value = collarInfo.hotspots?[0].pwd!;
       if (FUtil.lengthOfList(collarInfo.hotspots) > 1) {
-        hotspot2.value = collarInfo.hotspots[1].ssid;
-        pswd_hotspot2.value = collarInfo.hotspots[1].pwd;
+        hotspot2.value = collarInfo.hotspots?[1].ssid!;
+        pswd_hotspot2.value = collarInfo.hotspots?[1].pwd!;
       }
     }
     super.onInit();

@@ -103,7 +103,7 @@ class _PairWifiPage extends State<PairWifiPage> {
     String platformVersion;
     // Platform messages may fail, so we use a try/catch PlatformException.
     try {
-      platformVersion = await BlufiPlugin.instance.platformVersion;
+      platformVersion = await BlufiPlugin.instance.platformVersion!;
     } on PlatformException {
       platformVersion = 'Failed to get platform version.';
     }
@@ -133,7 +133,7 @@ class _PairWifiPage extends State<PairWifiPage> {
       }
     } else {
       // ignore: avoid_print
-      print('Permission already granted (previous execution?)');
+      print('Permission already granted (previous? execution)');
       return true;
     }
   }
@@ -167,7 +167,7 @@ class _PairWifiPage extends State<PairWifiPage> {
   Future<void> _initNetworkInfo() async {
     bool isGranted = await requestWifiInfoPermisson();
     if (isGranted) {
-      wifiName = await info.getWifiName(); // FooNetwork
+      wifiName = await info.getWifiName(!); // FooNetwork
       var wifiBSSID = await info.getWifiBSSID(); // 11:22:33:44:55:66
       var wifiIP = await info.getWifiIP(); // 192.168.1.43
       var wifiIPv6 = await info.getWifiIPv6(); // 2001:0db8:85a3:0000:0000:8a2e:0370:7334
@@ -400,8 +400,8 @@ class _PairWifiPage extends State<PairWifiPage> {
   void _goTo() async {
     //更新项圈数据
     if(FUtil.isNotEmptyList(UserData().userInfo.wifis)){
-      if(!UserData().userInfo.wifis.map((e) => e.name).contains(wifiName)){
-        UserData().userInfo.wifis.add(WifiInfo(name: wifiName, pwd: logic.password.value));
+      if(!UserData().userInfo.wifis?.map((e) => e.name).contains(wifiName)){
+        UserData().userInfo.wifis?.add(WifiInfo(name: wifiName, pwd: logic.password.value));
       }
     }
     await UserData().userCollars();

@@ -1,5 +1,5 @@
 class PaceInfo {
-  int totalSteps;
+  int? totalSteps;
   List step = [];
 
   PaceInfo.fromJson(Map<String, dynamic> json) {
@@ -9,6 +9,6 @@ class PaceInfo {
 }
 
 class StepByHourOrDay {
-  String time;
-  int step;
+  String? time;
+  int? step;
 }

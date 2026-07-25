@@ -45,7 +45,7 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                     GestureDetector(
                       onTap: () {
                         UserPetBottomSheet.show(
-                            UserData().defaultPetInfo.petId, context,
+                            UserData!().defaultPetInfo.petId, context,
                             selFunction: (v) {
                           UserData().setDefaultPetInfo(v);
                           setState(() {});

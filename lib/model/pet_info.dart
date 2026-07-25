@@ -1,30 +1,28 @@
 import '../data/user_data.dart';
 
 class PetInfo {
-  String petId;
-  String name;
-  String avt;
-  String birthday;
-  int gender;
-  String breed;
-  double lo;
-  double la;
-  String weight;
-  String cert;
+  String? petId;
+  String? name;
+  String? avt;
+  String? birthday;
+  int? gender;
+  String? breed;
+  double? lo;
+  double? la;
+  String? weight;
+  String? cert;
   String status = "";
   List photos = [];
-  int reward;
-  int breed_id;
-  int family; //种类，1:猫；2:狗
-  String userId;
-  String lostTs;
-  int following;
-  int follower;
+  int? reward;
+  int? breed_id;
+  int? family; //种类，1:猫；2:狗? String userId;
+  String? lostTs;
+  int? following;
+  int? follower;
   bool redDot = false; //未读红点
   bool get isDog => family == 2;
-  bool hasCollar;
+  bool? hasCollar;
   int busi = 0;
-
 
   List<String> get petWightList {
     // 猫1-40lb 狗 1-300lb
@@ -65,8 +63,8 @@ class PetInfo {
 
   String get genderString {
     if (gender is int) {
-      if (gender > 3) gender = 3;
-      return genderList[gender];
+      if (gender! > 3) gender = 3;
+      return genderList[gender!];
     } else {
       return "";
     }
@@ -84,16 +82,13 @@ class PetInfo {
     this.la,
     this.weight,
     this.cert,
-    this.status,
     this.family,
     this.reward,
-    this.photos,
     this.userId,
     this.breed_id,
     this.lostTs,
     this.follower,
     this.following,
-    this.busi
   });
 
   PetInfo.fromJson(Map<String, dynamic> json) {
@@ -114,11 +109,10 @@ class PetInfo {
     follower = json['follower'];
     following = json['following'];
     busi = json['busi'];
-
   }
 
   static List<PetInfo> listFromJson(List jsonList) {
-    return (jsonList?.length ?? 0) == 0
+    return (jsonList.length ?? 0) == 0
         ? []
         : jsonList.map((e) => PetInfo.fromJson(e)).toList();
   }

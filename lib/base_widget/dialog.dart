@@ -132,7 +132,7 @@ class CustomDialog extends Dialog {
                         children: [
                           Expanded(
                               child: GestureDetector(
-                            onTap: onCloseEvent,
+                            onTap: onCloseEvent!,
                             child: Container(
                               height: 45,
                               alignment: Alignment.topCenter,
@@ -141,7 +141,7 @@ class CustomDialog extends Dialog {
                           )),
                           Expanded(
                               child: GestureDetector(
-                                  onTap: onSuresEvent,
+                                  onTap: onSuresEvent!,
                                   child: Container(
                                       height: 45,
                                       alignment: Alignment.topCenter,

@@ -16,7 +16,7 @@ import '../../delect_cat/set_pet_state/set_pet_page.dart';
 import 'my_details_logic.dart';
 
 class MyDetailPage extends StatefulWidget {
-  MyDetailPage({Key key}) : super(key: key);
+  MyDetailPage({Key? key}) : super(key: key);
   final logic = Get.put(MyDetailPageLogic());
 
   @override

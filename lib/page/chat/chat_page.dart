@@ -62,7 +62,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
     print('聊天用户id = ${logic.friendUserId} 猫id = ${logic.friendPetId}');
     controller = TextEditingController();
     var chatHistory = StorageManager.sharedPreferences.getStringList(
-        FStorageKey.chatMessageListHistory + UserData().defaultPetInfo.petId+
+        FStorageKey.chatMessageListHistory + UserData!().defaultPetInfo.petId+
             "${logic.friendUserId}" +
             "${logic.friendPetId}");
     if (chatHistory != null) {
@@ -143,7 +143,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
       if (event.result) {
         controller.clear();
         text = '';
-        chatInfo.mid = event.data['mid'];
+        chatInfo.mid = event.data?['mid'];
         chatList.add(chatInfo);
         saveChatList();
         setState(() {});
@@ -189,7 +189,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
   Future<void> saveChatList() async {
     //缓存聊天记录
     await StorageManager.sharedPreferences.setStringList(
-        FStorageKey.chatMessageListHistory + UserData().defaultPetInfo.petId+
+        FStorageKey.chatMessageListHistory + UserData!().defaultPetInfo.petId+
             "${logic.friendUserId}" +
             "${logic.friendPetId}",
         chatList.map((e) {
@@ -388,7 +388,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              FImage(null,
+              FImage('',
                   url: logic.friendPetAvt, width: 50, height: 50, radius: 100),
               Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -408,7 +408,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
                           bottomRight: Radius.circular(15)),
                     ),
                     child: Text(
-                      '${item.msg.text ?? ''}',
+                      '${item.msg?.text ?? ''}',
                       textAlign: TextAlign.right,
                       style: FStyle.getHTS(16.sp, color: Colors.black),
                     ),
@@ -444,14 +444,14 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
                     ),
                   ),
                   child: Text(
-                    '${item.msg.text ?? ''}',
+                    '${item.msg?.text ?? ''}',
                     textAlign: TextAlign.left,
                     style: FStyle.getHTS(16.sp, color: Colors.white),
                   ),
                 ),
               ],
             ),
-            FImage(null,
+            FImage('',
                 url: logic.sendUser.avt ?? UserData().defaultPetInfo.avt,
                 width: 50,
                 height: 50,

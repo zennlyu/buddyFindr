@@ -21,7 +21,7 @@ class UserPetBottomSheet extends StatefulWidget {
   });
 
   static Future show(String petId, BuildContext context,
-      {Function selFunction, Function addFunction}) async {
+      {Function? selFunction, Function? addFunction}) async {
     return showModalBottomSheet(
         context: context,
         isScrollControlled: true,
@@ -71,8 +71,8 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
         onTap: () async {
           widget.selFunction(petInfo);
           UserData().setDefaultPetInfo(petInfo);
-          FTips.toast("Switched to " + petInfo.name);
-          await WebSocketManager().switchPet(petInfo.petId);
+          FTips.toast("Switched to " + petInfo.name!);
+          await WebSocketManager().switchPet(petInfo.petId!);
           // FRoute.offAll(FRoute.home);
           Navigator.pop(context);
           Navigator.pop(context);
@@ -112,7 +112,7 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
                       // height: 50,
                       child: Row(
                     children: [
-                      Text(petInfo.name, style: FStyle.getPTS(12)),
+                      Text(petInfo.name!, style: FStyle.getPTS(12)),
                       SizedBox(
                         width: 3,
                       ),

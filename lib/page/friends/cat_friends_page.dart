@@ -10,7 +10,7 @@ import '../../util/f_util.dart';
 import 'cat_friends_logic.dart';
 
 class CatFriendsPage extends StatefulWidget {
-  CatFriendsPage({Key key}) : super(key: key);
+  CatFriendsPage({Key? key}) : super(key: key);
   final logic = Get.put(CatFriendsLogic());
 
   @override
@@ -174,14 +174,14 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     Text(
-                      item.name,
+                      item.name!,
                       style: FStyle.getHTS(18,
                           color: Colors.black, fontWeight: FontWeight.bold),
                     ),
                     SizedBox(
                       height: 3,
                     ),
-                    Text("${item.breed}, ${FUtil.getPetGender(item.gender)} ",
+                    Text("${item.breed}, ${FUtil.getPetGender(item.gender!)} ",
                         style: FStyle.getHTS(11)),
                     SizedBox(
                       height: 3,

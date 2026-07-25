@@ -1,9 +1,9 @@
 class PicInfo {
-  String picId;
-  String userid;
-  String cid;
-  String path;
-  Location location;
+  String? picId;
+  String? userid;
+  String? cid;
+  String? path;
+  Location? location;
 
   PicInfo({this.picId, this.userid, this.cid, this.path, this.location});
 
@@ -18,7 +18,9 @@ class PicInfo {
   }
 
   static List<PicInfo> listFromJson(List jsonList) {
-    return (jsonList?.length ?? 0) == 0 ? [] : jsonList.map((e) => PicInfo.fromJson(e)).toList();
+    return (jsonList.length ?? 0) == 0
+        ? []
+        : jsonList.map((e) => PicInfo.fromJson(e)).toList();
   }
 
   Map<String, dynamic> toJson() {
@@ -28,16 +30,16 @@ class PicInfo {
     data['cid'] = this.cid;
     data['path'] = this.path;
     if (this.location != null) {
-      data['location'] = this.location.toJson();
+      data['location'] = this.location?.toJson();
     }
     return data;
   }
 }
 
 class Location {
-  double lo;
-  double la;
-  String ts;
+  double? lo;
+  double? la;
+  String? ts;
 
   Location({this.lo, this.la, this.ts});
 

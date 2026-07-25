@@ -13,7 +13,7 @@ import '../../util/date_time_util.dart';
 import '../../util/f_util.dart';
 
 class RescuePage extends StatefulWidget {
-  const RescuePage({Key key}) : super(key: key);
+  const RescuePage({Key? key}) : super(key: key);
 
   @override
   State<RescuePage> createState() => _RescuePageState();
@@ -153,7 +153,7 @@ class _RescuePageState extends State<RescuePage> {
             ),
             Expanded(
               child: Text(
-                info.name,
+                info.name!,
                 style: FStyle.getHTS(18,
                     fontWeight: FontWeight.bold, color: Colors.black),
               ),
@@ -164,7 +164,7 @@ class _RescuePageState extends State<RescuePage> {
                 GestureDetector(
                   onTap: () {
                     ctrl.changeItemStatus(
-                        info.petId, info.is_lost == 1 ? 0 : 1);
+                        info.petId!, info.is_lost == 1 ? 0 : 1);
                   },
                   child: SizedBox(
                     width: 57,
@@ -231,7 +231,7 @@ class _RescuePageState extends State<RescuePage> {
                       maxWidth: 170,
                     ),
                     child: Text(
-                      info.name,
+                      info.name!,
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
                       style: FStyle.getHTS(18,
@@ -251,7 +251,7 @@ class _RescuePageState extends State<RescuePage> {
                       ),
                       Text(DateTimeUtil.timeShowEnStr(
                               DateTime.fromMicrosecondsSinceEpoch(
-                                  int.parse(info.lostTs)*1000)),
+                                  int.parse(info.lostTs!)*1000)),
                           style: FStyle.getHTS(11)),
                       FSvgImage(
                         'assets/icons_v2.1/location_d.svg',
@@ -263,7 +263,7 @@ class _RescuePageState extends State<RescuePage> {
                           maxWidth: 60,
                         ),
                         child: Text(
-                            "${ctrl.getDistance(info.la, info.lo)} away",
+                            "${ctrl.getDistance(info.la!, info.lo!)} away",
                             overflow: TextOverflow.ellipsis,
                             maxLines: 1,
                             style: FStyle.getHTS(11)),
@@ -274,7 +274,7 @@ class _RescuePageState extends State<RescuePage> {
                     height: 5,
                   ),
                   Text(
-                    "\$ ${FUtil.rewardShow(info.reward)}",
+                    "\$ ${FUtil.rewardShow(info.reward!)}",
                     style: FStyle.getHTS(18,
                         color: FColor.colorYellowFFB40C,
                         fontWeight: FontWeight.bold),
@@ -289,7 +289,7 @@ class _RescuePageState extends State<RescuePage> {
                       content: 'Your Saved will disappear from the list',
                       onOK: () {
                         // logic.following(item.petId);
-                        ctrl.focusLostInfo(info.petId);
+                        ctrl.focusLostInfo(info.petId!);
                       },
                       title: 'Unfollow?');
                 },
