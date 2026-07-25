@@ -110,7 +110,7 @@ class _SettingPage extends State<SettingPage> {
                       percent: UserData().isNotCollarPet(UserData().defaultPetInfo.petId)
                           ? 0
                           : UserData().defaultCollarInfo.online != false
-                          ? (UserData().defaultCollarInfo.battery) *0.01
+                          ? (UserData().defaultCollarInfo.battery ?? 0) *0.01
                           : 0,
                       // percent: ctrl.percent*0.01,
                       circularStrokeCap:
@@ -236,7 +236,7 @@ class _SettingPage extends State<SettingPage> {
                             UserData().setDefaultPetInfo(UserData().petInfoList[index],);
                             eventBus.fire(
                                 UpdateBatteryPercent(
-                                    UserData!().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery,
+                                    UserData().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery,
                                     false
                                 )
                             );
@@ -308,7 +308,7 @@ class _SettingPage extends State<SettingPage> {
                           onTap: () {
                             UserData().setDefaultPetInfo(UserData().petInfoList[index],);
                             eventBus.fire(UpdateBatteryPercent(
-                                UserData!().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery,
+                                UserData().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery,
                                 false
                             ));
                             print("EventBus = " + '$index' + " and " + "${ UserData().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery}");
@@ -482,19 +482,19 @@ class _SettingPage extends State<SettingPage> {
       if (UserData().isNotCollarPet(UserData().defaultPetInfo.petId)) {
         if (UserData().defaultCollarInfo.online == true) {
           if (UserData().defaultCollarInfo.networkInfo?.type == 1) {
-            if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 < 70 ) {
+            if ((UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0) < 70 ) {
               strength = 1;
-            } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 >= 70 && UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 < 85) {
+            } else if ((UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0) >= 70 && (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0) < 85) {
               strength = 2;
-            } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 >= 85) {
+            } else if ((UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0) >= 85) {
               strength = 3;
             }
           } else {
-            if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 < 75) {
+            if ((UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0) < 75) {
               strength = 4;
-            } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 >= 75 && UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 < 90){
+            } else if ((UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0) >= 75 && (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0) < 90){
               strength = 5;
-            } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 >=90 ){
+            } else if ((UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0) >=90 ){
               strength = 6;
             }
           };

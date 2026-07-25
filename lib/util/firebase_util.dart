@@ -73,8 +73,8 @@ class FirebaseUtil extends GetxService {
      );
      await _flutterLocalNotificationsPlugin.initialize(
        initializationSettings,
-       onDidReceiveNotificationResponse: (details) {
-         onSelectNotification(details.payload ?? '');
+       onSelectNotification: (payload) {
+         onSelectNotification(payload ?? '');
        },
      );
    }

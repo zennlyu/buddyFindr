@@ -764,7 +764,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
     }
   }
 
-  publishLostData({Map<String, dynamic> data?}) async {
+  publishLostData({Map<String, dynamic>? data}) async {
     List<TextEditingController> textControllers = [
       ownerController,
       petTitleInputController,
@@ -832,7 +832,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
       }
     }
 
-    Map<String, dynamic> data? = {
+    Map<String, dynamic> data = {
       "pet_id": petid,
       "name": name,
       "owner": owner,
