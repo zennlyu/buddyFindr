@@ -16,11 +16,11 @@ class FRequestCallback<@required T> {
   bool Function(Response response) additionalCheck;
   final bool showErrorMessageFromServer;
   @Deprecated("")
-  final Function(bool isSuccessful) onComplete;
-  final Function(int code, String message) onFailedCode;
-  final Function(T data) onSuccess;
+  final Function(bool isSuccessful)? onComplete;
+  final Function(int code, String message)? onFailedCode;
+  final Function(T data)? onSuccess;
   final T Function(dynamic data) parse;
-  final dynamic Function(Response response) specifiedDataToParse;
+  final dynamic Function(Response response)? specifiedDataToParse;
   final bool centerToast;
 
   static bool _defaultAdditionalCheck(Response response) => true;

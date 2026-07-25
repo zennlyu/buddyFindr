@@ -5,14 +5,14 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 
 class HotspotSocketManager{
-  static HotspotSocketManager _instance;
+  static late HotspotSocketManager _instance;
   factory HotspotSocketManager() {
     return _instance;
   }
 
   HotspotSocketManager._() : super();
-  RawDatagramSocket udpSocket;
-  Timer timer;
+  late RawDatagramSocket udpSocket;
+  late Timer timer;
   init()async{
     udpSocket = await RawDatagramSocket.bind(InternetAddress.anyIPv4, 8080);
     udpSocket.broadcastEnabled = true;

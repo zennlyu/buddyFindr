@@ -24,15 +24,15 @@ class _VoiceCatInfoState extends State<VoiceCatInfo> {
 
     image = FImage('assets/icons/cat.png', url: widget.info?.avt, radius: 100, width: 60, height: 60);
     WidgetsBinding.instance.addPostFrameCallback(
-        (_) => getUint8List(markerKey).then((markerBitmap) => widget.getBitmapImage(markerBitmap)));
+        (_) => getUint8List(markerKey).then((markerBitmap) => widget.getBitmapImage?.call(markerBitmap)));
   }
 
   Future<Uint8List> getUint8List(GlobalKey markerKey) async {
-    RenderRepaintBoundary boundary = markerKey.currentContext?.findRenderObject()!;
-    var image = await boundary.toImage(pixelRatio: 2.0);
-    ByteData byteData = await image.toByteData(format: ImageByteFormat.png!);
-    print('byteData = ${byteData.lengthInBytes}');
-    return byteData.buffer.asUint8List();
+    RenderRepaintBoundary? boundary = markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+    var image = await boundary!.toImage(pixelRatio: 2.0);
+    ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
+    print('byteData = ${byteData?.lengthInBytes}');
+    return byteData!.buffer.asUint8List();
   }
 
   @override

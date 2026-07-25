@@ -125,7 +125,7 @@ class _MessagePage extends State<MessagePage> {
         }
         chatList = event.chatList!;
         print('event.chatList?.length = ${event.chatList?.length}');
-        if (event.chatList?.length ?? 0 < 20) {
+        if ((event.chatList?.length ?? 0) < 20) {
           refreshController.loadNoData();
         }
       } else {
@@ -162,7 +162,7 @@ class _MessagePage extends State<MessagePage> {
           String petIdK =  infoK.recipient?.petId == UserData().defaultPetInfo?.petId ? infoK.sender?.petId: infoK.recipient?.petId;
           String petIdJ =  infoJ.recipient?.petId == UserData().defaultPetInfo?.petId ? infoJ.sender?.petId: infoJ.recipient?.petId;
           if (petIdK == petIdJ) {
-            if (infoK.ts < infoJ.ts!) {
+            if ((infoK.ts ?? 0) < (infoJ.ts ?? 0)) {
               infoK.latestMsg = infoJ.latestMsg;
               infoK.ts = infoJ.ts;
               infoK.unreadFlag = infoJ.unreadFlag;
@@ -188,7 +188,7 @@ class _MessagePage extends State<MessagePage> {
           String petIdK =  infoK.recipient?.petId == UserData().defaultPetInfo?.petId ? infoK.sender?.petId: infoK.recipient?.petId;
           String petIdJ =  infoJ.recipient?.petId == UserData().defaultPetInfo?.petId ? infoJ.sender?.petId: infoJ.recipient?.petId;
           if (petIdK == petIdJ) {
-            if (infoK.ts < infoJ.ts!) {
+            if ((infoK.ts ?? 0) < (infoJ.ts ?? 0)) {
               infoK.latestMsg = infoJ.msg?.text;
               infoK.ts = infoJ.ts;
               infoK.unreadFlag = true;
