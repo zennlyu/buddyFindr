@@ -109,7 +109,7 @@ class _DashBoardState extends State<DashBoard> {
 
 class _DashBoardPainter extends CustomPainter {
   Paint _paint = Paint();
-  double _strokeSize;
+  late double _strokeSize;
   double get _margin => _strokeSize / 2;
   num progress = 0;
   late num min;
@@ -175,7 +175,7 @@ class _DashBoardPainter extends CustomPainter {
     );
   }
 
-  num _toRadius(num degree) => degree * Math.pi / 180;
+  double _toRadius(num degree) => degree * Math.pi / 180;
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => true;

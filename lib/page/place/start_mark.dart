@@ -25,7 +25,7 @@ class _StartMarkState extends State<StartMark> {
 
   void initState() {
     super.initState();
-    if (widget.image?.isNotEmpty) {
+    if (widget.image?.isNotEmpty == true) {
       image = FImage(
         '',
         url: widget.image,
@@ -58,23 +58,23 @@ class _StartMarkState extends State<StartMark> {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       Future.delayed(const Duration(milliseconds: 80), () {
         getUint8List(markerKey)
-            .then((markerBitmap) => widget.getBitmapImage(markerBitmap));
+            .then((markerBitmap) => widget.getBitmapImage?.call(markerBitmap));
       });
     });
   }
 
   Future<Uint8List> getUint8List(GlobalKey markerKey) async {
-    RenderRepaintBoundary boundary =
-        markerKey.currentContext?.findRenderObject();
-    var image = await boundary.toImage(pixelRatio: 2.8);
-    ByteData byteData = await image.toByteData(format: ImageByteFormat.png!);
-    print('byteData = ${byteData.lengthInBytes}');
-    return byteData.buffer.asUint8List();
+    RenderRepaintBoundary? boundary =
+        markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+    var image = await boundary!.toImage(pixelRatio: 2.8);
+    ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
+    print('byteData = ${byteData?.lengthInBytes}');
+    return byteData!.buffer.asUint8List();
   }
 
   @override
   Widget build(BuildContext context) {
-    bool isStyle = widget.image?.isNotEmpty!;
+    bool isStyle = widget.image?.isNotEmpty == true;
     return RepaintBoundary(
       key: markerKey,
       child: Container(

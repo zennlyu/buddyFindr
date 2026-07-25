@@ -138,7 +138,7 @@ class ImageDraw {
       var uint8List = bd.buffer.asUint8List(bd.offsetInBytes, bd.lengthInBytes);
       return Uint8List.fromList(uint8List.map((uint) => uint.toInt()).toList());
     }
-    return byteData.buffer.asUint8List();
+    return byteData!.buffer.asUint8List();
   }
 
   static Future<BitmapDescriptor> getMarkerFullIcon(
@@ -203,7 +203,7 @@ class ImageDraw {
     // Convert image to bytes
     final ByteData? byteData =
         await markerAsImage.toByteData(format: ui.ImageByteFormat.png);
-    final Uint8List uint8List = byteData.buffer.asUint8List();
+    final Uint8List uint8List = byteData!.buffer.asUint8List();
 
     return BitmapDescriptor.fromBytes(uint8List);
   }
@@ -282,7 +282,7 @@ class ImageDraw {
     // Convert image to bytes
     final ByteData? byteData =
         await markerAsImage.toByteData(format: ui.ImageByteFormat.png);
-    final Uint8List uint8List = byteData.buffer.asUint8List();
+    final Uint8List uint8List = byteData!.buffer.asUint8List();
 
     return BitmapDescriptor.fromBytes(uint8List);
   }
@@ -354,7 +354,7 @@ class ImageDraw {
     // Convert image to bytes
     final ByteData? byteData =
         await markerAsImage.toByteData(format: ui.ImageByteFormat.png);
-    final Uint8List uint8List = byteData.buffer.asUint8List();
+    final Uint8List uint8List = byteData!.buffer.asUint8List();
 
     return BitmapDescriptor.fromBytes(uint8List);
   }
@@ -364,8 +364,8 @@ class ImageDraw {
     RenderRepaintBoundary boundary = markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary;
     var image = await boundary.toImage(pixelRatio: 2.0);
     ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
-    print('byteData = ${byteData.lengthInBytes}');
-    return byteData.buffer.asUint8List();
+    print('byteData = ${byteData!.lengthInBytes}');
+    return byteData!.buffer.asUint8List();
   }
 
   @override

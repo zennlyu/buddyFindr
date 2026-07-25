@@ -139,6 +139,7 @@ class CatInfoPage extends StatelessWidget {
         title = 'Birthday'.tr;
         break;
       case InfoType.gender:
+        value = '';
         title = 'Gender'.tr;
         break;
       case InfoType.breeds:
@@ -152,6 +153,8 @@ class CatInfoPage extends StatelessWidget {
         title = 'Weight'.tr;
         break;
       case InfoType.url:
+        value = ctrl.url.value;
+        title = 'Avatar'.tr;
         break;
     }
     return Row(
@@ -252,6 +255,8 @@ class CatInfoPage extends StatelessWidget {
                                               .replaceAll(
                                                   ctrl.weightCompany, '')
                                               .trim()));
+                                  break;
+                                case InfoType.gender:
                                   break;
                               }
                             },

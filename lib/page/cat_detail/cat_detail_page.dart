@@ -393,6 +393,8 @@ class _CatDetailPageState extends State<CatDetailPage> {
         title = 'Status'.tr;
         break;
       case DetailType.url:
+        value = ctrl.url.value;
+        title = 'Avatar'.tr;
         break;
     }
     return Row(
@@ -487,6 +489,10 @@ class _CatDetailPageState extends State<CatDetailPage> {
                                               .replaceAll(
                                                   ctrl.weightCompany, '')
                                               .trim()));
+                                  break;
+                                case DetailType.gender:
+                                  break;
+                                case DetailType.status:
                                   break;
                               }
                             },
