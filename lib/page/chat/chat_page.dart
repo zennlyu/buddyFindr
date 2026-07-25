@@ -62,7 +62,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
     print('聊天用户id = ${logic.friendUserId} 猫id = ${logic.friendPetId}');
     controller = TextEditingController();
     var chatHistory = StorageManager.sharedPreferences.getStringList(
-        FStorageKey.chatMessageListHistory + UserData!().defaultPetInfo.petId+
+        FStorageKey.chatMessageListHistory + (UserData().defaultPetInfo.petId ?? '')+
             "${logic.friendUserId}" +
             "${logic.friendPetId}");
     if (chatHistory != null) {
@@ -140,7 +140,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
     //监听发送结果
     sentMsgResultSubscription =
         eventBus.on<SentMsgResultEvent>().listen((event) async {
-      if (event.result) {
+      if (event.result == true) {
         controller.clear();
         text = '';
         chatInfo.mid = event.data?['mid'];
@@ -189,7 +189,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
   Future<void> saveChatList() async {
     //缓存聊天记录
     await StorageManager.sharedPreferences.setStringList(
-        FStorageKey.chatMessageListHistory + UserData!().defaultPetInfo.petId+
+        FStorageKey.chatMessageListHistory + (UserData().defaultPetInfo.petId ?? '')+
             "${logic.friendUserId}" +
             "${logic.friendPetId}",
         chatList.map((e) {

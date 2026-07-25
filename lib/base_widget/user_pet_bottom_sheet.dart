@@ -69,10 +69,10 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
   _petItem(PetInfo petInfo, bool show) {
     return GestureDetector(
         onTap: () async {
-          widget.selFunction(petInfo);
+          widget.selFunction?.call(petInfo);
           UserData().setDefaultPetInfo(petInfo);
-          FTips.toast("Switched to " + petInfo.name!);
-          await WebSocketManager().switchPet(petInfo.petId!);
+          FTips.toast("Switched to " + (petInfo.name ?? ''));
+          WebSocketManager().switchPet(petInfo.petId ?? '');
           // FRoute.offAll(FRoute.home);
           Navigator.pop(context);
           Navigator.pop(context);
@@ -155,7 +155,7 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
           //   FTips.toast("Up to 5 pets can be added");
           //   return;
           // }
-          widget.addFunction();
+          widget.addFunction?.call();
         },
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

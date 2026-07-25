@@ -7,8 +7,8 @@ import 'package:followcat/util/event_bus_action.dart';
 import '../main.dart';
 
 class BaseData {
-  static BaseData _instance;
-  BreedInfo breedInfo;
+  static late BaseData _instance;
+  late BreedInfo breedInfo;
   int homeTabIndex = 3;
 
 
@@ -108,7 +108,7 @@ class BaseData {
   }
 
   int getPetBreedId(bool isDog,String petName){
-    List<PetIdInfo> petList = isDog ?  BaseData().breedInfo.dogModels : BaseData().breedInfo.catModels;
+    List<PetIdInfo> petList = isDog ?  (BaseData().breedInfo.dogModels ?? <PetIdInfo>[]) : (BaseData().breedInfo.catModels ?? <PetIdInfo>[]);
     PetIdInfo info =  petList.firstWhere((element) => element.breed == petName);
     return info.id!;
   }

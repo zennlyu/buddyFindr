@@ -101,12 +101,12 @@ class WaterRipplePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    var radius = this.radius - childWidth / 2;
+    var radius = (this.radius ?? 0) - (childWidth ?? 0) / 2;
     for (int i = count; i >= 0; i--) {
       //透明度，设置值时固定。为null时透明度渐变
       final double _opacity = opacity ?? (1.0 - ((i + progress) / (count + 1)));
       _paint.color = color.withValues(alpha: _opacity);
-      double _radius = radius * ((i + progress) / (count + 1)) + childWidth / 2;
+      double _radius = radius * ((i + progress) / (count + 1)) + (childWidth ?? 0) / 2;
       canvas.drawCircle(
           Offset(size.width / 2, size.height / 2), _radius, _paint);
     }

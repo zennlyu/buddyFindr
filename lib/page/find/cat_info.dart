@@ -26,17 +26,17 @@ class _CatInfoState extends State<CatInfo> {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       Future.delayed(const Duration(milliseconds: 80), () {
         getUint8List(markerKey)
-            .then((markerBitmap) => widget.getBitmapImage(markerBitmap));
+            .then((markerBitmap) => widget.getBitmapImage?.call(markerBitmap));
       });
     });
   }
 
   Future<Uint8List> getUint8List(GlobalKey markerKey) async {
-    RenderRepaintBoundary boundary = markerKey.currentContext?.findRenderObject()!;
-    var image = await boundary.toImage(pixelRatio: 2.0);
-    ByteData byteData = await image.toByteData(format: ImageByteFormat.png!);
-    print('byteData = ${byteData.lengthInBytes}');
-    return byteData.buffer.asUint8List();
+    RenderRepaintBoundary? boundary = markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+    var image = await boundary!.toImage(pixelRatio: 2.0);
+    ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
+    print('byteData = ${byteData?.lengthInBytes}');
+    return byteData!.buffer.asUint8List();
   }
 
   @override

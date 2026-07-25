@@ -223,11 +223,11 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: <Widget>[
         Expanded(
-          child: widget.dropdownBuilder(
+          child: widget.dropdownBuilder?.call(
                   context,
                   data,
                   _selectedItemAsString(data),
-                ),
+                ) ?? SizedBox(),
 
         ),
         _manageTrailingIcons(data),
@@ -284,7 +284,7 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
   String _selectedItemAsString(T data) {
     if (data == null) {
       return "";
-    } else    return widget.itemAsString(data);
+    } else    return widget.itemAsString?.call(data) ?? '';
 
   }
 
@@ -308,7 +308,7 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
   }
 
   ///open dialog
-  Future<T> _openSelectDialog(T data) {
+  Future<T?> _openSelectDialog(T data) {
     return showGeneralDialog(
       context: context,
       barrierDismissible: true,
@@ -327,7 +327,7 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
   }
 
   ///open BottomSheet (Dialog mode)
-  Future<T> _openBottomSheet(T data) {
+  Future<T?> _openBottomSheet(T data) {
     return showModalBottomSheet<T>(
         context: context,
         barrierColor: widget.popupBarrierColor,
@@ -422,7 +422,7 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
   ///handle on change value , if the validation is active , we validate the new selected item
   void _handleOnChangeSelectedItem(T selectedItem) {
     _selectedItemNotifier.value = selectedItem;
-    widget.onChanged(selectedItem);
+    widget.onChanged?.call(selectedItem);
     _handleFocus(false);
   }
 

@@ -28,7 +28,7 @@ abstract class FComposer {
         }
       }
       print('error = $e');
-      callback.onFailedCode.call(-1, callback.networkErrorToast);
+      callback.onFailedCode?.call(-1, callback.networkErrorToast);
       return null;
     });
     print(
@@ -37,18 +37,18 @@ abstract class FComposer {
     if (callback.isSuccessful(response)) {
       T t;
       try {
-        t = callback.parse(callback.specifiedDataToParse(response));
+        t = callback.parse(callback.specifiedDataToParse?.call(response));
       } catch (e) {
-        callback.onComplete.call(false);
-        return null!;
+        callback.onComplete?.call(false);
+        return null as T;
       }
-      callback.onComplete.call(true);
-      callback.onSuccess.call(t);
+      callback.onComplete?.call(true);
+      callback.onSuccess?.call(t);
       return t;
     } else {
-      callback.onComplete.call(false);
+      callback.onComplete?.call(false);
       FLoading.dismiss();
-      return null!;
+      return null as T;
     }
   }
 }
