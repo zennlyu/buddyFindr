@@ -27,7 +27,7 @@ class ImageDraw {
         .endRecording()
         .toImage(size.width.toInt(), size.height.toInt());
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
-    return BitmapDescriptor.fromBytes(data?.buffer.asUint8List());
+    return BitmapDescriptor.fromBytes(data?.buffer.asUint8List() ?? Uint8List(0));
   }
 
   //聚合状态
@@ -68,7 +68,7 @@ class ImageDraw {
     }
     final img = await pictureRecorder.endRecording().toImage(size, size);
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
-    return BitmapDescriptor.fromBytes(data?.buffer.asUint8List());
+    return BitmapDescriptor.fromBytes(data?.buffer.asUint8List() ?? Uint8List(0));
   }
 
   static Future<BitmapDescriptor> getMarkerIcon(ui.Image image, Size size,
@@ -111,7 +111,7 @@ class ImageDraw {
         .endRecording()
         .toImage(size.width.toInt(), size.height.toInt());
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
-    return BitmapDescriptor.fromBytes(data?.buffer.asUint8List());
+    return BitmapDescriptor.fromBytes(data?.buffer.asUint8List() ?? Uint8List(0));
   }
 
   static Future<ui.Image> getImageFromPath(String url, {String? iconUrl}) async {
@@ -136,7 +136,7 @@ class ImageDraw {
     } else {
       var bd = await rootBundle.load(iconUrl ?? "assets/icons/cat.png");
       var uint8List = bd.buffer.asUint8List(bd.offsetInBytes, bd.lengthInBytes);
-      return uint8List.map((uint) => uint.toInt()).toList()!;
+      return Uint8List.fromList(uint8List.map((uint) => uint.toInt()).toList());
     }
     return byteData.buffer.asUint8List();
   }
@@ -201,7 +201,7 @@ class ImageDraw {
         .toImage(size.width.toInt(), size.height.toInt());
 
     // Convert image to bytes
-    final ByteData byteData =
+    final ByteData? byteData =
         await markerAsImage.toByteData(format: ui.ImageByteFormat.png);
     final Uint8List uint8List = byteData.buffer.asUint8List();
 
@@ -280,7 +280,7 @@ class ImageDraw {
         .toImage(size.width.toInt(), size.height.toInt());
 
     // Convert image to bytes
-    final ByteData byteData =
+    final ByteData? byteData =
         await markerAsImage.toByteData(format: ui.ImageByteFormat.png);
     final Uint8List uint8List = byteData.buffer.asUint8List();
 
@@ -352,7 +352,7 @@ class ImageDraw {
         .toImage(size.width.toInt(), size.height.toInt());
 
     // Convert image to bytes
-    final ByteData byteData =
+    final ByteData? byteData =
         await markerAsImage.toByteData(format: ui.ImageByteFormat.png);
     final Uint8List uint8List = byteData.buffer.asUint8List();
 
@@ -363,7 +363,7 @@ class ImageDraw {
   static Future<Uint8List> getUint8List(GlobalKey markerKey) async {
     RenderRepaintBoundary boundary = markerKey.currentContext?.findRenderObject()!;
     var image = await boundary.toImage(pixelRatio: 2.0);
-    ByteData byteData = await image.toByteData(format: ImageByteFormat.png!);
+    ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
     print('byteData = ${byteData.lengthInBytes}');
     return byteData.buffer.asUint8List();
   }
