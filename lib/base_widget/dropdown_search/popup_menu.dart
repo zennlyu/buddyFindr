@@ -353,16 +353,16 @@ class _PopupMenuRouteLayout extends SingleChildLayoutDelegate {
     for (int index = 0; index < selectedItemIndex; index += 1)
       selectedItemOffset += itemSizes[index].height;
     selectedItemOffset += itemSizes[selectedItemIndex].height / 2;
-    y = position?.top +
+    y = position?.top ?? 0 +
         (size.height - position?.top - position?.bottom) / 2.0 -
         selectedItemOffset;
 
     // Find the ideal horizontal position.
     double x;
-    if (position?.left > position?.right) {
+    if(position?.left ?? 0 > position?.right == true) {
       // Menu button is closer to the right edge, so grow to the left, aligned to the right edge.
       x = size.width - position?.right - childSize.width;
-    } else if (position?.left < position?.right) {
+    } else if(position?.left ?? 0 < position?.right == true) {
       // Menu button is closer to the left edge, so grow to the right, aligned to the left edge.
       x = position?.left!;
     } else {

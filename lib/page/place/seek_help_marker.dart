@@ -95,7 +95,7 @@ class _SeekHelpMarkerState extends State<SeekHelpMarker> {
                   ],
                 ),
                 child: Text(
-                  widget.info?.reward > 0
+                  widget.info?.reward ?? 0 > 0
                       ? "Rewards ${"\$" + FUtil?.rewardShow(widget.info?.reward!)}"
                       : widget.info?.title,
                   textAlign: TextAlign.center,

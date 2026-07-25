@@ -29,7 +29,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
 
   int strength = 1;
 
-  CollarInfo item = UserData(!).collarList.length == 0 ? null : UserData().collarList[0];
+  CollarInfo? item = UserData().collarList.length == 0 ? null : UserData().collarList[0];
 
   @override
   initState() {
@@ -43,19 +43,19 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
         if (!UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) {
           if (UserData().defaultCollarInfo.online == true) {
             if (UserData().defaultCollarInfo.networkInfo?.type == 1) {
-              if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi < 70 ) {
+              if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 < 70 ) {
                 strength = 1;
-              } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi >= 70 && UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi < 85) {
+              } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 >= 70 && UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 < 85) {
                 strength = 2;
-              } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi >= 85) {
+              } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 >= 85) {
                 strength = 3;
               }
             } else {
-              if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp < 75) {
+              if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 < 75) {
                 strength = 4;
-              } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp >= 75 && UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp < 90){
+              } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 >= 75 && UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 < 90){
                 strength = 5;
-              } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp >=90 ){
+              } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 >=90 ){
                 strength = 6;
               }
             };
@@ -70,19 +70,19 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
       } else {
         if (UserData().defaultCollarInfo.online == true) {
           if (UserData().defaultCollarInfo.networkInfo?.type == 1) {
-            if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi < 70 ) {
+            if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 < 70 ) {
               strength = 1;
-            } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi >= 70 && UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi < 85) {
+            } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 >= 70 && UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 < 85) {
               strength = 2;
-            } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi >= 85) {
+            } else if (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0 >= 85) {
               strength = 3;
             }
           } else {
-            if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp < 75) {
+            if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 < 75) {
               strength = 4;
-            } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp >= 75 && UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp < 90){
+            } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 >= 75 && UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 < 90){
               strength = 5;
-            } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp >=90 ){
+            } else if (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0 >=90 ){
               strength = 6;
             }
           };

@@ -250,7 +250,7 @@ final ThemeData amsTheme = ThemeData(
         fontStyle: FontStyle.normal,
       ),
     ),
-    tabBarTheme: TabBarTheme!(
+    tabBarTheme: TabBarThemeData(
       indicatorSize: TabBarIndicatorSize.tab,
       labelColor: Color(0xffffffff),
       unselectedLabelColor: Color(0xb2ffffff),
@@ -283,7 +283,7 @@ final ThemeData amsTheme = ThemeData(
         style: BorderStyle.none,
       )),
     ),
-    dialogTheme: DialogTheme!(
+    dialogTheme: DialogThemeData(
         shape: RoundedRectangleBorder(
       side: BorderSide(
         color: Color(0xff000000),
@@ -315,4 +315,4 @@ final ThemeData amsTheme = ThemeData(
  if (states.contains(WidgetState.selected)) { return Color(0xff1e88e5); }
  return null;
  }),
- ), colorScheme: ColorScheme.fromSeed(seedColor: Color(0xff1e88e5), surface: Color(0xff90caf9), error: Color(0xffd32f2f)), bottomAppBarTheme: BottomAppBarTheme(color: Color(0xffffffff)));
+ ), bottomAppBarTheme: BottomAppBarThemeData(color: Color(0xffffffff)));

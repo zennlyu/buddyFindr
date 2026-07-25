@@ -16,7 +16,7 @@ enum StatusEnum { connect, connecting, close, closing }
 
 //聊天
 class WebSocketManager {
-  static WebSocketManager _singleton;
+  static late WebSocketManager _singleton;
   static const String handshake = 'handshake';
   static const String sendMsg = 'send_msg';
   static const String pushMsg = 'push_msg';
@@ -28,8 +28,8 @@ class WebSocketManager {
 
   bool isOut = true;
 
-  Timer timer;
-  WebSocket webSocket;
+  late Timer timer;
+  late WebSocket webSocket;
 
   factory WebSocketManager() {
     return _singleton;
@@ -99,7 +99,7 @@ class WebSocketManager {
           
         } else {
           //握手成功 切换宠物
-          switchPet(UserData!().defaultPetInfo.petId);
+          switchPet(UserData().defaultPetInfo.petId ?? '');
           getUnreadFlagMsg();
           timer.cancel();
           timer = null!;
@@ -214,7 +214,7 @@ class WebSocketManager {
 
 //硬件
 class CollarWebSocketManager {
-  static CollarWebSocketManager _singleton;
+  static late CollarWebSocketManager _singleton;
   static const String handshake = 'handshake';
   static const String sendMsg = 'send_msg';
   static const String pushMsg = 'push_msg';
@@ -240,9 +240,9 @@ class CollarWebSocketManager {
   static const String cmd7 = '7';
   bool isOut = true;
 
-  Timer timer;
+  late Timer timer;
 
-  WebSocket webSocket;
+  late WebSocket webSocket;
 
   factory CollarWebSocketManager() {
     return _singleton;
@@ -318,7 +318,7 @@ class CollarWebSocketManager {
         Map cData = data['data'];
         CollarInfo c = UserData().collarList.firstWhere(
             (element) => element.cid == cData['cid'],
-            orElse: () => null);
+            orElse: () => CollarInfo());
         if (cData['code'] == 0) {
           switch (cData['cmd']?.toString()) {
             case cmd1001:

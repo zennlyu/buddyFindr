@@ -125,7 +125,7 @@ class _MessagePage extends State<MessagePage> {
         }
         chatList = event.chatList!;
         print('event.chatList?.length = ${event.chatList?.length}');
-        if (event.chatList?.length < 20) {
+        if (event.chatList?.length ?? 0 < 20) {
           refreshController.loadNoData();
         }
       } else {

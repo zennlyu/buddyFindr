@@ -125,7 +125,7 @@ class UserData {
     if (!serviceEnabled) {
       Get.dialog(TipDialog('Please turn on the mobile location service'.tr));
     } else {
-      if (FUtil.isEmptyString(UserData().userInfo.email)) {
+      if (FUtil.isEmptyString(UserData().userInfo.email ?? '')) {
         // FRoute.offAndToNamed(FRoute.bindEmail);
         return;
       } else if (UserData().userInfo.hasPwd != true) {
@@ -208,7 +208,7 @@ class UserData {
     WebSocketManager().send({});
     print('petId = ${petInfo.petId} collarList = ${collarList.length}');
     CollarInfo collarInfo = collarList.firstWhere((element) => element.petId == petInfo.petId,
-        orElse: () => null
+        orElse: () => CollarInfo()
     );
     defaultCollarInfo = collarInfo;
     print('defaultCollarInfo = $defaultCollarInfo');
