@@ -6,14 +6,14 @@ import 'package:get/get_state_manager/src/rx_flutter/rx_disposable.dart';
 import '../main.dart';
 
 class FirebaseUtil extends GetxService {
-  static FirebaseUtil _instance;
+  static late FirebaseUtil _instance;
   factory FirebaseUtil() {
     return _instance;
   }
 
   FirebaseUtil._() : super();
-  FirebaseMessaging _firebaseMessaging;
-  FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin;
+  late FirebaseMessaging _firebaseMessaging;
+  late FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin;
   int localMsgId = 1;
 
    init() async {
@@ -49,7 +49,7 @@ class FirebaseUtil extends GetxService {
        print("onMessage: ${message.notification?.title}");
        if (message.notification != null) {
          var notification = message.notification;
-         showLocalNotification(notification?.title, notification?.body, '');
+         showLocalNotification(notification?.title ?? '', notification?.body ?? '', '');
          eventBus.fire(message);
        }
      });
@@ -57,7 +57,7 @@ class FirebaseUtil extends GetxService {
 
    Future<String> getFCMToken() async {
      //return 'eVQgZVvVRwmBSH009l6xQB:APA91bH8IcC74WstnL6cO-ZG3K75H7rYzc9WYXqMWE4thTMYTqa8UijiYPhG3hwtxr1QfjI35Y3FSpubHVdI2MyGJi7Yq78lrmhogY8p77PDz6jZfj-H91-gKyhrvJIY4pWR5vEpoP7b';
-     return await _firebaseMessaging.getToken()!;
+     return await _firebaseMessaging.getToken() ?? '';
    }
 
    initLocalNotification() async {
@@ -73,7 +73,9 @@ class FirebaseUtil extends GetxService {
      );
      await _flutterLocalNotificationsPlugin.initialize(
        initializationSettings,
-       onSelectNotification: onSelectNotification!,
+       onDidReceiveNotificationResponse: (details) {
+         onSelectNotification(details.payload ?? '');
+       },
      );
    }
 
