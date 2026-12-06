@@ -29,8 +29,6 @@ class LoginSetPwdLogic extends AppController {
 
   @override
   void onInit() {
-    // if(Get.arguments['type']!=null){
-    //   type = Get.arguments['type'];
     // }
     super.onInit();
   }

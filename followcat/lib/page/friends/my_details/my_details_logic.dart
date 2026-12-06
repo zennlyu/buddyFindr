@@ -156,7 +156,6 @@ class MyDetailPageLogic extends AppController {
           await PetStore().loadPets();
           eventBus.fire(UpdatePetInfoEvent());
           // PetStore().setDefaultPetInfo(PetStore().defaultPetInfo);
-          // Get.back(result: status.value);
         }, parse: (data) {
           return data;
         }, onComplete: (s) {

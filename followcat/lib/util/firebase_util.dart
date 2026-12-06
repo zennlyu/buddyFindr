@@ -86,7 +86,6 @@ class FirebaseUtil {
 
   Future<void> onSelectNotification(String payload) async {
     AppLog.d('notification payload: $payload');
-    //Get.offAllNamed('/dashboard');
   }
 
   Future<void> showLocalNotification(

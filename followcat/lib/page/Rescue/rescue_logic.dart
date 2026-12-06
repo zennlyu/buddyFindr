@@ -89,7 +89,6 @@ class RescueLogic extends AppController with SubscriptionTracker {
           AppLog.d("2222222222222222222");
           AppLog.d(data);
           // update();
-          // Get.back(
         }, parse: (data) {
           return data;
         }));
