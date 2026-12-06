@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
-import 'package:followcat/compat/getx_shim.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../base_widget/button_widget.dart';
 import '../../base_widget/f_image.dart';
@@ -42,56 +41,59 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
   Widget build(BuildContext context) {
     return AnimatedBuilder(
         animation: logic,
-        builder: (context, _) => Obx(() => Scaffold(
-            appBar: FAppBar(
-              title: logic.lostPetInfo.value.title ?? "",
-              actions: [
-                Visibility(
-                    visible: PetStore()
-                            .petInfoList
-                            .where((element) =>
-                                element.petId == logic.lostPetInfo.value.petId)
-                            .toList()
-                            .length ==
-                        1,
-                    child: SizedBox(
-                      width: 50,
-                      height: 50,
-                      child: IconButton(
-                        icon: Image.asset(
-                          "assets/icons_v2.1/cat_info_edit.png",
-                          width: 24,
-                          fit: BoxFit.fitWidth,
-                        ),
-                        color: FColor.white,
-                        onPressed: () {
-                          FRoute.push(FRoute.catLostPublish,
-                              arguments: {"lost": logic.lostPetInfo.value});
-                        },
-                      ),
-                    ))
-              ],
-            ),
-            body: Column(
-              children: [
-                Expanded(
-                    child: MediaQuery.removePadding(
-                        removeTop: true,
-                        context: context,
-                        child: ListView(
-                          children: [
-                            (logic.lostPetInfo.value.photos).isEmpty
-                                ? const SizedBox()
-                                : buildSwiperItem(
-                                    logic.lostPetInfo.value.photos),
-                            const SizedBox(
-                              height: 5,
+        builder: (context, _) => AnimatedBuilder(
+            animation: logic,
+            builder: (context, _) => Scaffold(
+                appBar: FAppBar(
+                  title: logic.lostPetInfo.value.title ?? "",
+                  actions: [
+                    Visibility(
+                        visible: PetStore()
+                                .petInfoList
+                                .where((element) =>
+                                    element.petId ==
+                                    logic.lostPetInfo.value.petId)
+                                .toList()
+                                .length ==
+                            1,
+                        child: SizedBox(
+                          width: 50,
+                          height: 50,
+                          child: IconButton(
+                            icon: Image.asset(
+                              "assets/icons_v2.1/cat_info_edit.png",
+                              width: 24,
+                              fit: BoxFit.fitWidth,
                             ),
-                            _lostContentItem(logic),
-                          ],
-                        )))
-              ],
-            ))));
+                            color: FColor.white,
+                            onPressed: () {
+                              FRoute.push(FRoute.catLostPublish,
+                                  arguments: {"lost": logic.lostPetInfo.value});
+                            },
+                          ),
+                        ))
+                  ],
+                ),
+                body: Column(
+                  children: [
+                    Expanded(
+                        child: MediaQuery.removePadding(
+                            removeTop: true,
+                            context: context,
+                            child: ListView(
+                              children: [
+                                (logic.lostPetInfo.value.photos).isEmpty
+                                    ? const SizedBox()
+                                    : buildSwiperItem(
+                                        logic.lostPetInfo.value.photos),
+                                const SizedBox(
+                                  height: 5,
+                                ),
+                                _lostContentItem(logic),
+                              ],
+                            )))
+                  ],
+                ))));
   }
 
   Widget _lostContentItem(logic) {
