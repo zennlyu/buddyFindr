@@ -394,3 +394,13 @@
 | `fc0f09a` | 6 个登录/账号逻辑各自复制了相同的 60s `Timer.periodic` 块（含闭包内必然抛错的 `timer = null!` 与 dispose 时未初始化的 `late Timer`）。统一为 `util/countdown.dart`；删除 `codeLength`/`timer` 字段；移除 login_setpwd 里从未启动的死 timer；清理 12 个失效 import | analyze 0 errors；warnings 153→135；arch/ui/api_path OK |
 
 **Round 23 结束基线**：App 224 文件、0 errors / **135 warnings** / 1,909 infos；arch 0；ui 584/343/0。
+
+---
+
+## Round 24 — 2026-12-06 · 合并重复的 PairFirst 页面
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `a45ced4` | `pairFirst/pair_first_page.dart` 与 `pair/page.dart` 仅差类名与下一跳路由（94% 重复）。`/pairFirst` 现复用 `PairPage`，通过 `nextRoute` 参数选择 `pairWifi`/`pairWifiFirst`；删除重复 page/logic/route | analyze 0 errors；warnings 135→134；文件 224→222；i18n 584→**524** |
+
+**Round 24 结束基线**：App 222 文件、0 errors / **134 warnings** / 1,896 infos；arch 0；ui 524/343/0。

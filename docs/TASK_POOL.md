@@ -146,3 +146,4 @@
 | DONE-60 | 删除 DateTimeUtil/FTime 的 6 个零调用 helper | followcat `9a3a278` |
 | DONE-61 | OpenAPI 将 11 条无实现的 tag/email/vcode 操作标记 deprecated + 说明 | root `af38f0f` |
 | DONE-62 | 6 份重复的 60s 重发倒计时收敛为 `util/countdown.dart`，修复 dispose 崩溃 | followcat `fc0f09a` |
+| DONE-63 | 合并 94% 重复的 pairFirst 页面到 PairPage（nextRoute 参数），删除重复页+logic+路由 | followcat `a45ced4` |
