@@ -548,3 +548,13 @@
 | `5b48da4` | 新增 `internal/configapp/config_test.go`：短 JWT / 缺 SIGN_SECRET / 缺 DB_DSN 必须拒绝；CORS 去空格与空列表；HTTP/限流/登录锁定/JWT TTL/上传/日志默认值；非法 `LOGIN_WINDOW` 必须报错 | 后端测试包 17→**18**，全绿；gofmt/vet 0 |
 
 **Round 37 结束基线**：后端 18 包全绿；App 204 文件、0 errors / 0 warnings / 128 infos；arch 0；reachable 204/204；shim 123/123；ui 462/114/0。
+
+---
+
+## Round 38 — 2026-12-06 · 命名归一（snake_case → lowerCamelCase）
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `3d86efb` | 页面字段 `pet_id/device_id`、`markers_*`、`wifi_*`、`pswd_hotspot*`、`UDPToP`、`LoadingFrameItem` 与模型字段 `cell_id/is_lost/breed_id` 改为 lowerCamelCase；`'pet_id'`、`'cell_id'`、`'breed_id'`、`'isLost'` 等 JSON/API key 保持不变 | 0 errors / 0 warnings；infos 128→**102** |
+
+**Round 38 结束基线**：App 204 文件、0 errors / 0 warnings / 102 infos；arch 0；reachable 204/204；shim 123/123；ui 462/114/0；后端 18 包全绿。
