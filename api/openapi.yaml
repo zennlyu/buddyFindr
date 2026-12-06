@@ -67,6 +67,8 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_checkEmail
       parameters:
       - name: FC-Sign
@@ -104,6 +106,8 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_checkUser
       parameters:
       - name: FC-Sign
@@ -141,6 +145,8 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_register
       parameters:
       - name: FC-Sign
@@ -178,6 +184,8 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '500':
           $ref: '#/components/responses/LoginFailed'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_loginVcode
       parameters:
       - name: FC-Sign
@@ -215,6 +223,8 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '500':
           $ref: '#/components/responses/LoginFailed'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_login
       parameters:
       - name: FC-Sign
@@ -281,6 +291,8 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_smsSend
       parameters:
       - name: FC-Sign
@@ -324,6 +336,8 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_smsVcode
       parameters:
       - name: FC-Sign
@@ -361,6 +375,8 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '500':
           $ref: '#/components/responses/LoginFailed'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_smsLogin
       parameters:
       - name: FC-Sign
@@ -404,6 +420,8 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_thirdLogin
       parameters:
       - name: FC-Sign
@@ -443,6 +461,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_refresh
       parameters:
       - name: FC-Sign
@@ -486,6 +506,8 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_emailVcode
       parameters:
       - name: FC-Sign
@@ -523,6 +545,8 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '500':
           $ref: '#/components/responses/LoginFailed'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_emailLogin
       parameters:
       - name: FC-Sign
@@ -571,6 +595,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: put_userUserid
       parameters:
       - name: FC-Sign
@@ -694,6 +720,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: put_userUseridPwd
       parameters:
       - name: FC-Sign
@@ -742,6 +770,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: put_userUseridWifi
       parameters:
       - name: FC-Sign
@@ -790,6 +820,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: put_userUseridHotspot
       parameters:
       - name: FC-Sign
@@ -833,6 +865,8 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_resetUserPwd
       parameters:
       - name: FC-Sign
@@ -882,6 +916,8 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_vcodeRegister
       parameters:
       - name: FC-Sign
@@ -931,6 +967,8 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_vcodeLogin
       parameters:
       - name: FC-Sign
@@ -980,6 +1018,8 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_vcodeResetUserPwd
       parameters:
       - name: FC-Sign
@@ -1026,6 +1066,8 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_vcodeDetach
       parameters:
       - name: FC-Sign
@@ -1070,6 +1112,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: put_fcmToken
       parameters:
       - name: FC-Sign
@@ -1116,6 +1160,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_pet
       parameters:
       - name: FC-Sign
@@ -1191,6 +1237,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: put_petPetId
       parameters:
       - name: FC-Sign
@@ -1237,6 +1285,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: put_petsPetIdStatus
       parameters:
       - name: FC-Sign
@@ -1378,6 +1428,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: put_confUserid
       parameters:
       - name: FC-Sign
@@ -1456,6 +1508,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_uploadAvtUuid
       parameters:
       - name: Authorization
@@ -1533,6 +1587,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_uploadLostpetUuid
       parameters:
       - name: Authorization
@@ -1599,6 +1655,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_lost
       parameters:
       - name: FC-Sign
@@ -1780,6 +1838,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_lostCollection
       parameters:
       - name: FC-Sign
@@ -1893,6 +1953,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_collar
       parameters:
       - name: FC-Sign
@@ -1939,6 +2001,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: put_collarCidMode
       parameters:
       - name: FC-Sign
@@ -1985,6 +2049,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: put_collarCidVisible
       parameters:
       - name: FC-Sign
@@ -2031,6 +2097,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: put_collarCidSnapshot
       parameters:
       - name: FC-Sign
@@ -2077,6 +2145,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: put_collarCidBuzz
       parameters:
       - name: FC-Sign
@@ -2123,6 +2193,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: put_collarCidHotspot
       parameters:
       - name: FC-Sign
@@ -2169,6 +2241,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: put_collarCidBattery
       parameters:
       - name: FC-Sign
@@ -2215,6 +2289,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: put_collarCidReset
       parameters:
       - name: FC-Sign
@@ -2588,6 +2664,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_following
       parameters:
       - name: FC-Sign
@@ -2735,6 +2813,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_blocked
       parameters:
       - name: FC-Sign
@@ -2918,6 +2998,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_tagTagId
       parameters:
       - name: FC-Sign
@@ -3025,6 +3107,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: put_tagTagIdColor
       parameters:
       - name: FC-Sign
@@ -3071,6 +3155,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: put_tagTagIdIsLost
       parameters:
       - name: FC-Sign
@@ -3147,6 +3233,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
       operationId: post_lostTagId
       parameters:
       - name: FC-Sign
@@ -3454,6 +3542,12 @@ components:
             $ref: '#/components/schemas/StandardResponse'
     InternalError:
       description: 服务器内部错误
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/StandardResponse'
+    PayloadTooLarge:
+      description: 请求体超过限制（JSON 1 MiB；multipart 12 MiB）
       content:
         application/json:
           schema:

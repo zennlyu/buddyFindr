@@ -44,11 +44,12 @@ func NewAppError(code int, reason, message string, err error) *AppError {
 
 // Sentinel errors mapped to standard responses.
 var (
-	ErrUnauthorized = &AppError{Code: http.StatusUnauthorized, Reason: "UNAUTHORIZED", Message: "authentication required"}
-	ErrForbidden    = &AppError{Code: http.StatusForbidden, Reason: "FORBIDDEN", Message: "access denied"}
-	ErrBadRequest   = &AppError{Code: http.StatusBadRequest, Reason: "BAD_REQUEST", Message: "invalid request"}
-	ErrNotFound     = &AppError{Code: http.StatusNotFound, Reason: "NOT_FOUND", Message: "resource not found"}
-	ErrInternal     = &AppError{Code: http.StatusInternalServerError, Reason: "INTERNAL", Message: "internal server error"}
+	ErrUnauthorized    = &AppError{Code: http.StatusUnauthorized, Reason: "UNAUTHORIZED", Message: "authentication required"}
+	ErrForbidden       = &AppError{Code: http.StatusForbidden, Reason: "FORBIDDEN", Message: "access denied"}
+	ErrBadRequest      = &AppError{Code: http.StatusBadRequest, Reason: "BAD_REQUEST", Message: "invalid request"}
+	ErrNotFound        = &AppError{Code: http.StatusNotFound, Reason: "NOT_FOUND", Message: "resource not found"}
+	ErrInternal        = &AppError{Code: http.StatusInternalServerError, Reason: "INTERNAL", Message: "internal server error"}
+	ErrPayloadTooLarge = &AppError{Code: http.StatusRequestEntityTooLarge, Reason: "PAYLOAD_TOO_LARGE", Message: "request body too large"}
 )
 
 // writeJSON writes data as JSON.

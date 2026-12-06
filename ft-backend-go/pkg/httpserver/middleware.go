@@ -5,6 +5,7 @@ import (
 	"crypto/hmac"
 	"crypto/md5"
 	"encoding/hex"
+	"errors"
 	"net/http"
 	"runtime/debug"
 	"strings"
@@ -105,8 +106,12 @@ func SignMiddleware(secret string, logger *slog.Logger) func(http.Handler) http.
 			// Read body for signing, then restore it for downstream handlers.
 			body, err := readAndRestoreBody(r)
 			if err != nil {
-				RespondError(w, r, logger, NewAppError(
-					http.StatusBadRequest, "SIGN_BODY", "cannot read request body", err))
+				if errors.Is(err, ErrPayloadTooLarge) {
+					RespondError(w, r, logger, ErrPayloadTooLarge)
+				} else {
+					RespondError(w, r, logger, NewAppError(
+						http.StatusBadRequest, "SIGN_BODY", "cannot read request body", err))
+				}
 				return
 			}
 			mac := hmac.New(md5.New, []byte(secret))

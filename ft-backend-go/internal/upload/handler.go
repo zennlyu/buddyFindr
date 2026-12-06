@@ -1,6 +1,7 @@
 package upload
 
 import (
+	"errors"
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
@@ -8,6 +9,9 @@ import (
 
 	"github.com/FurTrax/ft-backend-go/pkg/httpserver"
 )
+
+// MaxUploadBytes caps one multipart request (file plus form overhead).
+const MaxUploadBytes = 12 << 20
 
 // Handler wires upload HTTP endpoints. Routes require auth.
 type Handler struct {
@@ -39,8 +43,14 @@ func (h *Handler) upload(w http.ResponseWriter, r *http.Request, cat Category) {
 	uid := httpserver.UserIDFromRequest(r)
 	uuidStr := chi.URLParam(r, "uuid")
 
-	// Max 10 MB.
+	// Cap the whole request (headers + file) and keep 10 MB in memory.
+	r.Body = http.MaxBytesReader(w, r.Body, MaxUploadBytes)
 	if err := r.ParseMultipartForm(10 << 20); err != nil {
+		var tooLarge *http.MaxBytesError
+		if errors.As(err, &tooLarge) {
+			httpserver.RespondError(w, r, h.logger, httpserver.ErrPayloadTooLarge)
+			return
+		}
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
 	}

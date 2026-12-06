@@ -85,8 +85,8 @@ func NewRouter(d Deps) chi.Router {
 	r.Get("/healthz", health.Liveness)
 	r.Get("/readyz", health.Readiness)
 
-	// Uploaded files are served from UPLOAD_DIR at /uploads/*.
-	r.Handle("/uploads/*", http.StripPrefix("/uploads/", http.FileServer(http.Dir(d.UploadDir))))
+	// Uploaded files are served from UPLOAD_DIR at /uploads/* (no listings).
+	r.Handle("/uploads/*", http.StripPrefix("/uploads/", httpserver.StaticFiles(d.UploadDir)))
 
 	return r
 }
