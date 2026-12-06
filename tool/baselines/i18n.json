@@ -2,7 +2,7 @@
   "lib/base_widget/f_pickers.dart": 4,
   "lib/base_widget/f_smart_refresher.dart": 31,
   "lib/base_widget/image_draw.dart": 5,
-  "lib/data/user_data.dart": 2,
+  "lib/data/auth_controller.dart": 2,
   "lib/network/composer/f_composer.dart": 14,
   "lib/page/album/album_logic.dart": 8,
   "lib/page/album_photo_taking/album_photo_taking_logic.dart": 11,

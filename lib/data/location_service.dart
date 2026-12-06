@@ -1,7 +1,7 @@
 // ============================================================================
 // location_service.dart — device location state and permissions
 // ============================================================================
-// Extracted verbatim from UserData so session state no longer owns geolocation.
+// Extracted verbatim from the former UserData god object so session state no longer owns geolocation.
 // NOTE: APP-LOC-01 tracks a suspected inverted `serviceEnabled` check in
 // ensurePermission/loginAfter; behaviour is intentionally unchanged here.
 

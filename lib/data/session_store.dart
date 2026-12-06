@@ -1,8 +1,8 @@
 // ============================================================================
 // session_store.dart — signed-in user, token and app configuration
 // ============================================================================
-// Extracted from UserData. Owns the session-scoped objects only; login/logout
-// orchestration still lives in UserData (it coordinates pets, collars, config,
+// Extracted from the former UserData god object. Owns the session-scoped objects only; login/logout
+// orchestration now lives in AuthController (it coordinates pets, collars, config,
 // websockets and location).
 
 import 'package:followcat/model/conf_info.dart';

@@ -1,7 +1,7 @@
 // ============================================================================
 // pet_store.dart — the user's pets and their collars
 // ============================================================================
-// Extracted from UserData. Pets and collars are kept together because the
+// Extracted from the former UserData god object. Pets and collars are kept together because the
 // "default pet" and "default collar" selection rules are mutually dependent
 // (default pet -> matching collar and vice versa).
 

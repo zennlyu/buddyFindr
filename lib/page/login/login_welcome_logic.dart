@@ -2,7 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:followcat/core/util/device_id.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import '../../data/user_data.dart';
+import '../../data/auth_controller.dart';
 import '../../model/user_token.dart';
 import '../../network/composer/f_composer.dart';
 import '../../network/composer/f_request_callback.dart';
@@ -63,7 +63,7 @@ class LoginWelcomeLogic extends GetxController {
     await FComposer.compose<UserToken>(
         FService.otherLogin(data),
         FRequestCallback(onSuccess: (data) async {
-          await UserData().loginAfter(data);
+          await AuthController().loginAfter(data);
         }, parse: (data) {
           return UserToken.fromJson(data);
         }));

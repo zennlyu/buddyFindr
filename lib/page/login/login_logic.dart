@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/storage_manager.dart';
-import 'package:followcat/data/user_data.dart';
+import 'package:followcat/data/auth_controller.dart';
 import 'package:followcat/model/user_token.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
@@ -143,7 +143,7 @@ class LoginLogic extends GetxController {
         await FComposer.compose<UserToken>(
             FService.login(user: account.value, pwd: codePwdController.text),
             FRequestCallback(onSuccess: (data) async {
-              await UserData().loginAfter(data);
+              await AuthController().loginAfter(data);
               codePwdController.text = '';
               hideLogin(context);
             }, parse: (data) {
@@ -156,7 +156,7 @@ class LoginLogic extends GetxController {
             FService.emailLogin(
                 user: account.value, code: codePwdController.text),
             FRequestCallback(onSuccess: (data) async {
-              await UserData().loginAfter(data);
+              await AuthController().loginAfter(data);
               codePwdController.text = '';
               hideLogin(context);
             }, parse: (data) {
@@ -173,7 +173,7 @@ class LoginLogic extends GetxController {
     await FComposer.compose<UserToken>(
         FService.otherLogin(data),
         FRequestCallback(onSuccess: (data) async {
-          await UserData().loginAfter(data);
+          await AuthController().loginAfter(data);
         }, parse: (data) {
           return UserToken.fromJson(data);
         }));

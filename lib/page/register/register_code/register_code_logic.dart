@@ -1,4 +1,4 @@
-import 'package:followcat/data/user_data.dart';
+import 'package:followcat/data/auth_controller.dart';
 import 'package:followcat/model/user_token.dart';
 import 'package:followcat/model/zone_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
@@ -32,7 +32,7 @@ class RegisterCodeLogic extends GetxController {
       await FComposer.compose<UserToken>(
           FService.smsLogin(phone.value, zoneInfo.value.country, code.value),
           FRequestCallback(onSuccess: (data) async {
-            await UserData().loginAfter(data);
+            await AuthController().loginAfter(data);
           }, parse: (data) {
             return UserToken.fromJson(data);
           }));
@@ -40,7 +40,7 @@ class RegisterCodeLogic extends GetxController {
       // await FComposer.compose<UserToken>(
       //     FService.emailRegister(email.value, code.value),
       //     FRequestCallback(onSuccess: (data) async {
-      //       await UserData().loginAfter(data);
+      //       await AuthController().loginAfter(data);
       //     }, parse: (data) {
       //       return UserToken.fromJson(data);
       //     })

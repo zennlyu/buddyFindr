@@ -1,5 +1,5 @@
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
+import 'package:followcat/data/auth_controller.dart';
 import 'package:followcat/model/pet_info.dart';
 import 'package:followcat/base_widget/f_image.dart';
 
@@ -40,7 +40,7 @@ class LogoutBottomSheet {
                 GestureDetector(
                   onTap: () {
                     Navigator.pop(context);
-                    UserData().logout();
+                    AuthController().logout();
                   },
                   behavior: HitTestBehavior.opaque,
                   child: Container(
@@ -55,7 +55,7 @@ class LogoutBottomSheet {
                 ),
                 GestureDetector(
                   onTap: () {
-                    UserData().logout(jumpController: false);
+                    AuthController().logout(jumpController: false);
                     FRoute.offAll(FRoute.createAccountPage);
                   },
                   behavior: HitTestBehavior.opaque,

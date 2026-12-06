@@ -4,7 +4,7 @@
 // SignInterceptor  : attaches the FC-Sign header (HMAC-MD5) to every request,
 //                    computed per-request over the actual query/body params.
 // AuthInterceptor  : attaches `Authorization: Bearer <accessToken>` from the
-//                    live UserData token, and transparently refreshes + retries
+//                    live SessionStore token, and transparently refreshes + retries
 //                    on HTTP 401 using the /v1/refresh endpoint.
 // ============================================================================
 
@@ -16,7 +16,7 @@ import 'package:followcat/core/util/fc_sign.dart';
 import 'package:followcat/model/user_token.dart';
 import 'package:followcat/network/service/api_paths.dart';
 import 'package:followcat/data/session_store.dart';
-import 'package:followcat/data/user_data.dart';
+import 'package:followcat/data/auth_controller.dart';
 
 /// Signs every request with the FC-Sign header (replaces the old global-header
 /// mutation in FService.addSign, which was racy under concurrent requests).
@@ -114,7 +114,7 @@ class AuthInterceptor extends InterceptorsWrapper {
           refreshToken: (d['refresh_token'] ?? d['refreshToken']) as String? ??
               refreshToken,
         );
-        await UserData().loginAfter(updated);
+        await AuthController().loginAfter(updated);
         return true;
       }
     } on DioException {

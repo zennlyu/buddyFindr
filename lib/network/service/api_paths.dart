@@ -3,7 +3,7 @@
 // ============================================================================
 // No other file may contain a '/v1/...' string literal (enforced by
 // tool/api_path_check.dart in CI). Paths are pure string builders: they never
-// read UserData, so they are trivially testable.
+// read session state, so they are trivially testable.
 //
 // Known non-contract paths are marked TODO(API-03); they currently have no Go
 // implementation and need a product decision (see docs/TASK_POOL.md).

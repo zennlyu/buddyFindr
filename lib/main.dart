@@ -14,7 +14,7 @@ import 'common/language.dart';
 import 'common/storage_manager.dart';
 import 'common/theme.dart';
 import 'data/breed_catalog.dart';
-import 'data/user_data.dart';
+import 'data/auth_controller.dart';
 import 'model/breed_info.dart';
 import 'network/composer/f_composer.dart';
 import 'network/composer/f_request_callback.dart';
@@ -41,7 +41,7 @@ main() async {
     await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(true);
   }
   await StorageManager.init();
-  await UserData().getToken();
+  await AuthController().getToken();
   WebSocketManager.init();
   CollarWebSocketManager.init();
   if (!DemoConfig.enabled) {

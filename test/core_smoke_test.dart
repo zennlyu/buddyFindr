@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/data/app_ui_state.dart';
 import 'package:followcat/data/breed_catalog.dart';
-import 'package:followcat/data/user_data.dart';
+import 'package:followcat/data/auth_controller.dart';
 import 'package:followcat/model/user_token.dart';
 import 'package:followcat/util/firebase_util.dart';
 import 'package:followcat/util/websocket_manager.dart';
@@ -19,7 +19,7 @@ class _CounterController extends GetxController {
 
 void main() {
   test('global singletons are constructed and stable', () {
-    expect(identical(UserData(), UserData()), isTrue);
+    expect(identical(AuthController(), AuthController()), isTrue);
     expect(identical(BreedCatalog(), BreedCatalog()), isTrue);
     expect(identical(AppUiState(), AppUiState()), isTrue);
     expect(identical(WebSocketManager(), WebSocketManager()), isTrue);

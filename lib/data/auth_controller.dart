@@ -20,9 +20,10 @@ import 'package:followcat/data/session_store.dart';
 import 'package:followcat/data/location_service.dart';
 import 'package:followcat/data/pet_store.dart';
 
-//全局数据 使用方式 UserData().
-class UserData {
-  static final UserData _instance = UserData._();
+// Authentication orchestration (login/logout/refresh). Domain state lives in
+// SessionStore/PetStore/SocialStore/LocationService.
+class AuthController {
+  static final AuthController _instance = AuthController._();
   //登出
   logout({bool jumpController = true}) async {
     await StorageManager.sharedPreferences.setBool(FStorageKey.hasLogin, false);
@@ -145,9 +146,9 @@ class UserData {
     }
   }
 
-  factory UserData() {
+  factory AuthController() {
     return _instance;
   }
 
-  UserData._() : super();
+  AuthController._() : super();
 }

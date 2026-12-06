@@ -10,7 +10,7 @@ import 'package:followcat/util/f_util.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 
-import '../../data/user_data.dart';
+import '../../data/auth_controller.dart';
 import '../../util/f_route.dart';
 import 'package:followcat/core/app_log.dart';
 
@@ -143,7 +143,7 @@ class CreateAccountLogic extends GetxController {
     await FComposer.compose<UserToken>(
         FService.emailRegister(account.value, email.value, code.value),
         FRequestCallback(onSuccess: (data) async {
-          await UserData().registerAccount(data);
+          await AuthController().registerAccount(data);
           FRoute.push(FRoute.createAccountSetPwdPage);
         }, parse: (data) {
           return UserToken.fromJson(data);

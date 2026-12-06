@@ -6,7 +6,7 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:kumi_popup_window/kumi_popup_window.dart';
 
 import '../../base_widget/border_widget.dart';
-import '../../data/user_data.dart';
+import '../../data/auth_controller.dart';
 import 'delected_accout_logic.dart';
 import 'package:followcat/core/app_log.dart';
 
@@ -260,7 +260,7 @@ class _DelectedAccountPageState extends State<DelectedAccountPage> {
             ButtonWidget(
                 onTap: () {
                   logic.popPage(context);
-                  UserData().logout();
+                  AuthController().logout();
                 },
                 radius: 30,
                 margin: EdgeInsets.zero,

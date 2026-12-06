@@ -1,7 +1,7 @@
 // ============================================================================
 // social_store.dart — follow/saved-lost pet id sets for the current pet
 // ============================================================================
-// Extracted from UserData. Owns the two id lists that drive follow buttons and
+// Extracted from the former UserData god object. Owns the two id lists that drive follow buttons and
 // saved-lost markers; refreshing them is fire-and-forget, matching the old
 // behaviour.
 
