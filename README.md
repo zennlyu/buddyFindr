@@ -4,17 +4,18 @@
 
 ## 🧭 先看仓库拓扑（重要）
 
-这个工作区里有 **三个 git 仓库**，不是单一 monorepo：
+当前是 **monorepo**（REPO-01，ADR-0001）：
 
-| 目录 | 内容 | 仓库 | 当前状态 |
-|---|---|---|---|
-| `.` | Go 后端、OpenAPI、归档 Java、文档 | `zennlyu/FurTrax` | ✅ 活跃 |
-| `followcat/` | Flutter App | `zennlyu/followcat-backup`（独立 `.git`） | ✅ 活跃，**不被根仓库跟踪** |
-| `followcat_web/` | Vue 2 吊牌网页源仓库 | `zennlyu/followcat_web`（独立 `.git`） | ⛔ 可删除（已归档） |
-| `archived/followcat_web/` | Vue 2 吊牌网页只读快照 | 根仓库 | 📦 归档，不构建（ADR-0005） |
+| 目录 | 内容 | 当前状态 |
+|---|---|---|
+| `ft-backend-go/` | Go 后端 | ✅ 活跃 |
+| `api/` | OpenAPI 契约 | ✅ 活跃 |
+| `followcat/` | Flutter App（subtree 保留历史） | ✅ 活跃 |
+| `archived/followcat_web/` | Vue 2 吊牌网页只读快照 | 📦 归档，不构建（ADR-0005） |
+| `archived/ft-backend-java/` | 旧 Java 后端 | 📦 归档 |
 
-因此：**上层 `git clone` 不包含 App**；App 的 CI 在 `followcat/.github/workflows/ci.yml`。
-拓扑统一的决策见 [`docs/adr/0001-repository-topology.md`](docs/adr/0001-repository-topology.md)（待拍板）。
+CI：`.github/workflows/backend-ci.yml` + `.github/workflows/app-ci.yml`。
+旧的独立 `followcat_web/` 源仓库可删除；归档副本已包含所需参考。
 
 ## 🚀 快速开始
 

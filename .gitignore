@@ -29,8 +29,7 @@ Thumbs.db
 # Ignoring them prevents accidentally committing a gitlink (which would
 # silently drop all files). See docs/architecture/README.md for the topology
 # decision and migration path.
-/followcat/
-/followcat_web/
+/followcat_web/  # legacy source repo; archived copy lives in archived/followcat_web/
 
 # Agent tool state (session scratch, not product source)
 .workbuddy/
