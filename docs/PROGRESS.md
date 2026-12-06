@@ -384,3 +384,13 @@
 | root `af38f0f` | OpenAPI 将 11 条无 Go 实现的 tag/email/vcode 操作标记 `deprecated: true`，并注明 API-01 待决策，避免被当作可用能力 | contract lint OK；路由 parity 通过 |
 
 **Round 22 结束基线**：App 223 文件、0 errors / **156 warnings** / 1,933 infos；arch 0；ui 584/343/0；后端 17 包全绿。
+
+---
+
+## Round 23 — 2026-12-06 · 重发倒计时归一
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `fc0f09a` | 6 个登录/账号逻辑各自复制了相同的 60s `Timer.periodic` 块（含闭包内必然抛错的 `timer = null!` 与 dispose 时未初始化的 `late Timer`）。统一为 `util/countdown.dart`；删除 `codeLength`/`timer` 字段；移除 login_setpwd 里从未启动的死 timer；清理 12 个失效 import | analyze 0 errors；warnings 153→135；arch/ui/api_path OK |
+
+**Round 23 结束基线**：App 224 文件、0 errors / **135 warnings** / 1,909 infos；arch 0；ui 584/343/0。
