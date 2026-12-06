@@ -55,7 +55,7 @@ class ApiPaths {
   static const petCreate = '/v1/pet';
   static String pet(Object? petId) => '/v1/pet/$petId';
   static String petDelete(Object? petId, Object? vcode) =>
-      '/v1/pet/$petId?vcode=$vcode'; // TODO(API-03): Go uses DELETE /v1/pets/{id}
+      '/v1/pets/$petId?vcode=$vcode';
   static String petStatus(Object? petId) => '/v1/pets/$petId/status';
   static String pets(Object? userid) => '/v1/pets/$userid';
   static String petGpsUpload(Object? petId) =>
