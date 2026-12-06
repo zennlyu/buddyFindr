@@ -81,7 +81,7 @@
 | ID | 状态 | 事项 | 完成标准 |
 |---|---|---|---|
 | GOV-01 | done | Go 架构测试：禁止跨领域 import（白名单 secpass）、禁止 repo 引入 httpserver | `go test ./internal/arch`  **完成证据**：`internal/arch/arch_test.go` 四条规则；pkg 不得依赖 internal；repo 不得依赖 HTTP；handler 不得用 pgx。 |
-| GOV-02 | doing | Go deadcode 门禁 | CI 无新增死代码 | **已执行**：用 Go 1.25 构建 deadcode，删除 `pkg/ws/conn.go`、device/user 冗余构造函数与未用测试 helper；剩余报告均为测试 harness 接口适配器，暂不加入 CI |
+| GOV-02 | done | Go deadcode 门禁 | — | **完成证据**：`scripts/deadcode_check.sh` 过滤测试 harness 适配器后要求 0 条；CI lint job 安装并运行；已删除 `pkg/ws/conn.go`、冗余构造函数、未用 helper |
 | GOV-03 | done | App analyzer 基线棘轮 | — | **完成证据**：`flutter analyze --fatal-infos` 无问题；12 个测试全绿；arch/reachable/route/ui/i18n/api/format 全绿 |
 | GOV-04 | todo | 文档数量上限：ARCHITECTURE/PROGRESS/TASK_POOL/ADR/history + 产品文档；禁止新增会话日志到根目录 | 根目录仅 README + LICENSE |
 

@@ -1594,3 +1594,12 @@ SEC-07 的代码侧准备完成；实际数据库回填仍需运维执行。
 
 - 新增 `route_pages_test.dart`：逐个调用 `FRouteDef.page()`；
 - 全套 **14 个测试全绿**。
+
+---
+
+## Round 134 — 2026-12-06 · GOV-02 deadcode 门禁
+
+- 新增 `scripts/deadcode_check.sh`：运行 `deadcode -test ./...`，仅允许 `test/api/harness.go` 的接口适配器；
+- backend CI lint job 安装 `deadcode@v0.26.0` 并执行；
+- 删除 chat 测试未用 helper；
+- 本地 `DEADCODE=... scripts/deadcode_check.sh` 通过。

@@ -153,16 +153,6 @@ func (c *fakeConn) Close(_ int, _ string) error {
 	return nil
 }
 
-func (c *fakeConn) writes() [][]byte {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	out := make([][]byte, len(c.written))
-	for i, w := range c.written {
-		out[i] = append([]byte(nil), w...)
-	}
-	return out
-}
-
 // newTestService wires a real chat service with a fake repo + fake hub.
 func newTestService(t *testing.T, onlineCount int) (*service, *fakeRepo, *fakeHub) {
 	t.Helper()
