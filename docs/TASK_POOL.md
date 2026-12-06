@@ -77,7 +77,7 @@
 |---|---|---|---|
 | GOV-01 | done | Go 架构测试：禁止跨领域 import（白名单 secpass）、禁止 repo 引入 httpserver | `go test ./internal/arch`  **完成证据**：`internal/arch/arch_test.go` 四条规则；pkg 不得依赖 internal；repo 不得依赖 HTTP；handler 不得用 pgx。 |
 | GOV-02 | todo | Go deadcode 门禁（`golang.org/x/tools/cmd/deadcode`） | CI 无新增死代码 |
-| GOV-03 | doing | App analyzer 基线棘轮 | format/analyze/test/arch/ui_rules/api_path 全绿；warnings 196、infos 1,973（起点 279/2,523） |
+| GOV-03 | doing | App analyzer 基线棘轮 | format/analyze/test/arch/ui_rules/api_path 全绿；warnings **157**、infos 1,937（起点 279/2,523） |
 | GOV-04 | todo | 文档数量上限：ARCHITECTURE/PROGRESS/TASK_POOL/ADR/history + 产品文档；禁止新增会话日志到根目录 | 根目录仅 README + LICENSE |
 
 ## 已完成（本轮及此前）
@@ -142,3 +142,4 @@
 | DONE-56 | UserData 缩为 153 行后更名 AuthController（15 处引用） | followcat `38482e2` |
 | DONE-57 | 两个配对页网络调用下沉；page→network 文件 3→0；统一 CollarPairingService/PairingActions | followcat `f370fdf` |
 | DONE-58 | 删除 11 个零引用私有 widget/helper；裸色值 359→343、warnings 172→161 | followcat `eab4554` |
+| DONE-59 | FUtil 删除 17 个零调用 helper（290→172 行） | followcat `dcd845c` |

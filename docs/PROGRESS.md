@@ -363,3 +363,13 @@
 | `eab4554` | 删除 analyzer 标记为 unreferenced 的 11 个私有声明（`_showPhotoingToast`、`_DashBoardPainter`、`_photoItem/_photoChildItem`、`_type/_oItem` 等）及随之失效的 import | analyze 0 errors；warnings 172→161；裸色值 359→343 |
 
 **Round 20 结束基线**：App 223 文件、0 errors / **161 warnings** / 1,941 infos；arch 0；ui 584/343/0；api_path OK。
+
+---
+
+## Round 21 — 2026-12-06 · FUtil 垃圾抽屉瘦身
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `dcd845c` | 对 `FUtil` 做 Deletion Test：删除 17 个无调用方的 helper（手机号/IP/邮箱校验、打印机地址、密码策略、错误消息提取、列表格式化、键盘隐藏等）及私有正则/import；文件 290→172 行 | analyze 0 errors；warnings 161→157 |
+
+**Round 21 结束基线**：App 223 文件、0 errors / **157 warnings** / 1,937 infos；arch 0；ui 584/343/0；api_path OK。
