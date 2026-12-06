@@ -273,23 +273,12 @@ func (h *Handler) listPics(w http.ResponseWriter, r *http.Request) {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrForbidden)
 		return
 	}
-	pageNum := 1
-	pageSize := 10
-	if v := r.URL.Query().Get("page_num"); v != "" {
-		if n, err := strconv.Atoi(v); err == nil && n > 0 {
-			pageNum = n
-		}
-	}
-	if v := r.URL.Query().Get("page_size"); v != "" {
-		if n, err := strconv.Atoi(v); err == nil && n > 0 {
-			pageSize = n
-		}
-	}
+	page := httpserver.QueryPage(r)
 	q := PicQuery{
 		UserID:   uid,
 		CID:      r.URL.Query().Get("cid"),
-		PageNum:  pageNum,
-		PageSize: pageSize,
+		PageNum:  page.Number,
+		PageSize: page.Size,
 	}
 	pics, err := h.svc.ListPics(r.Context(), q)
 	if err != nil {

@@ -708,7 +708,7 @@ func (r *MemDeviceRepo) InsertPic(_ context.Context, picID string, userID int64,
 	defer r.mu.Unlock()
 	p := &device.Pic{
 		PicID: picID, UserID: userID, CID: cid, Path: path,
-		Location: device.PicLocation{Lo: lo, La: la, TS: strconv.FormatInt(ts, 10)},
+		Location: device.PicLocation{Lo: lo, La: la, TS: ts},
 	}
 	r.pics[picID] = p
 	r.picsByUser[userID] = append(r.picsByUser[userID], p)
@@ -807,7 +807,7 @@ func (r *MemDeviceRepo) SeedPic(picID string, userID int64, cid string) *device.
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	p := &device.Pic{PicID: picID, UserID: userID, CID: cid, Path: "/pic/" + picID + ".png",
-		Location: device.PicLocation{Lo: 80.0, La: 71.0, TS: "1640347123"}}
+		Location: device.PicLocation{Lo: 80.0, La: 71.0, TS: 1640347123}}
 	r.pics[picID] = p
 	r.picsByUser[userID] = append(r.picsByUser[userID], p)
 	return clonePic(p)

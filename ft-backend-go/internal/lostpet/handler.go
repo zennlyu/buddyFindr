@@ -181,16 +181,8 @@ func (h *Handler) listCollections(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	lo, _ := strconv.ParseFloat(q.Get("lo"), 64)
 	la, _ := strconv.ParseFloat(q.Get("la"), 64)
-	pageNum, _ := strconv.Atoi(q.Get("page_num"))
-	pageSize, _ := strconv.Atoi(q.Get("page_size"))
-	if pageNum <= 0 {
-		pageNum = 1
-	}
-	if pageSize <= 0 {
-		pageSize = 10
-	}
-	offset := (pageNum - 1) * pageSize
-	list, err := h.svc.ListCollections(r.Context(), uid, lo, la, pageSize, offset)
+	page := httpserver.QueryPage(r)
+	list, err := h.svc.ListCollections(r.Context(), uid, lo, la, page.Size, page.Offset())
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return

@@ -53,7 +53,7 @@ type Pic struct {
 type PicLocation struct {
 	Lo float64 `json:"lo"`
 	La float64 `json:"la"`
-	TS string  `json:"ts"`
+	TS int64   `json:"ts"`
 }
 
 // Neighbour is one element of the /v1/neighbours response.

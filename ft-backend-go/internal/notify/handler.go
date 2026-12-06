@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"log/slog"
 	"net/http"
-	"strconv"
 	"time"
 
 	"github.com/go-chi/chi/v5"
@@ -116,15 +115,8 @@ func (h *Handler) serveWS(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) listPushMessages(w http.ResponseWriter, r *http.Request) {
 	pid := chi.URLParam(r, "pid")
-	page, _ := strconv.Atoi(r.URL.Query().Get("page"))
-	size, _ := strconv.Atoi(r.URL.Query().Get("size"))
-	if page <= 0 {
-		page = 1
-	}
-	if size <= 0 {
-		size = 10
-	}
-	list, err := h.svc.ListPushMessages(r.Context(), pid, page, size)
+	page := httpserver.QueryPage(r)
+	list, err := h.svc.ListPushMessages(r.Context(), pid, page.Number, page.Size)
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
