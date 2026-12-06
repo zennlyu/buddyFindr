@@ -24,7 +24,7 @@
 | SEC-06 | done | 按账号的登录失败锁定 | `internal/auth`、`pkg/ratelimit` | **完成证据**：10 次/15 分钟/账号，超限 429 ACCOUNT_LOCKED，成功登录清零；3 个 handler 单测 |
 | SEC-05 | done | 公共写接口缺少尝试限流 | `pkg/httpserver`、`internal/app` | **完成证据**：60/min/IP+path（可配置），429 RATE_LIMITED；代理头仅在 TRUST_PROXY=true 时信任；Redis 故障 fail-open |
 | API-03 | done | App-only 路径/缺失能力 | `followcat/lib/network/service/f_service.dart` | **完成证据**：vcode 发码 5 条、`check_phone`、宠物删除 vcode、`PUT /v1/lost/{id}/is_lost` 已实现；无后端支持的 `pet/{id}/gps` 调用与 path 删除；`TODO(API-03)` 清零 |
-| APP-01 | done | Flutter 状态管理终局：shim → `AppState` + go_router | — | **完成证据**：`Get.put`/`GetBuilder`/`Get.delete`/`Obx` 均为 0；`GetMaterialApp` 由 `FollowCatApp` 取代；`FRouteDef` 取代 `GetPage`；`lib/compat/getx_shim.dart` 已删除，CI 断言其不存在；`flutter test` 14 个全绿、`flutter analyze --fatal-infos` 无问题 |
+| APP-01 | done | Flutter 状态管理终局：shim → `AppState` + go_router | — | **完成证据**：`Get.put`/`GetBuilder`/`Get.delete`/`Obx` 均为 0；`GetMaterialApp` 由 `FollowCatApp` 取代；`FRouteDef` 取代 `GetPage`；`lib/compat/getx_shim.dart` 已删除，CI 断言其不存在；`flutter test` 15 个全绿、`flutter analyze --fatal-infos` 无问题 |
 | APP-PET-01 | done | `defaultCollarInfo` 的「无默认项圈」表示 | `lib/data/pet_store.dart` | **完成证据**：解绑时使用空 `CollarInfo()` 哨兵替代 `null!`；home 改用 `collarList.isEmpty` 判断，无 `null!`/null 比较残留 |
 | APP-FLUTTER-01 | done | Flutter deprecated API 迁移 | `lib/page/place`、`lib/page/find`、`lib/page/home` | **完成证据**：5 处 `setMapStyle` 改为 `GoogleMap.style`，`WillPopScope` 改为 `PopScope`；analyze 无 deprecated 使用 |
 | APP-DROPDOWN-01 | done | `dropdown_search` 的 `null!` 清除语义 | `lib/base_widget/dropdown_search` | **完成证据**：该组件从 main 不可达（无任何外部 import），3 个文件整体删除 |

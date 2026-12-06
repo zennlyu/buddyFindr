@@ -1603,3 +1603,11 @@ SEC-07 的代码侧准备完成；实际数据库回填仍需运维执行。
 - backend CI lint job 安装 `deadcode@v0.26.0` 并执行；
 - 删除 chat 测试未用 helper；
 - 本地 `DEADCODE=... scripts/deadcode_check.sh` 通过。
+
+---
+
+## Round 135 — 2026-12-06 · FSvgImage 空 URL 修复
+
+- 修复 `FSvgImage` 在 `url == null` 时使用 `url!` 的空指针崩溃；
+- 新增 AboutPage widget 测试，覆盖真实 FAppBar + FSvgImage；
+- 全套 **15 个测试全绿**，analyze 0。
