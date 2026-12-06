@@ -1549,3 +1549,10 @@ SEC-07 的代码侧准备完成；实际数据库回填仍需运维执行。
 - 验证：`flutter test` 9 个全绿、`flutter analyze --fatal-infos` 无问题、arch/reachable/route/ui/i18n/api/format 全绿。
 
 **APP-01 完成**。
+
+---
+
+## Round 128 — 2026-12-06 · Observable 测试与任务池对账
+
+- 新增 `Observable` / `ObservableList` / `ObservableMap` 通知测试；全套 **12 个测试全绿**；
+- 标记 INFRA-01 / INFRA-07 / GOV-03 完成（均已有机器门禁或归档证据）。

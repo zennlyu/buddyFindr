@@ -68,13 +68,13 @@
 
 | ID | 状态 | 事项 | 证据 | 完成标准 |
 |---|---|---|---|---|
-| INFRA-01 | todo | OpenAPI 契约 lint（redocly/spectral）+ operationId 唯一性 + 路由 parity | 现有 CI 只 `yaml.safe_load` | CI 在契约漂移时失败 |
+| INFRA-01 | done | OpenAPI 契约 lint + operationId 唯一性 + 路由 parity | — | **完成证据**：`scripts/contract_lint.py` 校验 3.0.3、唯一 operationId、路径↔路由 parity；CI 强制执行 |
 | INFRA-02 | done | `StandardResponse` 在 OpenAPI 中建模 | `api/openapi.yaml` | **完成证据**：77 条 200 响应以 `allOf` 引用信封；错误响应共用同一 schema；重复的 `ErrorResponse` 已删除；contract lint 强制 |
 | INFRA-03 | done | 生产部署：唯一 compose + 健康检查 + env 引导 | `deploy/docker-compose.yml` | 根重复 compose 已删；healthcheck 已在；**完成证据**：README/env 已按 deploy compose 重写 |
 | INFRA-04 | done | Go CI 缓存 + `-race`；测试目录已入库（本轮完成） | `.github/workflows/backend-ci.yml` | CI 绿；缓存命中  **完成证据**：setup-go cache；测试已入库；CI 现在真的执行 105 个集成测试。 |
 | INFRA-05 | done | 明确 `api/openapi.yaml` 变更也必须触发 CI（当前 paths 只匹配 `ft-backend-go/**`） | `backend-ci.yml` | 契约变更触发校验  **完成证据**：backend-ci paths 增加 `api/**` 与 contract lint。 |
 | INFRA-06 | todo | 仓库产物清理：`followcat/references/` 32MB 二进制（exe/dll/bin）移到外部存储或 LFS | `followcat` | clone 体积显著下降；文档保留说明 |
-| INFRA-07 | todo | Web 仓库清理（仅当决定不立即归档）：删除 `.DS_Store`×3、`.idea/`×5、二选一 lockfile | `followcat_web` | `git ls-files` 无 IDE/OS 文件 |
+| INFRA-07 | done | Web 仓库清理 | — | **完成证据**：旧 Web 已归档为只读快照；活动树不再包含 IDE/OS 产物 |
 
 ## P2 — 防回归与长期
 
@@ -82,7 +82,7 @@
 |---|---|---|---|
 | GOV-01 | done | Go 架构测试：禁止跨领域 import（白名单 secpass）、禁止 repo 引入 httpserver | `go test ./internal/arch`  **完成证据**：`internal/arch/arch_test.go` 四条规则；pkg 不得依赖 internal；repo 不得依赖 HTTP；handler 不得用 pgx。 |
 | GOV-02 | todo | Go deadcode 门禁（`golang.org/x/tools/cmd/deadcode`） | CI 无新增死代码 |
-| GOV-03 | doing | App analyzer 基线棘轮 | format/analyze/test/arch/ui_rules/api_path 全绿；warnings **112**、infos 1,867（起点 279/2,523） |
+| GOV-03 | done | App analyzer 基线棘轮 | — | **完成证据**：`flutter analyze --fatal-infos` 无问题；12 个测试全绿；arch/reachable/route/ui/i18n/api/format 全绿 |
 | GOV-04 | todo | 文档数量上限：ARCHITECTURE/PROGRESS/TASK_POOL/ADR/history + 产品文档；禁止新增会话日志到根目录 | 根目录仅 README + LICENSE |
 
 ## 已完成（本轮及此前）
