@@ -5,6 +5,7 @@ import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../model/Lost_pet_deatil_info.dart';
 import '../../model/zone_info.dart';
@@ -62,36 +63,24 @@ class CatLostItemLogic extends GetxController {
     selectZone.value = info;
   }
 
-//
-// publishLostData({Map<String, dynamic> data}) async {
-//   phone = "";
-//   email = "";
-//   info = "";
-//   reward = rewardInput4.text;
-//   photos = [];
-//   shareTrack = 1;
-//   lostTs = 1660033425;
-//   lo = UserData().currentPosition.longitude;
-//   la = UserData().currentPosition.latitude;
-//
-//   Map<String, dynamic> data = {
-//     "phone": phone,
-//     "email": email,
-//     "info": info,
-//     "reward": reward, //悬赏金额
-//     "photos": photos, //图片
-//     "share_track": shareTrack, //是否共享轨迹
-//     "lost_ts": lostTs, //丢失时间戳
-//     "lo": lo,
-//     "la": la,
-//   };
-//
-//   await FComposer.compose(
-//       FService.postLost(data),
-//       FRequestCallback(
-//           onSuccess: (data) async {},
-//           parse: (data) {
-//             return data;
-//           }));
-// }
+  /// Uploads new local photos and keeps existing URL strings, once each.
+  Future<List<dynamic>> uploadLostPhotos(List<dynamic> photos) async {
+    final out = <dynamic>[];
+    for (final item in photos) {
+      if (item is XFile) {
+        final url = await FService.updateLostPet(item.path);
+        if (url != null) out.add(url);
+      } else if (item is String && item.isNotEmpty) {
+        out.add(item);
+      }
+    }
+    return out;
+  }
+
+  /// Publishes the lost-pet record. Returns true when the envelope succeeded.
+  Future<bool> postLost(Map<String, dynamic> data) async {
+    final result = await FComposer.compose(
+        FService.postLost(data), FRequestCallback(parse: (data) => data));
+    return result != null;
+  }
 }

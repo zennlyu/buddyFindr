@@ -5,9 +5,6 @@ import 'package:common_utils/common_utils.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/core/event_bus.dart';
-import 'package:followcat/network/composer/f_composer.dart';
-import 'package:followcat/network/composer/f_request_callback.dart';
-import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -808,30 +805,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
 
     FLoading.show();
 
-    photos = images;
-    var index = [];
-    if (photos.isNotEmpty) {
-      for (var file in photos) {
-        if (file is XFile) {
-          index.add(photos.indexOf(file));
-        }
-      }
-    }
-
-    if (index.isNotEmpty) {
-      for (int index in index) {
-        final url = await FService.updateLostPet(photos[index].path);
-        if (url != null) photos[index] = url;
-      }
-    }
-    if (images.isNotEmpty) {
-      for (var file in images) {
-        if (file is XFile) {
-          final url = await FService.updateLostPet(file.path);
-          if (url != null) photos.add(url);
-        }
-      }
-    }
+    photos = await logic.uploadLostPhotos(images);
 
     Map<String, dynamic> data = {
       "pet_id": petid,
@@ -851,24 +825,16 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
       "la": la,
     };
 
-    await FComposer.compose(
-        FService.postLost(data),
-        FRequestCallback(onSuccess: (data) async {
-          if (logic.editMode) {
-            Navigator.popUntil(context, (route) {
-              if (route.settings.name == FRoute.rescuePage) {
-                return true;
-              } else {
-                return false;
-              }
-            });
-          } else {
-            FRoute.offAndToNamed(FRoute.rescuePage);
-          }
-          eventBus.fire(UploadLostListMapPetEvent());
-        }, parse: (data) {
-          return data;
-        }));
+    final published = await logic.postLost(data);
     FLoading.dismiss();
+    if (!published) return;
+    if (logic.editMode) {
+      Navigator.popUntil(context, (route) {
+        return route.settings.name == FRoute.rescuePage;
+      });
+    } else {
+      FRoute.offAndToNamed(FRoute.rescuePage);
+    }
+    eventBus.fire(UploadLostListMapPetEvent());
   }
 }
