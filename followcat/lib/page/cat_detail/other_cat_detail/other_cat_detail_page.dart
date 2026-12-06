@@ -9,7 +9,7 @@ import 'package:followcat/util/f_route.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 
 import 'other_cat_detail_logic.dart';
 import 'package:followcat/data/session_store.dart';
@@ -48,59 +48,63 @@ class _OtherCatDetailPageState extends State<OtherCatDetailPage> {
                         : const FSvgImage('assets/icons/favorite_border.svg'))
               ]),
               body: SingleChildScrollView(
-                child: Obx(() => Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        SizedBox(height: 84.w),
-                        Container(
-                            margin: EdgeInsets.only(
-                                left:
-                                    MediaQuery.of(context).size.width / 2 - 65),
-                            child: Bubble(logic.petInfo.value.status ?? '',
-                                fBubbleType: FBubbleType.bottom)),
-                        FImage('',
-                            width: 90.w,
-                            height: 90.w,
-                            url: logic.petInfo.value.avt,
-                            radius: 100),
-                        GestureDetector(
-                          onTap: () {
-                            FRoute.offAndToNamed(FRoute.otherAllCatInfo,
-                                arguments: logic.userId.value);
-                          },
-                          child: Container(
-                            padding: const EdgeInsets.only(top: 10, bottom: 30),
-                            alignment: Alignment.center,
-                            child: Text(logic.userId.value,
-                                style: FStyle.getHTS(12.sp,
-                                    decoration: TextDecoration.underline)),
-                          ),
-                        ),
-                        _inputItem('Gender'.tr,
-                            PetLabels.gender(logic.petInfo.value), context),
-                        _inputItem('Birthday'.tr, logic.petInfo.value.birthday!,
-                            context),
-                        _inputItem(
-                            'Breeds'.tr, logic.petInfo.value.breed!, context),
-                        _inputItem(
-                            'Weight'.tr,
-                            '${logic.petInfo.value.weight} ${SessionStore().confInfo.weightCompany}',
-                            context),
-                        SizedBox(height: 44.w),
-                        IconButton(
-                            onPressed: () {
-                              ChatBottomSheet.show(
-                                  context,
-                                  logic.friendPetId.value,
-                                  logic.userId.value,
-                                  logic.petInfo.value.avt!,
-                                  logic.petInfo.value.name!,
-                                  updateFollow: logic.updateFollow);
-                            },
-                            icon: const Icon(Icons.message_sharp))
-                      ],
-                    )),
+                child: AnimatedBuilder(
+                    animation: logic,
+                    builder: (context, _) => Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            SizedBox(height: 84.w),
+                            Container(
+                                margin: EdgeInsets.only(
+                                    left:
+                                        MediaQuery.of(context).size.width / 2 -
+                                            65),
+                                child: Bubble(logic.petInfo.value.status ?? '',
+                                    fBubbleType: FBubbleType.bottom)),
+                            FImage('',
+                                width: 90.w,
+                                height: 90.w,
+                                url: logic.petInfo.value.avt,
+                                radius: 100),
+                            GestureDetector(
+                              onTap: () {
+                                FRoute.offAndToNamed(FRoute.otherAllCatInfo,
+                                    arguments: logic.userId.value);
+                              },
+                              child: Container(
+                                padding:
+                                    const EdgeInsets.only(top: 10, bottom: 30),
+                                alignment: Alignment.center,
+                                child: Text(logic.userId.value,
+                                    style: FStyle.getHTS(12.sp,
+                                        decoration: TextDecoration.underline)),
+                              ),
+                            ),
+                            _inputItem('Gender'.tr,
+                                PetLabels.gender(logic.petInfo.value), context),
+                            _inputItem('Birthday'.tr,
+                                logic.petInfo.value.birthday!, context),
+                            _inputItem('Breeds'.tr, logic.petInfo.value.breed!,
+                                context),
+                            _inputItem(
+                                'Weight'.tr,
+                                '${logic.petInfo.value.weight} ${SessionStore().confInfo.weightCompany}',
+                                context),
+                            SizedBox(height: 44.w),
+                            IconButton(
+                                onPressed: () {
+                                  ChatBottomSheet.show(
+                                      context,
+                                      logic.friendPetId.value,
+                                      logic.userId.value,
+                                      logic.petInfo.value.avt!,
+                                      logic.petInfo.value.name!,
+                                      updateFollow: logic.updateFollow);
+                                },
+                                icon: const Icon(Icons.message_sharp))
+                          ],
+                        )),
               ),
             ));
   }

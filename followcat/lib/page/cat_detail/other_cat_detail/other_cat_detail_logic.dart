@@ -4,27 +4,30 @@ import 'package:followcat/model/user_pet.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:flutter/foundation.dart';
+import 'package:followcat/data/app_controller.dart';
+import 'package:followcat/util/nav.dart';
 
-class OtherCatDetailLogic extends GetxController {
-  var petInfo = PetInfo().obs;
-  var petList = <UserPet>[].obs;
-  var isFollow = false.obs;
-  var friendPetId = ''.obs;
-  var userId = ''.obs;
+class OtherCatDetailLogic extends AppController {
+  final ValueNotifier<PetInfo> petInfo = ValueNotifier<PetInfo>(PetInfo());
+  List<UserPet> petList = <UserPet>[];
+  final ValueNotifier<bool> isFollow = ValueNotifier<bool>(false);
+  final ValueNotifier<String> friendPetId = ValueNotifier<String>('');
+  final ValueNotifier<String> userId = ValueNotifier<String>('');
 
   initData() async {
     FLoading.show();
-    friendPetId.value = Get.arguments['petId'];
-    userId.value = Get.arguments['userId'];
+    final args = Nav.arguments;
+    friendPetId.value = args is Map ? (args['petId'] ?? '') : '';
+    userId.value = args is Map ? (args['userId'] ?? '') : '';
     petInfo.value =
         await FComposer.compose<PetInfo>(FService.petInfo(friendPetId.value),
                 FRequestCallback(parse: (data) {
               return PetInfo.fromJson(data);
             })) ??
             PetInfo();
-    petList.value = await FComposer.compose<List<UserPet>>(
-            FService.followList(), FRequestCallback(parse: (data) {
+    petList = await FComposer.compose<List<UserPet>>(FService.followList(),
+            FRequestCallback(parse: (data) {
           return UserPet.listFromJson(data['list']);
         })) ??
         [];
