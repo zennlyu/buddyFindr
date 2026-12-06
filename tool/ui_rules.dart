@@ -10,6 +10,8 @@
 //   2. Raw colors (Color(0x..), Colors.x, Color.fromARGB) outside
 //      common/f_color.dart and common/theme.dart must not increase. New UI uses
 //      the design tokens.
+//   3. print() calls must not increase. Debug output belongs in AppLog/debugPrint
+//      (and must not leak credentials).
 //
 // Baselines live in tool/baselines/*.json and only ever shrink.
 // ============================================================================
@@ -21,9 +23,11 @@ const _cjk = r'[\u4e00-\u9fff]';
 final _stringLiteral = RegExp(r"""('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")""");
 final _cjkRe = RegExp(_cjk);
 final _colorRe = RegExp(r'Color\(0x|Colors\.[a-zA-Z]|Color\.fromARGB');
+final _printRe = RegExp(r'\bprint\(');
 
 const _i18nBaseline = 'tool/baselines/i18n.json';
 const _colorBaseline = 'tool/baselines/colors.json';
+const _printBaseline = 'tool/baselines/prints.json';
 
 Map<String, int> scanCjk() {
   final counts = <String, int>{};
@@ -52,6 +56,19 @@ Map<String, int> scanColors() {
     }
     final n = _colorRe.allMatches(file.readAsStringSync()).length;
     if (n > 0) counts[rel] = n;
+  }
+  return counts;
+}
+
+Map<String, int> scanPrints() {
+  final counts = <String, int>{};
+  for (final file in _dartFiles()) {
+    var total = 0;
+    for (final line in file.readAsLinesSync()) {
+      if (line.trimLeft().startsWith('//')) continue;
+      total += _printRe.allMatches(line).length;
+    }
+    if (total > 0) counts[_relative(file)] = total;
   }
   return counts;
 }
@@ -109,12 +126,15 @@ void main(List<String> args) {
   final update = args.contains('--update');
   final cjk = scanCjk();
   final colors = scanColors();
+  final prints = scanPrints();
   if (update) {
     _save(_i18nBaseline, cjk);
     _save(_colorBaseline, colors);
+    _save(_printBaseline, prints);
     stdout.writeln('ui_rules: baselines updated');
     return;
   }
   _compare('i18n', cjk, _load(_i18nBaseline));
   _compare('colors', colors, _load(_colorBaseline));
+  _compare('prints', prints, _load(_printBaseline));
 }

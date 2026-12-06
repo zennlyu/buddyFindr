@@ -120,7 +120,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   String onTraceDraw = "";
   late BuildContext context;
   Completer<GoogleMapController> gMapCtrl = Completer();
-  late LatLng _currentMapPosition;
 
   CameraPosition mapCenter = CameraPosition(
     target: LatLng(22.75398559, 113.9257981),
@@ -147,7 +146,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
         return data['battery'];
       },
     ));
-    print("getBatteryPercentage(Collar 被调用了");
     return percent;
   }
 
@@ -188,7 +186,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   }
 
   void updateMarkers(Set<Marker> markers) {
-    print('Updated ${markers.length} markers');
     markers_main.clear();
     markers.forEach((element) {
       markers_main[element.markerId] = element;
@@ -331,10 +328,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     //  items.removeWhere((element) {
     //   return  element.name == 'tyy6';
     // });
-    for (Place place in items) {
-      print("=============>地图定位点" + place.name! + place.latLng.toString());
-    }
-
     updateChatMark();
     // await Future.delayed(Duration(milliseconds: 500));
     manager.setItems(items);
@@ -387,10 +380,8 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
                 'MarkerInfo${selectId.value} ${chat.value} ${element.pet?.petId} $isNew'),
             info: element,
             isChat: chat.value,
-            isSelect:
-                (selectedPetInfo.value?.petId ?? "") == element.pet?.petId,
+            isSelect: (selectedPetInfo.value.petId ?? "") == element.pet?.petId,
             getBitmapImage: (img) {
-              print('addMarker');
               iconMap[element.pet?.petId ?? ''] =
                   BitmapDescriptor.fromBytes(img);
             }))
@@ -409,7 +400,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             isSelect: (selectedPetInfo.value.petId ?? "") == element.petId,
             info: element,
             getBitmapImage: (img) {
-              print('addMarker');
               // 添加头像 markers
               iconLostMap[element.petId!] = BitmapDescriptor.fromBytes(img);
             }))
@@ -440,7 +430,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   getData({Map<String, dynamic>? data}) async {
     FLoading.show();
     double lo, la;
-    print(UserData().defaultCollarInfo);
     final result = await FComposer.compose(
         FService.myCatGps(UserData().defaultPetInfo.petId),
         FRequestCallback(parse: (data) {
@@ -451,7 +440,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
       return;
     }
     gpsInfo.value = result!;
-    print(gpsInfo.value);
     Gps gps = gpsInfo.value.gps!;
     lo = gps.lo ?? 0.0;
     la = gps.la ?? 0.0;
@@ -474,9 +462,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
           return GPSInfo.listFromJson(data['list']);
         })) ??
         <GPSInfo>[];
-
-    print(allGpsInfo.value);
-    print("Breakpoint Test ?????????");
 
     if (FUtil.isNotEmptyList(allGpsInfo)) {
       // 如果 allGpsInfo 不是空数组，则绘制每一个 marker；else 空地图自动定位
@@ -503,7 +488,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   }
 
   onMarkerTapped(MarkerId markerId) async {
-    print('onMarkerTapped markerId = $markerId');
     selectId.value = markerId.value;
     isTouchMySelf.value = false;
     if (selectId.value != UserData().defaultPetInfo.petId) {
@@ -531,7 +515,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   }
 
   onHelpMarkerTapped(MarkerId markerId) async {
-    print('onHelpMarkerTapped markerId = $markerId');
     selectId.value = markerId.value;
     isTouchMySelf.value = false;
     // if (chat.value && selectId.value != UserData().defaultPetInfo.petId) {
@@ -574,9 +557,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
           return LostPetGpsInfo.listFromJson(data['list']);
         })) ??
         <LostPetGpsInfo>[];
-    print(allHelpGpsInfo.value);
-    print("Breakpoint Test ?????????");
-    print('allHelpGpsInfo = ${allHelpGpsInfo.length}');
     if (FUtil.isNotEmptyList(allHelpGpsInfo)) {
       // 如果 allGpsInfo 不是空数组，则绘制每一个 marker；else 空地图自动定位
       getLostInfoList();
@@ -617,7 +597,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
 
     Future.delayed(Duration(seconds: 2), () => focusing.value = false);
     //getInfoList();
-    print('openSearch.value = ${openSearch.value}');
   }
 
   clickChat() async {
@@ -629,14 +608,10 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     update();
   }
 
-  void onCameraMove(CameraPosition position) {
-    _currentMapPosition = position.target;
-  }
+  void onCameraMove(CameraPosition position) {}
 
   void cameraIdle() {
     manager.updateMap;
-    print(
-        'onCameraMove = ${_currentMapPosition.latitude} ${_currentMapPosition.longitude}');
   }
 
   addPolyDayline() async {
@@ -670,7 +645,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             date: DateTimeUtil.timeShowLocationStr(dateTime1),
             image: "",
             getBitmapImage: (img) {
-              print('addMarker');
               iconLocationMap["888"] = BitmapDescriptor.fromBytes(img);
             }),
         StartMark(
@@ -679,7 +653,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             date: DateTimeUtil.timeShowLocationStr(dateTime),
             image: UserData().defaultPetInfo.avt,
             getBitmapImage: (img) {
-              print('addMarker');
               iconLocationMap["999"] = BitmapDescriptor.fromBytes(img);
             })
       ];
@@ -712,7 +685,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     stepNum.value = res['step'].toString();
     polyGpsList.value = Gps.listFromJson(res['list']);
 
-    print('polyGpsList = ${polyGpsList.length}');
     currentPolylineId++;
     List<LatLng> list =
         polyGpsList.map((element) => LatLng(element.la!, element.lo!)).toList();
@@ -731,7 +703,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             date: DateTimeUtil.timeShowLocationStr(dateTime1),
             image: "",
             getBitmapImage: (img) {
-              print('addMarker');
               iconLocationMap["18888"] = BitmapDescriptor.fromBytes(img);
             }),
         StartMark(
@@ -740,7 +711,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             date: DateTimeUtil.timeShowLocationStr(dateTime),
             image: UserData().defaultPetInfo.avt,
             getBitmapImage: (img) {
-              print('addMarker');
               iconLocationMap["19999"] = BitmapDescriptor.fromBytes(img);
             })
       ];
@@ -773,7 +743,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
         {};
     stepNum.value = res['step'].toString();
     polyGpsList.value = Gps.listFromJson(res['list']);
-    print('polyGpsList = ${polyGpsList.length}');
     currentPolylineId++;
     List<LatLng> list =
         polyGpsList.map((element) => LatLng(element.la!, element.lo!)).toList();
@@ -792,7 +761,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             date: DateTimeUtil.timeShowLocationStr(dateTime1),
             image: "",
             getBitmapImage: (img) {
-              print('addMarker');
               iconLocationMap["8888"] = BitmapDescriptor.fromBytes(img);
             }),
         StartMark(
@@ -801,7 +769,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             date: DateTimeUtil.timeShowLocationStr(dateTime),
             image: UserData().defaultPetInfo.avt,
             getBitmapImage: (img) {
-              print('addMarker');
               iconLocationMap["9999"] = BitmapDescriptor.fromBytes(img);
             })
       ];
@@ -838,7 +805,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
 
   _updateLatLng(List<LatLng> list) async {
     if (list.isEmpty) return;
-    print('_updateLatLng');
     final GoogleMapController mapCtrl = await gMapCtrl.future;
     double minLat = list[0].latitude;
     double minLng = list[0].longitude;
@@ -858,27 +824,20 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
         maxLng = element.longitude;
       }
     });
-    print(
-        'minLat = $minLat minLng = $minLng maxLat = $maxLat maxLng = $maxLng');
     LatLngBounds bounds = LatLngBounds(
       southwest: LatLng(minLat, minLng),
       northeast: LatLng(maxLat, maxLng),
     );
     if (FUtil.lengthOfList(list) == 1) {
-      print('------CameraPosition------');
-
       mapCtrl.animateCamera(CameraUpdate.newCameraPosition(CameraPosition(
         target: LatLng(minLat, minLng),
         zoom: 16,
       )));
     } else {
-      print('------bounds------');
-
       mapCtrl.animateCamera(
         CameraUpdate.newLatLngBounds(bounds, 100),
       );
     }
-    print('------------');
     update();
   }
 
