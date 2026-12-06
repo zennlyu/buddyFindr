@@ -538,3 +538,13 @@
 | `6ce23a5` | 新增 `tool/shim_ratchet.dart` + 基线 123，CI 中 import shim 的文件数只允许下降 | 123/123 OK |
 
 **Round 36 结束基线**：App 204 文件、0 errors / 0 warnings / 128 infos；arch 0；reachable 204/204；shim 123/123；ui 462/114/0。
+
+---
+
+## Round 37 — 2026-12-06 · 后端配置启动校验测试
+
+| 提交（root） | 内容 | 验证 |
+|---|---|---|
+| `5b48da4` | 新增 `internal/configapp/config_test.go`：短 JWT / 缺 SIGN_SECRET / 缺 DB_DSN 必须拒绝；CORS 去空格与空列表；HTTP/限流/登录锁定/JWT TTL/上传/日志默认值；非法 `LOGIN_WINDOW` 必须报错 | 后端测试包 17→**18**，全绿；gofmt/vet 0 |
+
+**Round 37 结束基线**：后端 18 包全绿；App 204 文件、0 errors / 0 warnings / 128 infos；arch 0；reachable 204/204；shim 123/123；ui 462/114/0。

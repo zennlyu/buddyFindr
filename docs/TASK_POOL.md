@@ -168,3 +168,4 @@
 | DONE-79 | 修正 helper/参数命名，infos 137→128 | followcat `9fb670d` |
 | DONE-80 | 删除 GetX shim 中无调用的 API（Rx 别名/assignAll/toggle/context/height） | followcat `9773677` |
 | DONE-81 | 新增 shim importer 棘轮（123 基线）并接入 CI | followcat `6ce23a5` |
+| DONE-82 | configapp 启动校验/默认值测试，后端测试包 17→18 | root `5b48da4` |
