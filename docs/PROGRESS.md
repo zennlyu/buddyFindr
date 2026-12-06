@@ -424,3 +424,13 @@
 | `3403ad3` | 新增 `FColor.white/black/brandBlue`；约 90 个文件里的 `Colors.white/black` 与重复 `Color(0x...)`（白、黑、品牌蓝 6C7EF4、灰 808080、3333CC）改为 FColor token，RGB 值不变 | analyze 0 errors；裸色值 ratchet **338→123**；ui/arch/api_path OK |
 
 **Round 26 结束基线**：App 222 文件、0 errors / **133 warnings** / 1,872 infos；arch 0；ui 524/**123**/0。
+
+---
+
+## Round 27 — 2026-12-06 · 清理未使用声明与死探测方法
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `3b00c98` | 删除 24 个 analyzer 标记的未使用局部变量/字段：配对页 5 个网络信息读取、登录页残留 Google/Firebase 字段、丢失宠物页 map controller/camera、image_draw 局部、marker 的 CollarInfo；删除只读版本号后直接返回的 `initPlatformState` 及调用 | analyze 0 errors；warnings 133→116 |
+
+**Round 27 结束基线**：App 222 文件、0 errors / **116 warnings** / 1,867 infos；arch 0；ui 524/123/0。
