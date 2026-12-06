@@ -14,11 +14,12 @@ class Bubble extends StatefulWidget {
   final FBubbleType fBubbleType;
   final ValueChanged<String>? onChanged;
   const Bubble(this.text,
-      {this.backGroundColor,
+      {super.key,
+      this.backGroundColor,
       this.fBubbleType = FBubbleType.top,
       this.onChanged});
   @override
-  _BubbleState createState() => _BubbleState();
+  State<Bubble> createState() => _BubbleState();
 }
 
 class _BubbleState extends State<Bubble> {
@@ -30,10 +31,11 @@ class _BubbleState extends State<Bubble> {
 
   @override
   Widget build(BuildContext context) {
-    if (FUtil.isEmptyString(widget.text))
+    if (FUtil.isEmptyString(widget.text)) {
       return Container(
         height: 0,
       );
+    }
 
     switch (widget.fBubbleType) {
       case FBubbleType.left:

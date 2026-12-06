@@ -16,6 +16,8 @@ import 'cat_info_logic.dart';
 class CatInfoPage extends StatelessWidget {
   final logic = Get.put(CatInfoLogic());
 
+  CatInfoPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<CatInfoLogic>(

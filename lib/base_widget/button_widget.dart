@@ -15,7 +15,8 @@ class ButtonWidget extends StatefulWidget {
   final bool showShadow;
 
   const ButtonWidget(
-      {this.child,
+      {super.key,
+      this.child,
       this.margin,
       this.showShadow = true,
       this.onTap,
@@ -26,7 +27,7 @@ class ButtonWidget extends StatefulWidget {
       this.style});
 
   @override
-  _ButtonWidgetState createState() => _ButtonWidgetState();
+  State<ButtonWidget> createState() => _ButtonWidgetState();
 }
 
 class _ButtonWidgetState extends State<ButtonWidget> {

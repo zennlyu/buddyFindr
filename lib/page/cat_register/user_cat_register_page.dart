@@ -10,6 +10,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/compat/getx_shim.dart';
 
 class UserCatRegisterPage extends StatefulWidget {
+  const UserCatRegisterPage({super.key});
+
   @override
   _UserCatRegisterPage createState() => _UserCatRegisterPage();
 }

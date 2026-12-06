@@ -12,6 +12,8 @@ import 'end_drawer_logic.dart';
 import 'package:followcat/data/pet_store.dart';
 
 class EndDrawerPage extends StatefulWidget {
+  const EndDrawerPage({super.key});
+
   @override
   _EndDrawerPage createState() => _EndDrawerPage();
 }
@@ -57,11 +59,11 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                               Container(
                                 padding: EdgeInsets.only(top: 3.w, bottom: 3.w),
                                 margin: const EdgeInsets.only(right: 3),
+                                alignment: Alignment.centerRight,
                                 child: Text(
                                   ctrl.name.value,
                                   style: FStyle.getBTS(16.sp),
                                 ),
-                                alignment: Alignment.centerRight,
                               ),
 
                               const FSvgImage(
@@ -148,8 +150,8 @@ class _EndDrawerPage extends State<EndDrawerPage> {
           children: [
             Expanded(
                 child: Container(
-                    child: Text(title, style: FStyle.getBTS(16.sp)),
-                    alignment: Alignment.centerRight)),
+                    alignment: Alignment.centerRight,
+                    child: Text(title, style: FStyle.getBTS(16.sp)))),
             SizedBox(width: 15.w),
             const Icon(Icons.keyboard_arrow_right,
                 size: 20, color: FColor.textHint)

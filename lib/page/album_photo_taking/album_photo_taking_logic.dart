@@ -27,8 +27,9 @@ class AlbumPhotoTakingLogic extends GetxController {
     controller = PhotoViewController();
     picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
             FRequestCallback(parse: (data) {
-          if (data != null && data['list'] != null)
+          if (data != null && data['list'] != null) {
             return PicInfo.listFromJson(data['list']);
+          }
           return <PicInfo>[];
         })) ??
         [];
@@ -37,8 +38,9 @@ class AlbumPhotoTakingLogic extends GetxController {
       AppLog.d("UpdateAlbumPics!");
       picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
               FRequestCallback(parse: (data) {
-            if (data != null && data['list'] != null)
+            if (data != null && data['list'] != null) {
               return PicInfo.listFromJson(data['list']);
+            }
             return <PicInfo>[];
           })) ??
           [];
@@ -48,8 +50,9 @@ class AlbumPhotoTakingLogic extends GetxController {
       AppLog.d("UpdateAlbumPics!");
       picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
               FRequestCallback(parse: (data) {
-            if (data != null && data['list'] != null)
+            if (data != null && data['list'] != null) {
               return PicInfo.listFromJson(data['list']);
+            }
             return <PicInfo>[];
           })) ??
           [];

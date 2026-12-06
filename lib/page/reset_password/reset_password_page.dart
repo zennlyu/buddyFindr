@@ -11,6 +11,8 @@ import '../../base_widget/f_image.dart';
 import 'package:followcat/data/session_store.dart';
 
 class ResetPasswordPage extends StatefulWidget {
+  const ResetPasswordPage({super.key});
+
   @override
   _ResetPasswordPage createState() => _ResetPasswordPage();
 }

@@ -40,9 +40,10 @@ class MyDetailPreviewPageLogic extends GetxController {
         double.parse("${gpsInfo.gps?.la ?? "0.0"}"),
         double.parse("${gpsInfo.gps?.lo ?? "0.0"}"),
         localeIdentifier: "en");
-    if (placemarks.isNotEmpty)
+    if (placemarks.isNotEmpty) {
       (selectedPetInfoAddress.value =
           '${placemarks.first.name}, ${placemarks.first.administrativeArea}');
+    }
   }
 
   initData() async {

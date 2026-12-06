@@ -40,8 +40,9 @@ class AlbumLogic extends GetxController with SubscriptionTracker {
     });
     picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
             FRequestCallback(parse: (data) {
-          if (data != null && data['list'] != null)
+          if (data != null && data['list'] != null) {
             return PicInfo.listFromJson(data['list']);
+          }
           return <PicInfo>[];
         })) ??
         [];
@@ -50,8 +51,9 @@ class AlbumLogic extends GetxController with SubscriptionTracker {
       AppLog.d("UpdateAlbumPics!");
       picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
               FRequestCallback(parse: (data) {
-            if (data != null && data['list'] != null)
+            if (data != null && data['list'] != null) {
               return PicInfo.listFromJson(data['list']);
+            }
             return <PicInfo>[];
           })) ??
           [];
@@ -61,8 +63,9 @@ class AlbumLogic extends GetxController with SubscriptionTracker {
       AppLog.d("UpdateAlbumPics!");
       picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
               FRequestCallback(parse: (data) {
-            if (data != null && data['list'] != null)
+            if (data != null && data['list'] != null) {
               return PicInfo.listFromJson(data['list']);
+            }
             return <PicInfo>[];
           })) ??
           [];
@@ -83,8 +86,9 @@ class AlbumLogic extends GetxController with SubscriptionTracker {
   getPicList() async {
     picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
             FRequestCallback(parse: (data) {
-          if (data != null && data['list'] != null)
+          if (data != null && data['list'] != null) {
             return PicInfo.listFromJson(data['list']);
+          }
           return <PicInfo>[];
         })) ??
         [];

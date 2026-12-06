@@ -11,6 +11,8 @@ import '../../base_widget/f_image.dart';
 import 'change_hotspot_logic.dart';
 
 class ChangeHotspotPage extends StatefulWidget {
+  const ChangeHotspotPage({super.key});
+
   @override
   _ChangeHotspotPage createState() => _ChangeHotspotPage();
 }

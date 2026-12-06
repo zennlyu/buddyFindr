@@ -153,6 +153,8 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
                 decoration: BoxDecoration(
                     color: FColor.colorBlueE9EEFF,
                     borderRadius: BorderRadius.circular(30)),
+                width: 150.w,
+                height: 30,
                 child: SizedBox(
                   width: 15,
                   height: 14,
@@ -162,8 +164,6 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
                         : 'assets/icons_v2.1/start_blue.svg'),
                   ),
                 ),
-                width: 150.w,
-                height: 30,
               ),
             ),
             GestureDetector(
@@ -174,6 +174,8 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
                 decoration: BoxDecoration(
                     color: FColor.colorBlue6C8AF4,
                     borderRadius: BorderRadius.circular(30)),
+                width: 150.w,
+                height: 30,
                 child: const SizedBox(
                   width: 18,
                   height: 18,
@@ -181,8 +183,6 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
                     'assets/icons_v2.1/map_ichat.svg',
                   ),
                 ),
-                width: 150.w,
-                height: 30,
               ),
             ),
           ],

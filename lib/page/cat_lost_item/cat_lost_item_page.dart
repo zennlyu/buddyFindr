@@ -4,6 +4,8 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'cat_lost_item_logic.dart';
 
 class CatLostItemPage extends StatefulWidget {
+  const CatLostItemPage({super.key});
+
   @override
   _CatLostItemPage createState() => _CatLostItemPage();
 }

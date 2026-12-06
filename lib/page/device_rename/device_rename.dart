@@ -7,6 +7,8 @@ import '../../base_widget/f_image.dart';
 import '../../common/f_color.dart';
 
 class DeviceRenamePage extends StatefulWidget {
+  const DeviceRenamePage({super.key});
+
   @override
   State<DeviceRenamePage> createState() => _DeviceRenamePageState();
 }

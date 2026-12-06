@@ -10,6 +10,8 @@ import '../../base_widget/f_image.dart';
 import 'forgot_password_logic.dart';
 
 class ForgotPasswordPage extends StatefulWidget {
+  const ForgotPasswordPage({super.key});
+
   @override
   _ForgotPasswordPage createState() => _ForgotPasswordPage();
 }

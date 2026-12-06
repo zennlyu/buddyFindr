@@ -10,8 +10,10 @@ import '../../base_widget/f_appbar.dart';
 import 'chat_page_logic.dart';
 
 class OfficialChatPage extends StatefulWidget {
+  const OfficialChatPage({super.key});
+
   @override
-  _OfficialChatPageState createState() => _OfficialChatPageState();
+  State<OfficialChatPage> createState() => _OfficialChatPageState();
 }
 
 class _OfficialChatPageState extends State<OfficialChatPage> {

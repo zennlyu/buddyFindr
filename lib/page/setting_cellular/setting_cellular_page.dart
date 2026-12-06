@@ -10,6 +10,8 @@ import 'package:percent_indicator/percent_indicator.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SettingCellularPage extends StatefulWidget {
+  const SettingCellularPage({super.key});
+
   @override
   State<SettingCellularPage> createState() => _SettingCellularPageState();
 }

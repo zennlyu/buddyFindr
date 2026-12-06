@@ -16,6 +16,8 @@ import 'package:followcat/data/session_store.dart';
 
 //他人的猫，不可以编辑
 class OtherCatDetailPage extends StatefulWidget {
+  const OtherCatDetailPage({super.key});
+
   @override
   State<OtherCatDetailPage> createState() => _OtherCatDetailPageState();
 }

@@ -34,7 +34,8 @@ class FAppBar extends StatefulWidget implements PreferredSizeWidget {
   final bool needLeading;
   final Widget? titleWidget;
   const FAppBar(
-      {this.title,
+      {super.key,
+      this.title,
       this.elevation,
       this.backAction,
       this.backgroundColor,
@@ -47,7 +48,7 @@ class FAppBar extends StatefulWidget implements PreferredSizeWidget {
       this.titleWidget});
 
   @override
-  _FAppBarState createState() => _FAppBarState();
+  State<FAppBar> createState() => _FAppBarState();
 
   @override
   Size get preferredSize => const Size.fromHeight(56.0);
@@ -93,7 +94,8 @@ class TitleText extends StatelessWidget {
   //默认标准粗体
   final FontWeight? titleFontWeight;
 
-  const TitleText({this.titleContent, this.titleColor, this.titleFontWeight});
+  const TitleText(
+      {super.key, this.titleContent, this.titleColor, this.titleFontWeight});
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +111,8 @@ class NavBackItem extends StatefulWidget {
   final VoidCallback? backAction;
   final String? navTitle;
   final Widget? rightChild;
-  const NavBackItem({this.backAction, this.navTitle, this.rightChild});
+  const NavBackItem(
+      {super.key, this.backAction, this.navTitle, this.rightChild});
   @override
   State<NavBackItem> createState() => _NavBackItemState();
 }
@@ -154,7 +157,7 @@ class _NavBackItemState extends State<NavBackItem> {
 
 class BottomLine extends StatefulWidget {
   final EdgeInsetsGeometry? margin;
-  const BottomLine({this.margin});
+  const BottomLine({super.key, this.margin});
 
   @override
   State<BottomLine> createState() => _BottomLineState();

@@ -9,14 +9,15 @@ class BorderWidget extends StatefulWidget {
   final double? width;
   final BoxDecoration? decoration;
   const BorderWidget(
-      {required this.child,
+      {super.key,
+      required this.child,
       this.margin,
       this.width,
       this.height,
       this.decoration});
 
   @override
-  _BorderWidgetState createState() => _BorderWidgetState();
+  State<BorderWidget> createState() => _BorderWidgetState();
 }
 
 class _BorderWidgetState extends State<BorderWidget> {

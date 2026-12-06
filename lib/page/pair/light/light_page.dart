@@ -12,6 +12,8 @@ class LightPage extends StatelessWidget {
   final logic = Get.put(LightLogic());
   final TapGestureRecognizer recognizer = TapGestureRecognizer();
 
+  LightPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     // recognizer.onTap = (){

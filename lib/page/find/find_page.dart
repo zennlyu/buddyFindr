@@ -16,7 +16,7 @@ import 'package:followcat/data/pet_store.dart';
 class FindPage extends StatefulWidget {
   // final Function changeSet;
   final Function openEndDrawer;
-  const FindPage(this.openEndDrawer);
+  const FindPage(this.openEndDrawer, {super.key});
   //   // this.changeSet,
   //   this.openEndDrawer
   // );

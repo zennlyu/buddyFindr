@@ -27,13 +27,14 @@ class MarkerInfo extends StatefulWidget {
       this.isHospital});
 
   @override
-  _MarkerInfoState createState() => _MarkerInfoState();
+  State<MarkerInfo> createState() => _MarkerInfoState();
 }
 
 class _MarkerInfoState extends State<MarkerInfo> {
   final markerKey = GlobalKey();
   late Widget image;
 
+  @override
   void initState() {
     super.initState();
     image = FImage(

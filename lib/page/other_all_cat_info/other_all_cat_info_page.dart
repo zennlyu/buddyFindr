@@ -12,6 +12,8 @@ import 'package:followcat/common/f_color.dart';
 class OtherAllCatInfoPage extends StatelessWidget {
   final logic = Get.put(OtherAllCatInfoLogic());
 
+  OtherAllCatInfoPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<OtherAllCatInfoLogic>(

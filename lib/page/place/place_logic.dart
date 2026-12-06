@@ -935,9 +935,10 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
         double.parse("${selectedPetInfo.value.la}"),
         double.parse("${selectedPetInfo.value.lo}"),
         localeIdentifier: "en");
-    if (placemarks.isNotEmpty)
+    if (placemarks.isNotEmpty) {
       (selectedPetInfoAddress.value =
           '${placemarks.first.name}, ${placemarks.first.administrativeArea}');
+    }
   }
 
   String getDistance(num la, num lo) {

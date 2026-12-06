@@ -15,7 +15,7 @@ class CameraButton extends StatefulWidget {
   });
 
   @override
-  _CameraButtonState createState() => _CameraButtonState();
+  State<CameraButton> createState() => _CameraButtonState();
 }
 
 class _CameraButtonState extends State<CameraButton>

@@ -141,8 +141,9 @@ class CatInfoLogic extends GetxController {
   @override
   void onInit() async {
     weightCompany.value = SessionStore().confInfo.weightCompany;
-    if (Get.arguments != null)
+    if (Get.arguments != null) {
       petType = Get.arguments['petType'] ?? PetType.cat;
+    }
     breedList.value = petType == PetType.cat
         ? (BreedCatalog().info.cat ?? <String>[])
         : (BreedCatalog().info.dog ?? <String>[]);

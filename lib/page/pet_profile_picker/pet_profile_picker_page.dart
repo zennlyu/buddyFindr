@@ -8,6 +8,8 @@ import 'package:followcat/compat/getx_shim.dart';
 import '../../base_widget/button_widget.dart';
 
 class PetProfilePickerPage extends StatefulWidget {
+  const PetProfilePickerPage({super.key});
+
   @override
   State<PetProfilePickerPage> createState() => _PetProfilePickerPageState();
 }
@@ -29,6 +31,7 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
             body: Column(
               children: [
                 SizedBox(
+                    height: 40,
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
@@ -48,8 +51,7 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                           ),
                         )
                       ],
-                    ),
-                    height: 40),
+                    )),
                 Center(
                   child: FImage(
                     'assets/icons_v2.1/maomao.png',

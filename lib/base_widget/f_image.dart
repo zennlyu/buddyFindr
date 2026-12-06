@@ -13,7 +13,12 @@ class FSvgImage extends StatelessWidget {
   final String? url;
 
   const FSvgImage(this.name,
-      {this.width, this.height, this.color, this.radius = 0, this.url});
+      {super.key,
+      this.width,
+      this.height,
+      this.color,
+      this.radius = 0,
+      this.url});
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +52,8 @@ class FImage extends StatelessWidget {
   final BoxFit fit;
 
   const FImage(this.name,
-      {this.width,
+      {super.key,
+      this.width,
       this.fit = BoxFit.fill,
       this.height,
       this.color,

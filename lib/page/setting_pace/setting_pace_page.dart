@@ -9,6 +9,8 @@ import 'package:followcat/compat/getx_shim.dart';
 import '../../common/f_color.dart';
 
 class SettingPacePage extends StatefulWidget {
+  const SettingPacePage({super.key});
+
   @override
   _SettingPacePage createState() => _SettingPacePage();
 }

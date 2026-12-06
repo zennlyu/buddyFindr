@@ -18,7 +18,7 @@ class FSmartRefresher extends StatefulWidget {
       super.key});
 
   @override
-  _FSmartRefresherState createState() => _FSmartRefresherState();
+  State<FSmartRefresher> createState() => _FSmartRefresherState();
 }
 
 class _FSmartRefresherState extends State<FSmartRefresher> {

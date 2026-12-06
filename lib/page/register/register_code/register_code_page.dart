@@ -9,6 +9,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'register_code_logic.dart';
 
 class RegisterCodePage extends StatefulWidget {
+  const RegisterCodePage({super.key});
+
   @override
   _RegisterCodePage createState() => _RegisterCodePage();
 }

@@ -18,6 +18,8 @@ import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/data/app_ui_state.dart';
 
 class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
   @override
   _HomePage createState() => _HomePage();
 }

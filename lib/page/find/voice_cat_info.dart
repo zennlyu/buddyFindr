@@ -14,12 +14,13 @@ class VoiceCatInfo extends StatefulWidget {
   const VoiceCatInfo({super.key, this.getBitmapImage, this.info});
 
   @override
-  _VoiceCatInfoState createState() => _VoiceCatInfoState();
+  State<VoiceCatInfo> createState() => _VoiceCatInfoState();
 }
 
 class _VoiceCatInfoState extends State<VoiceCatInfo> {
   final markerKey = GlobalKey();
   late Widget image;
+  @override
   void initState() {
     super.initState();
 

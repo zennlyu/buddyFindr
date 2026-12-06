@@ -8,7 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class TipDialog extends StatelessWidget {
   final String title;
   final bool success;
-  const TipDialog(this.title, {this.success = false});
+  const TipDialog(this.title, {super.key, this.success = false});
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +60,7 @@ class TipDialog extends StatelessWidget {
 class TipBatteryDialog extends StatelessWidget {
   final String title;
   final bool success;
-  const TipBatteryDialog(this.title, {this.success = false});
+  const TipBatteryDialog(this.title, {super.key, this.success = false});
 
   @override
   Widget build(BuildContext context) {

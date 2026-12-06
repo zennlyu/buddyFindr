@@ -30,7 +30,7 @@ import 'package:followcat/data/pet_store.dart';
 class MessagePage extends StatefulWidget {
   final Function openEndDrawer;
 
-  const MessagePage(this.openEndDrawer);
+  const MessagePage(this.openEndDrawer, {super.key});
 
   @override
   _MessagePage createState() => _MessagePage();

@@ -12,6 +12,8 @@ import 'package:followcat/data/session_store.dart';
 class AccountSecurityPage extends StatelessWidget {
   final logic = Get.put(AccountSecurityLogic());
 
+  AccountSecurityPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     AppLog.d(SessionStore().userInfo.toJson());

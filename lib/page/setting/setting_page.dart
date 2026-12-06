@@ -20,7 +20,7 @@ import 'package:followcat/data/pet_store.dart';
 
 class SettingPage extends StatefulWidget {
   final Function openEndDrawer;
-  const SettingPage(this.openEndDrawer);
+  const SettingPage(this.openEndDrawer, {super.key});
 
   @override
   _SettingPage createState() => _SettingPage();
@@ -569,6 +569,7 @@ class _SettingPage extends State<SettingPage> {
 
   Widget _settingLink() {
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       child: Container(
           decoration: BoxDecoration(
               color: FColor.colorBlue6C8AF4Light,
@@ -579,7 +580,6 @@ class _SettingPage extends State<SettingPage> {
             'setting_links',
             color: FColor.colorBlue6C8AF4Light,
           )),
-      behavior: HitTestBehavior.opaque,
     );
   }
 

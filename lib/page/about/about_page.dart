@@ -8,6 +8,8 @@ import 'about_logic.dart';
 class AboutPage extends StatelessWidget {
   final logic = Get.put(AboutLogic());
 
+  AboutPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<AboutLogic>(

@@ -170,6 +170,8 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
                 decoration: BoxDecoration(
                     color: FColor.colorBlueE9EEFF,
                     borderRadius: BorderRadius.circular(30)),
+                width: 150.w,
+                height: 30,
                 child: FSvgImage(
                   (ctrl.isFollow.value
                       ? 'assets/icons_v2.1/start_blue.svg'
@@ -177,8 +179,6 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
                   width: 18,
                   height: 18,
                 ),
-                width: 150.w,
-                height: 30,
               ),
             ),
             GestureDetector(
@@ -189,6 +189,8 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
                 decoration: BoxDecoration(
                     color: FColor.colorBlue6C8AF4,
                     borderRadius: BorderRadius.circular(30)),
+                width: 150.w,
+                height: 30,
                 child: const SizedBox(
                     height: 15,
                     child: FSvgImage(
@@ -196,8 +198,6 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
                       width: 18,
                       height: 18,
                     )),
-                width: 150.w,
-                height: 30,
               ),
             ),
           ],

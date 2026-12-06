@@ -25,7 +25,7 @@ import 'package:followcat/data/pet_store.dart';
 class PlacePage extends StatefulWidget {
   final Function openEndDrawer;
 
-  const PlacePage(this.openEndDrawer);
+  const PlacePage(this.openEndDrawer, {super.key});
 
   @override
   _PlacePage createState() => _PlacePage();
@@ -151,8 +151,9 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                             markers: Set<Marker>.of(ctrl.markers_main.values),
                             onMapCreated: (GoogleMapController controller) {
                               controller.setMapStyle(FStyle.mapStyle);
-                              if (ctrl.gMapCtrl.isCompleted)
+                              if (ctrl.gMapCtrl.isCompleted) {
                                 ctrl.gMapCtrl.complete(controller);
+                              }
                               ctrl.manager.setMapId(controller);
                             },
                             onCameraMove: (CameraPosition position) {
@@ -887,6 +888,8 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                           decoration: BoxDecoration(
                               color: FColor.colorBlueE9EEFF,
                               borderRadius: BorderRadius.circular(30)),
+                          width: 170.w,
+                          height: 30,
                           child: const SizedBox(
                             width: 16,
                             height: 12,
@@ -895,8 +898,6 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                               color: FColor.colorBlue6C8AF4,
                             ),
                           ),
-                          width: 170.w,
-                          height: 30,
                         ),
                       ),
                     ],
@@ -914,6 +915,8 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                           decoration: BoxDecoration(
                               color: FColor.colorBlueE9EEFF,
                               borderRadius: BorderRadius.circular(30)),
+                          width: 150.w,
+                          height: 30,
                           child: logic.mapDisplayModeIndex.value == 1
                               ? SizedBox(
                                   width: 15,
@@ -933,8 +936,6 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                         : 'assets/icons_v2.1/start_blue.svg'),
                                   ),
                                 ),
-                          width: 150.w,
-                          height: 30,
                         ),
                       ),
                       GestureDetector(
@@ -945,6 +946,8 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                           decoration: BoxDecoration(
                               color: FColor.colorBlue6C8AF4,
                               borderRadius: BorderRadius.circular(30)),
+                          width: 150.w,
+                          height: 30,
                           child: logic.mapDisplayModeIndex.value == 1
                               ? const SizedBox(
                                   width: 16,
@@ -960,8 +963,6 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                     'assets/icons_v2.1/map_ichat.svg',
                                   ),
                                 ),
-                          width: 150.w,
-                          height: 30,
                         ),
                       ),
                     ],

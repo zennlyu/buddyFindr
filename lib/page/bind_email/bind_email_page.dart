@@ -9,6 +9,8 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'bind_email_logic.dart';
 
 class BindEmailPage extends StatefulWidget {
+  const BindEmailPage({super.key});
+
   @override
   _BindEmailPage createState() => _BindEmailPage();
 }

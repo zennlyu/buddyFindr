@@ -13,7 +13,7 @@ class LocationSelectedPage extends StatefulWidget {
   const LocationSelectedPage({super.key});
 
   @override
-  _LocationSelectedPageState createState() => _LocationSelectedPageState();
+  State<LocationSelectedPage> createState() => _LocationSelectedPageState();
 }
 
 class _LocationSelectedPageState extends State<LocationSelectedPage> {

@@ -17,6 +17,8 @@ import 'pair_logic.dart';
 import 'package:followcat/core/app_log.dart';
 
 class PairPage extends StatefulWidget {
+  const PairPage({super.key});
+
   @override
   _PairPage createState() => _PairPage();
 }

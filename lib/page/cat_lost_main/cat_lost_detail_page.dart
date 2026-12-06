@@ -43,6 +43,8 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                             .length ==
                         1,
                     child: SizedBox(
+                      width: 50,
+                      height: 50,
                       child: IconButton(
                         icon: Image.asset(
                           "assets/icons_v2.1/cat_info_edit.png",
@@ -55,8 +57,6 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                               arguments: {"lost": ctrl.lostPetInfo.value});
                         },
                       ),
-                      width: 50,
-                      height: 50,
                     ))
               ],
             ),
@@ -115,13 +115,13 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                   decoration: BoxDecoration(
                       color: FColor.colorBlueE9EEFF,
                       borderRadius: BorderRadius.circular(30)),
+                  width: 150.w,
+                  height: 30,
                   child: const FSvgImage(
                     'assets/icons_v2.1/mail.svg',
                     width: 13,
                     height: 13,
                   ),
-                  width: 150.w,
-                  height: 30,
                 ),
               ),
               GestureDetector(
@@ -139,13 +139,13 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                   decoration: BoxDecoration(
                       color: FColor.colorBlue6C8AF4,
                       borderRadius: BorderRadius.circular(30)),
+                  width: 150.w,
+                  height: 30,
                   child: const FSvgImage(
                     'assets/icons_v2.1/phone.svg',
                     width: 13,
                     height: 13,
                   ),
-                  width: 150.w,
-                  height: 30,
                 ),
               ),
             ],

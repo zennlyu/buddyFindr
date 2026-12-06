@@ -56,7 +56,7 @@ class RoundCheckBox extends StatefulWidget {
   final bool isRound;
 
   @override
-  _RoundCheckBoxState createState() => _RoundCheckBoxState();
+  State<RoundCheckBox> createState() => _RoundCheckBoxState();
 }
 
 class _RoundCheckBoxState extends State<RoundCheckBox> {

@@ -13,12 +13,13 @@ class CatInfo extends StatefulWidget {
   const CatInfo({super.key, this.getBitmapImage, this.info});
 
   @override
-  _CatInfoState createState() => _CatInfoState();
+  State<CatInfo> createState() => _CatInfoState();
 }
 
 class _CatInfoState extends State<CatInfo> {
   final markerKey = GlobalKey();
   late Widget image;
+  @override
   void initState() {
     super.initState();
 

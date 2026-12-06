@@ -27,6 +27,8 @@ import 'package:followcat/data/session_store.dart';
 import 'package:followcat/data/pet_store.dart';
 
 class PairWifiPage extends StatefulWidget {
+  const PairWifiPage({super.key});
+
   @override
   _PairWifiPage createState() => _PairWifiPage();
 }

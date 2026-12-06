@@ -9,8 +9,10 @@ import '../../common/f_color.dart';
 import 'login_setpwd_logic.dart';
 
 class CreateAccountSetPwdPage extends StatefulWidget {
+  const CreateAccountSetPwdPage({super.key});
+
   @override
-  _CreateAccountSetPwdPageState createState() =>
+  State<CreateAccountSetPwdPage> createState() =>
       _CreateAccountSetPwdPageState();
 }
 

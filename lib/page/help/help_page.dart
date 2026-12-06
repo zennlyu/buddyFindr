@@ -10,6 +10,8 @@ import 'help_logic.dart';
 class HelpPage extends StatelessWidget {
   final logic = Get.put(HelpLogic());
 
+  HelpPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<HelpLogic>(
@@ -37,11 +39,11 @@ class HelpPage extends StatelessWidget {
                           children: [
                             Container(
                               height: 40,
+                              alignment: Alignment.bottomLeft,
                               child: Text(
                                 'Feedback',
                                 style: FStyle.getBTS(16.sp),
                               ),
-                              alignment: Alignment.bottomLeft,
                             ),
                             const FSvgImage('assets/icons/help_message.svg')
                           ],

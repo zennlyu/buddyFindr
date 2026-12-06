@@ -13,6 +13,8 @@ import '../web_page.dart';
 import 'login_logic.dart';
 
 class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
+
   @override
   _LoginPage createState() => _LoginPage();
 }

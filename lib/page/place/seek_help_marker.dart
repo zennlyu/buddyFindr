@@ -22,13 +22,14 @@ class SeekHelpMarker extends StatefulWidget {
   });
 
   @override
-  _SeekHelpMarkerState createState() => _SeekHelpMarkerState();
+  State<SeekHelpMarker> createState() => _SeekHelpMarkerState();
 }
 
 class _SeekHelpMarkerState extends State<SeekHelpMarker> {
   final markerKey = GlobalKey();
   late Widget image;
 
+  @override
   void initState() {
     super.initState();
     image = FImage(

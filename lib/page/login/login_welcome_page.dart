@@ -12,6 +12,8 @@ import '../web_page.dart';
 import 'login_welcome_logic.dart';
 
 class LoginWelcomePage extends StatefulWidget {
+  const LoginWelcomePage({super.key});
+
   @override
   State<LoginWelcomePage> createState() => _LoginWelcomePageState();
 }

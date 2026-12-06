@@ -16,6 +16,8 @@ import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/pet_store.dart';
 
 class ChangeWifiPage extends StatefulWidget {
+  const ChangeWifiPage({super.key});
+
   @override
   _ChangeWifiPage createState() => _ChangeWifiPage();
 }

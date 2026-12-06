@@ -12,6 +12,8 @@ import 'account_logic.dart';
 class AccountPage extends StatelessWidget {
   final logic = Get.put(AccountLogic());
 
+  AccountPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<AccountLogic>(

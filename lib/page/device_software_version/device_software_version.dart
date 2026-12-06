@@ -8,6 +8,8 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'device_software_version_logic.dart';
 
 class DeviceSoftwareVersionPage extends StatefulWidget {
+  const DeviceSoftwareVersionPage({super.key});
+
   @override
   State<DeviceSoftwareVersionPage> createState() =>
       _DeviceSoftwareVersionPageState();

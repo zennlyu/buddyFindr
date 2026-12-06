@@ -11,6 +11,8 @@ import 'general_logic.dart';
 class GeneralPage extends StatelessWidget {
   final logic = Get.put(GeneralLogic());
 
+  GeneralPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<GeneralLogic>(

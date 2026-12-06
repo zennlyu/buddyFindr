@@ -34,7 +34,7 @@ class ChatBottomSheet extends StatefulWidget {
 
   const ChatBottomSheet(this.friendPetId, this.friendUserId, this.friendPetAvt,
       this.friendPetName,
-      {this.updateFollow, this.sendUser});
+      {super.key, this.updateFollow, this.sendUser});
 
   static Future show(BuildContext context, String friendPetId,
       String friendUserId, String friendPetAvt, String friendPetName,
@@ -62,7 +62,7 @@ class ChatBottomSheet extends StatefulWidget {
   }
 
   @override
-  _ChatBottomSheetState createState() => _ChatBottomSheetState();
+  State<ChatBottomSheet> createState() => _ChatBottomSheetState();
 }
 
 class _ChatBottomSheetState extends State<ChatBottomSheet> {

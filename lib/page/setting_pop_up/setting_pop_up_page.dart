@@ -18,7 +18,7 @@ class DetachCollarBottomSheet {
 class DetachCollarPage extends StatefulWidget {
   final String cId;
 
-  const DetachCollarPage(this.cId);
+  const DetachCollarPage(this.cId, {super.key});
 
   @override
   State<DetachCollarPage> createState() => _DetachCollarPageState();

@@ -13,12 +13,13 @@ class HotspotCatInfo extends StatefulWidget {
   const HotspotCatInfo({super.key, this.getBitmapImage, this.info});
 
   @override
-  _HotspotCatInfoState createState() => _HotspotCatInfoState();
+  State<HotspotCatInfo> createState() => _HotspotCatInfoState();
 }
 
 class _HotspotCatInfoState extends State<HotspotCatInfo> {
   final markerKey = GlobalKey();
   late Widget image;
+  @override
   void initState() {
     super.initState();
 

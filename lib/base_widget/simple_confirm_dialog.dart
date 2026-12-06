@@ -39,7 +39,8 @@ class SimpleConfirmDialog extends StatefulWidget {
   }
 
   const SimpleConfirmDialog(
-      {required this.width,
+      {super.key,
+      required this.width,
       required this.title,
       required this.content,
       this.onOK,

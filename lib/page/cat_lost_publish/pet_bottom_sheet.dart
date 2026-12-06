@@ -12,7 +12,7 @@ class PetBottomSheet extends StatefulWidget {
   const PetBottomSheet(
     this.petId,
     this.function, {
-    Key? key,
+    super.key,
   });
 
   static Future show(

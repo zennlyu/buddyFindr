@@ -28,6 +28,8 @@ import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/session_store.dart';
 
 class CatLostPublishPage extends StatefulWidget {
+  const CatLostPublishPage({super.key});
+
   @override
   _CatLostPublishPage createState() => _CatLostPublishPage();
 }

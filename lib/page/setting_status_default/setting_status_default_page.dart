@@ -18,7 +18,7 @@ EventBus eventBusCollarIndex = EventBus();
 //自己的猫，可以编辑
 class SettingStatusDefaultPage extends StatefulWidget {
   final Function openEndDrawer;
-  const SettingStatusDefaultPage(this.openEndDrawer);
+  const SettingStatusDefaultPage(this.openEndDrawer, {super.key});
   @override
   State<SettingStatusDefaultPage> createState() =>
       _SettingStatusDefaultPageState();

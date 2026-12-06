@@ -16,13 +16,14 @@ class StartMark extends StatefulWidget {
   const StartMark({super.key, this.getBitmapImage, this.date, this.image});
 
   @override
-  _StartMarkState createState() => _StartMarkState();
+  State<StartMark> createState() => _StartMarkState();
 }
 
 class _StartMarkState extends State<StartMark> {
   final markerKey = GlobalKey();
   late Widget image;
 
+  @override
   void initState() {
     super.initState();
     if (widget.image?.isNotEmpty == true) {
