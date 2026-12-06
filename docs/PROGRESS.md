@@ -1478,3 +1478,15 @@
 - shim 43→41；Obx 3→2；analyze 0。
 
 **APP-01 仍 active**：仅剩 `place` 一个业务页面带 Obx。
+
+---
+
+## Round 123 — 2026-12-06 · APP-01 页面级迁移收敛
+
+- 除 `place` 外，所有页面已脱离 `Get.put` / `GetBuilder` / `Obx`；
+- 当前：shim importers **41**、`Obx` **1**（仅 place）、`Get.put` **0**；
+- 剩余 `place` 有 35 个 Rx 字段，迁移必须配合真机/CI 冒烟，不能再只靠 analyzer；
+- 后端 18 包全绿、契约 72/80/73、App 全部门禁绿。
+
+**结论**：无运行时验证的情况下，继续迁移 place / 删除 shim 风险过高；等待 CI
+`flutter test` 与设备冒烟后再继续。
