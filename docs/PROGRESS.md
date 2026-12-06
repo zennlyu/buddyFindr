@@ -234,3 +234,14 @@
 **意义**：release 构建不再把聊天内容、坐标、配对状态、请求细节写入 logcat；日志只有一个入口，且默认只在 debug 可见。
 
 **Round 8 结束基线**：App 216 文件、0 errors / 196 warnings / 1,973 infos；arch 0；ui_rules 615/360/0；api_path_check OK；format 通过。
+
+---
+
+## Round 9 — 2026-12-06 · 契约描述去历史化 + 快照删除/所有权
+
+| 提交（root） | 内容 | 验证 |
+|---|---|---|
+| `a6d58ac` | OpenAPI 中所有「当前实现硬编码 userID=1 / 不过滤丢失状态 / WS token 走 URL」等 Java 时代说明改写为 Go 现状；统一描述 StandardResponse 信封、Bearer-only 上传、header WS 认证、canonical 分页；删除孤立 `Pagination` schema；`PROJECT_REVIEW` 引用清零 | contract lint OK；parity 通过；schemas 120→119 |
+| `530ae90` | **恢复 App 相册删除功能**：新增 `DELETE /v1/pic/{pic_id}`（按 user_id 作用域删除，他人图片返回 404）；同时修复 `GET /v1/pic/{id}` 缺少所有权校验（任何登录用户可读任意 UUID） | 新增 3 个集成测试；17 包全绿；operations 82→83 |
+
+**Round 9 结束基线**：后端 17 包全绿；OpenAPI 72 paths / **83 ops** / 119 schemas；App 0 errors / 196 warnings / arch 0 / prints 0；契约中 `PROJECT_REVIEW` 引用为 0。
