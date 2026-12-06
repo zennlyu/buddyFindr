@@ -1167,3 +1167,13 @@
 - Get.put 17→16；shim 100；analyze 0。
 
 **APP-01 仍 active**：剩余 find/place/cat-lost-main 等。
+
+---
+
+## Round 94 — 2026-12-06 · APP-01 detail/bind 切片
+
+- `CatDetailPage`、`OtherCatDetailPage`、`BindEmailPage` 自持 controller；
+- `GetBuilder` → `AnimatedBuilder`，补 `start()`/`close()`；
+- Get.put 16→13；shim 100；analyze 0；全部门禁绿。
+
+**APP-01 仍 active**：剩余 find/place/my-details/account-edit。
