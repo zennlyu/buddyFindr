@@ -837,3 +837,13 @@
 - 契约更新上传响应说明；新增待办 **SEC-07**：回填历史 URL 后关闭 legacy。
 
 **Round 63 结束基线**：后端 18 包全绿；契约 72/80/73；App 199 文件、0/0/0；其余门禁全绿。
+
+---
+
+## Round 64 — 2026-12-06 · i18n 基础设施迁移 + 高频组件翻译
+
+- `Translations`/`AppTranslations`/`TrExtension` 从 `compat/getx_shim.dart` 移入 `common/language.dart`；shim 仅 import + re-export `TrExtension`，旧 `.tr` 调用方无需改动。
+- `TimeUtil`（昨天/星期）与 `FSmartRefresher`（加载/刷新文案）改用 `.tr`，新增 13 个 en/zh key。
+- 效果：硬编码 CJK **213→163**；shim importers **118→117**；analyze 0 diagnostics；全部门禁绿。
+
+**Round 64 结束基线**：App 199 文件、0/0/0；ui 163/107/0；shim 117；后端 18 包全绿。

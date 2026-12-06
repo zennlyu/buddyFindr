@@ -28,7 +28,7 @@
 | APP-PET-01 | done | `defaultCollarInfo` 的「无默认项圈」表示 | `lib/data/pet_store.dart` | **完成证据**：解绑时使用空 `CollarInfo()` 哨兵替代 `null!`；home 改用 `collarList.isEmpty` 判断，无 `null!`/null 比较残留 |
 | APP-FLUTTER-01 | done | Flutter deprecated API 迁移 | `lib/page/place`、`lib/page/find`、`lib/page/home` | **完成证据**：5 处 `setMapStyle` 改为 `GoogleMap.style`，`WillPopScope` 改为 `PopScope`；analyze 无 deprecated 使用 |
 | APP-DROPDOWN-01 | done | `dropdown_search` 的 `null!` 清除语义 | `lib/base_widget/dropdown_search` | **完成证据**：该组件从 main 不可达（无任何外部 import），3 个文件整体删除 |
-| APP-I18N-01 | doing | 53 个静态 `.tr` key 缺少 zh_CN 翻译，剩余中文文案 213 处 | `lib/common/language.dart` | **决策：按最佳实践补齐翻译**，分批把高频用户文案改为 `.tr`；CJK 基线只减不增 |
+| APP-I18N-01 | doing | 53 个静态 `.tr` key 缺少 zh_CN 翻译，剩余中文文案 213 处 | `lib/common/language.dart` | **决策：按最佳实践补齐翻译**，分批把高频用户文案改为 `.tr`。**已完成**：时间/刷新组件；翻译基础设施移入 `common/language.dart`；CJK 213→163 |
 | APP-LOC-01 | done | 位置权限逻辑反转 | `lib/data/location_service.dart` | **完成证据**：登录改为 best-effort 申请定位、绝不阻塞；定位关闭仅提示不阻断导航；`currentPosition` 改为可空 + 安全 getter；commit `33a5e1c` |
 | APP-02 | doing | 重复页面去重 | `my_details` 两套、`setting_status_default*` 三套、`pair`≡`pairFirst` | **决策：保留三套注销流程，仅抽取共享「验证码确认」子组件；cat_register 两页保留**（文案/入口不同） |
 | WEB-01 | doing | `followcat_web` 处置 | 9/18 端点后端已不存在；签名写死 `'666'`；2023 年后无提交 | **决策：归档只读**到 `archived/followcat_web`，不构建；README 标注；随后删除 |
