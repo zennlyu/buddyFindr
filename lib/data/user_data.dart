@@ -68,7 +68,8 @@ class UserData {
     var isLoginStatus = StorageManager.sharedPreferences.getBool(FStorageKey.hasLogin);
     WebSocketManager().disconnect(out: true);
     CollarWebSocketManager().disconnect(out: true);
-    FService.removeHeader();
+    // Clear the session so AuthInterceptor stops attaching the bearer token.
+    userToken = UserToken();
     if(jumpController)FRoute.offAll(FRoute.login);
   }
 
@@ -88,8 +89,6 @@ class UserData {
     //存储token数据
     StorageManager.sharedPreferences
         .setString(FStorageKey.accessToken, json.encode(token.toJson()));
-    //添加请求头
-    FService.addHeader(token.accessToken);
     //获取用户数据
     userInfo = await FComposer.compose<UserInfo>(FService.userInfo(),
         FRequestCallback(parse: (data) {
@@ -116,7 +115,6 @@ class UserData {
 
   //注册账号 存储Token
   registerAccount(UserToken token){
-    FService.addHeader(token.accessToken);
     userToken = token;
   }
 

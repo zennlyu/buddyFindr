@@ -57,7 +57,7 @@ class UserInfo {
     data['birthday'] = this.birthday;
     data['hasPwd'] = this.hasPwd;
     if (this.wifis != null) {
-      data['wifi'] = this.wifis?.map((v) => v.toJson()).toList();
+      data['wifis'] = this.wifis?.map((v) => v.toJson()).toList();
     }
     if (this.hotspots != null) {
       data['hotspots'] = this.hotspots?.map((v) => v.toJson()).toList();

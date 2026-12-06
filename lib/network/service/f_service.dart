@@ -21,17 +21,6 @@ import 'package:path_provider/path_provider.dart';
 abstract class FService {
   static final Dio _dio = FServiceClient().dio;
 
-  static addHeader(token) {
-    removeHeader();
-    _dio.options.headers.addAll({
-      "Authorization": 'Bearer $token',
-    });
-  }
-
-  static removeHeader() {
-    _dio.options.headers = {};
-  }
-
   /// FC-Sign header value (HMAC-MD5). The secret is sourced from AppSecrets,
   /// not from source code. Kept for backward compatibility; requests are now
   /// signed automatically by [SignInterceptor].

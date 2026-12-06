@@ -105,8 +105,10 @@ class AuthInterceptor extends InterceptorsWrapper {
         final d = env['data'] as Map;
         final updated = UserToken(
           userid: userid,
-          accessToken: d['accessToken'] as String?,
-          refreshToken: d['refreshToken'] as String? ?? refreshToken,
+          accessToken: (d['access_token'] ?? d['accessToken']) as String?,
+          refreshToken:
+              (d['refresh_token'] ?? d['refreshToken']) as String? ??
+                  refreshToken,
         );
         await ud.loginAfter(updated);
         return true;

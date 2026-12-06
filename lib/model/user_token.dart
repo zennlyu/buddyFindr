@@ -7,15 +7,17 @@ class UserToken {
 
   UserToken.fromJson(Map<String, dynamic> json) {
     userid = json['userid'];
-    accessToken = json['accessToken'];
-    refreshToken = json['refreshToken'];
+    // The backend contract uses snake_case (access_token / refresh_token).
+    // The camelCase fallbacks keep already-stored sessions readable.
+    accessToken = json['access_token'] ?? json['accessToken'];
+    refreshToken = json['refresh_token'] ?? json['refreshToken'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['userid'] = this.userid;
-    data['accessToken'] = this.accessToken;
-    data['refreshToken'] = this.refreshToken;
+    data['access_token'] = this.accessToken;
+    data['refresh_token'] = this.refreshToken;
     return data;
   }
 }
