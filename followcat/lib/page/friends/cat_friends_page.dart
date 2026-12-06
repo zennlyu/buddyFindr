@@ -10,16 +10,18 @@ import '../../util/f_util.dart';
 import 'cat_friends_logic.dart';
 
 class CatFriendsPage extends StatefulWidget {
-  CatFriendsPage({super.key});
-  final logic = Get.put(CatFriendsLogic());
+  const CatFriendsPage({super.key});
 
   @override
   State<CatFriendsPage> createState() => _CatFriendsPageState();
 }
 
 class _CatFriendsPageState extends State<CatFriendsPage> {
+  final CatFriendsLogic logic = CatFriendsLogic();
+
   @override
   void initState() {
+    logic.start();
     //
     // Get.put(CatFriendsLogic()).petId = petId;
     // Get.put(CatFriendsLogic()).getFollowerList();
@@ -28,11 +30,16 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
   }
 
   @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return GetBuilder<CatFriendsLogic>(
-        tag: "${DateTime.now().millisecondsSinceEpoch}CatFriendsLogic",
-        init: CatFriendsLogic(),
-        builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
             appBar: const FAppBar(
               title: "Friends",
             ),
@@ -52,7 +59,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                           children: [
                             InkWell(
                               onTap: () {
-                                ctrl.setType(FollowType.following);
+                                logic.setType(FollowType.following);
                               },
                               child: Container(
                                 width: 80,
@@ -60,16 +67,16 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                                 margin: const EdgeInsets.only(right: 5),
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
-                                  color: ctrl.currentType.value ==
+                                  color: logic.currentType.value ==
                                           FollowType.following
                                       ? FColor.colorBlue6C8AF4
                                       : FColor.colorGrayF2F2F2,
                                   borderRadius: BorderRadius.circular(16),
                                 ),
                                 child: Text(
-                                  " ${ctrl.followingList.length} Following",
+                                  " ${logic.followingList.length} Following",
                                   style: FStyle.getHTS(12,
-                                      color: ctrl.currentType.value ==
+                                      color: logic.currentType.value ==
                                               FollowType.following
                                           ? FColor.white
                                           : FColor.colorGrayB2B2B2),
@@ -78,22 +85,22 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                             ),
                             InkWell(
                               onTap: () {
-                                ctrl.setType(FollowType.follower);
+                                logic.setType(FollowType.follower);
                               },
                               child: Container(
                                 width: 80,
                                 height: 26,
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
-                                    color: ctrl.currentType.value ==
+                                    color: logic.currentType.value ==
                                             FollowType.follower
                                         ? FColor.colorBlue6C8AF4
                                         : FColor.colorGrayF2F2F2,
                                     borderRadius: BorderRadius.circular(16)),
                                 child: Text(
-                                  "${ctrl.followerList.length} Follower ",
+                                  "${logic.followerList.length} Follower ",
                                   style: FStyle.getHTS(12,
-                                      color: ctrl.currentType.value ==
+                                      color: logic.currentType.value ==
                                               FollowType.follower
                                           ? FColor.white
                                           : FColor.colorGrayB2B2B2),
@@ -110,9 +117,9 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                               padding:
                                   const EdgeInsets.only(top: 10, bottom: 10),
                               child: ListView.builder(
-                                  itemCount: FUtil.lengthOfList(ctrl.petList),
+                                  itemCount: FUtil.lengthOfList(logic.petList),
                                   itemBuilder: (context, index) =>
-                                      _followItem(ctrl.petList[index], ctrl)),
+                                      _followItem(logic.petList[index], logic)),
                             ))),
                     // SizedBox(height: 10,),
                   ],
@@ -181,7 +188,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                   ],
                 ),
               ),
-              ctrl.currentType.value == FollowType.follower
+              logic.currentType.value == FollowType.follower
                   ? const SizedBox()
                   : Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -194,7 +201,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                                     'Your friend will disappear from the list',
                                 onOK: () {
                                   // logic.following(item.petId);
-                                  ctrl.following(item.petId);
+                                  logic.following(item.petId);
                                 },
                                 title: 'Unfollow?');
                           },

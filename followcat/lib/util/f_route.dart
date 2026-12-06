@@ -150,7 +150,7 @@ class FRoute {
     GetPage(name: settingCollar, page: () => SettingCollarPage()),
     GetPage(name: catLostMain, page: () => const CatLostDetailPage()),
     GetPage(name: rescuePage, page: () => const RescuePage()),
-    GetPage(name: catFriendsPage, page: () => CatFriendsPage()),
+    GetPage(name: catFriendsPage, page: () => const CatFriendsPage()),
     GetPage(name: locationSelected, page: () => const LocationSelectedPage()),
     GetPage(name: accountEditPage, page: () => const AccountEditPage()),
     GetPage(
