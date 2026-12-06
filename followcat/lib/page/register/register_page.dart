@@ -17,11 +17,12 @@ class RegisterPage extends StatefulWidget {
 }
 
 class _RegisterPage extends State<RegisterPage> {
-  final logic = Get.put(RegisterLogic());
+  final RegisterLogic logic = RegisterLogic();
   TapGestureRecognizer recognizerLogin = TapGestureRecognizer();
 
   @override
   void initState() {
+    logic.start();
     recognizerLogin.onTap = () {
       Get.back();
     };
@@ -29,10 +30,16 @@ class _RegisterPage extends State<RegisterPage> {
   }
 
   @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return GetBuilder<RegisterLogic>(
-      init: RegisterLogic(),
-      builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+      animation: logic,
+      builder: (context, _) => Scaffold(
         bottomNavigationBar: Container(
             height: 80,
             alignment: Alignment.center,
@@ -61,15 +68,15 @@ class _RegisterPage extends State<RegisterPage> {
                     behavior: HitTestBehavior.opaque,
                     onTap: () {
                       FPickers.showLanguage(context, onResult: (r) {
-                        ctrl.lang.value = r;
-                        ctrl.update();
+                        logic.lang.value = r;
+                        logic.update();
                       });
                     },
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Obx(() =>
-                            Text(ctrl.lang.value, style: FStyle.getHTS(14.sp))),
+                        Obx(() => Text(logic.lang.value,
+                            style: FStyle.getHTS(14.sp))),
                         const Icon(Icons.keyboard_arrow_down,
                             size: 15, color: FColor.textHint)
                       ],
@@ -108,7 +115,7 @@ class _RegisterPage extends State<RegisterPage> {
                                     : FStyle.getHTS(14.sp)))),
                   ],
                 ),
-                if (ctrl.registerType.value == RegisterType.phone)
+                if (logic.registerType.value == RegisterType.phone)
                   BorderWidget(
                     child: Row(
                       children: [
@@ -117,18 +124,18 @@ class _RegisterPage extends State<RegisterPage> {
                           onTap: () {
                             FPickers.show(
                                 context,
-                                ctrl.zoneList
+                                logic.zoneList
                                     .map((element) => element.toString())
                                     .toList(),
-                                ctrl.selectZone.value.zone!, (s) {
-                              ctrl.changeZone(ctrl.zoneList.firstWhere(
+                                logic.selectZone.value.zone!, (s) {
+                              logic.changeZone(logic.zoneList.firstWhere(
                                   (element) => element.toString() == s));
                             });
                           },
                           child: Container(
                             width: 77.w,
                             alignment: Alignment.center,
-                            child: Text(ctrl.selectZone.value.toString(),
+                            child: Text(logic.selectZone.value.toString(),
                                 style: FStyle.getHTS(16.sp)),
                           ),
                         ),
@@ -161,7 +168,7 @@ class _RegisterPage extends State<RegisterPage> {
                       ],
                     ),
                   ),
-                if (ctrl.registerType.value == RegisterType.email)
+                if (logic.registerType.value == RegisterType.email)
                   BorderWidget(
                     child: TextFormField(
                       textAlign: TextAlign.center,
@@ -176,7 +183,7 @@ class _RegisterPage extends State<RegisterPage> {
                           contentPadding: const EdgeInsets.all(0),
                           isCollapsed: true),
                       style: FStyle.getBTS(14.sp),
-                      controller: ctrl.controllerEmail,
+                      controller: logic.controllerEmail,
                       onChanged: logic.input,
                     ),
                   ),
@@ -195,7 +202,7 @@ class _RegisterPage extends State<RegisterPage> {
                   title: 'SIGN UP'.tr,
                   onTap: () {
                     FocusScope.of(context).requestFocus(FocusNode());
-                    ctrl.sign();
+                    logic.sign();
                   },
                 ),
               ],

@@ -9,16 +9,33 @@ import '../../../base_widget/f_image.dart';
 import 'account_logic.dart';
 
 //入参 isNew true 代表注册 false 代表重置密码
-class AccountPage extends StatelessWidget {
-  final logic = Get.put(AccountLogic());
+class AccountPage extends StatefulWidget {
+  const AccountPage({super.key});
 
-  AccountPage({super.key});
+  @override
+  State<AccountPage> createState() => _AccountPageState();
+}
+
+class _AccountPageState extends State<AccountPage> {
+  final AccountLogic logic = AccountLogic();
+
+  @override
+  void initState() {
+    super.initState();
+    logic.start();
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AccountLogic>(
-        init: AccountLogic(),
-        builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
               body: SingleChildScrollView(
                 child: Obx(() => Column(
                       children: [
@@ -26,7 +43,7 @@ class AccountPage extends StatelessWidget {
                           alignment: Alignment.center,
                           padding: EdgeInsets.only(bottom: 54.w, top: 128.w),
                           child: Text(
-                              ctrl.isNew.value
+                              logic.isNew.value
                                   ? 'Add your ID and Password'.tr
                                   : 'Reset Password'.tr,
                               style: FStyle.getBTS(24.sp)),
@@ -56,7 +73,7 @@ class AccountPage extends StatelessWidget {
                         BorderWidget(
                           child: TextFormField(
                             textAlign: TextAlign.center,
-                            obscureText: ctrl.eye.value,
+                            obscureText: logic.eye.value,
                             decoration: InputDecoration(
                               border: InputBorder.none,
                               focusedBorder: InputBorder.none,
@@ -70,7 +87,7 @@ class AccountPage extends StatelessWidget {
                                       EdgeInsets.symmetric(horizontal: 10)),
                               suffixIcon: GestureDetector(
                                 onTap: () {
-                                  ctrl.clickEye();
+                                  logic.clickEye();
                                 },
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(
@@ -80,7 +97,7 @@ class AccountPage extends StatelessWidget {
                                     height: 20,
                                     child: FSvgImage(
                                       'assets/icons_v2.1/pwd_eyes.svg',
-                                      color: ctrl.eye.value
+                                      color: logic.eye.value
                                           ? FColor.color9
                                           : FColor.textClick,
                                     ),
@@ -97,7 +114,7 @@ class AccountPage extends StatelessWidget {
                           title: 'NEXT'.tr,
                           onTap: () {
                             FocusScope.of(context).requestFocus(FocusNode());
-                            ctrl.next();
+                            logic.next();
                           },
                         ),
                       ],

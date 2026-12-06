@@ -125,7 +125,7 @@ class FRoute {
     GetPage(name: changeWifi, page: () => const ChangeWifiPage()),
     GetPage(name: catRegister, page: () => const CatRegisterPage()),
     GetPage(name: catUserRegister, page: () => const UserCatRegisterPage()),
-    GetPage(name: account, page: () => AccountPage()),
+    GetPage(name: account, page: () => const AccountPage()),
     GetPage(name: catDetail, page: () => const CatDetailPage()),
     GetPage(name: otherCatDetail, page: () => const OtherCatDetailPage()),
     GetPage(name: album, page: () => const AlbumPage()),

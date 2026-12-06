@@ -17,10 +17,11 @@ class RegisterCodePage extends StatefulWidget {
 
 class _RegisterCodePage extends State<RegisterCodePage> {
   TapGestureRecognizer recognizerLogin = TapGestureRecognizer();
-  final logic = Get.put(RegisterCodeLogic());
+  final RegisterCodeLogic logic = RegisterCodeLogic();
 
   @override
   void initState() {
+    logic.start();
     recognizerLogin.onTap = () {
       Get.back();
     };
@@ -28,10 +29,16 @@ class _RegisterCodePage extends State<RegisterCodePage> {
   }
 
   @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return GetBuilder<RegisterCodeLogic>(
-        init: RegisterCodeLogic(),
-        builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
               bottomNavigationBar: Container(
                   height: 80,
                   alignment: Alignment.center,
@@ -70,7 +77,7 @@ class _RegisterCodePage extends State<RegisterCodePage> {
                                 Get.back(result: true);
                               },
                               child: Text(
-                                FUtil.isNotEmptyString(ctrl.phone.value)
+                                FUtil.isNotEmptyString(logic.phone.value)
                                     ? 'Change the Email Adress'.tr
                                     : 'Change the phone number'.tr,
                                 style: FStyle.getBTS(14.sp,
@@ -82,7 +89,7 @@ class _RegisterCodePage extends State<RegisterCodePage> {
                           ),
                           TextButton(
                               onPressed: () {
-                                ctrl.send();
+                                logic.send();
                               },
                               child: Text(
                                 'Resend Code'.tr,
@@ -119,9 +126,9 @@ class _RegisterCodePage extends State<RegisterCodePage> {
                           Text('We’ve send a confirmation code to'.tr,
                               style: FStyle.getHTS(12.sp)),
                           Text(
-                              FUtil.isEmptyString(ctrl.phone.value)
-                                  ? ctrl.email.value
-                                  : '${ctrl.zoneInfo.value.zone}  ${ctrl.phone.value}',
+                              FUtil.isEmptyString(logic.phone.value)
+                                  ? logic.email.value
+                                  : '${logic.zoneInfo.value.zone}  ${logic.phone.value}',
                               style: FStyle.getHTS(12.sp,
                                   decoration: TextDecoration.underline))
                         ],
@@ -131,7 +138,7 @@ class _RegisterCodePage extends State<RegisterCodePage> {
                       title: 'Next'.tr,
                       onTap: () {
                         FocusScope.of(context).requestFocus(FocusNode());
-                        ctrl.next();
+                        logic.next();
                       },
                     ),
                   ],
