@@ -58,7 +58,7 @@ class SetPetStateBottomSheet {
 
 class SetPetState extends StatelessWidget {
   Function callbackT;
-  String value;
+  String value = '';
 
   SetPetState(this.callbackT, {Key? key}) : super(key: key);
 

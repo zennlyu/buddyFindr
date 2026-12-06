@@ -13,7 +13,7 @@ import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../main.dart';
 import 'setting_new_logic.dart';

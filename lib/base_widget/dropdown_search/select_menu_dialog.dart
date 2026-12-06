@@ -120,15 +120,16 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
                       return _errorWidget(snapshot.error);
                     } else if (snapshot.hasData) {
                       return _loadingWidget();
-                    } else if (snapshot.data?.isEmpty == true) {
-                      return widget.emptyBuilder(context);
+                    } else if ((snapshot.data?.isEmpty ?? false)) {
+                      return widget.emptyBuilder?.call(context) ?? const SizedBox.shrink();
                     }
                     return ListView.builder(
                       shrinkWrap: true,
-                      itemCount: snapshot.data?.length,
+                      itemCount: snapshot.data?.length ?? 0,
                       itemBuilder: (context, index) {
                         var item = snapshot.data?[index];
-                        return _itemWidget(item!);
+                        if (item == null) return const SizedBox.shrink();
+                        return _itemWidget(item);
                       },
                     );
                   },
@@ -162,7 +163,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
   }
 
   Widget _errorWidget(dynamic error) {
-    return widget.errorBuilder(context, error);
+    return widget.errorBuilder?.call(context, error) ?? const SizedBox.shrink();
   }
 
   Widget _loadingWidget() {
@@ -170,7 +171,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
         valueListenable: _loadingNotifier,
         builder: (context, bool isLoading, wid) {
           if (isLoading) {
-            return widget.loadingBuilder(context);
+            return widget.loadingBuilder?.call(context) ?? const SizedBox.shrink();
           }
           return Container();
         });
@@ -188,24 +189,25 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
 
     List<T> applyFilter(String filter) {
       return _items.where((i) {
-        return (widget.filterFn(i, filter));
-        return false;
+        return widget.filterFn?.call(i, filter) ?? false;
       }).toList();
     }
 
     //load offline data for the first time
-    if (isFistLoad) _items.addAll(widget.items!);
+    if (isFistLoad && widget.items != null) _items.addAll(widget.items!);
 
     //manage offline items
     if ((widget.isFilteredOnline || isFistLoad)) {
       try {
         final List<T> onlineItems = [];
-        onlineItems.addAll(await widget.onFind(filter) ?? []);
+        if (widget.onFind != null) {
+          onlineItems.addAll(await widget.onFind!(filter) ?? []);
+        }
 
         //Remove all old data
         _items.clear();
         //add offline items
-        _items.addAll(widget.items!);
+        if (widget.items != null) _items.addAll(widget.items!);
         //add new online items to list
         _items.addAll(onlineItems);
 
@@ -214,7 +216,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
         _itemsStream.addError(e);
         //if offline items count > 0 , the error will be not visible for the user
         //As solution we show it in dialog
-        if (widget.items?.isNotEmpty) {
+        if (widget.items?.isNotEmpty == true) {
           _showErrorDialog(e);
           _itemsStream.add(applyFilter(filter));
         }
@@ -228,16 +230,16 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
 
   Widget _itemWidget(T item) {
     return InkWell(
-      child: widget.itemBuilder(
+      child: widget.itemBuilder!(
         context,
         item,
         _manageSelectedItemVisibility(item),
       ),
-      onTap: (widget.itemDisabled(item) ?? false) == true
+      onTap: (widget.itemDisabled?.call(item) ?? false) == true
           ? null
           : () {
               Navigator.pop(context, item);
-              widget.onChanged(item);
+              widget.onChanged?.call(item);
             },
     );
   }
@@ -250,7 +252,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
     if (T == String) {
       return item == widget.selectedValue;
     } else {
-      return widget.compareFn(item, widget.selectedValue!);
+      return widget.compareFn?.call(item, widget.selectedValue!) ?? false;
     }
   }
 
@@ -283,12 +285,12 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
 
 class Debouncer {
   final Duration delay;
-  Timer _timer;
+  Timer? _timer;
 
   Debouncer({this.delay = const Duration(milliseconds: 500)});
 
-  call(Function action) {
-    _timer.cancel();
-    _timer = Timer(delay, action!);
+  void call(void Function() action) {
+    _timer?.cancel();
+    _timer = Timer(delay, action);
   }
 }

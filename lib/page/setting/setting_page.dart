@@ -10,7 +10,7 @@ import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import '../../main.dart';
@@ -236,7 +236,7 @@ class _SettingPage extends State<SettingPage> {
                             UserData().setDefaultPetInfo(UserData().petInfoList[index],);
                             eventBus.fire(
                                 UpdateBatteryPercent(
-                                    UserData().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery,
+                                    UserData().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery ?? 0,
                                     false
                                 )
                             );
@@ -308,7 +308,7 @@ class _SettingPage extends State<SettingPage> {
                           onTap: () {
                             UserData().setDefaultPetInfo(UserData().petInfoList[index],);
                             eventBus.fire(UpdateBatteryPercent(
-                                UserData().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery,
+                                UserData().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery ?? 0,
                                 false
                             ));
                             print("EventBus = " + '$index' + " and " + "${ UserData().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery}");

@@ -1,6 +1,9 @@
 // ============================================================================
 // AppSecrets — build-time injected secrets (no hardcoded values)
 // ============================================================================
+import 'package:followcat/core/config/demo_config.dart';
+
+// ============================================================================
 // IMPORTANT: This file replaces the hardcoded secrets that were in f_service.dart.
 //
 // Secrets are injected at build time via --dart-define flags:
@@ -59,6 +62,8 @@ class AppSecrets {
   /// Returns true if all required secrets have been provided.
   /// Call this at app startup to fail fast if secrets are missing.
   static bool get isConfigured {
+    // In demo mode no secrets are required.
+    if (DemoConfig.enabled) return true;
     return signSecret.isNotEmpty &&
         wechatAppId.isNotEmpty &&
         qqAppId.isNotEmpty &&
@@ -67,7 +72,7 @@ class AppSecrets {
 
   /// Throws if any required secret is missing.
   static void ensureConfigured() {
-    if (isConfigured) {
+    if (!isConfigured) {
       throw StateError(
         'AppSecrets not configured. Provide secrets via --dart-define flags:\n'
         '  --dart-define=SIGN_SECRET=...\n'

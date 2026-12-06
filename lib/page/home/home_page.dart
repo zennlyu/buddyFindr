@@ -14,7 +14,7 @@ import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/firebase_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 import '../../main.dart';
 

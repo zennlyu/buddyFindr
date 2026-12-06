@@ -1,6 +1,6 @@
 import 'package:followcat/model/gps_info.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../base_widget/f_tips.dart';
@@ -70,8 +70,8 @@ class MyDetailPageLogic extends GetxController {
               return PetInfo.fromJson(data);
             })) ??
             PetInfo();
-    petPhotos.value = petInfo.value.photos;
-    status.value = petInfo.value.status;
+    petPhotos.value = petInfo.value.photos ?? <String>[];
+    status.value = petInfo.value.status ?? '';
     addressGeocoder(friendPetId.value);
     FLoading.dismiss();
     update();

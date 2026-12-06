@@ -5,7 +5,7 @@ import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'setting_status_default_offline_logic.dart';
 
@@ -19,7 +19,7 @@ class SettingStatusDefaultOfflinePage extends StatefulWidget {
 
 class _SettingStatusDefaultOfflinePageState extends State<SettingStatusDefaultOfflinePage> {
   final logic = Get.put(SettingStatusDefaultOfflineLogic());
-  CollarInfo item = UserData().collarList.length == 0 ? null : UserData().collarList[0];
+  CollarInfo? item = UserData().collarList.length == 0 ? null : UserData().collarList[0];
 
   @override
   Widget build(BuildContext context) {

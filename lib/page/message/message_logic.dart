@@ -4,7 +4,7 @@ import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/event_bus_action.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 import '../../data/user_data.dart';
 import '../../main.dart';

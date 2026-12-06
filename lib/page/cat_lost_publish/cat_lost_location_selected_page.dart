@@ -54,7 +54,7 @@ class _LocationSelectedPageState extends State<LocationSelectedPage> {
               },
               onCameraMoveStarted: () {
                 // notify map is moving
-                mapPickerController.mapMoving();
+                mapPickerController.mapMoving?.call();
                 textController.text = "checking ...";
               },
               onCameraMove: (cameraPosition) {
@@ -62,7 +62,7 @@ class _LocationSelectedPageState extends State<LocationSelectedPage> {
               },
               onCameraIdle: () async {
                 // notify map stopped moving
-                mapPickerController.mapFinishedMoving();
+                mapPickerController.mapFinishedMoving?.call();
                 //get address name from camera position
                 List<Placemark> placemarks = await placemarkFromCoordinates(
                     cameraPosition.target.latitude,

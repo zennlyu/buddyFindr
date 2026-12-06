@@ -5,7 +5,7 @@ import 'package:followcat/common/f_color.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 import '../../base_widget/f_image.dart';
 import 'change_hotspot_logic.dart';

@@ -9,7 +9,7 @@ import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 class BindEmailLogic extends GetxController {
   var code = ''.obs;

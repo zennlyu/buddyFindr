@@ -3,7 +3,7 @@ import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/page/pet_profile_picker/pet_profile_picker_logic.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 import '../../base_widget/button_widget.dart';
 

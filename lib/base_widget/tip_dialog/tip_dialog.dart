@@ -2,7 +2,7 @@ import 'package:followcat/base_widget/tip_dialog/tip_dialog_controller.dart';
 import 'package:followcat/common/f_color.dart';
 
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TipDialog extends StatelessWidget {

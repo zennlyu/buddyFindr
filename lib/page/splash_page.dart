@@ -1,4 +1,3 @@
-import 'package:animated_splash/animated_splash.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/page/login/login_welcome_page.dart';

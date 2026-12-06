@@ -4,13 +4,13 @@ import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 class DashBoardLogic extends GetxController {
   CollarInfo item = UserData()
       .collarList
       .firstWhere((element) => element.petId == UserData().defaultPetInfo.petId,
-      orElse: () => null);
+      orElse: () => CollarInfo());
 
   setMode(CollarInfo item, int mode) async {
     FLoading.show();

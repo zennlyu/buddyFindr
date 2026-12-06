@@ -1,4 +1,4 @@
-import 'package:camerawesome/camerawesome_plugin.dart';
+import 'package:followcat/core/util/capture_modes.dart';
 import 'package:flutter/material.dart';
 
 class CameraButton extends StatefulWidget {
@@ -105,7 +105,7 @@ class CameraButtonPainter extends CustomPainter {
     bgPainter.color = Colors.white.withValues(alpha: .5);
     canvas.drawCircle(center, radius, bgPainter);
 
-    if (this.captureMode == CaptureModes.VIDEO && this.isRecording) {
+    if (this.captureMode == CaptureModes.VIDEO && this.isRecording == true) {
       bgPainter.color = Colors.red;
       canvas.drawRRect(
           RRect.fromRectAndRadius(

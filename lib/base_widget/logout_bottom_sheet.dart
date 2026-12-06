@@ -5,7 +5,7 @@ import 'package:followcat/base_widget/f_image.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 import '../util/f_route.dart';
 
@@ -90,7 +90,7 @@ class AddPetBottomSheet {
   }
 
   List<Widget> content() {
-    return UserData().removeDefaultList.map((e) => _item(e))!;
+    return UserData().removeDefaultList.map((e) => _item(e)).toList();
   }
 
   Widget _item(PetInfo info) {

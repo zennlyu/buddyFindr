@@ -1,5 +1,7 @@
+import 'package:followcat/core/config/demo_config.dart';
 import 'package:followcat/network/interceptor/logging_interceptor.dart';
 import 'package:followcat/network/interface/network_config.dart';
+import 'package:followcat/network/mock/demo_mock.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
@@ -9,9 +11,9 @@ abstract class FHttpClient {
   FHttpClient() {
     BaseOptions options = BaseOptions(
       baseUrl: networkConfig.baseUrl,
-      connectTimeout: networkConfig.connectTimeout,
-      receiveTimeout: networkConfig.receiveTimeout,
-      sendTimeout: networkConfig.sendTimeout,
+      connectTimeout: Duration(milliseconds: networkConfig.connectTimeout),
+      receiveTimeout: Duration(milliseconds: networkConfig.receiveTimeout),
+      sendTimeout: Duration(milliseconds: networkConfig.sendTimeout),
       responseType: networkConfig.responseType,
     );
     _dio = Dio();
@@ -27,6 +29,11 @@ abstract class FHttpClient {
 //    };
     _dio.interceptors.add(LogsInterceptors());
     _dio.interceptors.addAll(interceptors);
+    // Demo mode: intercept every request with canned StandardResponse data so
+    // the app runs with no backend / keys / Firebase.
+    if (DemoConfig.enabled) {
+      _dio.httpClientAdapter = const DemoAdapter();
+    }
   }
 
   Dio get dio {

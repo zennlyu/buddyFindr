@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:followcat/base_widget/border_widget.dart';
 import 'package:followcat/base_widget/button_widget.dart';
@@ -10,7 +12,7 @@ import 'package:followcat/util/f_util.dart';
 import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../util/f_route.dart';
@@ -487,7 +489,7 @@ class _CatDetailPageState extends State<CatDetailPage> {
                                           type,
                                           v
                                               .replaceAll(
-                                                  ctrl.weightCompany, '')
+                                                  ctrl.weightCompany.value, '')
                                               .trim()));
                                   break;
                                 case DetailType.gender:

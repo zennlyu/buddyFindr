@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import '../../model/Lost_pet_deatil_info.dart';
@@ -46,7 +46,7 @@ class CatLostDetailLogic extends GetxController {
             parse: (data) {
       return data;
     }));
-    lostPetInfo.value = LostPet.fromJson(data!) ?? LostPet();
+    lostPetInfo.value = LostPet.fromJson(Map<String, dynamic>.from(data!)) ?? LostPet();
     double la = double.parse(lostPetInfo.value.la ?? "0.0");
     double lo = double.parse(lostPetInfo.value.lo ?? "0.0");
     lostPetInfoLostTs.value = (double.parse(lostPetInfo.value.lostTs!)*1000).toInt();

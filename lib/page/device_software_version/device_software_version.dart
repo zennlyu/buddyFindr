@@ -1,9 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
+import 'package:followcat/base_widget/pulse_loading.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/model/collar_info.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'device_software_version_logic.dart';
 
 class DeviceSoftwareVersionPage extends StatefulWidget {
@@ -43,13 +44,13 @@ class _DeviceSoftwareVersionPageState extends State<DeviceSoftwareVersionPage> {
                     Container(
                       width: MediaQuery.of(context).size.width/2,
                       height: MediaQuery.of(context).size.height/7,
-                      child: BallCirclePulseLoading(
-                        ballStyle: BallStyle(
-                          size: 10,
-                          color: FColor.colorBlue108,
-                          ballType: BallType.solid,
-                        ),
+                    child: BallCirclePulseLoading(
+                      ballStyle: BallStyle(
+                        size: 10,
+                        color: FColor.colorBlue108,
+                        ballType: BallType.solid,
                       ),
+                    ),
                     ),
                     Text("Checking for update", style: FStyle.getHTS(15),),
                   ],

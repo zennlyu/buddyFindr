@@ -2,18 +2,20 @@ import 'dart:convert';
 
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:dio/dio.dart';
-import 'package:followcat/util/flutter_facebook_login_stub.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:logger/logger.dart';
 
 class FacebookUtil {
   static Future<Null> signInWithFacebook(Function onResult) async {
-    var facebookLogin = new FacebookLogin();
-    var result = await facebookLogin.logIn(['email']);
+    final LoginResult result = await FacebookAuth.instance.login(
+      permissions: ['email'],
+    );
 
     switch (result.status) {
-      case FacebookLoginStatus.loggedIn:
-        final token = result.accessToken?.token ?? '';
-        print('result.accessToken.userId = ${result.accessToken?.userId}');
+      case LoginStatus.success:
+        final AccessToken? accessToken = result.accessToken;
+        final token = accessToken?.token ?? '';
+        print('Facebook login success: userId = ${accessToken?.userId}');
         FLoading.show();
         final graphResponse = await Dio().get(
             'https://graph.facebook.com/v2.12/me?fields=name,first_name,last_name,picture,email&access_token=$token');
@@ -22,11 +24,14 @@ class FacebookUtil {
         onResult(token, profile['picture']['data']['url']);
         Logger().i(profile);
         break;
-      case FacebookLoginStatus.cancelledByUser:
-        print('Facebook: cancelledByUser');
+      case LoginStatus.cancelled:
+        print('Facebook: cancelled');
         break;
-      case FacebookLoginStatus.error:
-        print('Facebook: ${result.errorMessage}');
+      case LoginStatus.failed:
+        print('Facebook: ${result.message}');
+        break;
+      case LoginStatus.operationInProgress:
+        print('Facebook: operation in progress');
         break;
     }
   }

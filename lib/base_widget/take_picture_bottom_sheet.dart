@@ -3,26 +3,26 @@ import 'dart:io';
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:image_cropper/image_cropper.dart';
 
 class TakePictureBottomSheet {
   Future<String> cropImage(String path) async {
-    File? file = await ImageCropper().cropImage(
+    CroppedFile? file = await ImageCropper().cropImage(
       sourcePath: path,
-      // compressFormat: ImageCompressFormat.jpg,
       compressQuality: 100,
-      androidUiSettings: AndroidUiSettings(
-          toolbarTitle: 'Cropper',
-          toolbarColor: FColor.colorBlue6C7EF4,
-          toolbarWidgetColor: Colors.white,
-          hideBottomControls:true,
-          // initAspectRatio:CropAspectRatioPreset.square,
-          initAspectRatio: CropAspectRatioPreset.square,
-          lockAspectRatio: true),
-      iosUiSettings: IOSUiSettings(
-        title: 'Cropper',
-      ),
+      uiSettings: [
+        AndroidUiSettings(
+            toolbarTitle: 'Cropper',
+            toolbarColor: FColor.colorBlue6C7EF4,
+            toolbarWidgetColor: Colors.white,
+            hideBottomControls: true,
+            initAspectRatio: CropAspectRatioPreset.square,
+            lockAspectRatio: true),
+        IOSUiSettings(
+          title: 'Cropper',
+        ),
+      ],
     );
     return file?.path ?? '';
   }

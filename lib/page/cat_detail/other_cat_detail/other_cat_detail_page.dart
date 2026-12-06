@@ -9,7 +9,7 @@ import 'package:followcat/util/f_route.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 import 'other_cat_detail_logic.dart';
 
@@ -49,7 +49,7 @@ class OtherCatDetailPage extends StatelessWidget {
                             margin: EdgeInsets.only(
                                 left:
                                     MediaQuery.of(context).size.width / 2 - 65),
-                            child: Bubble(ctrl.petInfo.value.status,
+                            child: Bubble(ctrl.petInfo.value.status ?? '',
                                 fBubbleType: FBubbleType.bottom)),
                         FImage('',
                             width: 90.w,

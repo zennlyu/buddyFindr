@@ -1,6 +1,6 @@
 import 'package:followcat/util/event_bus_action.dart';
 
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 import '../../main.dart';
 

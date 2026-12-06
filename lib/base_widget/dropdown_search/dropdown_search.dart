@@ -348,7 +348,7 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
   }
 
   ///openMenu
-  Future<T> _openMenu(T data) {
+  Future<T?> _openMenu(T data) {
     // Here we get the render object of our physical button, later to get its size & position
     final RenderBox popupButtonObject = context.findRenderObject() as RenderBox;
     // Get the render object of the overlay used in `Navigator` / `MaterialApp`, i.e. screen size reference

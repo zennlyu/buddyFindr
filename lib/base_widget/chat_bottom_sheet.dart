@@ -16,7 +16,7 @@ import 'package:followcat/util/f_util.dart';
 import 'package:followcat/util/websocket_manager.dart';
 
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../main.dart';
@@ -117,7 +117,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
     //监听发送结果
     sentMsgResultSubscription =
         eventBus.on<SentMsgResultEvent>().listen((event) async {
-      if (event.result) {
+      if (event.result == true) {
         controller.clear();
         chatInfo.mid = event.data?['mid'];
         chatList.add(chatInfo);
@@ -188,7 +188,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
             return data;
           }));
     }
-    widget.updateFollow(isFollow);
+    widget.updateFollow?.call(isFollow);
     FLoading.dismiss();
   }
 

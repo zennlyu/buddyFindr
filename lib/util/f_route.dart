@@ -43,7 +43,7 @@ import 'package:followcat/page/cat_lost_publish/cat_lost_publish_page.dart';
 import 'package:followcat/page/setting_status/setting_status_page.dart';
 import 'package:followcat/page/setting_cellular/setting_cellular_page.dart';
 import 'package:followcat/page/device_rename/device_rename.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 import '../page/Rescue/rescue_page.dart';
 import '../page/account_security/account_edit_page.dart';

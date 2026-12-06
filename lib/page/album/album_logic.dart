@@ -9,7 +9,7 @@ import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/event_bus_action.dart';
 
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:photo_view/photo_view.dart';
 
 import '../../main.dart';
@@ -22,7 +22,7 @@ class AlbumLogic extends GetxController {
   PhotoViewController controller = PhotoViewController();
   CollarInfo item = UserData().collarList
       .firstWhere((element) => element.petId == UserData().defaultPetInfo.petId,
-      orElse: () => null
+      orElse: () => CollarInfo()
   );
 
   @override

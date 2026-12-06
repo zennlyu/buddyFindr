@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import '../../base_widget/f_appbar.dart';
 import '../../base_widget/f_image.dart';
 import '../../base_widget/simple_confirm_dialog.dart';

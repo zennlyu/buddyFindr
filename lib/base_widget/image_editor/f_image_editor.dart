@@ -59,7 +59,7 @@ class _ImageEditorDemoState extends State<ImageEditorDemo> {
             mode: ExtendedImageMode.editor,
             enableLoadState: true,
             extendedImageEditorKey: editorKey,
-            initEditorConfigHandler: (ExtendedImageState! state) {
+            initEditorConfigHandler: (ExtendedImageState? state) {
               return EditorConfig(
                 maxScale: 8.0,
                 cropRectPadding: const EdgeInsets.all(20.0),
@@ -312,15 +312,17 @@ class _ImageEditorDemoState extends State<ImageEditorDemo> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceAround,
                               children: <Widget>[
-                                OutlineButton(
+                                OutlinedButton(
+                                  style: OutlinedButton.styleFrom(
+                                    shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(10.0)),
+                                  ),
                                   child: const Text(
                                     'Native',
                                     style: TextStyle(
                                       color: Colors.blue,
                                     ),
                                   ),
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(10.0)),
                                   onPressed: () {
                                     Navigator.of(context).pop();
                                   },

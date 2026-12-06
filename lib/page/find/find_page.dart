@@ -9,7 +9,7 @@ import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:udp/udp.dart';
@@ -68,7 +68,7 @@ class _FindPage extends State<FindPage> {
               style: FStyle.getBTS(24, color: Colors.white),
               textAlign: TextAlign.center,
             )
-        ): Obx(() => ((UserData().defaultCollarInfo.online))
+        ): Obx(() => ((UserData().defaultCollarInfo.online == true))
             ? Stack (
           children: [
             ...ctrl.catInfo,
@@ -231,7 +231,7 @@ class _FindPage extends State<FindPage> {
                         radius: 28.0,
                         lineWidth: 5.0,
                         animation: true,
-                        percent: UserData().defaultCollarInfo.battery*0.01,
+                        percent: (UserData().defaultCollarInfo.battery ?? 0) * 0.01,
                         // percent: ctrl.percent*0.01,
                         circularStrokeCap:
                         CircularStrokeCap.round,

@@ -2,7 +2,7 @@ import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:kumi_popup_window/kumi_popup_window.dart';
 
 import '../../base_widget/border_widget.dart';

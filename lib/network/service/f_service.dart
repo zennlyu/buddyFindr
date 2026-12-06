@@ -4,13 +4,13 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:followcat/base_widget/f_tips.dart';
+import 'package:followcat/core/util/fc_sign.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:followcat/util/firebase_util.dart';
-import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:followcat/core/util/device_id.dart';
-import 'package:get/get.dart' as Get;
+import 'package:followcat/compat/getx_shim.dart' as Get;
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 
 import 'f_service_client.dart';
@@ -37,39 +37,18 @@ abstract class FService {
     _dio.options.headers = {};
   }
 
-  static String getSign(Map parameter) {
-    var _textToEncrypt = utf8.encode(json.encode(parameter));
-    var key = utf8.encode('6haggb2ys1o216q7nojsptkzn1sasjtu');
-    var hmacMd5 = new Hmac(md5, key);
-    var encryptResult = hmacMd5.convert(_textToEncrypt);
-    return encryptResult.toString();
-  }
+  /// FC-Sign header value (HMAC-MD5). The secret is sourced from AppSecrets,
+  /// not from source code. Kept for backward compatibility; requests are now
+  /// signed automatically by [SignInterceptor].
+  static String getSign(Map parameter) => fcSign(parameter);
 
-  static addSign(Map data) {
-    _dio.options.headers.addAll({
-      "FC-Sign": getSign(data),
-    });
-  }
+  static post(url, {data}) => _dio.post(url, data: data);
 
-  static post(url, {data}) {
-    addSign(data);
-    return _dio.post(url, data: data);
-  }
+  static delete(url, {data}) => _dio.delete(url, data: data);
 
-  static delete(url, {data}) {
-    addSign(data);
-    return _dio.delete(url, data: data);
-  }
+  static get(url, {data}) => _dio.get(url, queryParameters: data);
 
-  static get(url, {data}) {
-    addSign(data);
-    return _dio.get(url, queryParameters: data);
-  }
-
-  static put(url, {data}) {
-    addSign(data);
-    return _dio.put(url, data: data);
-  }
+  static put(url, {data}) => _dio.put(url, data: data);
 
   //保存图片到本地相册
   static savePic(String url) async {
@@ -416,7 +395,7 @@ abstract class FService {
 
   static Future<Response> fcmToken() async {
     String pid = await DeviceId.platformUid;
-    FirebaseUtil firebaseUtil = Get.Get.put(FirebaseUtil());
+    FirebaseUtil firebaseUtil = Get.put(FirebaseUtil());
     String fcmToken = await firebaseUtil.getFCMToken();
     return put('/v1/fcm_token', data: {'pid': pid, 'fcm_token': fcmToken});
   }
@@ -534,7 +513,9 @@ abstract class FService {
     return get('/v1/pics/${UserData().defaultPetInfo.petId}');
   }
   //8获取用户设备步数
-  static Future<Response> getSteps() async {}
+  static Future<Response> getSteps() async {
+    return Response(requestOptions: RequestOptions(path: ''), statusCode: 200);
+  }
 
   // 删除图片
   static Future<Response> deletePic(pic_id) async {

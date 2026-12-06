@@ -14,8 +14,8 @@ class CustomDialog extends Dialog {
   final Color? cancleTextColor;
   final String? sureText;
   final Color? sureTextColor;
-  final Function? onCloseEvent;
-  final Function? onSuresEvent;
+  final GestureTapCallback? onCloseEvent;
+  final GestureTapCallback? onSuresEvent;
   CustomDialog(
       {this.title = '服务协议和隐私政策',
       this.messageAlign = TextAlign.center,
@@ -132,7 +132,7 @@ class CustomDialog extends Dialog {
                         children: [
                           Expanded(
                               child: GestureDetector(
-                            onTap: onCloseEvent!,
+                            onTap: onCloseEvent,
                             child: Container(
                               height: 45,
                               alignment: Alignment.topCenter,
@@ -141,7 +141,7 @@ class CustomDialog extends Dialog {
                           )),
                           Expanded(
                               child: GestureDetector(
-                                  onTap: onSuresEvent!,
+                                  onTap: onSuresEvent,
                                   child: Container(
                                       height: 45,
                                       alignment: Alignment.topCenter,

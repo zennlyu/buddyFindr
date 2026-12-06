@@ -8,7 +8,7 @@ import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'cat_info_logic.dart';
@@ -253,7 +253,7 @@ class CatInfoPage extends StatelessWidget {
                                           type,
                                           v
                                               .replaceAll(
-                                                  ctrl.weightCompany, '')
+                                                  ctrl.weightCompany.value, '')
                                               .trim()));
                                   break;
                                 case InfoType.gender:

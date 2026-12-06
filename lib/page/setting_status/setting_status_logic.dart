@@ -10,7 +10,7 @@ import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 import '../../main.dart';
 
@@ -115,7 +115,7 @@ class SettingStatusLogic extends GetxController {
         status: status.value
     );
 
-    if (status.value != petInfo.status ?? "") {
+    if ((status.value ?? "") != (petInfo.status ?? "")) {
       await FComposer.compose(
           FService.updatePetStatus(petInfo.petId, status.value),
           FRequestCallback(parse: (data) {

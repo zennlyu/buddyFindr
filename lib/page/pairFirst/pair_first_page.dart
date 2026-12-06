@@ -9,7 +9,7 @@ import 'package:followcat/util/f_route.dart';
 import 'package:blufi_plugin/blufi_plugin.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../base_widget/f_appbar.dart';

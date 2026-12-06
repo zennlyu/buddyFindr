@@ -8,7 +8,7 @@ import 'package:followcat/page/cat_info/cat_info_logic.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../base_widget/user_pet_bottom_sheet.dart';
 import '../web_page.dart';
@@ -45,7 +45,7 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                     GestureDetector(
                       onTap: () {
                         UserPetBottomSheet.show(
-                            UserData!().defaultPetInfo.petId, context,
+                            UserData().defaultPetInfo?.petId ?? '', context,
                             selFunction: (v) {
                           UserData().setDefaultPetInfo(v);
                           setState(() {});

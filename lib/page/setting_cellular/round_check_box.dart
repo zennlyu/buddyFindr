@@ -47,7 +47,7 @@ class RoundCheckBox extends StatefulWidget {
 
   ///Define Function that os executed when user tap on checkbox
   ///If? onTap is given a null callack, it will be disabled
-  final Function(bool) onTap;
+  final Function(bool)? onTap;
 
   ///Define the duration of the animation. If any
   final Duration? animationDuration;
@@ -118,7 +118,7 @@ class _RoundCheckBoxState extends State<RoundCheckBox> {
     return GestureDetector(
       onTap: () {
         setState(() => isChecked = !isChecked);
-        widget.onTap(isChecked);
+        widget.onTap?.call(isChecked);
       },
       child: ClipRRect(
         borderRadius: borderRadius,

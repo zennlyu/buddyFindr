@@ -1,28 +1,28 @@
 import 'dart:io';
 
-import 'package:device_info/device_info.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/services.dart';
 
 abstract class FDevice {
   static Future<String> getDeviceUuid() async {
-    String identifier;
-    final DeviceInfoPlugin deviceInfoPlugin = new DeviceInfoPlugin();
+    String identifier = '';
+    final DeviceInfoPlugin deviceInfoPlugin = DeviceInfoPlugin();
     try {
       if (Platform.isAndroid) {
         var build = await deviceInfoPlugin.androidInfo;
-        identifier = build.androidId; //UUID for Android
+        identifier = build.id; // SSAID for Android
       } else if (Platform.isIOS) {
         var data = await deviceInfoPlugin.iosInfo;
-        identifier = data.identifierForVendor; //UUID for iOS
+        identifier = data.identifierForVendor ?? ''; // IDFV for iOS
       }
     } on PlatformException {}
     return identifier;
   }
 
   static Future<String> getDeviceName() async {
-    String deviceName;
+    String deviceName = '';
 
-    final DeviceInfoPlugin deviceInfoPlugin = new DeviceInfoPlugin();
+    final DeviceInfoPlugin deviceInfoPlugin = DeviceInfoPlugin();
     try {
       if (Platform.isAndroid) {
         var build = await deviceInfoPlugin.androidInfo;
@@ -33,6 +33,6 @@ abstract class FDevice {
       }
     } on PlatformException {}
 
-    return deviceName?? 'Unknown Device';
+    return deviceName.isEmpty ? 'Unknown Device' : deviceName;
   }
 }

@@ -17,7 +17,8 @@ import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:followcat/util/websocket_manager.dart';
 import 'package:followcat/core/util/device_id.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/core/config/demo_config.dart';
 import '../main.dart';
 
 import 'package:geolocator/geolocator.dart';
@@ -328,6 +329,11 @@ class UserData {
   }
 
   Future<bool> _handlePermission() async {
+    if (DemoConfig.enabled) {
+      // Demo mode: pretend location is granted so login can proceed.
+      serviceEnabled = false;
+      return true;
+    }
     LocationPermission permission;
     serviceEnabled = await _geolocatorPlatform.isLocationServiceEnabled();
     if (serviceEnabled) {

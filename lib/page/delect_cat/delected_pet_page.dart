@@ -2,7 +2,7 @@ import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:kumi_popup_window/kumi_popup_window.dart';
 
 import '../../base_widget/border_widget.dart';
@@ -257,7 +257,7 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
                 onTap: () async {
                   UserData().petInfoList.removeWhere((element) => element.petId == widget.petId);
                   UserData().setDefaultPetInfo(UserData().petInfoList.first);
-                  await WebSocketManager().switchPet(UserData!().petInfoList.first.petId);
+                  WebSocketManager().switchPet(UserData().petInfoList.first.petId ?? '');
                   FRoute.offAll(FRoute.home);
                 },
                 radius: 30,

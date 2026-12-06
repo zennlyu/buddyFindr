@@ -4,12 +4,12 @@ import 'package:followcat/util/date_time_util.dart';
 import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
+import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart';
 import 'package:flutter_pickers/pickers.dart';
 import 'package:flutter_pickers/style/picker_style.dart';
 import 'package:flutter_pickers/time_picker/model/date_mode.dart';
 import 'package:flutter_pickers/time_picker/model/pduration.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 
 class FPickers {
@@ -46,7 +46,7 @@ class FPickers {
 
   static showDate(
       BuildContext context, String initialDate, selectedTime(String select)) {
-    String language =
+    String? language =
         StorageManager.sharedPreferences.getString(FStorageKey.language);
 
 
@@ -120,7 +120,7 @@ class FPickers {
                 color: FColor.textHint,
               ),
             )), onConfirm: (p, position) async {
-      onResult(position == 0 ? 'Enlgish' : '简体中文');
+      onResult?.call(position == 0 ? 'Enlgish' : '简体中文');
       if (position == 0) {
         StorageManager.sharedPreferences
             .setString(FStorageKey.language, 'en_US');
@@ -156,7 +156,7 @@ class FPickers {
                 color: FColor.textHint,
               ),
             )), onConfirm: (p, position) async {
-      onResult(position == 0 ? 'Imperial'.tr : 'Metric'.tr);
+      onResult?.call(position == 0 ? 'Imperial'.tr : 'Metric'.tr);
     });
   }
 

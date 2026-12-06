@@ -14,7 +14,7 @@ class _AnimationDemoState extends State<AnimationDemo>  with SingleTickerProvide
 
   bool isStartTrain = false;
   late AnimationController _animationController;
-  late Animation _animation;
+  late Animation<double> _animation;
 
   @override
   void initState() {
@@ -67,7 +67,7 @@ class _AnimationDemoState extends State<AnimationDemo>  with SingleTickerProvide
                     //设置动画的旋转中心
                     alignment: Alignment.center,
                     //动画控制器
-                    turns: _animation!,
+                    turns: _animation,
                     child: Container(
                       width: ScreenUtil().setWidth(180),
                       height: ScreenUtil().setWidth(180),

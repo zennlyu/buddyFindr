@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/util/f_route.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 import '../../base_widget/button_widget.dart';
 import '../../base_widget/f_image.dart';
@@ -178,7 +178,7 @@ class _LoginWelcomePageState extends State<LoginWelcomePage> {
     ));
   }
 
-  thirdTypeItem(String name, Function function) {
+  thirdTypeItem(String name, GestureTapCallback function) {
     String svgName = "assets/icons_v2.1/facebook.svg";
     String title = "Continue with Google";
 
@@ -198,7 +198,7 @@ class _LoginWelcomePageState extends State<LoginWelcomePage> {
     }
 
     return GestureDetector(
-      onTap: function!,
+      onTap: function,
       child: Container(
         margin: EdgeInsets.only(top: 10, bottom: 10),
         height: 40.h,

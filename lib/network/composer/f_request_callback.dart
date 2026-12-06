@@ -9,8 +9,13 @@ class FRequestCallback<@required T> {
   final Iterable<int> successCode;
 
   bool isSuccessful(Response response) {
-    return response.statusCode == 200 &&
-        response.data != null && additionalCheck(response);
+    if (response.statusCode != 200) return false;
+    final data = response.data;
+    // StandardResponse envelope: {code, message, data}. Business success = 0.
+    if (data is Map && data['code'] is int) {
+      return data['code'] == 0;
+    }
+    return data != null && additionalCheck(response);
   }
 
   bool Function(Response response) additionalCheck;

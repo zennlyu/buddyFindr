@@ -1,8 +1,9 @@
+import 'package:card_swiper/card_swiper.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/util/f_util.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../base_widget/f_image.dart';
 import '../../util/f_route.dart';
@@ -58,9 +59,9 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
                                 topLeft: Radius.circular(15),
                               )),
                           child: Text(
-                            (ctrl.petInfo.value.status ?? "").isNotEmpty
-                                ? ctrl.petInfo.value.status
-                                : "Hello",
+                            ((ctrl.petInfo.value.status ?? "").isNotEmpty
+                                ? ctrl.petInfo.value.status ?? ""
+                                : "Hello"),
                             style: FStyle.getBTS(14),
                           ),
                         ),
@@ -285,12 +286,12 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
           return FImage(
             "",
             width: MediaQuery.of(context).size.width,
-            url: ctrl.petInfo.value.photos[index],
+            url: ctrl.petInfo.value.photos?[index] ?? '',
             fit: BoxFit.fitWidth,
           );
         },
         //条目个数
-        itemCount: ctrl.petInfo.value.photos.length,
+        itemCount: ctrl.petInfo.value.photos?.length ?? 0,
         // 自动翻页
         autoplay: true,
         // 分页指示

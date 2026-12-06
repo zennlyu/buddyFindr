@@ -6,17 +6,16 @@ import 'package:followcat/base_widget/f_appbar.dart';
 
 import 'package:flutter/material.dart';
 import 'package:followcat/base_widget/f_image.dart';
+import 'package:followcat/base_widget/pulse_loading.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/page/album/album_logic.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_route.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import '../../main.dart';
 import 'album_photo_taking_logic.dart';
 import 'take_photo_button.dart';
-import 'package:camerawesome/models/capture_modes.dart';
-import 'package:camerawesome/models/orientations.dart';
-import 'package:flutter/material.dart';
+import 'package:followcat/core/util/capture_modes.dart';
 import 'package:flutter/services.dart';
 import 'dart:async';
 
@@ -27,7 +26,6 @@ import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 
-import 'package:get/get.dart';
 import 'package:photo_view/photo_view.dart';
 
 import '../../base_widget/f_tips.dart';
@@ -229,7 +227,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage> with Single
                     textAlign: TextAlign.center,
                   ) : PhotoView(
                     // backgroundDecoration: BoxDecoration(color: Colors.white),
-                    imageProvider: NetworkImage(FUtil.getUrl(ctrl.picList.reversed.toList!()[0].path)),
+                    imageProvider: NetworkImage(FUtil.getUrl(ctrl.picList.reversed.toList()[0].path ?? '')),
                     // imageProvider: NetworkImage(FUtil.getUrl(ctrl.picList[ctrl.picList.length-1].path)),
                     enableRotation: false,
                     maxScale: PhotoViewComputedScale.covered * 0.8,

@@ -5,7 +5,7 @@ import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_util.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 class ChangeHotspotLogic extends GetxController {
   var pswd_hotspot1 = ''.obs;

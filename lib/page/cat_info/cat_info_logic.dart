@@ -10,7 +10,7 @@ import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 class CatInfoLogic extends GetxController {
   var name = ''.obs;
@@ -139,9 +139,9 @@ class CatInfoLogic extends GetxController {
     weightCompany.value = UserData().confInfo.weightCompany;
     if (Get.arguments != null)
       petType = Get.arguments['petType'] ?? PetType.cat;
-    breedList.value = petType == PetType.cat!
-        ? BaseData().breedInfo.cat
-        : BaseData().breedInfo.dog;
+    breedList.value = petType == PetType.cat
+        ? (BaseData().breedInfo.cat ?? <String>[])
+        : (BaseData().breedInfo.dog ?? <String>[]);
 
     weightList.value = petType == PetType.cat ? PetInfo().catWightList: PetInfo().dogWightList;
     update();

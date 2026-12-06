@@ -10,7 +10,7 @@ import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../main.dart';
@@ -218,7 +218,7 @@ class CatDetailLogic extends GetxController {
         offset: FUtil.isEmptyString(weight.value) ? 0 : weight.value.length));
     url.value = petInfo.avt!;
     breedList.value =
-        petInfo.isDog ? BaseData().breedInfo.dog : BaseData().breedInfo.cat;
+        petInfo.isDog ? (BaseData().breedInfo.dog ?? <String>[]) : (BaseData().breedInfo.cat ?? <String>[]);
 
     update();
     super.onInit();

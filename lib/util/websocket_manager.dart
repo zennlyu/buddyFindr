@@ -1,18 +1,23 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
+import 'package:web_socket_channel/io.dart';
+import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:followcat/base_widget/tip_dialog/tip_dialog.dart';
 import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/chat_info.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/network/service/f_service_config.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/core/config/demo_config.dart';
 import '../main.dart';
 import '../model/pet_info.dart';
 import 'event_bus_action.dart';
 
 enum StatusEnum { connect, connecting, close, closing }
+
+/// WS scheme mirrors the HTTP config: wss when the API uses HTTPS.
+String get _wsScheme => FServiceConfig.useHttps ? 'wss' : 'ws';
 
 //聊天
 class WebSocketManager {
@@ -29,7 +34,7 @@ class WebSocketManager {
   bool isOut = true;
 
   late Timer timer;
-  late WebSocket webSocket;
+  late WebSocketChannel webSocket;
 
   factory WebSocketManager() {
     return _singleton;
@@ -47,28 +52,36 @@ class WebSocketManager {
   StatusEnum isConnect = StatusEnum.close; //默认为未连接
 
   Future connect() async {
+    // Demo mode: no backend to connect to.
+    if (DemoConfig.enabled) return;
     isOut = false;
     if (isConnect == StatusEnum.close) {
       print('聊天：开始链接');
       isConnect = StatusEnum.connecting;
       socketStatusController.add(StatusEnum.connecting);
+      final token = UserData().userToken.accessToken ?? '';
+      final url = '$_wsScheme://${FServiceConfig.host}/v1/chat/ws';
       try {
-        webSocket =
-            await WebSocket.connect("ws://${FServiceConfig.host}/v1/chat/ws");
+        // 修复 PROJECT_REVIEW 问题5: token in Authorization header, not URL/body.
+        webSocket = IOWebSocketChannel.connect(
+          Uri.parse(url),
+          headers: {'Authorization': 'Bearer $token'},
+        );
       } catch (e) {
-        
+        print('聊天：链接失败 $e');
       }
       isConnect = StatusEnum.connect;
-      webSocket.listen(_onReceive, onDone: () {
+      webSocket.stream.listen(_onReceive, onDone: () {
         print('聊天：连接关闭时响应');
         _onDone();
       }, onError: (error) {
         print('聊天：发生错误');
         _onDone();
       }, cancelOnError: true);
+      // App-level handshake (server also auto-handshakes on connect and pushes
+      // offline messages). access_token is carried in the Authorization header.
       send({
         "cmd": "handshake",
-        "access_token": UserData().userToken.accessToken
       });
       socketStatusController.add(StatusEnum.connect);
       return true;
@@ -179,7 +192,7 @@ class WebSocketManager {
     if (isConnect == StatusEnum.connect || isOut) {
       isConnect = StatusEnum.closing;
       socketStatusController.add(StatusEnum.closing);
-      await webSocket.close();
+      await webSocket.sink.close();
       isConnect = StatusEnum.close;
       socketStatusController.add(StatusEnum.close);
     }
@@ -191,7 +204,7 @@ class WebSocketManager {
       await _onDone();
     }
     print('聊天：发送数据$data');
-    webSocket.add(json.encode(data));
+    webSocket.sink.add(json.encode(data));
   }
 
   void printStatus() {
@@ -242,7 +255,7 @@ class CollarWebSocketManager {
 
   late Timer timer;
 
-  late WebSocket webSocket;
+  late WebSocketChannel webSocket;
 
   factory CollarWebSocketManager() {
     return _singleton;
@@ -260,21 +273,28 @@ class CollarWebSocketManager {
   StatusEnum isConnect = StatusEnum.close; //默认为未连接
 
   Future connect() async {
+    // Demo mode: no backend to connect to.
+    if (DemoConfig.enabled) return;
     isOut = false;
     if (isConnect == StatusEnum.close) {
       print('硬件：开始链接');
       isConnect = StatusEnum.connecting;
       socketStatusController.add(StatusEnum.connecting);
+      final token = UserData().userToken.accessToken ?? '';
+      final url = '$_wsScheme://${FServiceConfig.host}/v1/notify/ws';
       try {
-        webSocket =
-            await WebSocket.connect("ws://${FServiceConfig.host}/v1/notify/ws");
+        // 修复 PROJECT_REVIEW 问题5: token in Authorization header, not URL/body.
+        webSocket = IOWebSocketChannel.connect(
+          Uri.parse(url),
+          headers: {'Authorization': 'Bearer $token'},
+        );
       } catch (e) {
-        
+        print('硬件：链接失败 $e');
       }
 
       isConnect = StatusEnum.connect;
 
-      webSocket.listen(_onReceive, onDone: () {
+      webSocket.stream.listen(_onReceive, onDone: () {
         print('硬件：连接关闭时响应');
         _onDone();
       }, onError: (error) {
@@ -283,7 +303,6 @@ class CollarWebSocketManager {
       }, cancelOnError: true);
       send({
         "cmd": "handshake",
-        "access_token": UserData().userToken.accessToken
       });
       socketStatusController.add(StatusEnum.connect);
       return true;
@@ -415,7 +434,7 @@ class CollarWebSocketManager {
     if (isConnect == StatusEnum.connect || isOut) {
       isConnect = StatusEnum.closing;
       socketStatusController.add(StatusEnum.closing);
-      await webSocket.close();
+      await webSocket.sink.close();
       isConnect = StatusEnum.close;
       socketStatusController.add(StatusEnum.close);
     }
@@ -426,7 +445,7 @@ class CollarWebSocketManager {
       await _onDone();
     }
     print('硬件：发送数据$data');
-    webSocket.add(json.encode(data));
+    webSocket.sink.add(json.encode(data));
   }
 
   void printStatus() {

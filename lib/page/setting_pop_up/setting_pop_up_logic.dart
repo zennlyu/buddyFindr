@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 import '../../main.dart';
 import '../../network/composer/f_composer.dart';

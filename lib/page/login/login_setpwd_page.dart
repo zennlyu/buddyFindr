@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import '../../base_widget/border_widget.dart';
 import '../../base_widget/button_widget.dart';
 import '../../base_widget/f_appbar.dart';

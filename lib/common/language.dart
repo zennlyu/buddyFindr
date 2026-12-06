@@ -1,11 +1,10 @@
 import 'package:followcat/common/storage_manager.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 class Language extends Translations {
   static Locale getLocale() {
-    String language =
-    StorageManager.sharedPreferences.getString(FStorageKey.language);
+    String language = StorageManager.sharedPreferences.getString(FStorageKey.language) ?? '';
     if (language == 'en_US') {
       List<String> code = language.split('_');
       return Locale(code[0], code[1]);

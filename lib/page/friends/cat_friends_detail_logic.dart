@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/gps_info.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 import '../../base_widget/chat_bottom_sheet.dart';
 import '../../base_widget/f_tips.dart';

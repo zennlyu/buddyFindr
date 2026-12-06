@@ -69,7 +69,7 @@ class _FAppBarState extends State<FAppBar> {
               icon: widget.leading ?? FSvgImage('assets/icons_v2.1/back.svg'),
               color: widget.color,
               onPressed: () {
-                widget.backAction();
+                widget.backAction?.call();
               },
             )
           : Container(width: 0),
@@ -137,7 +137,7 @@ class _NavBackItemState extends State<NavBackItem> {
                 ),
                 color: Colors.white,
                 onPressed: () {
-                  widget.backAction();
+                  widget.backAction?.call();
                 },
               ),
             ),

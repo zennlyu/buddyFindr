@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:common_utils/common_utils.dart';
 import 'package:flutter/material.dart' hide Image;
-import 'package:flutter_datetime_picker/flutter_datetime_picker.dart';
+import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart';
 import 'package:followcat/page/place/start_mark.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:google_maps_cluster_manager/google_maps_cluster_manager.dart';
+import 'package:followcat/compat/cluster_compat.dart';
 import '../../base_widget/chat_bottom_sheet.dart';
 import '../../base_widget/f_tips.dart';
 import '../../base_widget/simple_confirm_dialog.dart';
@@ -25,8 +25,8 @@ import '../../util/event_bus_action.dart';
 import '../../util/f_route.dart';
 import '../../util/f_util.dart';
 import 'package:flutter/cupertino.dart' hide Image;
-import 'package:get/get.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:followcat/compat/getx_shim.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart' hide Cluster, ClusterManager;
 
 import 'marker_info.dart';
 import 'seek_help_marker.dart';
@@ -239,7 +239,7 @@ class PlaceLogic extends GetxController {
 
     if (isFirstStart) {
       isFirstStart = true;
-      manager.setMapId(controller.mapId);
+      manager.setMapId(controller);
       gMapCtrl.complete(controller);
     }
   }

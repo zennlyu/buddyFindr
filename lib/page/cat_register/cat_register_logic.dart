@@ -1,4 +1,4 @@
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 class CatRegisterLogic extends GetxController {
   var petCatType = true.obs;

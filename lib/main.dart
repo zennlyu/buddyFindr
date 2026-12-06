@@ -5,7 +5,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/core/config/demo_config.dart';
 import 'package:event_bus/event_bus.dart';
 import 'package:oktoast/oktoast.dart';
 
@@ -26,17 +27,23 @@ EventBus eventBus = EventBus();
 
 main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
-  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
-  await FirebaseCrashlytics.instance
-      .setCrashlyticsCollectionEnabled(kDebugMode);
-  await FirebaseAnalytics().setAnalyticsCollectionEnabled(true);
+  // Firebase requires platform config (GoogleService-Info.plist / google-services.json)
+  // that is absent in demo mode — skip it so the app launches keyless.
+  if (!DemoConfig.enabled) {
+    await Firebase.initializeApp();
+    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
+    await FirebaseCrashlytics.instance
+        .setCrashlyticsCollectionEnabled(kDebugMode);
+    await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(true);
+  }
   await StorageManager.init();
   await UserData().getToken();
   WebSocketManager.init();
   CollarWebSocketManager.init();
-  FirebaseUtil firebaseUtil = Get.put(FirebaseUtil());
-  await firebaseUtil.init();
+  if (!DemoConfig.enabled) {
+    FirebaseUtil firebaseUtil = Get.put(FirebaseUtil());
+    await firebaseUtil.init();
+  }
 
   BaseData().breedInfo = await FComposer.compose(
       FService.breeds(),
@@ -50,8 +57,8 @@ main() async {
 
   runApp(
     ScreenUtilInit(
-        designSize: Size(390, 844),
-        builder: () => OKToast(child: GetMaterialApp(
+        designSize: const Size(390, 844),
+        builder: (context, child) => OKToast(child: GetMaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'FOLLOWCAT',
           theme: amsTheme,

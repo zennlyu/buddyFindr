@@ -5,7 +5,7 @@ import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:photo_view/photo_view.dart';
 import 'album_logic.dart';
@@ -63,7 +63,7 @@ class _AlbumPageState extends State<AlbumPage> {
                               backgroundDecoration:
                                   BoxDecoration(color: Colors.black),
                               imageProvider: NetworkImage(FUtil.getUrl(
-                                  ctrl.picList.reversed.toList!()[index].path)),
+                                  ctrl.picList.reversed.toList()[index].path ?? '')),
                               enableRotation: false,
                               maxScale: PhotoViewComputedScale.covered * 0.8,
                               minScale: PhotoViewComputedScale.contained * 0.8,
@@ -88,10 +88,10 @@ class _AlbumPageState extends State<AlbumPage> {
                                             margin: EdgeInsets.only(right: 1),
                                             child: FImage(
                                               '',
-                                              url: FUtil.getUrl(ctrl!
+                                              url: FUtil.getUrl(ctrl
                                                   .picList.reversed
                                                   .toList()[index]
-                                                  .path),
+                                                  .path ?? ''),
                                               width: 50.w,
                                               height: 40.w,
                                             )),
@@ -110,10 +110,10 @@ class _AlbumPageState extends State<AlbumPage> {
                             ),
                             onPressed: () async {
                               print('sss');
-                              await FService.savePic(FUtil.getUrl(ctrl!
+                              await FService.savePic(FUtil.getUrl(ctrl
                                   .picList.reversed
                                   .toList()[ctrl.index.value]
-                                  .path));
+                                  .path ?? ''));
                             },
                           )),
                           Expanded(

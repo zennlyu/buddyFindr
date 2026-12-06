@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:google_maps_cluster_manager/google_maps_cluster_manager.dart';
+import 'package:followcat/compat/cluster_compat.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import '../../base_widget/f_image.dart';
 import '../../base_widget/image_draw.dart';
@@ -12,8 +12,8 @@ import '../../util/event_bus_action.dart';
 import '../../util/f_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:followcat/compat/getx_shim.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart' hide Cluster, ClusterManager;
 import '../../util/f_route.dart';
 
 import '../delect_cat/set_pet_state/set_pet_page.dart';
@@ -80,40 +80,40 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
   Future<Marker> Function(Cluster<Place>) get _markerBuilder =>
       (cluster) async {
         BitmapDescriptor icon = await ImageDraw.getMarkerBitmap(
-            cluster.count == 1 ? 70 : 180,
+            (cluster.count ?? 0) == 1 ? 70 : 180,
             subTitle: logic.mapDisplayModeIndex == 0 ? "pets" : "Losts",
             hexColor: logic.mapDisplayModeIndex == 0
                 ? FColor.colorBlue6C8AF4
                 : FColor.colorYellowFDBE1E,
-            text: cluster.count == 1 ? "" : cluster.count.toString());
+            text: (cluster.count ?? 0) == 1 ? "" : (cluster.count ?? 0).toString());
 
-        if (cluster.count == 1) {
-          BitmapDescriptor img = logic.iconMap[cluster.items.last.petId]!;
+        if ((cluster.count ?? 0) == 1) {
+          BitmapDescriptor img = logic.iconMap[cluster.items?.last.petId]!;
           if (logic.mapDisplayModeIndex == 0) {
-            img = logic.iconMap[cluster.items.last.petId]!;
+            img = logic.iconMap[cluster.items?.last.petId]!;
           } else if (logic.mapDisplayModeIndex == 1) {
-            img = logic.iconLostMap[cluster.items.last.petId]!;
+            img = logic.iconLostMap[cluster.items?.last.petId]!;
           }else if (logic.mapDisplayModeIndex == 2) {
-            img = logic.iconLocationMap[cluster.items.last.petId]!;
+            img = logic.iconLocationMap[cluster.items?.last.petId]!;
           }
           icon = img;
         };
 
         return Marker(
-            markerId: MarkerId(cluster.getId()),
-            position: cluster.location,
+            markerId: MarkerId(cluster.getId() ?? ''),
+            position: cluster.location ?? const LatLng(0, 0),
 
             anchor:Offset(0.5, 0.7),
             onTap: () {
-              if (cluster.items.length == 1) {
+              if ((cluster.items?.length ?? 0) == 1) {
                 if (logic.mapDisplayModeIndex == 0) {
-                  logic.onMarkerTapped(MarkerId(cluster.items.last.petId!));
+                  logic.onMarkerTapped(MarkerId(cluster.items?.last.petId ?? ''));
                 } else if (logic.mapDisplayModeIndex == 1) {
-                  logic.onHelpMarkerTapped(MarkerId(cluster.items.last.petId!));
+                  logic.onHelpMarkerTapped(MarkerId(cluster.items?.last.petId ?? ''));
                 }
               }
               print('cluster---- $cluster');
-              cluster.items.forEach((p) => print(p));
+              cluster.items?.forEach((p) => print(p));
             },
             icon:icon);
       };
@@ -144,7 +144,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                               controller.setMapStyle(FStyle.mapStyle);
                               if (ctrl.gMapCtrl.isCompleted)
                                 ctrl.gMapCtrl.complete(controller);
-                              ctrl.manager.setMapId(controller.mapId);
+                              ctrl.manager.setMapId(controller);
                             },
                             onCameraMove: (CameraPosition position) {
                               ctrl.showSelectedInfo.value = false;

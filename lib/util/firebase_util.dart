@@ -1,7 +1,8 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_disposable.dart';
+import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/core/config/demo_config.dart';
 
 import '../main.dart';
 
@@ -23,6 +24,7 @@ class FirebaseUtil extends GetxService {
 
    initFCM() async {
      // init push message
+     if (DemoConfig.enabled) return; // no Firebase in demo mode
      await Firebase.initializeApp();
      _firebaseMessaging = FirebaseMessaging.instance;
 
@@ -65,7 +67,7 @@ class FirebaseUtil extends GetxService {
      // initialise the plugin. app_icon needs to be a added as a drawable resource to the Android head project
 
      const AndroidInitializationSettings initializationSettingsAndroid = AndroidInitializationSettings('@mipmap/ic_launcher');
-     const IOSInitializationSettings initializationSettingsIOS = IOSInitializationSettings();
+     const DarwinInitializationSettings initializationSettingsIOS = DarwinInitializationSettings();
 
      final InitializationSettings initializationSettings = InitializationSettings(
        android: initializationSettingsAndroid,
@@ -73,8 +75,8 @@ class FirebaseUtil extends GetxService {
      );
      await _flutterLocalNotificationsPlugin.initialize(
        initializationSettings,
-       onSelectNotification: (payload) async {
-         await onSelectNotification(payload ?? '');
+       onDidReceiveNotificationResponse: (NotificationResponse response) async {
+         await onSelectNotification(response.payload ?? '');
        },
      );
    }
@@ -88,11 +90,11 @@ class FirebaseUtil extends GetxService {
      const AndroidNotificationDetails androidPlatformChannelSpecifics = AndroidNotificationDetails(
        'followcat channel id',
        'followcat channel name',
-       'followcat channel description',
+       channelDescription: 'followcat channel description',
        importance: Importance.max,
      );
 
-     const IOSNotificationDetails iosPlatformChannelSpecifics = IOSNotificationDetails(
+     const DarwinNotificationDetails iosPlatformChannelSpecifics = DarwinNotificationDetails(
        presentAlert: true,
        presentSound: true,
      );

@@ -9,7 +9,7 @@ import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 
 import '../../base_widget/simple_confirm_dialog.dart';
 import '../../base_widget/toggle_bottom_sheet.dart';
@@ -19,7 +19,7 @@ import 'setting_status_logic.dart';
 //自己的猫，可以编辑
 class SettingStatusPage extends StatelessWidget {
   final logic = Get.put(SettingStatusLogic());
-  CollarInfo item =
+  CollarInfo? item =
       UserData().collarList.length == 0 ? null : UserData().collarList[0];
   late int percent;
 
@@ -427,9 +427,9 @@ class SettingStatusPage extends StatelessWidget {
                                         behavior: HitTestBehavior.opaque,
                                         onTap: () async {
                                           ToggleBottomSheet.show(
-                                              context, item, (int mode) {
-                                            if (mode != item.mode) {
-                                              ctrl.setMode(item, mode);
+                                              context, item ?? CollarInfo(), (int mode) {
+                                            if (mode != (item?.mode)) {
+                                              ctrl.setMode(item ?? CollarInfo(), mode);
                                             }
                                           });
                                         },

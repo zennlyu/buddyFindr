@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/util/f_route.dart';
-import 'package:get/get.dart';
+import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/page/setting_pop_up/setting_pop_up_page.dart';
 import 'setting_collar_logic.dart';
 
@@ -84,10 +84,10 @@ class SettingCollarPage extends StatelessWidget {
     );
   }
 
-  _item(String title, String title1, Function onTap) {
+  _item(String title, String title1, GestureTapCallback onTap) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: onTap!,
+      onTap: onTap,
       child: Container(
           padding: EdgeInsets.only(left: 20.w, right: 20.w),
           alignment: Alignment.centerLeft,
