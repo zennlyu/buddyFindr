@@ -651,3 +651,13 @@
 | `3d352cf` | 表驱动测试覆盖 15 个受保护端点（pets/user/gps/lost/social/conf/pic/collar/upload/两个 WS），无 token 必须 401。若路由被误挂到公开组会直接失败 | 后端 18 包全绿；gofmt/vet 0 |
 
 **Round 47 结束基线**：后端 18 包全绿；App 204 文件、0/0/0；arch 0；reachable 204/204；shim 123/123；ui 213/110/0。
+
+---
+
+## Round 48 — 2026-12-06 · 鉴权与签名中间件单测
+
+| 提交（root） | 内容 | 验证 |
+|---|---|---|
+| `6d6e782` | `AuthMiddleware`：缺失/畸形 Authorization、verifier 报错、userID 注入；`SignMiddleware`：正确签名 + body 还原、缺失/错误/篡改签名、GET 放行、未配置密钥 500 | 后端 18 包全绿；pkg/httpserver 覆盖新增 9 个测试 |
+
+**Round 48 结束基线**：后端 18 包全绿；App 204 文件、0/0/0；arch 0；reachable 204/204；shim 123/123；ui 213/110/0。
