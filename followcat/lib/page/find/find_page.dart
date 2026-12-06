@@ -29,10 +29,11 @@ class FindPage extends StatefulWidget {
 class _FindPage extends State<FindPage> {
   late int flash;
 
-  final logic = Get.put(FindLogic());
+  final FindLogic logic = FindLogic();
 
   @override
   void initState() {
+    logic.start();
     AppLog.d(Endpoint.loopback(port: const Port(8082)));
     logic.getBatteryPercentage(PetStore().defaultCollarInfo).then((percent) {
       percent = logic.percent;
@@ -43,15 +44,15 @@ class _FindPage extends State<FindPage> {
 
   @override
   void dispose() {
-    Get.delete<FindLogic>();
+    logic.close();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<FindLogic>(
-      init: FindLogic(),
-      builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+      animation: logic,
+      builder: (context, _) => Scaffold(
         backgroundColor: FColor.black,
         body: PetStore().isNotCollarPet(PetStore().defaultPetInfo.petId)
             ? Center(
@@ -63,7 +64,7 @@ class _FindPage extends State<FindPage> {
             : Obx(() => ((PetStore().defaultCollarInfo.online == true))
                 ? Stack(
                     children: [
-                      ...ctrl.catInfo,
+                      ...logic.catInfo,
                       GoogleMap(
                         mapType: MapType.normal,
                         style: FStyle.mapStyle,
@@ -73,13 +74,13 @@ class _FindPage extends State<FindPage> {
                         myLocationEnabled: true,
                         myLocationButtonEnabled: false,
                         mapToolbarEnabled: false,
-                        initialCameraPosition: ctrl.mapCenter,
-                        onMapCreated: ctrl.onMapCreated,
+                        initialCameraPosition: logic.mapCenter,
+                        onMapCreated: logic.onMapCreated,
                       ),
                       Positioned(
                         top: 50,
                         left: 30,
-                        child: _typeHotspotItem(FindType.hotspot, ctrl,
+                        child: _typeHotspotItem(FindType.hotspot, logic,
                             "commusearch", context, false),
                       ),
                       Positioned(
@@ -123,7 +124,7 @@ class _FindPage extends State<FindPage> {
                                   lineWidth: 5.0,
                                   animation: true,
                                   percent: 0,
-                                  // percent: ctrl.percent*0.01,
+                                  // percent: logic.percent*0.01,
                                   circularStrokeCap: CircularStrokeCap.round,
                                   progressColor: FColor.colorGreenBattery,
                                 ),
@@ -134,7 +135,7 @@ class _FindPage extends State<FindPage> {
                   )
                 : Stack(
                     children: [
-                      ...ctrl.catInfo,
+                      ...logic.catInfo,
                       GoogleMap(
                         mapType: MapType.normal,
                         style: FStyle.mapStyle,
@@ -144,23 +145,23 @@ class _FindPage extends State<FindPage> {
                         tiltGesturesEnabled: false,
                         myLocationButtonEnabled: false,
                         mapToolbarEnabled: false,
-                        initialCameraPosition: ctrl.mapCenter,
-                        onMapCreated: ctrl.onMapCreated,
-                        markers: Set<Marker>.of(ctrl.markers.values),
+                        initialCameraPosition: logic.mapCenter,
+                        onMapCreated: logic.onMapCreated,
+                        markers: Set<Marker>.of(logic.markers.values),
                         polylines:
-                            ctrl.currentType.value == FindType.focusing ||
-                                    ctrl.currentType.value == FindType.finish
-                                ? Set<Polyline>.of(ctrl.polylines.values)
+                            logic.currentType.value == FindType.focusing ||
+                                    logic.currentType.value == FindType.finish
+                                ? Set<Polyline>.of(logic.polylines.values)
                                 : <Polyline>{},
                       ),
                       Positioned(
                         top: 50,
                         left: 30,
-                        child: _typeHotspotItem(FindType.hotspot, ctrl,
+                        child: _typeHotspotItem(FindType.hotspot, logic,
                             "commusearch", context, true),
                       ),
-                      if (ctrl.currentType.value == FindType.focusing ||
-                          ctrl.currentType.value == FindType.finish)
+                      if (logic.currentType.value == FindType.focusing ||
+                          logic.currentType.value == FindType.finish)
                         Positioned(
                           top: 120,
                           child: Container(
@@ -171,13 +172,13 @@ class _FindPage extends State<FindPage> {
                               crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                // Text('${ctrl.distance}${SessionStore().confInfo.distanceCompany}',style: FStyle.getHTS(64.sp,color: FColor.colorC)),
+                                // Text('${logic.distance}${SessionStore().confInfo.distanceCompany}',style: FStyle.getHTS(64.sp,color: FColor.colorC)),
                               ],
                             ),
                           ),
                         ),
-                      if (ctrl.currentType.value == FindType.voice ||
-                          ctrl.currentType.value == FindType.voiceFinish)
+                      if (logic.currentType.value == FindType.voice ||
+                          logic.currentType.value == FindType.voiceFinish)
                         Positioned(
                           top: 80,
                           child: Container(
@@ -189,7 +190,7 @@ class _FindPage extends State<FindPage> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                    '${ctrl.distance}${SessionStore().confInfo.distanceCompany}',
+                                    '${logic.distance}${SessionStore().confInfo.distanceCompany}',
                                     style: FStyle.getHTS(64.sp,
                                         color: FColor.colorC)),
                                 Text(
@@ -201,7 +202,7 @@ class _FindPage extends State<FindPage> {
                             ),
                           ),
                         ),
-                      // if(ctrl.currentType.value == FindType.hotspot)
+                      // if(logic.currentType.value == FindType.hotspot)
                       //   Positioned(
                       //     top: 120,
                       //     child: Container(
@@ -243,7 +244,7 @@ class _FindPage extends State<FindPage> {
                                       (PetStore().defaultCollarInfo.battery ??
                                               0) *
                                           0.01,
-                                  // percent: ctrl.percent*0.01,
+                                  // percent: logic.percent*0.01,
                                   circularStrokeCap: CircularStrokeCap.round,
                                   progressColor: FColor.colorGreenBattery,
                                 ),
@@ -259,39 +260,39 @@ class _FindPage extends State<FindPage> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                ctrl.currentType.value == FindType.hotspot ||
-                                        ctrl.areWeInOfflineMode == true
-                                    ? _typeHotSpotVoiceItem(ctrl, context)
-                                    : _typeVoiceItem(
-                                        FindType.voice, ctrl, 'voice', context),
+                                logic.currentType.value == FindType.hotspot ||
+                                        logic.areWeInOfflineMode == true
+                                    ? _typeHotSpotVoiceItem(logic, context)
+                                    : _typeVoiceItem(FindType.voice, logic,
+                                        'voice', context),
                                 const SizedBox(
                                   height: 20,
                                 ),
-                                ctrl.currentType.value == FindType.hotspot ||
-                                        ctrl.areWeInOfflineMode == true
-                                    ? _typeHotSpotPhotoItem(
-                                        FindType.camera, ctrl, 'photo', context)
-                                    : _typePhotoItem(FindType.camera, ctrl,
+                                logic.currentType.value == FindType.hotspot ||
+                                        logic.areWeInOfflineMode == true
+                                    ? _typeHotSpotPhotoItem(FindType.camera,
+                                        logic, 'photo', context)
+                                    : _typePhotoItem(FindType.camera, logic,
                                         'photo', context),
                                 const SizedBox(
                                   height: 20,
                                 ),
-                                ctrl.currentType.value == FindType.hotspot ||
-                                        ctrl.areWeInOfflineMode == true
+                                logic.currentType.value == FindType.hotspot ||
+                                        logic.areWeInOfflineMode == true
                                     ? _typeHotSpotCameraItem(FindType.camera,
-                                        ctrl, 'camera', context)
-                                    : _typeCameraItem(FindType.camera, ctrl,
+                                        logic, 'camera', context)
+                                    : _typeCameraItem(FindType.camera, logic,
                                         'camera', context),
                                 const Expanded(child: SizedBox()),
-                                ctrl.currentType.value == FindType.hotspot ||
-                                        ctrl.areWeInOfflineMode == true
+                                logic.currentType.value == FindType.hotspot ||
+                                        logic.areWeInOfflineMode == true
                                     ? _typeHotSpotFocusingItem(
                                         FindType.focusing,
-                                        ctrl,
+                                        logic,
                                         'focusing',
                                         context)
-                                    : _typeFocusingItem(FindType.focusing, ctrl,
-                                        'focusing', context),
+                                    : _typeFocusingItem(FindType.focusing,
+                                        logic, 'focusing', context),
                               ],
                             ),
                           ))
@@ -302,97 +303,97 @@ class _FindPage extends State<FindPage> {
   }
 
   Widget _typeFocusingItem(
-      FindType type, FindLogic ctrl, String svg, BuildContext context) {
+      FindType type, FindLogic logic, String svg, BuildContext context) {
     return GestureDetector(
       child: FSvgImage(
-          'assets/icons/$svg${ctrl.currentType.value == type ? '_on' : '_black'}.svg'),
-      onTap: () => ctrl.selectType(type, context),
+          'assets/icons/$svg${logic.currentType.value == type ? '_on' : '_black'}.svg'),
+      onTap: () => logic.selectType(type, context),
     );
   }
 
-  Widget _typeHotspotItem(FindType type, FindLogic ctrl, String svg,
+  Widget _typeHotspotItem(FindType type, FindLogic logic, String svg,
       BuildContext context, bool isOnline) {
     return GestureDetector(
         child: FSvgImage(
-            'assets/icons/$svg${ctrl.areWeInOfflineMode == true ? '_on' : '_black'}.svg'),
+            'assets/icons/$svg${logic.areWeInOfflineMode == true ? '_on' : '_black'}.svg'),
         onTap: () => {
               isOnline
                   ? {
-                      ctrl.areWeInOfflineMode == true
-                          ? ctrl.selectType(FindType.focusing, context)
-                          : ctrl.selectType(type, context),
-                      ctrl.areWeInOfflineMode = !ctrl.areWeInOfflineMode,
-                      ctrl.udpToP(),
+                      logic.areWeInOfflineMode == true
+                          ? logic.selectType(FindType.focusing, context)
+                          : logic.selectType(type, context),
+                      logic.areWeInOfflineMode = !logic.areWeInOfflineMode,
+                      logic.udpToP(),
                     }
                   : () {},
             });
   }
 
   Widget _typeVoiceItem(
-      FindType type, FindLogic ctrl, String svg, BuildContext context) {
+      FindType type, FindLogic logic, String svg, BuildContext context) {
     return GestureDetector(
       child: FSvgImage(
-        'assets/icons/$svg${ctrl.currentType.value == type ? '_black' : '_on'}.svg',
+        'assets/icons/$svg${logic.currentType.value == type ? '_black' : '_on'}.svg',
       ),
-      onTap: () => ctrl.selectType(type, context),
+      onTap: () => logic.selectType(type, context),
     );
   }
 
   Widget _typePhotoItem(
-      FindType type, FindLogic ctrl, String svg, BuildContext context) {
+      FindType type, FindLogic logic, String svg, BuildContext context) {
     return GestureDetector(
       child: FSvgImage(
-          'assets/icons/$svg${ctrl.currentType.value == type ? '_on' : '_black'}.svg'),
+          'assets/icons/$svg${logic.currentType.value == type ? '_on' : '_black'}.svg'),
       onTap: () => FRoute.push(FRoute.album),
     );
   }
 
   Widget _typeCameraItem(
-      FindType type, FindLogic ctrl, String svg, BuildContext context) {
+      FindType type, FindLogic logic, String svg, BuildContext context) {
     return GestureDetector(
       child: FSvgImage(
-          'assets/icons/$svg${ctrl.currentType.value == type ? '_on' : '_black'}.svg'),
+          'assets/icons/$svg${logic.currentType.value == type ? '_on' : '_black'}.svg'),
       onTap: () => FRoute.push(FRoute.albumPhotoTaking),
     );
   }
 
   Widget _typeHotSpotFocusingItem(
-      FindType type, FindLogic ctrl, String svg, BuildContext context) {
+      FindType type, FindLogic logic, String svg, BuildContext context) {
     return GestureDetector(
       child: const FSvgImage('assets/icons/focusing_green.svg'),
       onTap: () {},
     );
   }
 
-  Widget _typeHotSpotVoiceItem(FindLogic ctrl, BuildContext context) {
+  Widget _typeHotSpotVoiceItem(FindLogic logic, BuildContext context) {
     return GestureDetector(
       child: const FSvgImage(
         'assets/icons/voice_green.svg',
       ),
       onTap: () {
-        AppLog.d("ctrl.caller = 1;");
-        ctrl.caller = 1;
+        AppLog.d("logic.caller = 1;");
+        logic.caller = 1;
       },
     );
   }
 
   Widget _typeHotSpotPhotoItem(
-      FindType type, FindLogic ctrl, String svg, BuildContext context) {
+      FindType type, FindLogic logic, String svg, BuildContext context) {
     return GestureDetector(
       child: const FSvgImage('assets/icons/photo_green.svg'),
       onTap: () {
-        ctrl.caller = 3;
+        logic.caller = 3;
       },
     );
   }
 
   Widget _typeHotSpotCameraItem(
-      FindType type, FindLogic ctrl, String svg, BuildContext context) {
+      FindType type, FindLogic logic, String svg, BuildContext context) {
     return GestureDetector(
       child: const FSvgImage('assets/icons/camera_green.svg'),
       onTap: () {
-        AppLog.d("ctrl.caller = 2;");
-        ctrl.caller = 2;
+        AppLog.d("logic.caller = 2;");
+        logic.caller = 2;
       },
     );
   }
