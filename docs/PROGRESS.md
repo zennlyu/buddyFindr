@@ -233,7 +233,7 @@
 
 **意义**：release 构建不再把聊天内容、坐标、配对状态、请求细节写入 logcat；日志只有一个入口，且默认只在 debug 可见。
 
-**Round 8 结束基线**：App 216 文件、0 errors / 196 warnings / 1,973 infos；arch 0；ui_rules 615/360/0；api_path_check OK；format 通过。
+**Round 8 结束基线**：App 216 文件、0 errors / 196 warnings / 1,973 infos；arch 0；ui_rules 598/359/0；api_path_check OK；format 通过。
 
 ---
 
@@ -254,4 +254,4 @@
 |---|---|---|
 | `52718fb` | 删除三处页面级死代码：`setting_status_page.getBatteryPercentage`（从未调用，电量写死 85%）、`find_page.snapshot`（复制自 logic 且首行 `return`，连带清理 pic/timer 字段与未用 widget）、`chat_page.init/follow/isFollow`（仅注释引用）。page→network 文件 7→3 | analyze 0 errors，warnings 196→190 |
 
-**Round 10 结束基线**：App 216 文件、0 errors / 190 warnings / 1,969 infos；arch 0；ui_rules 615/360/0；api_path OK；后端 17 包全绿（未改动）。
+**Round 10 结束基线**：App 216 文件、0 errors / 190 warnings / 1,969 infos；arch 0；ui_rules 598/359/0；api_path OK；后端 17 包全绿（未改动）。
