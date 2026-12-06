@@ -772,3 +772,17 @@
 | root `28b8bfd` | **SEC-01（代码侧）**：`SignMiddlewareWithPrevious` 支持 `SIGN_SECRET_PREVIOUS` 轮换窗口；配置/env/测试补齐 | 后端 18 包全绿；新增窗口开关测试 |
 
 **Round 58 结束基线**：App 199 文件、0/0/0；后端 18 包全绿；其余门禁全绿。
+
+---
+
+## Round 59 — 2026-12-06 · API-01：tag/email 契约删除
+
+已批准的 API-01 决策执行完成（破坏性契约变更，但对应的 Go 路由本来就不存在）：
+
+- 删除 7 条 path / 10 个 operation：`/v1/tags`、`/v1/tag/{id}*`、`/v1/email/*`、`/v1/vcode/detach`；
+- 移除 46 个仅被这些 operation 引用（或本就无引用）的 schema；
+- `/v1/lost/{tag_id}` 仅保留 GET（Go 的 GET `/v1/lost/{pet_id}` 仍匹配）；
+- `contract_test.go` 的 `knownSpecOnly` 清空；
+- 契约从 72/83/119 变为 **65/73/73**，contract lint 与路由 parity 通过。
+
+**Round 59 结束基线**：后端 18 包全绿；契约 65 paths / 73 ops / 73 schemas；App 199 文件、0/0/0；其余门禁全绿。

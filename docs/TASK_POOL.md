@@ -17,7 +17,7 @@
 
 | ID | 状态 | 事项 | 证据 | 建议 |
 |---|---|---|---|---|
-| API-01 | doing | `tag/*`、`tags`、`email/login`、`email/vcode`、`vcode/detach` 契约有、Go 未实现（10 个 operation） | `api/openapi.yaml` vs `ft-backend-go/internal/` | **决策：删除**。从 OpenAPI 移除 tag/email 族与相关 schema；保留 `/v1/sn/{tag_id}` 落地跳转 |
+| API-01 | done | tag/email 家族从契约删除 | `api/openapi.yaml` | **完成证据**：删除 7 条 path / 10 个 operation 与 46 个孤立 schema；`knownSpecOnly` 清空；65 paths / 73 ops / 73 schemas，contract lint + 路由 parity 通过；保留 `/v1/sn/{tag_id}` 落地跳转 |
 | API-02 | done | 线上存在但未记录的路由 | `device/handler.go`、`cmd/api/main.go` | **完成证据**：OpenAPI 已补 `DELETE /v1/collar/{cid}`、`/healthz`、`/readyz`；`/uploads/*` 是静态文件挂载，单列为 SEC-03 |
 | SEC-04 | doing | 上传文件签名 URL 或私有存储桶（替代 public-by-URL） | `/uploads/*` | **决策：短期签名 URL**（`exp` + HMAC，本地磁盘）；旧无签名 URL 返回 403；私桶作为后续演进 |
 | SEC-06 | done | 按账号的登录失败锁定 | `internal/auth`、`pkg/ratelimit` | **完成证据**：10 次/15 分钟/账号，超限 429 ACCOUNT_LOCKED，成功登录清零；3 个 handler 单测 |
@@ -192,3 +192,4 @@
 | DONE-102 | 移除对动态值调用 `.tr`（collar cid/version） | followcat `cbc73c7` |
 | DONE-103 | 新增 DecodeJSON / SignMiddleware fuzz 目标（种子随 go test 执行） | root `e3b04b6` |
 | DONE-104 | 静态文件服务禁止目录穿越（`../`、`%2e%2e`）回归测试 | root `1b05334` |
+| DONE-105 | 删除 tag/email 契约与 46 个孤立 schema；spec-only allowlist 清零 | root（本轮） |

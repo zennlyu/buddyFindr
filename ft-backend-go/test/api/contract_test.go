@@ -15,18 +15,7 @@ import (
 // knownSpecOnly lists operations present in api/openapi.yaml but not wired in
 // the Go router. Each entry must carry the task-pool id that will resolve it;
 // the list is a ratchet — removing an entry requires the diff to shrink.
-var knownSpecOnly = map[string]string{
-	"POST /v1/email/login":   "API-01 (legacy tag/email family; decide implement vs delete)",
-	"POST /v1/email/vcode":   "API-01",
-	"POST /v1/vcode/detach":  "API-01",
-	"GET /v1/tags":           "API-01 (whole tag family has no Go implementation)",
-	"GET /v1/tag/{}":         "API-01",
-	"POST /v1/tag/{}":        "API-01",
-	"DELETE /v1/tag/{}":      "API-01",
-	"PUT /v1/tag/{}/color":   "API-01",
-	"PUT /v1/tag/{}/is_lost": "API-01",
-	"POST /v1/lost/{}":       "API-02 (contract uses {tag_id}; Go publishes at /v1/lost)",
-}
+var knownSpecOnly = map[string]string{}
 
 // knownCodeOnly lists live routes missing from the contract.
 var knownCodeOnly = map[string]string{}
