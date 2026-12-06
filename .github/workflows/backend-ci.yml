@@ -10,11 +10,15 @@ on:
     branches: [main]
     paths:
       - 'ft-backend-go/**'
+      - 'api/**'
+      - 'scripts/contract_lint.py'
       - '.github/workflows/backend-ci.yml'
   pull_request:
     branches: [main]
     paths:
       - 'ft-backend-go/**'
+      - 'api/**'
+      - 'scripts/contract_lint.py'
       - '.github/workflows/backend-ci.yml'
 
 defaults:
@@ -30,6 +34,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.22'
+          cache: true
       - name: gofmt
         run: |
           # List files that are not gofmt-formatted; fail if any
@@ -50,6 +55,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.22'
+          cache: true
       - name: Download deps
         run: go mod download
       - name: Run tests
@@ -64,6 +70,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.22'
+          cache: true
       - name: Build api binary
         run: go build -trimpath -ldflags="-s -w" -o /tmp/api ./cmd/api
       - name: Build migrate binary
@@ -82,14 +89,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate OpenAPI YAML
-        working-directory: api
-        run: |
-          pip3 install pyyaml --quiet
-          python3 -c "
-          import yaml, sys
-          with open('openapi.yaml') as f:
-              doc = yaml.safe_load(f)
-          assert doc['openapi'].startswith('3.'), f'Expected OpenAPI 3.x, got {doc[\"openapi\"]}'
-          print(f'OpenAPI {doc[\"openapi\"]} valid: {len(doc[\"paths\"])} paths, {len(doc[\"components\"][\"schemas\"])} schemas')
-          "
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PyYAML
+        run: pip install pyyaml
+      - name: Contract structure + operationId checks
+        run: python3 scripts/contract_lint.py
+      # Route<->contract parity is enforced inside `go test ./...`
+      # (test/api TestRouteContractParity), so it needs no separate job.
