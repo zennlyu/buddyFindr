@@ -446,3 +446,17 @@
 **剩余 3 条告警**均为真实语义待决：`dropdown_search` 清除语义（`null!`）2 条、`defaultCollarInfo` 的 null 判断 1 条，已登记为 `APP-DROPDOWN-01` / `APP-PET-01`。
 
 **Round 28 结束基线**：App 222 文件、0 errors / **3 warnings** / 1,865 infos；arch 0；ui 491/123/0。
+
+---
+
+## Round 29 — 2026-12-06 · 静态告警清零并上锁
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `fea84fe` | 从 `main.dart` 做可达性扫描，发现 `base_widget/dropdown_search` 整个组件无人 import；删除 3 个文件 | analyze warnings 3→1；文件 222→219 |
+| `2ebd809` | 最后一个告警：home 用 `collarList.isEmpty` 判断「无项圈」，不再读取非空 `late defaultCollarInfo` 并做 null 比较 | **0 warnings / 0 errors** |
+| `7077aed` | App CI 从 `--no-fatal-warnings` 改为 warnings fatal（infos 仍非致命），锁定零告警基线 | 本地 analyze 确认 |
+
+**里程碑**：App analyzer 首次达到 **0 errors / 0 warnings**（1,820 infos）。
+
+**Round 29 结束基线**：App 219 文件、0 errors / **0 warnings** / 1,820 infos；arch 0；ui 491/122/0。
