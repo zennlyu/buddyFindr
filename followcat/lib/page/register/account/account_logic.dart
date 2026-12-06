@@ -1,13 +1,16 @@
+import 'package:flutter/foundation.dart';
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/util/f_route.dart';
 
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/data/app_controller.dart';
+import 'package:followcat/util/nav.dart';
 
-class AccountLogic extends GetxController {
-  var account = ''.obs;
-  var password = ''.obs;
-  var eye = true.obs;
-  var isNew = false.obs;
+class AccountLogic extends AppController {
+  final ValueNotifier<String> account = ValueNotifier<String>('');
+  final ValueNotifier<String> password = ValueNotifier<String>('');
+  final ValueNotifier<bool> eye = ValueNotifier<bool>(true);
+  final ValueNotifier<bool> isNew = ValueNotifier<bool>(false);
 
   inputAccount(v) {
     account.value = v;
@@ -23,12 +26,22 @@ class AccountLogic extends GetxController {
 
   next() {
     FTips.toast('Feature not available yet'.tr);
-    FRoute.offAndToNamed(FRoute.login);
+    Nav.offAndToNamed(FRoute.login);
+  }
+
+  @override
+  void dispose() {
+    account.dispose();
+    password.dispose();
+    eye.dispose();
+    isNew.dispose();
+    super.dispose();
   }
 
   @override
   void onInit() {
-    isNew.value = Get.arguments['isNew'] ?? false;
+    final args = Nav.arguments;
+    isNew.value = args is Map ? (args['isNew'] as bool? ?? false) : false;
     super.onInit();
   }
 }
