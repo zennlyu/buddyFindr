@@ -471,3 +471,16 @@
 | `d09e1f8` | 新增 `tool/reachable_check.dart`：从 main.dart 沿 import/export/part 遍历，任何不可达文件 CI 失败 | 204/204 reachable |
 
 **Round 30 结束基线**：App 204 文件、0 errors / 0 warnings / 1,718 infos；arch 0；ui 462/114/0。
+
+---
+
+## Round 31 — 2026-12-06 · analyzer infos 1,718 → 318
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `710c1d3` | `dart fix` 应用 897 处 const 修正（constructors/declarations/literals/in_immutables），93 文件；回退一处非法的实例字段 `const` | 0 errors / 0 warnings；infos 1,718→681 |
+| `df2a953` | 再应用 337 处风格修正：unnecessary_this/new、字符串插值、collection literals、is_empty、super parameters、SizedBox-for-whitespace | infos 681→**318** |
+
+**Round 31 结束基线**：App 204 文件、0 errors / 0 warnings / **318 infos**；arch 0；reachable 204/204；ui 462/114/0。
+
+剩余 infos 主要是 `USE_KEY_IN_WIDGET_CONSTRUCTORS`（60）、`LIBRARY_PRIVATE_TYPES_IN_PUBLIC_API`（42）、`DEPRECATED_MEMBER_USE`（33）、命名/花括号等低风险风格项。

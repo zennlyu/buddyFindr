@@ -158,3 +158,5 @@
 | DONE-70 | CI 将 analyzer warnings 设为 fatal，锁定 0 warning | followcat `7077aed` |
 | DONE-71 | 删除 9 个无导航的路由与 15 个不可达页面/文件（-1,596 行） | followcat `ac79587` |
 | DONE-72 | 新增 `tool/reachable_check.dart` 并接入 CI，禁止不可达文件 | followcat `d09e1f8` |
+| DONE-73 | 批量 const 归一（897 处），infos 1,718→681 | followcat `710c1d3` |
+| DONE-74 | 批量风格归一（337 处），infos 681→318 | followcat `df2a953` |
