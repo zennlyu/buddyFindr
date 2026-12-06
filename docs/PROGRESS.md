@@ -869,3 +869,14 @@
 - `flutter analyze` 仍为 0 diagnostics；ui 0/107/0；shim 117。
 
 **I18N-01 完成**。
+
+---
+
+## Round 67 — 2026-12-06 · APP-02 共享验证码确认组件
+
+- 三个注销/复位流程（账号删除、宠物删除、项圈复位）保留各自文案与动作；
+- 新增 `base_widget/code_confirm_form.dart`：统一验证码输入、重发按钮、确认/取消；
+- 重发文案从 GetX `Rx` 改为 `ValueNotifier`，新组件不增加 shim 依赖；
+- 使用 `FColor.danger` 替代 `Colors.red`；裸色值 107→104。
+
+**APP-02 完成**。

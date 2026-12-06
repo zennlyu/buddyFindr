@@ -30,7 +30,7 @@
 | APP-DROPDOWN-01 | done | `dropdown_search` 的 `null!` 清除语义 | `lib/base_widget/dropdown_search` | **完成证据**：该组件从 main 不可达（无任何外部 import），3 个文件整体删除 |
 | APP-I18N-01 | done | 翻译覆盖与硬编码 CJK | `lib/common/language.dart` | **完成证据**：`.tr` key 缺失 0；硬编码 CJK **0**；新增 `tool/i18n_check.dart` CI 门禁（en/zh key 一致 + 所有字面 `.tr` 有翻译） |
 | APP-LOC-01 | done | 位置权限逻辑反转 | `lib/data/location_service.dart` | **完成证据**：登录改为 best-effort 申请定位、绝不阻塞；定位关闭仅提示不阻断导航；`currentPosition` 改为可空 + 安全 getter；commit `33a5e1c` |
-| APP-02 | doing | 重复页面去重 | `my_details` 两套、`setting_status_default*` 三套、`pair`≡`pairFirst` | **决策：保留三套注销流程，仅抽取共享「验证码确认」子组件；cat_register 两页保留**（文案/入口不同） |
+| APP-02 | done | 重复页面去重 | `my_details` 两套、`setting_status_default*` 三套、`pair`≡`pairFirst` | **完成证据**：三个注销/复位流程保留独立文案与动作，共享 `CodeConfirmForm`（验证码输入/重发/确认/取消）；`sendText` 改 `ValueNotifier`，不新增 shim 依赖 |
 | WEB-01 | doing | `followcat_web` 处置 | 9/18 端点后端已不存在；签名写死 `'666'`；2023 年后无提交 | **决策：归档只读**到 `archived/followcat_web`，不构建；README 标注；随后删除 |
 
 ## P1 — 后端（可自主执行）
@@ -196,3 +196,4 @@
 | DONE-105 | 删除 tag/email 契约与 46 个孤立 schema；spec-only allowlist 清零 | root `8f1d606` |
 | DONE-106 | API-03：vcode/check_phone/宠物删除验证码/丢失开关落地；删除无后端 GPS 上传 | root + followcat |
 | DONE-107 | 翻译补齐 + CJK 清零 + `i18n_check` CI 门禁 | followcat `c536ed6` |
+| DONE-108 | 三个注销流程共享 `CodeConfirmForm`（APP-02） | followcat `17b62f0` |
