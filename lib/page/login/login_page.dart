@@ -3,13 +3,11 @@ import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/util/f_route.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 
 import '../web_page.dart';
 import 'login_logic.dart';
@@ -25,14 +23,6 @@ class _LoginPage extends State<LoginPage> {
   TapGestureRecognizer recognizerPrivacy = TapGestureRecognizer();
   TapGestureRecognizer recognizerTerms = TapGestureRecognizer();
   TapGestureRecognizer recognizerSignUp = TapGestureRecognizer();
-  GoogleSignIn _googleSignIn = GoogleSignIn(
-    scopes: <String>[
-      'email',
-      'https://www.googleapis.com/auth/contacts.readonly',
-    ],
-  );
-  FirebaseAuth _auth = FirebaseAuth.instance;
-  late GoogleSignInAccount _currentUser;
 
   @override
   void initState() {

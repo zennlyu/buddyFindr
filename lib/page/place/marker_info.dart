@@ -3,7 +3,6 @@ import 'dart:ui';
 
 import '../../base_widget/f_image.dart';
 import '../../common/f_color.dart';
-import '../../model/collar_info.dart';
 import '../../model/gps_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -66,9 +65,6 @@ class _MarkerInfoState extends State<MarkerInfo> {
 
   @override
   Widget build(BuildContext context) {
-    CollarInfo collarInfo = PetStore().collarList.firstWhere(
-        (element) => element?.petId == widget.info?.pet?.petId,
-        orElse: () => CollarInfo());
     bool isNotVisible = false; //不可见
     AppLog.d(
         'MarkerInfo ${widget.info?.pet?.petId == PetStore().defaultPetInfo.petId} isNotVisible = $isNotVisible');

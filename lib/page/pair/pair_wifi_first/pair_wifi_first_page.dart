@@ -60,7 +60,6 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
     }
     _connectivitySubscription =
         _connectivity.onConnectivityChanged.listen(_updateConnectionStatus);
-    initPlatformState();
 
     BlufiPlugin.instance.onMessageReceived(
         successCallback: (String? data) async {
@@ -85,21 +84,6 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
         errorCallback: (String? error) {});
 
     super.initState();
-  }
-
-  Future<void> initPlatformState() async {
-    String platformVersion;
-    // Platform messages may fail, so we use a try/catch PlatformException.
-    try {
-      platformVersion = (await BlufiPlugin.instance.platformVersion)!;
-    } on PlatformException {
-      platformVersion = 'Failed to get platform version.';
-    }
-
-    // If the widget was removed from the tree while the asynchronous platform
-    // message was in flight, we want to discard the reply rather than calling
-    // setState to update our non-existent appearance.
-    if (mounted) return;
   }
 
   Future<bool> requestWifiInfoPermisson() async {
@@ -157,12 +141,6 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
     if (isGranted) {
       wifiName = (await info.getWifiName()) ?? ''; // FooNetwork
       var wifiBSSID = await info.getWifiBSSID(); // 11:22:33:44:55:66
-      var wifiIP = await info.getWifiIP(); // 192.168.1.43
-      var wifiIPv6 =
-          await info.getWifiIPv6(); // 2001:0db8:85a3:0000:0000:8a2e:0370:7334
-      var wifiSubmask = await info.getWifiSubmask(); // 255.255.255.0
-      var wifiBroadcast = await info.getWifiBroadcast(); // 192.168.1.255
-      var wifiGateway = await info.getWifiGatewayIP();
       AppLog.d('wifiName = $wifiName wifiBSSID = $wifiBSSID');
       setState(() {});
     }

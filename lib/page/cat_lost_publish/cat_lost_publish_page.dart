@@ -10,7 +10,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../base_widget/border_widget.dart';
@@ -38,7 +37,6 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
   List images = [];
 
   final logic = Get.put(CatLostItemLogic());
-  Completer<GoogleMapController> _controller = Completer();
 
   // Store info info
   TextEditingController ownerController = TextEditingController();
@@ -56,11 +54,6 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
   String text = "";
   String lo = "";
   String la = "";
-
-  static final CameraPosition _kGooglePlex = CameraPosition(
-    target: LatLng(37.42796133580664, -122.085749655962),
-    zoom: 14.4746,
-  );
 
   @override
   void initState() {

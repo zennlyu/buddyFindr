@@ -82,7 +82,6 @@ class ImageDraw {
     final Paint shadowPaint = Paint()..color = Colors.blue.withAlpha(100);
     final double shadowWidth = 15.0;
     final Paint borderPaint = Paint()..color = FColor.white;
-    final double borderWidth = 3.0;
     // Add shadow circle
     canvas.drawRRect(
         RRect.fromRectAndCorners(
