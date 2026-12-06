@@ -8,6 +8,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 import '../web_page.dart';
 import 'login_logic.dart';
@@ -20,7 +21,7 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPage extends State<LoginPage> {
-  // final logic = Get.put(LoginLogic());
+  final LoginLogic logic = LoginLogic();
   TapGestureRecognizer recognizerHelp = TapGestureRecognizer();
   TapGestureRecognizer recognizerPrivacy = TapGestureRecognizer();
   TapGestureRecognizer recognizerTerms = TapGestureRecognizer();
@@ -28,6 +29,7 @@ class _LoginPage extends State<LoginPage> {
 
   @override
   void initState() {
+    logic.start();
     recognizerHelp.onTap = () {
       Navigator.of(context).push(CupertinoPageRoute(builder: (context) {
         return WebPage(
@@ -56,14 +58,14 @@ class _LoginPage extends State<LoginPage> {
       }));
     };
     recognizerSignUp.onTap = () {
-      FRoute.push(FRoute.register);
+      context.push(FRoute.register);
     };
     super.initState();
   }
 
   @override
   void dispose() {
-    Get.delete<LoginLogic>();
+    logic.close();
     super.dispose();
   }
 
@@ -92,85 +94,83 @@ class _LoginPage extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<LoginLogic>(
-      init: LoginLogic(),
-      builder: (ctrl) => Scaffold(
-          // bottomNavigationBar: Container(
-          //     height: 120,
-          //     child: Column(
-          //       children: [
-          //         Row(
-          //           mainAxisAlignment: MainAxisAlignment.center,
-          //           children: [
-          //             Container(
-          //               width: 100,
-          //               height: 1,
-          //               color: FColor.colorGrayB2B2B2,
-          //             ),
-          //             Text(
-          //               "  Or continue with  ",
-          //               style: FStyle.getHTS(
-          //                   14, color: FColor.colorGrayB2B2B2),
-          //             ),
-          //             Container(
-          //               width: 100,
-          //               height: 1,
-          //               color: FColor.colorGrayB2B2B2,
-          //             ),
-          //           ],
-          //         ),
-          //         Container(
-          //           height: 80,
-          //           alignment: Alignment.center,
-          //           child: Container(
-          //               padding: EdgeInsets.only(top: 20.w, bottom: 13.w),
-          //               child: Row(
-          //                 mainAxisAlignment: MainAxisAlignment.center,
-          //                 children: [
-          //                   GestureDetector(
-          //                     child: FSvgImage(
-          //                         'assets/icons_v2.1/facebook.svg',
-          //                         width: 24.w, height: 24.w),
-          //                     onTap: () {
-          //                       if (ctrl.agree.value == false) {
-          //                         FTips.toast('login_tip1'.tr);
-          //                         return;
-          //                       }
-          //                       FacebookUtil.signInWithFacebook(
-          //                               (token, avt) async {
-          //                             String pid = await FlutterGetuuid
-          //                                 .platformUid;
-          //                             logic.otherLogin({
-          //                               "third_access_token": token,
-          //                               // third-party access token
-          //                               "channel": 1,
-          //                               // login channel, 1=FB, 2=GOOGLE
-          //                               "avt": avt,
-          //                               // third-party avatar (base64)
-          //                               "pid": pid
-          //                               // device id
-          //                             });
-          //                           });
-          //                     },
-          //                   ),
-          //                   SizedBox(width: 20.w),
-          //                   GestureDetector(
-          //                     child: FSvgImage('assets/icons_v2.1/google.svg',
-          //                         width: 20.w, height: 20.w),
-          //                     onTap: () {
-          //                       if (ctrl.agree.value == false) {
-          //                         FTips.toast('login_tip1'.tr);
-          //                         return;
-          //                       }
-          //                       signInWithGoogle();
-          //                     },
-          //                   ),
-          //                 ],
-          //               )),
-          //         ),
-          //       ],
-          //     )),
-          body: Stack(
+    return Scaffold(
+      // bottomNavigationBar: Container(
+      //     height: 120,
+      //     child: Column(
+      //       children: [
+      //         Row(
+      //           mainAxisAlignment: MainAxisAlignment.center,
+      //           children: [
+      //             Container(
+      //               width: 100,
+      //               height: 1,
+      //               color: FColor.colorGrayB2B2B2,
+      //             ),
+      //             Text(
+      //               "  Or continue with  ",
+      //               style: FStyle.getHTS(
+      //                   14, color: FColor.colorGrayB2B2B2),
+      //             ),
+      //             Container(
+      //               width: 100,
+      //               height: 1,
+      //               color: FColor.colorGrayB2B2B2,
+      //             ),
+      //           ],
+      //         ),
+      //         Container(
+      //           height: 80,
+      //           alignment: Alignment.center,
+      //           child: Container(
+      //               padding: EdgeInsets.only(top: 20.w, bottom: 13.w),
+      //               child: Row(
+      //                 mainAxisAlignment: MainAxisAlignment.center,
+      //                 children: [
+      //                   GestureDetector(
+      //                     child: FSvgImage(
+      //                         'assets/icons_v2.1/facebook.svg',
+      //                         width: 24.w, height: 24.w),
+      //                     onTap: () {
+      //                       if (logic.agree.value == false) {
+      //                         FTips.toast('login_tip1'.tr);
+      //                         return;
+      //                       }
+      //                       FacebookUtil.signInWithFacebook(
+      //                               (token, avt) async {
+      //                             String pid = await FlutterGetuuid
+      //                                 .platformUid;
+      //                             logic.otherLogin({
+      //                               "third_access_token": token,
+      //                               // third-party access token
+      //                               "channel": 1,
+      //                               // login channel, 1=FB, 2=GOOGLE
+      //                               "avt": avt,
+      //                               // third-party avatar (base64)
+      //                               "pid": pid
+      //                               // device id
+      //                             });
+      //                           });
+      //                     },
+      //                   ),
+      //                   SizedBox(width: 20.w),
+      //                   GestureDetector(
+      //                     child: FSvgImage('assets/icons_v2.1/google.svg',
+      //                         width: 20.w, height: 20.w),
+      //                     onTap: () {
+      //                       if (logic.agree.value == false) {
+      //                         FTips.toast('login_tip1'.tr);
+      //                         return;
+      //                       }
+      //                       signInWithGoogle();
+      //                     },
+      //                   ),
+      //                 ],
+      //               )),
+      //         ),
+      //       ],
+      //     )),
+      body: Stack(
         children: [
           SizedBox(
             width: MediaQuery.of(context).size.width,
@@ -206,12 +206,12 @@ class _LoginPage extends State<LoginPage> {
                               GestureDetector(
                                 behavior: HitTestBehavior.opaque,
                                 onTap: () {
-                                  ctrl.loginType();
+                                  logic.loginType();
                                 },
                                 child: Container(
                                     alignment: Alignment.center,
                                     decoration: BoxDecoration(
-                                      color: ctrl.isPwdLogin.value
+                                      color: logic.isPwdLogin.value
                                           ? FColor.colorGrayF2F2F2
                                           : FColor.colorBlue4D5DFA,
                                       borderRadius: BorderRadius.circular(16),
@@ -222,7 +222,7 @@ class _LoginPage extends State<LoginPage> {
                                       child: Text(
                                         "Email",
                                         style: FStyle.getHTS(12,
-                                            color: ctrl.isPwdLogin.value
+                                            color: logic.isPwdLogin.value
                                                 ? null
                                                 : FColor.white),
                                       ),
@@ -234,12 +234,12 @@ class _LoginPage extends State<LoginPage> {
                               GestureDetector(
                                 behavior: HitTestBehavior.opaque,
                                 onTap: () {
-                                  ctrl.loginType();
+                                  logic.loginType();
                                 },
                                 child: Container(
                                     alignment: Alignment.center,
                                     decoration: BoxDecoration(
-                                      color: ctrl.isPwdLogin.value
+                                      color: logic.isPwdLogin.value
                                           ? FColor.colorBlue4D5DFA
                                           : FColor.colorGrayF2F2F2,
                                       borderRadius: BorderRadius.circular(16),
@@ -250,7 +250,7 @@ class _LoginPage extends State<LoginPage> {
                                       child: Text(
                                         "Password",
                                         style: FStyle.getHTS(12,
-                                            color: ctrl.isPwdLogin.value
+                                            color: logic.isPwdLogin.value
                                                 ? FColor.white
                                                 : null),
                                       ),
@@ -286,12 +286,12 @@ class _LoginPage extends State<LoginPage> {
                                   ),
                                   isCollapsed: true),
                               style: FStyle.getBTS(14.sp),
-                              onChanged: ctrl.inputAccount,
+                              onChanged: logic.inputAccount,
                             )),
-                            // ctrl.isSendLogin.value ? GestureDetector(
+                            // logic.isSendLogin.value ? GestureDetector(
                             //   onTap: (){
-                            //     FPickers.show(context, ctrl.zoneList.map((element) => element.toString()).toList(), ctrl.selectZone.value.zone, (s){
-                            //       ctrl.changeZone(ctrl.zoneList.firstWhere((element) => element.toString() == s));
+                            //     FPickers.show(context, logic.zoneList.map((element) => element.toString()).toList(), logic.selectZone.value.zone, (s){
+                            //       logic.changeZone(logic.zoneList.firstWhere((element) => element.toString() == s));
                             //     });
                             //   },
                             //   child: Container(
@@ -299,7 +299,7 @@ class _LoginPage extends State<LoginPage> {
                             //     // color: Colors.red,
                             //     padding: EdgeInsets.only(right: 15),
                             //     width: 80,
-                            //     child: Text('|  ${ctrl.selectZone.value.toString()}',textAlign:TextAlign.right ,style: FStyle.getPTS(12),),
+                            //     child: Text('|  ${logic.selectZone.value.toString()}',textAlign:TextAlign.right ,style: FStyle.getPTS(12),),
                             //   ),
                             // ):SizedBox()
                           ],
@@ -317,34 +317,35 @@ class _LoginPage extends State<LoginPage> {
                                 child: TextFormField(
                               textAlign: TextAlign.left,
                               obscureText:
-                                  ctrl.eye.value && ctrl.isPwdLogin.value,
+                                  logic.eye.value && logic.isPwdLogin.value,
                               decoration: InputDecoration(
                                 border: InputBorder.none,
                                 focusedBorder: InputBorder.none,
                                 enabledBorder: InputBorder.none,
                                 contentPadding:
                                     const EdgeInsets.only(left: 10, bottom: 13),
-                                hintText:
-                                    ctrl.isPwdLogin.value ? "Password" : 'Code',
+                                hintText: logic.isPwdLogin.value
+                                    ? "Password"
+                                    : 'Code',
                                 hintStyle: FStyle.getHTS(14.sp),
                               ),
                               style: FStyle.getBTS(14.sp),
-                              controller: ctrl.codePwdController,
+                              controller: logic.codePwdController,
                             )),
-                            !ctrl.isPwdLogin.value
+                            !logic.isPwdLogin.value
                                 ? GestureDetector(
                                     behavior: HitTestBehavior.opaque,
                                     onTap: () {
-                                      ctrl.sendCode();
+                                      logic.sendCode();
                                     },
                                     child: Container(
                                       padding: const EdgeInsets.only(
                                           left: 20, right: 10),
                                       width: 70,
                                       alignment: Alignment.center,
-                                      child: Text(ctrl.sendText.value,
+                                      child: Text(logic.sendText.value,
                                           style: FStyle.getBTS(14.sp,
-                                              color: ctrl.sendText.value ==
+                                              color: logic.sendText.value ==
                                                       "Send"
                                                   ? FColor.colorBlue4D5DFA
                                                   : FColor.colorGrayB2B2B2)),
@@ -352,8 +353,8 @@ class _LoginPage extends State<LoginPage> {
                                   )
                                 : GestureDetector(
                                     onTap: () {
-                                      ctrl.eye.value = !ctrl.eye.value;
-                                      ctrl.update();
+                                      logic.eye.value = !logic.eye.value;
+                                      logic.update();
                                     },
                                     child: Container(
                                         margin:
@@ -363,7 +364,7 @@ class _LoginPage extends State<LoginPage> {
                                           height: 20,
                                           child: FSvgImage(
                                             'assets/icons_v2.1/pwd_eyes.svg',
-                                            color: ctrl.eye.value
+                                            color: logic.eye.value
                                                 ? FColor.color9
                                                 : FColor.textClick,
                                           ),
@@ -380,7 +381,7 @@ class _LoginPage extends State<LoginPage> {
                             left: 20.w, right: 20.w, bottom: 8.w),
                         title: 'Log in',
                         onTap: () {
-                          ctrl.login();
+                          logic.login();
                         },
                       ),
                       SizedBox(height: 8.w),
@@ -388,10 +389,10 @@ class _LoginPage extends State<LoginPage> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           GestureDetector(
-                            onTap: ctrl.clickAgree,
+                            onTap: logic.clickAgree,
                             child: Padding(
                               padding: const EdgeInsets.only(right: 6.5),
-                              child: ctrl.agree.value
+                              child: logic.agree.value
                                   ? const Icon(Icons.check_box,
                                       size: 16, color: FColor.textHint)
                                   : const Icon(Icons.check_box_outline_blank,
@@ -425,10 +426,10 @@ class _LoginPage extends State<LoginPage> {
                         height: 10,
                       ),
                       Center(
-                        child: ctrl.isPwdLogin.value
+                        child: logic.isPwdLogin.value
                             ? GestureDetector(
                                 onTap: () {
-                                  FRoute.push(FRoute.forgotPassword);
+                                  context.push(FRoute.forgotPassword);
                                 },
                                 child: Text("Forgot password?",
                                     style: FStyle.getBTS(12,
@@ -463,7 +464,7 @@ class _LoginPage extends State<LoginPage> {
                             decoration: TextDecoration.underline),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
-                            FRoute.push(FRoute.createAccountPage);
+                            context.push(FRoute.createAccountPage);
                           }),
                   ]),
                 ),
@@ -485,7 +486,7 @@ class _LoginPage extends State<LoginPage> {
             ),
           )
         ],
-      )),
+      ),
     );
   }
 }

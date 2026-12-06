@@ -212,6 +212,12 @@ abstract class GetxController extends ChangeNotifier {
     if (condition && !_closed) notifyListeners();
   }
 
+  /// Public lifecycle entry for pages that own the controller directly.
+  void start() => _ensureInit();
+
+  /// Close the controller (onClose + dispose) without the registry.
+  void close() => _close();
+
   void _ensureInit() {
     if (_initialized) return;
     _initialized = true;
