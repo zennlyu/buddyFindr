@@ -2,7 +2,6 @@ package user
 
 import (
 	"net/http"
-	"strconv"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-playground/validator/v10"
@@ -65,14 +64,13 @@ type updateHotspotReq struct {
 }
 
 func (h *Handler) getProfile(w http.ResponseWriter, r *http.Request) {
-	targetID, err := parseUserID(chi.URLParam(r, "userid"))
+	targetID, err := httpserver.PathID(r, "userid")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
 	}
 	// 修复问题1: 取真实 userID from ctx，绝不硬编码 1。
-	requesterID := httpserver.UserIDFromContext(r.Context())
-	reqID, _ := strconv.ParseInt(requesterID, 10, 64)
+	reqID := httpserver.UserIDFromRequest(r)
 
 	prof, err := h.svc.GetProfile(r.Context(), reqID, targetID)
 	if err != nil {
@@ -83,14 +81,13 @@ func (h *Handler) getProfile(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) updateProfile(w http.ResponseWriter, r *http.Request) {
-	targetID, err := parseUserID(chi.URLParam(r, "userid"))
+	targetID, err := httpserver.PathID(r, "userid")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
 	}
 	// 修复问题7: 仅本人可改自己的资料。
-	requesterID := httpserver.UserIDFromContext(r.Context())
-	reqID, _ := strconv.ParseInt(requesterID, 10, 64)
+	reqID := httpserver.UserIDFromRequest(r)
 	if reqID != targetID {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrForbidden)
 		return
@@ -111,13 +108,12 @@ func (h *Handler) updateProfile(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) updatePassword(w http.ResponseWriter, r *http.Request) {
-	targetID, err := parseUserID(chi.URLParam(r, "userid"))
+	targetID, err := httpserver.PathID(r, "userid")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
 	}
-	requesterID := httpserver.UserIDFromContext(r.Context())
-	reqID, _ := strconv.ParseInt(requesterID, 10, 64)
+	reqID := httpserver.UserIDFromRequest(r)
 	if reqID != targetID {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrForbidden)
 		return
@@ -135,9 +131,8 @@ func (h *Handler) updatePassword(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) updateFCMToken(w http.ResponseWriter, r *http.Request) {
-	requesterID := httpserver.UserIDFromContext(r.Context())
-	reqID, err := strconv.ParseInt(requesterID, 10, 64)
-	if err != nil || reqID == 0 {
+	reqID := httpserver.UserIDFromRequest(r)
+	if reqID == 0 {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrUnauthorized)
 		return
 	}
@@ -155,13 +150,12 @@ func (h *Handler) updateFCMToken(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) deleteAccount(w http.ResponseWriter, r *http.Request) {
-	targetID, err := parseUserID(chi.URLParam(r, "userid"))
+	targetID, err := httpserver.PathID(r, "userid")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
 	}
-	requesterID := httpserver.UserIDFromContext(r.Context())
-	reqID, _ := strconv.ParseInt(requesterID, 10, 64)
+	reqID := httpserver.UserIDFromRequest(r)
 	if reqID != targetID {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrForbidden)
 		return
@@ -177,13 +171,12 @@ func (h *Handler) deleteAccount(w http.ResponseWriter, r *http.Request) {
 // updateWifi implements PUT /v1/user/{userid}/wifi.
 // 修复问题1: path userid == ctx.userID. 最多 3 个 wifi，每次覆盖。
 func (h *Handler) updateWifi(w http.ResponseWriter, r *http.Request) {
-	targetID, err := parseUserID(chi.URLParam(r, "userid"))
+	targetID, err := httpserver.PathID(r, "userid")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
 	}
-	requesterID := httpserver.UserIDFromContext(r.Context())
-	reqID, _ := strconv.ParseInt(requesterID, 10, 64)
+	reqID := httpserver.UserIDFromRequest(r)
 	if reqID != targetID {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrForbidden)
 		return
@@ -204,13 +197,12 @@ func (h *Handler) updateWifi(w http.ResponseWriter, r *http.Request) {
 // updateHotspot implements PUT /v1/user/{userid}/hotspot.
 // 修复问题1: path userid == ctx.userID. 最多 3 个热点，每次覆盖。
 func (h *Handler) updateHotspot(w http.ResponseWriter, r *http.Request) {
-	targetID, err := parseUserID(chi.URLParam(r, "userid"))
+	targetID, err := httpserver.PathID(r, "userid")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
 	}
-	requesterID := httpserver.UserIDFromContext(r.Context())
-	reqID, _ := strconv.ParseInt(requesterID, 10, 64)
+	reqID := httpserver.UserIDFromRequest(r)
 	if reqID != targetID {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrForbidden)
 		return
@@ -226,8 +218,4 @@ func (h *Handler) updateHotspot(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
-}
-
-func parseUserID(s string) (int64, error) {
-	return strconv.ParseInt(s, 10, 64)
 }

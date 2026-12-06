@@ -2,7 +2,6 @@ package config
 
 import (
 	"net/http"
-	"strconv"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-playground/validator/v10"
@@ -42,7 +41,7 @@ type updateUserConfReq struct {
 }
 
 func (h *Handler) getUserConf(w http.ResponseWriter, r *http.Request) {
-	uid, err := parsePathUserID(r)
+	uid, err := httpserver.PathID(r, "userid")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
@@ -61,7 +60,7 @@ func (h *Handler) getUserConf(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) updateUserConf(w http.ResponseWriter, r *http.Request) {
-	uid, err := parsePathUserID(r)
+	uid, err := httpserver.PathID(r, "userid")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
@@ -89,18 +88,7 @@ func (h *Handler) updateUserConf(w http.ResponseWriter, r *http.Request) {
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
 }
 
-// parsePathUserID parses the {userid} path param into an int64.
-func parsePathUserID(r *http.Request) (int64, error) {
-	return strconv.ParseInt(chi.URLParam(r, "userid"), 10, 64)
-}
-
-// isSelf reports whether the authenticated user (from ctx) matches the path
-// userid. 修复问题1: 防止越权读写他人配置。
+// isSelf reports whether the authenticated user matches the path userid.
 func isSelf(r *http.Request, targetID int64) bool {
-	s := httpserver.UserIDFromContext(r.Context())
-	id, err := strconv.ParseInt(s, 10, 64)
-	if err != nil {
-		return false
-	}
-	return id == targetID
+	return httpserver.UserIDFromRequest(r) == targetID
 }
