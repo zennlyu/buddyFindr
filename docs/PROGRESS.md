@@ -1446,3 +1446,14 @@
 - shim 49→47；Obx 6→5；analyze 0。
 
 **APP-01 仍 active**：剩余 5 个 Obx。
+
+---
+
+## Round 120 — 2026-12-06 · APP-01 my-details-edit 去 Rx
+
+- `MyDetailPageLogic` 改 `AppController`，全部 Rx 字段改 `ValueNotifier`；
+- `Get.arguments` → `Nav.arguments`；
+- 页面 Obx → AnimatedBuilder，去 shim；
+- shim 47→45；Obx 5→4；analyze 0。
+
+**APP-01 仍 active**：仅剩 3 个业务页面带 Obx（cat-lost-publish/find/place）。
