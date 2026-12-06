@@ -209,3 +209,15 @@
 | `9d90d02` | `user.ErrNotFound`/`userconfig.ErrNotFound` 改为 AppError 404（哨兵放在非 repo 文件，架构测试要求 repo 不依赖 HTTP）；OpenAPI 为 8 个 user/conf 操作补 404 | 17 包通过；contract lint OK |
 
 **Round 6 结束基线**：后端 17 包全绿；OpenAPI 72/82/120；App 215 文件、0 errors / 197 warnings、arch 0、ui_rules 642/360、格式通过。
+
+---
+
+## Round 7 — 2026-12-06 · App 日志安全 + 文档基线校准
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `53d932a` | 请求日志仅在 `kDebugMode` 输出；Authorization/FC-Sign/Cookie 与 pwd/vcode/token/secret/sign 字段全部脱敏；响应日志只留 method/path/status，不再打印 payload | analyze 0 errors；CJK ratchet 收紧 642→624 |
+| `abe1805` | 删除 WiFi 与热点保存时打印 SSID + 明文密码的两处日志 | analyze 0 errors |
+
+- ARCHITECTURE 中的 App 规模数字校准为当前真实值：215 个 Dart 文件、35,518 LOC；`page/` 139 文件 / 25,791 LOC（73%）。
+- App 基线：0 errors / 197 warnings / 2,241 infos；arch 0；ui_rules 624/360；api_path_check OK；format 通过。

@@ -120,3 +120,5 @@
 | DONE-37 | App API 路径 SSOT：`ApiPaths` + `tool/api_path_check.dart`（禁止其他文件出现 /v1 字面量） | followcat `644c608` |
 | DONE-38 | 上传路径拒绝 400、缺失身份 401（原全部 500） | root `7b42163` |
 | DONE-39 | user/config not-found 返回 404，契约补 404 | root `9d90d02` |
+| DONE-40 | App 请求日志仅 debug + 脱敏（Authorization/FC-Sign/密码/验证码） | followcat `53d932a` |
+| DONE-41 | 删除 WiFi/热点 SSID+明文密码日志 | followcat `abe1805` |

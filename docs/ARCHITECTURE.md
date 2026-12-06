@@ -89,7 +89,7 @@ cmd/api ──▶ internal/<domain>/handler ──▶ service ──▶ reposito
 
 ```
 main.dart（入口；eventBus 已移到 core/event_bus.dart，入口不再被反向依赖）
-  page/ (152 文件, 69% LOC) ──▶ network/ (101 边) ──▶ Dio/interceptors ──▶ 后端
+  page/ (139 文件, 73% LOC) ──▶ network/ (101 边) ──▶ Dio/interceptors ──▶ 后端
         │                     └─▶ data/ (74 边)         │
         ├─▶ model/                                   composer (envelope 解包)
         └─▶ compat/getx_shim.dart (151 importers)      mock/demo_adapter
