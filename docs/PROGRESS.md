@@ -711,3 +711,16 @@
 | `f233ff1` | `api_path_check.dart` 除“/v1 字面量只能出现在 ApiPaths”外，新增“每个 ApiPaths 成员必须有调用方”；当前 34 个成员全部被使用 | api=0；analyze 0 diagnostics |
 
 **Round 53 结束基线**：App 199 文件、0/0/0；routes 46；arch 0；reachable 199/199；shim 118/118；ui 213/107/0；后端 18 包全绿。
+
+---
+
+## Round 54 — 2026-12-06 · 翻译表清理
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `b353417` | 扫描所有字面量引用，删除 78 个无调用方的翻译 key（en_US/zh_CN 同步）；`language.dart` 445→279 行，剩余约 120 个 key 均有引用 | analyze 0 diagnostics；ui/arch/reachable/route/shim/api_path 全绿 |
+| `cbc73c7` | `'${item.cid}'.tr` / `'${item.version}'.tr` 改为普通字符串（运行时值不可能命中翻译表） | analyze 0 diagnostics |
+
+**新增待办**：`APP-I18N-01`（blocked）——53 个静态 `.tr` key 尚无中文翻译，需产品文案；剩余硬编码 CJK 213 处。
+
+**Round 54 结束基线**：App 199 文件、0/0/0；routes 46；arch 0；reachable 199/199；shim 118/118；ui 213/107/0；后端 18 包全绿。
