@@ -3,7 +3,10 @@ package auth
 import (
 	"context"
 	"errors"
+	"net/http"
 	"time"
+
+	"github.com/FurTrax/ft-backend-go/pkg/httpserver"
 )
 
 // ---- Domain types ----
@@ -92,12 +95,14 @@ type Service interface {
 // ---- Errors ----
 
 var (
-	ErrInvalidCredentials = errors.New("invalid credentials")
-	ErrInvalidVCode       = errors.New("invalid verification code")
-	ErrUserNotFound       = errors.New("user not found")
-	ErrTokenExpired       = errors.New("token expired")
-	ErrTokenInvalid       = errors.New("token invalid")
-	ErrEmailExists        = errors.New("email already registered")
+	// HTTP-ready sentinels for errors that leave the auth service.
+	ErrInvalidCredentials = httpserver.ErrUnauthorized
+	ErrInvalidVCode       = httpserver.NewAppError(http.StatusBadRequest, "INVALID_VCODE", "invalid verification code", nil)
+	ErrEmailExists        = httpserver.NewAppError(http.StatusBadRequest, "EMAIL_EXISTS", "email already registered", nil)
+	ErrTokenExpired       = httpserver.ErrUnauthorized
+	ErrTokenInvalid       = httpserver.ErrUnauthorized
+	// ErrUserNotFound is internal control flow, never returned to clients.
+	ErrUserNotFound = errors.New("user not found")
 )
 
 // ---- JWT config ----

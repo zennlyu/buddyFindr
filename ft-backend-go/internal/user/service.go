@@ -7,9 +7,9 @@ package user
 
 import (
 	"context"
-	"errors"
 
 	"github.com/FurTrax/ft-backend-go/internal/secpass"
+	"github.com/FurTrax/ft-backend-go/pkg/httpserver"
 )
 
 // UserProfile is the public-safe user representation returned by GET /v1/user.
@@ -243,8 +243,10 @@ func (s *service) UpdateHotspot(ctx context.Context, userID int64, params Update
 
 // Errors.
 var (
-	ErrNoPassword         = errors.New("no password set for this account")
-	ErrInvalidCredentials = errors.New("invalid credentials")
-	ErrInvalidVCode       = errors.New("invalid verification code")
-	ErrTooManyEntries     = errors.New("too many entries (max 3)")
+	// These are HTTP-ready sentinels: the mapping the handler used to do inline
+	// now lives on the value itself.
+	ErrNoPassword         = httpserver.ErrUnauthorized
+	ErrInvalidCredentials = httpserver.ErrUnauthorized
+	ErrInvalidVCode       = httpserver.ErrUnauthorized
+	ErrTooManyEntries     = httpserver.ErrBadRequest
 )

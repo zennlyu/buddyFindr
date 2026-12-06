@@ -1,7 +1,6 @@
 package user
 
 import (
-	"errors"
 	"net/http"
 	"strconv"
 
@@ -129,11 +128,6 @@ func (h *Handler) updatePassword(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := h.svc.UpdatePassword(r.Context(), targetID, req.OldPwd, req.NewPwd); err != nil {
-		// Map authz failures to 401; everything else 500.
-		if errors.Is(err, ErrInvalidCredentials) || errors.Is(err, ErrNoPassword) {
-			httpserver.RespondError(w, r, h.logger, httpserver.ErrUnauthorized)
-			return
-		}
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
@@ -174,11 +168,6 @@ func (h *Handler) deleteAccount(w http.ResponseWriter, r *http.Request) {
 	}
 	vcode := r.URL.Query().Get("vcode")
 	if err := h.svc.DeleteAccount(r.Context(), targetID, vcode); err != nil {
-		// Map vcode failures to 401; everything else 500.
-		if errors.Is(err, ErrInvalidVCode) {
-			httpserver.RespondError(w, r, h.logger, httpserver.ErrUnauthorized)
-			return
-		}
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
@@ -206,10 +195,6 @@ func (h *Handler) updateWifi(w http.ResponseWriter, r *http.Request) {
 	}
 	params := UpdateWifiParams{Wifis: req.Wifis, CID: req.CID}
 	if err := h.svc.UpdateWifi(r.Context(), targetID, params); err != nil {
-		if errors.Is(err, ErrTooManyEntries) {
-			httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
-			return
-		}
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
@@ -237,10 +222,6 @@ func (h *Handler) updateHotspot(w http.ResponseWriter, r *http.Request) {
 	}
 	params := UpdateHotspotParams{Hotspots: req.Hotspots}
 	if err := h.svc.UpdateHotspot(r.Context(), targetID, params); err != nil {
-		if errors.Is(err, ErrTooManyEntries) {
-			httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
-			return
-		}
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}

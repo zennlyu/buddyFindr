@@ -98,7 +98,7 @@ func TestRegister_BadVCode(t *testing.T) {
 	defer h.Close()
 	body := map[string]string{"email": "reg@example.com", "vcode": "000000", "pid": "pid-1"}
 	resp, b := h.DoPublic(t, http.MethodPost, "/v1/register", body)
-	h.MustError(t, http.StatusInternalServerError, "INTERNAL", resp, b)
+	h.MustError(t, http.StatusBadRequest, "INVALID_VCODE", resp, b)
 }
 
 // ---- 4. POST /v1/login/vcode ----
@@ -746,7 +746,7 @@ func TestResetUserPwd_BadVCode(t *testing.T) {
 	defer h.Close()
 	body := map[string]string{"email": "reset2@example.com", "vcode": "000000", "pwd": "newreset123"}
 	resp, b := h.DoPublic(t, http.MethodPost, "/v1/reset_user_pwd", body)
-	h.MustError(t, http.StatusInternalServerError, "INTERNAL", resp, b)
+	h.MustError(t, http.StatusBadRequest, "INVALID_VCODE", resp, b)
 }
 
 // ---- 31. POST /v1/lost ----
