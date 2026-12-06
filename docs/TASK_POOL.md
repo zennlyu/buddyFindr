@@ -55,7 +55,7 @@
 | APP-08 | doing | 设计系统收敛：裸色值/字号/间距迁到 token；统一 dialog/loading | `f_color.dart` 等 | **已完成**：ui_rules 棘轮；FTips 成为唯一 toast（fluttertoast 已删）。**待做**：dialog/loading 去重与 token 迁移 |
 | APP-09 | doing | i18n：CJK 硬编码 + 用户可见拼写错误 | `lib/` | **已完成**：CI 棘轮禁止新增（642 处基线）。**待做**：逐文件迁入 language.dart 并修正拼写 |
 | APP-10 | done | 修复 3 处泄漏的 `eventBus` 订阅（home_page 每次 build 重复订阅） | `home_page.dart:50-59` | 导航往返测试监听器数量不增长 |
-| APP-11 | doing | 拆分上帝对象 `UserData` → `SessionStore/PetStore/CollarStore/AppEventBus` | 447 引用 | **已完成**：`BaseData` 拆为 `BreedCatalog` + `AppUiState`。**待做**：UserData 的 session/pet/collar 三段 |
+| APP-11 | doing | 拆分上帝对象 `UserData` → `SessionStore/PetStore/CollarStore/AppEventBus` | 447 引用 | **已完成**：`BaseData` 拆为 `BreedCatalog` + `AppUiState`；UserData 的 social 段拆为 `SocialStore`。**待做**：session/pet/collar/position 四段 |
 | APP-12 | done | 架构规则脚本 `tool/arch_check.dart`（禁止 base_widget→network、model→data、main.dart 反向依赖） | — | 接入 app CI  **完成证据**：`tool/arch_check.dart` 棘轮（12 条已知违规），已接入 App CI。 |
 
 ## P1 — 仓库/基础设施
@@ -134,3 +134,4 @@
 | DONE-49 | 丢失宠物发布逻辑下沉到 logic；修复重复上传同一 XFile 的 bug | followcat `7a52230` |
 | DONE-50 | 登录锁定策略配置化（LOGIN_MAX_ATTEMPTS / LOGIN_WINDOW） | root `eb55a2e` |
 | DONE-51 | BaseData 拆为 BreedCatalog + AppUiState；删除 31 处旧引用与 15 个未用 import | followcat `187a1fe` |
+| DONE-52 | UserData 的 social 段拆为 SocialStore（关注/收藏 id 集与刷新） | followcat `1e04860` |

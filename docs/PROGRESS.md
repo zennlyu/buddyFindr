@@ -297,3 +297,13 @@
 | `187a1fe` | `BaseData` 同时承担品种字典、跨页 UI 状态、持久化与 eventBus。现拆为 `data/breed_catalog.dart`（`BreedInfo` + breedId 查询，纯数据）与 `data/app_ui_state.dart`（tab/refresh/unread，行为不变）；31 处引用迁移，`base_data.dart` 删除。顺带清理 15 个未用 import | analyze 0 errors；warnings 190→177；arch/ui/api_path OK |
 
 **Round 14 结束基线**：App 217 文件、0 errors / 177 warnings / 1,970 infos；arch 0；ui_rules 598/359/0；api_path OK。
+
+---
+
+## Round 15 — 2026-12-06 · 继续拆分 UserData：SocialStore
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `1e04860` | UserData 的关注列表/收藏丢失 id 集及两个拉取方法移到 `data/social_store.dart`（`followingPetIds` / `savedLostPetIds` / `refresh(petId)`，保留原 fire-and-forget 行为）；外部 10 处引用迁移，删除 3 个失效 import | analyze 0 errors；warnings 177；arch/ui/api_path OK |
+
+**Round 15 结束基线**：App 218 文件、0 errors / 177 warnings / 1,970 infos；UserData 已剥离 social 段，剩余 session/pet/collar/position。
