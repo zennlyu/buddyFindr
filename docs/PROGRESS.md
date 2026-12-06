@@ -1040,3 +1040,13 @@
 - root 内 `followcat` 的 analyze 0、全部门禁通过。
 
 **REPO-01 完成**。
+
+---
+
+## Round 82 — 2026-12-06 · APP-01 reset-password 切片
+
+- `ResetPasswordPage` 自持 `ResetPasswordLogic`，`start()`/`close()`；
+- `GetBuilder` 改 `AnimatedBuilder`，`ctrl.`→`logic.`；
+- Obx 保留；Get.put 40→39；shim 105；analyze 0。
+
+**APP-01 仍 active**：剩余 register/setting/find 等页面。
