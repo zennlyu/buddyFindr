@@ -1425,3 +1425,13 @@
 - shim 53→51；Obx 8→7；analyze 0。
 
 **APP-01 仍 active**：剩余 7 个 Obx。
+
+---
+
+## Round 118 — 2026-12-06 · APP-01 rescue 去 Rx
+
+- `RescueLogic` 改 `AppController`，3 个 Rx 字段改 `ValueNotifier`；
+- 页面 Obx → AnimatedBuilder，去 shim；
+- shim 51→49；Obx 7→6；analyze 0。
+
+**APP-01 仍 active**：剩余 6 个 Obx。
