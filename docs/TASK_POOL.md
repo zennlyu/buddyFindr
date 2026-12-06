@@ -24,6 +24,8 @@
 | SEC-05 | done | 公共写接口缺少尝试限流 | `pkg/httpserver`、`internal/app` | **完成证据**：60/min/IP+path（可配置），429 RATE_LIMITED；代理头仅在 TRUST_PROXY=true 时信任；Redis 故障 fail-open |
 | API-03 | blocked | App-only 路径/缺失能力 | `followcat/lib/network/service/f_service.dart` | 已修复：上传（uuid + 信封）、`/v1/pics/{userid}`。**仍待决策**：`/v1/check_phone`、`/v1/vcode/{delete_pet,delete_user,update_email,update_user_account}`、`/v1/pet/{id}/gps`、`/v1/lost/{id}/is_lost` —— 补后端或删功能（`DELETE /v1/pic/{id}` 已补齐） |
 | APP-01 | blocked | 决定 Flutter 状态管理终局：shim → 单一 `AppState` + go_router | `provider`/`go_router` 已声明但零引用 | 见 [ADR-0004](adr/0004-app-state-and-routing.md)；建议先做 AppState 再删 registry |
+| APP-PET-01 | blocked | `PetStore.defaultCollarInfo` 为非空 `late`，但存在 `== null` 判断与解绑时的 `null!`；需确定「无默认项圈」的表示 | `lib/data/pet_store.dart` | 统一为 nullable 或空 `CollarInfo()` 哨兵 |
+| APP-DROPDOWN-01 | todo | `dropdown_search` 清除按钮调用 `_handleOnChangeSelectedItem(null!)`，notifier 也以 `null!` 初始化 | `lib/base_widget/dropdown_search` | 让清除语义真正支持 null 并补测试 |
 | APP-LOC-01 | blocked | 位置权限逻辑疑似反转：`_handlePermission` 在定位服务**开启**时返回 false（登录直接中止），`loginAfter` 在开启时弹出「请打开定位」 | `lib/data/location_service.dart` | 需产品确认「登录是否必须定位」后修正并补测试 |
 | APP-02 | blocked | 删除重复页面（114 对相似页面 / 22 簇） | `my_details` 两套、`setting_status_default*` 三套、`pair`≡`pairFirst` | 产品确认 canonical 页面后删除未路由副本 |
 | WEB-01 | blocked | `followcat_web` 处置 | 9/18 端点后端已不存在；签名写死 `'666'`；2023 年后无提交 | 建议归档只读（ADR-0005），不现代化 |
@@ -150,3 +152,4 @@
 | DONE-64 | 4 个底部弹窗的 kumi popup chrome 统一到 `PopupWindow.showSheet` | followcat `6775478` |
 | DONE-65 | 白/黑/品牌蓝等重复色值收敛到 FColor token；裸色值 338→123 | followcat `3403ad3` |
 | DONE-66 | 删除未使用的局部变量/字段与死平台探测方法；warnings 133→112 | followcat `3b00c98` |
+| DONE-67 | 清理 62 个 dead null-aware、死 snapshot/倒计时块；warnings 112→3 | followcat `98c5ab4` |

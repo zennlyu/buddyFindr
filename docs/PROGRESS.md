@@ -434,3 +434,15 @@
 | `3b00c98` | 删除 24 个 analyzer 标记的未使用局部变量/字段：配对页 5 个网络信息读取、登录页残留 Google/Firebase 字段、丢失宠物页 map controller/camera、image_draw 局部、marker 的 CollarInfo；删除只读版本号后直接返回的 `initPlatformState` 及调用 | analyze 0 errors；warnings 133→112 |
 
 **Round 27 结束基线**：App 222 文件、0 errors / **112 warnings** / 1,867 infos；arch 0；ui 524/123/0。
+
+---
+
+## Round 28 — 2026-12-06 · 静态告警 112 → 3
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `98c5ab4` | 清理 62 个 analyzer 判定的 dead null-aware（非空左操作数）；删除 3 处被 `return;` 禁用的 snapshot/timer 死代码及字段；账号编辑/绑定邮箱的最后 3 份倒计时迁入 `Countdown`；`PetBottomSheet` 选中项移入 State；`OtherCatDetailPage` 改为真正的 StatefulWidget；修复聚簇点击死判断与解绑默认项圈的 `null!` | analyze 0 errors；warnings **112→3**；i18n 524→491 |
+
+**剩余 3 条告警**均为真实语义待决：`dropdown_search` 清除语义（`null!`）2 条、`defaultCollarInfo` 的 null 判断 1 条，已登记为 `APP-DROPDOWN-01` / `APP-PET-01`。
+
+**Round 28 结束基线**：App 222 文件、0 errors / **3 warnings** / 1,865 infos；arch 0；ui 491/123/0。
