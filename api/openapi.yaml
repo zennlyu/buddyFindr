@@ -2563,7 +2563,43 @@ paths:
           $ref: '#/components/responses/NotFound'
         '500':
           $ref: '#/components/responses/InternalError'
+        '403':
+          $ref: '#/components/responses/Forbidden'
       operationId: get_picPicId
+      parameters:
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+    delete:
+      tags:
+      - 设备/项圈
+      summary: 删除快照
+      description: 删除本人名下的一张项圈快照。非本人图片按 404 处理，避免泄露存在性。
+      operationId: delete_picPicId
+      responses:
+        '200':
+          description: 删除成功
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      type: object
+                      properties:
+                        ok:
+                          type: boolean
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
       parameters:
       - name: Authorization
         in: header

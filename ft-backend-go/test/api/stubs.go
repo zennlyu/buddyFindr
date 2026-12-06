@@ -724,6 +724,24 @@ func (r *MemDeviceRepo) GetPic(_ context.Context, picID string) (*device.Pic, er
 	return nil, device.ErrNotFound
 }
 
+func (r *MemDeviceRepo) DeletePic(_ context.Context, userID int64, picID string) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	p, ok := r.pics[picID]
+	if !ok || p.UserID != userID {
+		return device.ErrNotFound
+	}
+	delete(r.pics, picID)
+	byUser := r.picsByUser[userID]
+	for i, item := range byUser {
+		if item.PicID == picID {
+			r.picsByUser[userID] = append(byUser[:i], byUser[i+1:]...)
+			break
+		}
+	}
+	return nil
+}
+
 func (r *MemDeviceRepo) ListPics(_ context.Context, q device.PicQuery) ([]*device.Pic, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()

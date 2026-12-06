@@ -40,6 +40,7 @@ func (h *Handler) Mount(r chi.Router) {
 	r.Get("/v1/gps/{pet_id}", h.getPetGps)
 	r.Get("/v1/track/{pet_id}", h.getTrack)
 	r.Get("/v1/pic/{pic_id}", h.getPic)
+	r.Delete("/v1/pic/{pic_id}", h.deletePic)
 	r.Get("/v1/pics/{userid}", h.listPics)
 	r.Get("/v1/neighbours", h.listNeighbours)
 }
@@ -252,13 +253,24 @@ func (h *Handler) getTrack(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) getPic(w http.ResponseWriter, r *http.Request) {
+	uid := httpserver.UserIDFromRequest(r)
 	picID := chi.URLParam(r, "pic_id")
-	pic, err := h.svc.GetPic(r.Context(), picID)
+	pic, err := h.svc.GetPic(r.Context(), uid, picID)
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, pic)
+}
+
+func (h *Handler) deletePic(w http.ResponseWriter, r *http.Request) {
+	uid := httpserver.UserIDFromRequest(r)
+	picID := chi.URLParam(r, "pic_id")
+	if err := h.svc.DeletePic(r.Context(), uid, picID); err != nil {
+		httpserver.RespondError(w, r, h.logger, err)
+		return
+	}
+	httpserver.RespondOK(w, map[string]bool{"ok": true})
 }
 
 func (h *Handler) listPics(w http.ResponseWriter, r *http.Request) {

@@ -45,6 +45,7 @@ type Repository interface {
 	ListTrack(ctx context.Context, petID int64, sinceTS int64) ([]*TrackPoint, error)
 	InsertPic(ctx context.Context, picID string, userID int64, cid string, path string, lo, la float64, ts int64) (*Pic, error)
 	GetPic(ctx context.Context, picID string) (*Pic, error)
+	DeletePic(ctx context.Context, userID int64, picID string) error
 	ListPics(ctx context.Context, q PicQuery) ([]*Pic, error)
 	ListNeighbours(ctx context.Context, q NeighbourQuery) ([]*Neighbour, error)
 }
@@ -78,7 +79,8 @@ type Service interface {
 	// GPS / track / pics / neighbours (L5).
 	GetPetGps(ctx context.Context, petID int64) (*PetGps, error)
 	GetTrack(ctx context.Context, petID int64, durationHours int) ([]*TrackPoint, error)
-	GetPic(ctx context.Context, picID string) (*Pic, error)
+	GetPic(ctx context.Context, requesterID int64, picID string) (*Pic, error)
+	DeletePic(ctx context.Context, userID int64, picID string) error
 	ListPics(ctx context.Context, q PicQuery) ([]*Pic, error)
 	ListNeighbours(ctx context.Context, q NeighbourQuery) ([]*Neighbour, error)
 }
@@ -248,8 +250,19 @@ func (s *service) GetTrack(ctx context.Context, petID int64, durationHours int) 
 	return s.repo.ListTrack(ctx, petID, since)
 }
 
-func (s *service) GetPic(ctx context.Context, picID string) (*Pic, error) {
-	return s.repo.GetPic(ctx, picID)
+func (s *service) GetPic(ctx context.Context, requesterID int64, picID string) (*Pic, error) {
+	pic, err := s.repo.GetPic(ctx, picID)
+	if err != nil {
+		return nil, err
+	}
+	if pic.UserID != requesterID {
+		return nil, ErrForbidden
+	}
+	return pic, nil
+}
+
+func (s *service) DeletePic(ctx context.Context, userID int64, picID string) error {
+	return s.repo.DeletePic(ctx, userID, picID)
 }
 
 func (s *service) ListPics(ctx context.Context, q PicQuery) ([]*Pic, error) {

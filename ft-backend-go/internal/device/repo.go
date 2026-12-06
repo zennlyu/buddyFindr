@@ -214,6 +214,20 @@ func (r *pgRepo) GetPic(ctx context.Context, picID string) (*Pic, error) {
 	return p, nil
 }
 
+// DeletePic removes a pic owned by userID. A pic owned by someone else is
+// reported as not found so ownership is not leaked.
+func (r *pgRepo) DeletePic(ctx context.Context, userID int64, picID string) error {
+	ct, err := r.pool.Exec(ctx,
+		`DELETE FROM pics WHERE pic_id = $1 AND user_id = $2`, picID, userID)
+	if err != nil {
+		return fmt.Errorf("delete pic: %w", err)
+	}
+	if ct.RowsAffected() == 0 {
+		return ErrNotFound
+	}
+	return nil
+}
+
 // ListPics returns a paginated slice of the user's pics, optionally filtered
 // by cid. PageNum is 1-based; PageSize is capped by the service.
 func (r *pgRepo) ListPics(ctx context.Context, q PicQuery) ([]*Pic, error) {

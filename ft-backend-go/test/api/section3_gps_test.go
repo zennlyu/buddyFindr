@@ -210,6 +210,46 @@ func TestGetPic_NotFound(t *testing.T) {
 	h.MustError(t, http.StatusNotFound, "NOT_FOUND", resp, b)
 }
 
+func TestGetPic_OtherUserForbidden(t *testing.T) {
+	h := New(t)
+	defer h.Close()
+	owner := h.AuthRepo.SeedUser("pic-owner@example.com", "", "")
+	other := h.AuthRepo.SeedUser("pic-other@example.com", "", "")
+	h.DeviceRepo.SeedPic("pic-private", owner.ID, "cid")
+	resp, b := h.DoSigned(t, http.MethodGet, "/v1/pic/pic-private", nil, other.ID)
+	h.MustError(t, http.StatusForbidden, "FORBIDDEN", resp, b)
+}
+
+func TestDeletePic_HappyPath(t *testing.T) {
+	h := New(t)
+	defer h.Close()
+	u := h.AuthRepo.SeedUser("pic-del@example.com", "", "")
+	h.DeviceRepo.SeedPic("pic-delete-me", u.ID, "cid")
+	resp, b := h.DoSigned(t, http.MethodDelete, "/v1/pic/pic-delete-me", nil, u.ID)
+	var data struct {
+		OK bool `json:"ok"`
+	}
+	h.MustOK(t, resp, b, &data)
+	if !data.OK {
+		t.Fatalf("expected ok=true; body=%s", b)
+	}
+	resp, b = h.DoSigned(t, http.MethodGet, "/v1/pic/pic-delete-me", nil, u.ID)
+	h.MustError(t, http.StatusNotFound, "NOT_FOUND", resp, b)
+}
+
+func TestDeletePic_OtherUserNotFound(t *testing.T) {
+	h := New(t)
+	defer h.Close()
+	owner := h.AuthRepo.SeedUser("pic-del-owner@example.com", "", "")
+	other := h.AuthRepo.SeedUser("pic-del-other@example.com", "", "")
+	h.DeviceRepo.SeedPic("pic-keep", owner.ID, "cid")
+	resp, b := h.DoSigned(t, http.MethodDelete, "/v1/pic/pic-keep", nil, other.ID)
+	h.MustError(t, http.StatusNotFound, "NOT_FOUND", resp, b)
+	// The owner's picture must still exist.
+	resp, b = h.DoSigned(t, http.MethodGet, "/v1/pic/pic-keep", nil, owner.ID)
+	h.MustOK(t, resp, b, nil)
+}
+
 // ---- 6. GET /v1/pics/{userid} ----
 
 func TestListPics_SelfOnly(t *testing.T) {
