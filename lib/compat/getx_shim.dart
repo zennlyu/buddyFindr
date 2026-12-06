@@ -58,11 +58,6 @@ class Rx<T> extends ValueNotifier<T> {
   String toString() => value.toString();
 }
 
-typedef RxString = Rx<String>;
-typedef RxInt = Rx<int>;
-typedef RxDouble = Rx<double>;
-typedef RxBool = Rx<bool>;
-
 /// Reactive list. Mutating methods notify listeners; reads inside Obx track.
 class RxList<E> extends Rx<List<E>> with ListMixin<E> {
   RxList([List<E>? initial]) : super(initial ?? <E>[]);
@@ -94,14 +89,6 @@ class RxList<E> extends Rx<List<E>> with ListMixin<E> {
   @override
   void addAll(Iterable<E> iterable) {
     super.value.addAll(iterable);
-    refresh();
-  }
-
-  /// GetX API: replace the whole content.
-  void assignAll(Iterable<E> iterable) {
-    super.value
-      ..clear()
-      ..addAll(iterable);
     refresh();
   }
 }
@@ -154,10 +141,6 @@ extension RxMapExtension<K, V> on Map<K, V> {
 extension RxTExtension<T> on T {
   /// `something.obs` -> Rx<T> (generic fallback; map/list extensions win first)
   Rx<T> get obs => Rx<T>(this);
-}
-
-extension RxBoolToggle on Rx<bool> {
-  void toggle() => value = !value;
 }
 
 /// Rebuilds its builder whenever any Rx read inside it changes.
@@ -517,15 +500,7 @@ void updateLocale(Locale locale) {
   _appState?.rebuild();
 }
 
-BuildContext get context => Nav.context!;
-
 double get width => Nav.width;
-
-double get height {
-  final ctx = Nav.context;
-  if (ctx == null) return 0;
-  return MediaQuery.sizeOf(ctx).height;
-}
 
 // Private top-level delegates. They exist because a static method named
 // `put` cannot call the top-level `put` of the same name (it would resolve to
@@ -554,9 +529,7 @@ void _snackbarDelegate(String title, String message,
     snackbar(title, message, backgroundColor: backgroundColor);
 void _appUpdateDelegate() => appUpdate();
 void _updateLocaleDelegate(Locale locale) => updateLocale(locale);
-BuildContext get _contextDelegate => context;
 double get _widthDelegate => width;
-double get _heightDelegate => height;
 
 /// ---------------------------------------------------------------------------
 /// `Get` facade object (mirrors package:get's exported `Get` instance).
@@ -602,7 +575,5 @@ class Get {
   static void appUpdate() => _appUpdateDelegate();
   static void updateLocale(Locale locale) => _updateLocaleDelegate(locale);
 
-  static BuildContext get context => _contextDelegate;
   static double get width => _widthDelegate;
-  static double get height => _heightDelegate;
 }
