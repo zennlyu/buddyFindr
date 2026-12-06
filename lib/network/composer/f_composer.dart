@@ -6,7 +6,8 @@ import 'f_request_callback.dart';
 /// `StandardResponse` envelope and returns the parsed `data` payload, or null
 /// on any failure. Failures never throw to the caller.
 abstract class FComposer {
-  static const String defaultNetworkErrorToast = '网络连接失败，请检查网络后重试';
+  static String defaultNetworkErrorToast =
+      'Network connection failed. Please check your network and try again.';
 
   /// Injected by the app shell (main.dart) so the transport layer never imports
   /// widgets. Defaults to no-op for tests.

@@ -1,5 +1,6 @@
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:flutter/material.dart';
+import 'package:followcat/common/language.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class WebPage extends StatefulWidget {
@@ -25,7 +26,8 @@ class _WebPageState extends State<WebPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: FAppBar(title: widget.title ?? '用户协议及隐私政策'),
+      appBar: FAppBar(
+          title: widget.title ?? 'User Agreement and Privacy Policy'.tr),
       body: WebViewWidget(controller: _controller),
     );
   }

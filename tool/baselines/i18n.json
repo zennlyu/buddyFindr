@@ -1,8 +1,6 @@
 {
   "lib/base_widget/f_pickers.dart": 4,
   "lib/base_widget/f_smart_refresher.dart": 4,
-  "lib/network/composer/f_composer.dart": 14,
-  "lib/page/find/find_logic.dart": 37,
   "lib/page/general/general_logic.dart": 4,
   "lib/page/help/help_page.dart": 4,
   "lib/page/login/login_logic.dart": 4,
@@ -13,8 +11,5 @@
   "lib/page/pair/pair_wifi_first/pair_wifi_first_page.dart": 4,
   "lib/page/register/account/account_logic.dart": 6,
   "lib/page/register/register_logic.dart": 12,
-  "lib/page/setting/setting_logic.dart": 16,
-  "lib/page/setting_status_default/setting_status_default_page.dart": 9,
-  "lib/page/web_page.dart": 9,
-  "lib/util/f_util.dart": 7
+  "lib/page/setting_status_default/setting_status_default_page.dart": 9
 }

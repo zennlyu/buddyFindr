@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:followcat/common/language.dart';
+
 import 'package:common_utils/common_utils.dart';
 import 'package:followcat/network/service/f_service_config.dart';
 import 'package:geocoding/geocoding.dart';
@@ -130,7 +132,7 @@ abstract class FUtil {
     DateTime dateTime = DateTime.now();
     if (dateTime.isBefore(brt)) {
       //出生日期晚于当前时间，无法计算
-      return '出生日期不正確';
+      return 'Invalid birthday'.tr;
     }
     int yearNow = dateTime.year; //当前年份
     int monthNow = dateTime.month; //当前月份

@@ -56,10 +56,10 @@ class SettingLogic extends GetxController with SubscriptionTracker {
         FService.reset(PetStore().defaultCollarInfo.cid),
         FRequestCallback(onComplete: (s) {
           if (s) {
-            FTips.toast('复位接口调用失败');
+            FTips.toast('Reset failed'.tr);
           }
         }, onSuccess: (data) async {
-          FTips.toast('复位接口调用成功');
+          FTips.toast('reset successfully'.tr);
           update();
         }, parse: (data) {
           return data;

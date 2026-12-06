@@ -104,9 +104,9 @@ class FindLogic extends GetxController with SubscriptionTracker {
         {
           Datagram dg = bindSocket.receive()!;
           var decoder = const Utf8Decoder();
-          String msg = decoder.convert(dg.data); // 将UTF8数据解码
+          String msg = decoder.convert(dg.data); // Decode UTF-8.
           AppLog.d(
-              '收到来自${dg.address.toString()}:${dg.port}的数据：${dg.data.length}字节数据 内容:$msg');
+              'received ${dg.data.length} bytes from ${dg.address}:${dg.port}: $msg');
         }
         break;
       case RawSocketEvent.write:
@@ -133,17 +133,15 @@ class FindLogic extends GetxController with SubscriptionTracker {
       udpSocket.broadcastEnabled = true;
       if (areWeInOfflineMode == false) {
         udpSocket.close();
-        FTips.toast("关闭 udpSocket1");
       }
       udpSocket.listen((e) {
         Datagram dg = udpSocket.receive()!;
         // FTips.toast("得到广播地址 ${String.fromCharCodes(dg.data)} from ${dg.address}: ${dg.port}");
         if (String.fromCharCodes(dg.data)
             .contains("follow cat broadCast data")) {
-          FTips.toast(
-              "得到followcat设备的地址 ${String.fromCharCodes(dg.data)} from ${dg.address}: ${dg.port}");
+          AppLog.d('followcat device address '
+              '${String.fromCharCodes(dg.data)} from ${dg.address}: ${dg.port}');
           udpSocket.close();
-          FTips.toast("得到广播地址后关闭第一个 socketClosed udpsocket");
         }
       });
       List<int> data = utf8.encode('TEST');
@@ -154,17 +152,17 @@ class FindLogic extends GetxController with SubscriptionTracker {
   }
 
   void isConnectedType() async {
-    //获取网络连接类型
+    // Network connectivity type.
     var connectivityResult = await (Connectivity().checkConnectivity());
 
     if (connectivityResult == ConnectivityResult.mobile) {
-      // 网络类型为移动网络
+      // mobile network
       _netType = "4G";
     } else if (connectivityResult == ConnectivityResult.wifi) {
-      // 网络类型为WIFI
+      // wifi network
       _netType = "WIFI";
     } else {
-      _netType = "未联接";
+      _netType = 'Not connected'.tr;
     }
     AppLog.d(_netType);
   }

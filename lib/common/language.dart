@@ -186,6 +186,11 @@ class Language extends Translations {
           'Pull down to refresh': 'Pull down to refresh',
           'Refreshing...': 'Refreshing...',
           'Refresh succeeded': 'Refresh succeeded',
+          'Invalid birthday': 'Invalid birthday',
+          'Reset failed': 'Reset failed',
+          'Not connected': 'Not connected',
+          'User Agreement and Privacy Policy':
+              'User Agreement and Privacy Policy',
           'Cat Info': 'Cat Info'
         },
         'zh_CN': {
@@ -325,6 +330,10 @@ class Language extends Translations {
           'Pull down to refresh': '下拉刷新',
           'Refreshing...': '刷新中...',
           'Refresh succeeded': '刷新成功',
+          'Invalid birthday': '出生日期不正确',
+          'Reset failed': '复位失败',
+          'Not connected': '未连接',
+          'User Agreement and Privacy Policy': '用户协议及隐私政策',
           'Cat Info': '信息',
         }
       };
