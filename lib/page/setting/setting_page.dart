@@ -23,7 +23,7 @@ class SettingPage extends StatefulWidget {
   const SettingPage(this.openEndDrawer, {super.key});
 
   @override
-  _SettingPage createState() => _SettingPage();
+  State<SettingPage> createState() => _SettingPage();
 }
 
 class _SettingPage extends State<SettingPage> {
@@ -122,8 +122,7 @@ class _SettingPage extends State<SettingPage> {
           },
           child: ListView(children: [
             const SizedBox(height: 30),
-            ...List.generate(petInfoListLength, (index) => _item(index, ctrl))
-                .toList(),
+            ...List.generate(petInfoListLength, (index) => _item(index, ctrl)),
           ]),
         ),
       ),
@@ -175,7 +174,7 @@ class _SettingPage extends State<SettingPage> {
                         _showToast("${PetStore().petInfoList[index].name}");
                         SettingStatusDefaultLogic().update();
                         FindLogic().update();
-                        // AppLog.d("EventBus = " + '$index');
+                        // AppLog.d("EventBus = $index");
                         Get.appUpdate();
                         Get.back();
                       },
@@ -257,7 +256,7 @@ class _SettingPage extends State<SettingPage> {
                                     0,
                                 false));
                             _showToast("${PetStore().petInfoList[index].name}");
-                            AppLog.d("EventBus = " + '$index');
+                            AppLog.d("EventBus = $index");
                             SettingStatusDefaultLogic().update();
                             FindLogic().update();
                             Get.appUpdate();
@@ -343,10 +342,8 @@ class _SettingPage extends State<SettingPage> {
                                         .battery ??
                                     0,
                                 false));
-                            AppLog.d("EventBus = " +
-                                '$index' +
-                                " and " +
-                                "${PetStore().collarList[PetStore().collarList.indexWhere((item) => item.petId == PetStore().petInfoList[index].petId)].battery}");
+                            AppLog.d(
+                                "EventBus = $index and ${PetStore().collarList[PetStore().collarList.indexWhere((item) => item.petId == PetStore().petInfoList[index].petId)].battery}");
                             FLoading.show();
                             _showToast("${PetStore().petInfoList[index].name}");
                             SettingStatusDefaultLogic().update();

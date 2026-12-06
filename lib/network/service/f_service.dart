@@ -4,7 +4,7 @@ import 'package:followcat/core/util/fc_sign.dart';
 import 'package:followcat/util/firebase_util.dart';
 import 'package:dio/dio.dart';
 import 'package:followcat/core/util/device_id.dart';
-import 'package:followcat/compat/getx_shim.dart' as Get;
+import 'package:followcat/compat/getx_shim.dart';
 
 import 'api_paths.dart';
 import 'f_service_client.dart';

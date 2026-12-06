@@ -12,7 +12,7 @@ class BindEmailPage extends StatefulWidget {
   const BindEmailPage({super.key});
 
   @override
-  _BindEmailPage createState() => _BindEmailPage();
+  State<BindEmailPage> createState() => _BindEmailPage();
 }
 
 class _BindEmailPage extends State<BindEmailPage> {

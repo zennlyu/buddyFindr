@@ -306,53 +306,48 @@ class CatInfoPage extends StatelessWidget {
   }
 
   _genderSelItem() {
-    return Container(
-// color: Colors.red,
-      child: Row(children: [
-        Expanded(
-          child: BorderWidget(
-              margin: EdgeInsets.only(bottom: 18.w, left: 10.w),
+    return Row(children: [
+      Expanded(
+        child: BorderWidget(
+            margin: EdgeInsets.only(bottom: 18.w, left: 10.w),
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                color: FColor.colorGrayF2F2F2),
+            child: genderItem()),
+      ),
+      const SizedBox(
+        width: 10,
+      ),
+      BorderWidget(
+        margin: EdgeInsets.only(bottom: 18.w, right: 34.w),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            color: FColor.colorGrayF2F2F2),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            logic.setSpayed(logic.spayed.value);
+          },
+          child: Container(
+              alignment: Alignment.center,
+              margin: const EdgeInsets.all(5),
               decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  color: FColor.colorGrayF2F2F2),
-              child: genderItem()),
-        ),
-        const SizedBox(
-          width: 10,
-        ),
-        BorderWidget(
-          margin: EdgeInsets.only(bottom: 18.w, right: 34.w),
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              color: FColor.colorGrayF2F2F2),
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () {
-              logic.setSpayed(logic.spayed.value);
-            },
-            child: Container(
-                alignment: Alignment.center,
-                margin: const EdgeInsets.all(5),
-                // width: 80,
-                decoration: BoxDecoration(
-                  color: logic.spayed.value
-                      ? FColor.colorBlue6C8AF4
-                      : FColor.colorGrayF2F2F2,
-                  borderRadius: BorderRadius.circular(16),
+                color: logic.spayed.value
+                    ? FColor.colorBlue6C8AF4
+                    : FColor.colorGrayF2F2F2,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
+                child: Text(
+                  "Spayed",
+                  style: FStyle.getHTS(12,
+                      color: logic.spayed.value ? FColor.white : null),
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
-                  child: Text(
-                    "Spayed",
-                    style: FStyle.getHTS(12,
-                        color: logic.spayed.value ? FColor.white : null),
-                  ),
-                )),
-          ),
-        )
-// Expanded(child: SizedBox()),
-      ]),
-    );
+              )),
+        ),
+      )
+    ]);
   }
 
   Widget genderItem() {

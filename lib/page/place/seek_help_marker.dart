@@ -61,57 +61,52 @@ class _SeekHelpMarkerState extends State<SeekHelpMarker> {
   Widget build(BuildContext context) {
     return RepaintBoundary(
       key: markerKey,
-      child: Container(
-        // color: Colors.red,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            Container(
-              margin: EdgeInsets.only(top: widget.info?.family == 2 ? 40 : 30),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(100),
-                child: SizedBox(
-                  // color: FColor.black,
-                  width: 60,
-                  height: 60,
-                  child: image,
-                ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            margin: EdgeInsets.only(top: widget.info?.family == 2 ? 40 : 30),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(100),
+              child: SizedBox(
+                width: 60,
+                height: 60,
+                child: image,
               ),
             ),
-            Container(
-                margin: const EdgeInsets.only(bottom: 40),
-                padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
-                // constraints: BoxConstraints(minWidth: 130),
-                decoration: const BoxDecoration(
-                  color: FColor.colorYellowFDBE1E,
-                  borderRadius: BorderRadius.all(Radius.circular(30)),
-                  boxShadow: [
-                    BoxShadow(
-                        color: Color(0x25434560),
-                        offset: Offset(1, 1), //阴影y轴偏移量
-                        blurRadius: 10, //阴影模糊程度
-                        spreadRadius: 1 //阴影扩散程度
-                        ),
-                  ],
-                ),
-                child: Text(
-                  (widget.info?.reward ?? 0) > 0
-                      ? "Rewards ${"\$${FUtil.rewardShow(widget.info?.reward ?? 0)}"}"
-                      : (widget.info?.title ?? ''),
-                  textAlign: TextAlign.center,
-                  style: FStyle.getBTS(12, color: FColor.white),
-                )),
-            Container(
-              margin: const EdgeInsets.only(bottom: 10),
-              child: const FSvgImage(
-                'assets/icons_v2.1/chatBottom.svg',
-                width: 16,
-                height: 12,
+          ),
+          Container(
+              margin: const EdgeInsets.only(bottom: 40),
+              padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
+              decoration: const BoxDecoration(
                 color: FColor.colorYellowFDBE1E,
+                borderRadius: BorderRadius.all(Radius.circular(30)),
+                boxShadow: [
+                  BoxShadow(
+                      color: Color(0x25434560),
+                      offset: Offset(1, 1), //阴影y轴偏移量
+                      blurRadius: 10, //阴影模糊程度
+                      spreadRadius: 1 //阴影扩散程度
+                      ),
+                ],
               ),
+              child: Text(
+                (widget.info?.reward ?? 0) > 0
+                    ? "Rewards ${"\$${FUtil.rewardShow(widget.info?.reward ?? 0)}"}"
+                    : (widget.info?.title ?? ''),
+                textAlign: TextAlign.center,
+                style: FStyle.getBTS(12, color: FColor.white),
+              )),
+          Container(
+            margin: const EdgeInsets.only(bottom: 10),
+            child: const FSvgImage(
+              'assets/icons_v2.1/chatBottom.svg',
+              width: 16,
+              height: 12,
+              color: FColor.colorYellowFDBE1E,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

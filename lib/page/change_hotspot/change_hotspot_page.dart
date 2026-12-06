@@ -14,7 +14,7 @@ class ChangeHotspotPage extends StatefulWidget {
   const ChangeHotspotPage({super.key});
 
   @override
-  _ChangeHotspotPage createState() => _ChangeHotspotPage();
+  State<ChangeHotspotPage> createState() => _ChangeHotspotPage();
 }
 
 class _ChangeHotspotPage extends State<ChangeHotspotPage> {

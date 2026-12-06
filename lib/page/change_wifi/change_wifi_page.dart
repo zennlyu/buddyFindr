@@ -19,7 +19,7 @@ class ChangeWifiPage extends StatefulWidget {
   const ChangeWifiPage({super.key});
 
   @override
-  _ChangeWifiPage createState() => _ChangeWifiPage();
+  State<ChangeWifiPage> createState() => _ChangeWifiPage();
 }
 
 class _ChangeWifiPage extends State<ChangeWifiPage> {

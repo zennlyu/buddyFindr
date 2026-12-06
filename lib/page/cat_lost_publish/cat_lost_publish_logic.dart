@@ -6,7 +6,7 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../model/Lost_pet_deatil_info.dart';
+import '../../model/lost_pet_detail_info.dart';
 import '../../model/zone_info.dart';
 import '../../util/f_util.dart';
 import 'package:followcat/data/pet_store.dart';

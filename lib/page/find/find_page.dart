@@ -22,7 +22,7 @@ class FindPage extends StatefulWidget {
   // );
 
   @override
-  _FindPage createState() => _FindPage();
+  State<FindPage> createState() => _FindPage();
 }
 
 // class _FindPage extends State<FindPage> with AutomaticKeepAliveClientMixin {

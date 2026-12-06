@@ -19,7 +19,7 @@ class PairPage extends StatefulWidget {
   const PairPage({super.key});
 
   @override
-  _PairPage createState() => _PairPage();
+  State<PairPage> createState() => _PairPage();
 }
 
 class _PairPage extends State<PairPage> {
@@ -33,7 +33,7 @@ class _PairPage extends State<PairPage> {
 
   bool initScan = true; //初次扫描，安卓要先点一次，第二点击才能开始扫到。
   bool haveBlufi = false; //判断是否打开蓝牙并且能扫到项圈
-  var pairInfo;
+  Object? pairInfo;
 
   @override
   void dispose() {
@@ -173,9 +173,7 @@ class _PairPage extends State<PairPage> {
                   style: FStyle.getBTS(36.sp), textAlign: TextAlign.center),
             ),
             SizedBox(height: 80.w),
-            Container(
-              child: Image.asset('assets/icons/pair.gif'),
-            ),
+            Image.asset('assets/icons/pair.gif'),
             const SizedBox(height: 80),
             ButtonWidget(
               radius: 31.w,

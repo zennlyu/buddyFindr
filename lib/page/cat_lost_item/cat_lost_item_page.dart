@@ -7,7 +7,7 @@ class CatLostItemPage extends StatefulWidget {
   const CatLostItemPage({super.key});
 
   @override
-  _CatLostItemPage createState() => _CatLostItemPage();
+  State<CatLostItemPage> createState() => _CatLostItemPage();
 }
 
 class _CatLostItemPage extends State<CatLostItemPage> {

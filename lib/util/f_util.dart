@@ -90,7 +90,7 @@ abstract class FUtil {
   //宠物重量带单位
   static String getPetWeightUnit(double weight) {
     if (SessionStore().confInfo.measure == 0) {
-      return "$weight" + "Lb";
+      return '${weight}Lb';
     } else {
       double num = weight * 0.5;
       double downNum = num.truncateToDouble();

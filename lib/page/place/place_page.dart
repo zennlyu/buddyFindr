@@ -28,7 +28,7 @@ class PlacePage extends StatefulWidget {
   const PlacePage(this.openEndDrawer, {super.key});
 
   @override
-  _PlacePage createState() => _PlacePage();
+  State<PlacePage> createState() => _PlacePage();
 }
 
 class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {

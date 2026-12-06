@@ -15,7 +15,7 @@ class EndDrawerPage extends StatefulWidget {
   const EndDrawerPage({super.key});
 
   @override
-  _EndDrawerPage createState() => _EndDrawerPage();
+  State<EndDrawerPage> createState() => _EndDrawerPage();
 }
 
 class _EndDrawerPage extends State<EndDrawerPage> {

@@ -31,7 +31,7 @@ class PairWifiFirstPage extends StatefulWidget {
   const PairWifiFirstPage({super.key});
 
   @override
-  _PairWifiFirstPage createState() => _PairWifiFirstPage();
+  State<PairWifiFirstPage> createState() => _PairWifiFirstPage();
 }
 
 class _PairWifiFirstPage extends State<PairWifiFirstPage> {

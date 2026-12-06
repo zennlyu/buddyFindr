@@ -60,9 +60,4 @@ class LoginSetPwdLogic extends GetxController {
           return data;
         }));
   }
-
-  @override
-  void dispose() {
-    super.dispose();
-  }
 }

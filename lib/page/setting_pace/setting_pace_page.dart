@@ -12,7 +12,7 @@ class SettingPacePage extends StatefulWidget {
   const SettingPacePage({super.key});
 
   @override
-  _SettingPacePage createState() => _SettingPacePage();
+  State<SettingPacePage> createState() => _SettingPacePage();
 }
 
 class _SettingPacePage extends State<SettingPacePage> {

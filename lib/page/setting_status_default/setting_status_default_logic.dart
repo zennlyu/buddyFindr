@@ -38,7 +38,7 @@ class SettingStatusDefaultLogic extends GetxController {
   List<String> genderList = ['Male', 'Female', 'Spay'];
   List<String> catNames = [];
 
-  var percent;
+  int? percent;
 
   Future getBatteryPercentage(CollarInfo item) async {
     percent = await FComposer.compose(FService.particularCollar(item.cid),
@@ -193,7 +193,7 @@ class SettingStatusDefaultLogic extends GetxController {
     );
     eventBus.on<UpdateBatteryPercent>().listen((event) async {
       percent = event.battery;
-      AppLog.d("Place Page: ${percent}");
+      AppLog.d("Place Page: $percent");
       Get.appUpdate();
     });
     eventBus.on<UpdateCollarListEvent>().listen((event) async {

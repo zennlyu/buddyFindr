@@ -32,7 +32,7 @@ class MessagePage extends StatefulWidget {
   const MessagePage(this.openEndDrawer, {super.key});
 
   @override
-  _MessagePage createState() => _MessagePage();
+  State<MessagePage> createState() => _MessagePage();
 }
 
 class _MessagePage extends State<MessagePage> {

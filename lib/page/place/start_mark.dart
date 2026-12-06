@@ -78,72 +78,66 @@ class _StartMarkState extends State<StartMark> {
     bool isStyle = widget.image?.isNotEmpty == true;
     return RepaintBoundary(
       key: markerKey,
-      child: Container(
-        // color: Colors.red,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            Container(
-              margin: const EdgeInsets.only(top: 30),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(100),
-                child: SizedBox(
-                  width: 60,
-                  height: 60,
-                  child: image,
-                ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            margin: const EdgeInsets.only(top: 30),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(100),
+              child: SizedBox(
+                width: 60,
+                height: 60,
+                child: image,
               ),
             ),
-            Container(
-              // height: 40,
-              padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
-              margin: const EdgeInsets.only(bottom: 40),
-              constraints: const BoxConstraints(minWidth: 60),
-              decoration: BoxDecoration(
-                color:
-                    isStyle ? FColor.colorBlue6C7AF4 : FColor.colorBlueE9ECFF,
-                borderRadius: const BorderRadius.all(Radius.circular(30)),
-                boxShadow: const [
-                  BoxShadow(
-                      color: Color(0x25434560),
-                      offset: Offset(1, 1), //阴影y轴偏移量
-                      blurRadius: 10, //阴影模糊程度
-                      spreadRadius: 1 //阴影扩散程度
-                      ),
-                ],
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  FSvgImage(
-                    'assets/icons_v2.1/time.svg',
-                    width: 10,
-                    height: 10,
+          ),
+          Container(
+            padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
+            margin: const EdgeInsets.only(bottom: 40),
+            constraints: const BoxConstraints(minWidth: 60),
+            decoration: BoxDecoration(
+              color: isStyle ? FColor.colorBlue6C7AF4 : FColor.colorBlueE9ECFF,
+              borderRadius: const BorderRadius.all(Radius.circular(30)),
+              boxShadow: const [
+                BoxShadow(
+                    color: Color(0x25434560),
+                    offset: Offset(1, 1), //阴影y轴偏移量
+                    blurRadius: 10, //阴影模糊程度
+                    spreadRadius: 1 //阴影扩散程度
+                    ),
+              ],
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                FSvgImage(
+                  'assets/icons_v2.1/time.svg',
+                  width: 10,
+                  height: 10,
+                  color: isStyle ? FColor.white : FColor.colorBlue6C8AF4,
+                ),
+                Text(
+                  widget.date!,
+                  textAlign: TextAlign.center,
+                  style: FStyle.getBTS(
+                    12,
                     color: isStyle ? FColor.white : FColor.colorBlue6C8AF4,
                   ),
-                  Text(
-                    widget.date!,
-                    textAlign: TextAlign.center,
-                    style: FStyle.getBTS(
-                      12,
-                      color: isStyle ? FColor.white : FColor.colorBlue6C8AF4,
-                    ),
-                  )
-                ],
-              ),
+                )
+              ],
             ),
-            Container(
-              margin: const EdgeInsets.only(bottom: 10),
-              child: FSvgImage(
-                'assets/icons_v2.1/chatBottom.svg',
-                width: 16,
-                height: 12,
-                color:
-                    isStyle ? FColor.colorBlue6C7AF4 : FColor.colorBlueE9ECFF,
-              ),
-            )
-          ],
-        ),
+          ),
+          Container(
+            margin: const EdgeInsets.only(bottom: 10),
+            child: FSvgImage(
+              'assets/icons_v2.1/chatBottom.svg',
+              width: 16,
+              height: 12,
+              color: isStyle ? FColor.colorBlue6C7AF4 : FColor.colorBlueE9ECFF,
+            ),
+          )
+        ],
       ),
     );
   }

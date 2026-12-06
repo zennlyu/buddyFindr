@@ -20,7 +20,7 @@ import '../../base_widget/f_tips.dart';
 import 'pet_bottom_sheet.dart';
 import '../../base_widget/popup_window.dart';
 import '../../base_widget/take_picture_bottom_sheet.dart';
-import '../../model/Lost_pet_deatil_info.dart';
+import '../../model/lost_pet_detail_info.dart';
 import '../../util/event_bus_action.dart';
 import '../../util/f_util.dart';
 import 'cat_lost_publish_logic.dart';
@@ -31,7 +31,7 @@ class CatLostPublishPage extends StatefulWidget {
   const CatLostPublishPage({super.key});
 
   @override
-  _CatLostPublishPage createState() => _CatLostPublishPage();
+  State<CatLostPublishPage> createState() => _CatLostPublishPage();
 }
 
 class _CatLostPublishPage extends State<CatLostPublishPage> {

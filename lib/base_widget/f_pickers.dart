@@ -37,8 +37,8 @@ class FPickers {
     });
   }
 
-  static showDate(
-      BuildContext context, String initialDate, selectedTime(String select)) {
+  static showDate(BuildContext context, String initialDate,
+      void Function(String) selectedTime) {
     String? language =
         StorageManager.sharedPreferences.getString(FStorageKey.language);
 

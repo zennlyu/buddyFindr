@@ -12,7 +12,7 @@ class RegisterCodePage extends StatefulWidget {
   const RegisterCodePage({super.key});
 
   @override
-  _RegisterCodePage createState() => _RegisterCodePage();
+  State<RegisterCodePage> createState() => _RegisterCodePage();
 }
 
 class _RegisterCodePage extends State<RegisterCodePage> {

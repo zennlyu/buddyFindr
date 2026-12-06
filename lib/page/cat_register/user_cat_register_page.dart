@@ -13,7 +13,7 @@ class UserCatRegisterPage extends StatefulWidget {
   const UserCatRegisterPage({super.key});
 
   @override
-  _UserCatRegisterPage createState() => _UserCatRegisterPage();
+  State<UserCatRegisterPage> createState() => _UserCatRegisterPage();
 }
 
 class _UserCatRegisterPage extends State<UserCatRegisterPage> {

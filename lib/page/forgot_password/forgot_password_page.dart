@@ -13,7 +13,7 @@ class ForgotPasswordPage extends StatefulWidget {
   const ForgotPasswordPage({super.key});
 
   @override
-  _ForgotPasswordPage createState() => _ForgotPasswordPage();
+  State<ForgotPasswordPage> createState() => _ForgotPasswordPage();
 }
 
 class _ForgotPasswordPage extends State<ForgotPasswordPage> {

@@ -46,7 +46,7 @@ class FindLogic extends GetxController {
   var currentType = FindType.finish.obs;
   var distance = 0.0.obs;
   var catInfo = <Widget>[].obs;
-  var percent;
+  int? percent;
 
   // 离线找猫需求变量组
   var jsonBeep = {"beep": "on"};
@@ -59,12 +59,6 @@ class FindLogic extends GetxController {
   String wifiIpv6 = "";
   late String _netType;
   late int caller;
-
-  var addressAfterListen;
-  var portAfterListen;
-
-  var secondUDPSocket;
-  var secondUDPPort;
 
   late RawDatagramSocket socket1;
   late RawDatagramSocket socket2;
@@ -147,7 +141,6 @@ class FindLogic extends GetxController {
             .contains("follow cat broadCast data")) {
           FTips.toast(
               "得到followcat设备的地址 ${String.fromCharCodes(dg.data)} from ${dg.address}: ${dg.port}");
-          secondUDPPort = dg;
           udpSocket.close();
           FTips.toast("得到广播地址后关闭第一个 socketClosed udpsocket");
         }

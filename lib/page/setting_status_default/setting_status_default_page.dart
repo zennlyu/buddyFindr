@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:event_bus/event_bus.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
@@ -25,7 +26,7 @@ class SettingStatusDefaultPage extends StatefulWidget {
 }
 
 class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
-  var eventDiscript;
+  StreamSubscription? eventDiscript;
   final logic = Get.put(SettingStatusDefaultLogic());
 
   int strength = 1;
@@ -196,7 +197,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
     //   FTips.toast("UpdateFrequencyEvent called");
     //   logic.update();
     // });
-    eventBus.on<UpdateBatteryPercent>().listen((event) async {
+    eventDiscript = eventBus.on<UpdateBatteryPercent>().listen((event) async {
       setState(() {
         logic.percent = event.battery;
         AppLog.d("Place Page: ${logic.percent}");
@@ -207,7 +208,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
 
   @override
   dispose() {
-    eventDiscript.cancel(); // State销毁时，清理注册
+    eventDiscript?.cancel(); // State销毁时，清理注册
     super.dispose();
   }
 
@@ -237,67 +238,61 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                   "Status",
                                   style: FStyle.getBTS(32),
                                 ),
-                                Container(
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        width: 35.w,
-                                        height: 35.w,
-                                        decoration: BoxDecoration(
-                                          color: FColor.colorGrayD9D9D9, // 背景色
-                                          borderRadius:
-                                              BorderRadius.circular((18)),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      width: 35.w,
+                                      height: 35.w,
+                                      decoration: BoxDecoration(
+                                        color: FColor.colorGrayD9D9D9, // 背景色
+                                        borderRadius:
+                                            BorderRadius.circular((18)),
+                                      ),
+                                      child: GestureDetector(
+                                        onTap: () {
+                                          FRoute.push(FRoute.setting,
+                                              arguments: widget.openEndDrawer);
+                                        },
+                                        child: FSvgImage(
+                                            'assets/icons/setting_list.svg',
+                                            width: 21.w,
+                                            height: 21.w,
+                                            radius: 100),
+                                      ),
+                                    ),
+                                    const SizedBox(
+                                      width: 20,
+                                    ),
+                                    Stack(
+                                      alignment: Alignment.center,
+                                      children: [
+                                        CircularPercentIndicator(
+                                          radius: 28.0,
+                                          lineWidth: 5.0,
+                                          animation: true,
+                                          percent: 0,
+                                          circularStrokeCap:
+                                              CircularStrokeCap.round,
+                                          progressColor:
+                                              FColor.colorGreenBattery,
                                         ),
-                                        child: GestureDetector(
+                                        GestureDetector(
                                           onTap: () {
-                                            FRoute.push(FRoute.setting,
-                                                arguments:
-                                                    widget.openEndDrawer);
+                                            widget.openEndDrawer.call();
                                           },
-                                          child: FSvgImage(
-                                              'assets/icons/setting_list.svg',
-                                              width: 21.w,
-                                              height: 21.w,
+                                          child: FImage('assets/icons/cat.png',
+                                              width: 42.w,
+                                              height: 42.w,
+                                              url:
+                                                  PetStore().defaultPetInfo.avt,
                                               radius: 100),
                                         ),
-                                      ),
-                                      const SizedBox(
-                                        width: 20,
-                                      ),
-                                      Stack(
-                                        alignment: Alignment.center,
-                                        children: [
-                                          CircularPercentIndicator(
-                                            radius: 28.0,
-                                            lineWidth: 5.0,
-                                            animation: true,
-                                            percent: 0,
-                                            circularStrokeCap:
-                                                CircularStrokeCap.round,
-                                            progressColor:
-                                                FColor.colorGreenBattery,
-                                          ),
-                                          GestureDetector(
-                                            onTap: () {
-                                              widget.openEndDrawer.call();
-                                            },
-                                            child: FImage(
-                                                'assets/icons/cat.png',
-                                                width: 42.w,
-                                                height: 42.w,
-                                                url: PetStore()
-                                                    .defaultPetInfo
-                                                    .avt,
-                                                radius: 100),
-                                          ),
-                                        ],
-                                      )
-                                    ],
-                                  ),
+                                      ],
+                                    )
+                                  ],
                                 ),
                               ])),
                       SizedBox(height: 70.w),
@@ -374,68 +369,66 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                       "Status",
                                       style: FStyle.getBTS(32),
                                     ),
-                                    Container(
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          Container(
-                                            width: 35.w,
-                                            height: 35.w,
-                                            decoration: BoxDecoration(
-                                              color:
-                                                  FColor.colorGrayD9D9D9, // 背景色
-                                              borderRadius:
-                                                  BorderRadius.circular((18)),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          width: 35.w,
+                                          height: 35.w,
+                                          decoration: BoxDecoration(
+                                            color:
+                                                FColor.colorGrayD9D9D9, // 背景色
+                                            borderRadius:
+                                                BorderRadius.circular((18)),
+                                          ),
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              FRoute.push(FRoute.setting,
+                                                  arguments:
+                                                      widget.openEndDrawer);
+                                            },
+                                            child: FSvgImage(
+                                                'assets/icons/setting_list.svg',
+                                                width: 21.w,
+                                                height: 21.w,
+                                                radius: 100),
+                                          ),
+                                        ),
+                                        const SizedBox(
+                                          width: 20,
+                                        ),
+                                        Stack(
+                                          alignment: Alignment.center,
+                                          children: [
+                                            CircularPercentIndicator(
+                                              radius: 28.0,
+                                              lineWidth: 5.0,
+                                              animation: true,
+                                              percent: 0,
+                                              circularStrokeCap:
+                                                  CircularStrokeCap.round,
+                                              progressColor:
+                                                  FColor.colorGreenBattery,
                                             ),
-                                            child: GestureDetector(
+                                            GestureDetector(
                                               onTap: () {
-                                                FRoute.push(FRoute.setting,
-                                                    arguments:
-                                                        widget.openEndDrawer);
+                                                widget.openEndDrawer.call();
                                               },
-                                              child: FSvgImage(
-                                                  'assets/icons/setting_list.svg',
-                                                  width: 21.w,
-                                                  height: 21.w,
+                                              child: FImage(
+                                                  'assets/icons/cat.png',
+                                                  width: 42.w,
+                                                  height: 42.w,
+                                                  url: PetStore()
+                                                      .defaultPetInfo
+                                                      .avt,
                                                   radius: 100),
                                             ),
-                                          ),
-                                          const SizedBox(
-                                            width: 20,
-                                          ),
-                                          Stack(
-                                            alignment: Alignment.center,
-                                            children: [
-                                              CircularPercentIndicator(
-                                                radius: 28.0,
-                                                lineWidth: 5.0,
-                                                animation: true,
-                                                percent: 0,
-                                                circularStrokeCap:
-                                                    CircularStrokeCap.round,
-                                                progressColor:
-                                                    FColor.colorGreenBattery,
-                                              ),
-                                              GestureDetector(
-                                                onTap: () {
-                                                  widget.openEndDrawer.call();
-                                                },
-                                                child: FImage(
-                                                    'assets/icons/cat.png',
-                                                    width: 42.w,
-                                                    height: 42.w,
-                                                    url: PetStore()
-                                                        .defaultPetInfo
-                                                        .avt,
-                                                    radius: 100),
-                                              ),
-                                            ],
-                                          )
-                                        ],
-                                      ),
+                                          ],
+                                        )
+                                      ],
                                     ),
                                   ])),
                           SizedBox(height: 70.w),
@@ -514,70 +507,66 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                           "Status",
                                           style: FStyle.getBTS(32),
                                         ),
-                                        Container(
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                width: 35.w,
-                                                height: 35.w,
-                                                decoration: BoxDecoration(
-                                                  color: FColor
-                                                      .colorGrayD9D9D9, // 背景色
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          (18)),
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          children: [
+                                            Container(
+                                              width: 35.w,
+                                              height: 35.w,
+                                              decoration: BoxDecoration(
+                                                color: FColor
+                                                    .colorGrayD9D9D9, // 背景色
+                                                borderRadius:
+                                                    BorderRadius.circular((18)),
+                                              ),
+                                              child: GestureDetector(
+                                                onTap: () {
+                                                  FRoute.push(FRoute.setting,
+                                                      arguments:
+                                                          widget.openEndDrawer);
+                                                },
+                                                child: FSvgImage(
+                                                    'assets/icons/setting_list.svg',
+                                                    width: 21.w,
+                                                    height: 21.w,
+                                                    radius: 100),
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                              width: 20,
+                                            ),
+                                            Stack(
+                                              alignment: Alignment.center,
+                                              children: [
+                                                CircularPercentIndicator(
+                                                  radius: 28.0,
+                                                  lineWidth: 5.0,
+                                                  animation: true,
+                                                  percent: 0,
+                                                  circularStrokeCap:
+                                                      CircularStrokeCap.round,
+                                                  progressColor:
+                                                      FColor.colorGreenBattery,
                                                 ),
-                                                child: GestureDetector(
+                                                GestureDetector(
                                                   onTap: () {
-                                                    FRoute.push(FRoute.setting,
-                                                        arguments: widget
-                                                            .openEndDrawer);
+                                                    widget.openEndDrawer.call();
                                                   },
-                                                  child: FSvgImage(
-                                                      'assets/icons/setting_list.svg',
-                                                      width: 21.w,
-                                                      height: 21.w,
+                                                  child: FImage(
+                                                      'assets/icons/cat.png',
+                                                      width: 42.w,
+                                                      height: 42.w,
+                                                      url: PetStore()
+                                                          .defaultPetInfo
+                                                          .avt,
                                                       radius: 100),
                                                 ),
-                                              ),
-                                              const SizedBox(
-                                                width: 20,
-                                              ),
-                                              Stack(
-                                                alignment: Alignment.center,
-                                                children: [
-                                                  CircularPercentIndicator(
-                                                    radius: 28.0,
-                                                    lineWidth: 5.0,
-                                                    animation: true,
-                                                    percent: 0,
-                                                    circularStrokeCap:
-                                                        CircularStrokeCap.round,
-                                                    progressColor: FColor
-                                                        .colorGreenBattery,
-                                                  ),
-                                                  GestureDetector(
-                                                    onTap: () {
-                                                      widget.openEndDrawer
-                                                          .call();
-                                                    },
-                                                    child: FImage(
-                                                        'assets/icons/cat.png',
-                                                        width: 42.w,
-                                                        height: 42.w,
-                                                        url: PetStore()
-                                                            .defaultPetInfo
-                                                            .avt,
-                                                        radius: 100),
-                                                  ),
-                                                ],
-                                              )
-                                            ],
-                                          ),
+                                              ],
+                                            )
+                                          ],
                                         ),
                                       ])),
                               SizedBox(height: 70.w),
@@ -714,79 +703,75 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                           "Status",
                                           style: FStyle.getBTS(32),
                                         ),
-                                        Container(
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.start,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                width: 35.w,
-                                                height: 35.w,
-                                                decoration: BoxDecoration(
-                                                  color: FColor
-                                                      .colorGrayD9D9D9, // 背景色
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          (18)),
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          children: [
+                                            Container(
+                                              width: 35.w,
+                                              height: 35.w,
+                                              decoration: BoxDecoration(
+                                                color: FColor
+                                                    .colorGrayD9D9D9, // 背景色
+                                                borderRadius:
+                                                    BorderRadius.circular((18)),
+                                              ),
+                                              child: GestureDetector(
+                                                onTap: () {
+                                                  FRoute.push(FRoute.setting,
+                                                      arguments:
+                                                          widget.openEndDrawer);
+                                                },
+                                                child: FSvgImage(
+                                                    'assets/icons/setting_list.svg',
+                                                    width: 21.w,
+                                                    height: 21.w,
+                                                    radius: 100),
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                              width: 20,
+                                            ),
+                                            Stack(
+                                              alignment: Alignment.center,
+                                              children: [
+                                                CircularPercentIndicator(
+                                                  radius: 28.0,
+                                                  lineWidth: 5.0,
+                                                  animation: true,
+                                                  percent: PetStore()
+                                                              .defaultCollarInfo
+                                                              .online !=
+                                                          false
+                                                      ? (PetStore()
+                                                                  .defaultCollarInfo
+                                                                  .battery ??
+                                                              0) *
+                                                          0.01
+                                                      : 0,
+                                                  circularStrokeCap:
+                                                      CircularStrokeCap.round,
+                                                  progressColor:
+                                                      FColor.colorGreenBattery,
                                                 ),
-                                                child: GestureDetector(
+                                                GestureDetector(
                                                   onTap: () {
-                                                    FRoute.push(FRoute.setting,
-                                                        arguments: widget
-                                                            .openEndDrawer);
+                                                    widget.openEndDrawer.call();
                                                   },
-                                                  child: FSvgImage(
-                                                      'assets/icons/setting_list.svg',
-                                                      width: 21.w,
-                                                      height: 21.w,
+                                                  child: FImage(
+                                                      'assets/icons/cat.png',
+                                                      width: 42.w,
+                                                      height: 42.w,
+                                                      url: PetStore()
+                                                          .defaultPetInfo
+                                                          .avt,
                                                       radius: 100),
                                                 ),
-                                              ),
-                                              const SizedBox(
-                                                width: 20,
-                                              ),
-                                              Stack(
-                                                alignment: Alignment.center,
-                                                children: [
-                                                  CircularPercentIndicator(
-                                                    radius: 28.0,
-                                                    lineWidth: 5.0,
-                                                    animation: true,
-                                                    percent: PetStore()
-                                                                .defaultCollarInfo
-                                                                .online !=
-                                                            false
-                                                        ? (PetStore()
-                                                                    .defaultCollarInfo
-                                                                    .battery ??
-                                                                0) *
-                                                            0.01
-                                                        : 0,
-                                                    circularStrokeCap:
-                                                        CircularStrokeCap.round,
-                                                    progressColor: FColor
-                                                        .colorGreenBattery,
-                                                  ),
-                                                  GestureDetector(
-                                                    onTap: () {
-                                                      widget.openEndDrawer
-                                                          .call();
-                                                    },
-                                                    child: FImage(
-                                                        'assets/icons/cat.png',
-                                                        width: 42.w,
-                                                        height: 42.w,
-                                                        url: PetStore()
-                                                            .defaultPetInfo
-                                                            .avt,
-                                                        radius: 100),
-                                                  ),
-                                                ],
-                                              )
-                                            ],
-                                          ),
+                                              ],
+                                            )
+                                          ],
                                         ),
                                       ])),
                               SizedBox(height: 120.w),
