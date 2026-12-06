@@ -6,7 +6,8 @@ import 'package:followcat/base_widget/tip_dialog/tip_dialog.dart';
 import 'package:followcat/model/chat_info.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/network/service/f_service_config.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/util/nav.dart';
 import 'package:followcat/core/config/demo_config.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/core/event_bus.dart';
@@ -339,7 +340,7 @@ class CollarWebSocketManager {
               AppLog.d('device register = $cData');
               c.online = true;
               eventBus.fire(UpdateCollarListEvent());
-              Get.dialog(TipDialog(
+              Nav.dialog(TipDialog(
                 '${c.name}(${cData['cid']}) \n${'registration success'.tr}',
                 success: true,
               ));
@@ -352,7 +353,7 @@ class CollarWebSocketManager {
                 c.online = false;
               }
               eventBus.fire(UpdateCollarListEvent());
-              Get.dialog(TipDialog(
+              Nav.dialog(TipDialog(
                 '${c.name}(${cData['cid']}) \n${(c.online ?? false) ? 'online'.tr : 'offline'.tr}',
                 success: true,
               ));
@@ -365,7 +366,7 @@ class CollarWebSocketManager {
                 if ((c.battery ?? 0) <= 20) {
                   if ((c.battery ?? 0) > 10 && c.batteryTip == null) {
                     c.batteryTip = 20;
-                    Get.dialog(TipDialog(
+                    Nav.dialog(TipDialog(
                         '${c.name}(${cData['cid']}) \n${c.battery} ${'of battery remaining'.tr}'));
                   }
                   if ((c.battery ?? 0) > 5 &&
@@ -373,13 +374,13 @@ class CollarWebSocketManager {
                       ((c.batteryTip ?? 0) > 10)) {
                     c.batteryTip = 10;
                     AppLog.d('batteryTip = ${c.batteryTip} ${c.battery}');
-                    Get.dialog(TipDialog(
+                    Nav.dialog(TipDialog(
                         '${c.name}(${cData['cid']}) \n${c.battery} ${'of battery remaining'.tr}'));
                   }
                   if ((c.battery ?? 0) <= 5 && ((c.batteryTip ?? 0) > 5)) {
                     c.batteryTip = 5;
                     AppLog.d('batteryTip = ${c.batteryTip} ${c.battery}');
-                    Get.dialog(TipDialog(
+                    Nav.dialog(TipDialog(
                         '${c.name}(${cData['cid']}) \n${c.battery} ${'of battery remaining'.tr}'));
                   }
                 } else {
@@ -395,7 +396,7 @@ class CollarWebSocketManager {
               }
               break;
             case cmd7:
-              Get.dialog(TipDialog(
+              Nav.dialog(TipDialog(
                 '${c.name}(${cData['cid']}) \n${'reset successfully'.tr}',
                 success: true,
               ));
@@ -405,7 +406,7 @@ class CollarWebSocketManager {
               break;
             case cmd1003:
               AppLog.d('exception = $cData');
-              Get.dialog(
+              Nav.dialog(
                   TipDialog('${c.name}(${cData['cid']}) \n${cData['msg']}'));
               break;
           }

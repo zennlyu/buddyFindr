@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart';
 import 'package:flutter_pickers/pickers.dart';
 import 'package:flutter_pickers/style/picker_style.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 
 class FPickers {
   static show(BuildContext context, List<String> list, String initData,
@@ -83,11 +83,11 @@ class FPickers {
       if (position == 0) {
         StorageManager.sharedPreferences
             .setString(FStorageKey.language, 'en_US');
-        Get.updateLocale(const Locale('en', 'US'));
+        AppTranslations.updateLocale(const Locale('en', 'US'));
       } else {
         StorageManager.sharedPreferences
             .setString(FStorageKey.language, 'zh_CN');
-        Get.updateLocale(const Locale('zh', 'CN'));
+        AppTranslations.updateLocale(const Locale('zh', 'CN'));
       }
     });
   }

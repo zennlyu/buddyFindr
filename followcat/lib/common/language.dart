@@ -1,5 +1,6 @@
 import 'package:followcat/common/storage_manager.dart';
 import 'package:flutter/material.dart';
+import 'package:followcat/data/app_state.dart';
 
 abstract class Translations {
   Map<String, Map<String, String>> get keys;
@@ -15,6 +16,12 @@ class AppTranslations {
   static void init(Translations translations, Locale initialLocale) {
     _keys = translations.keys;
     locale = initialLocale;
+  }
+
+  /// Canonical locale switch: update the table and rebuild the root app.
+  static void updateLocale(Locale next) {
+    locale = next;
+    AppState().notifyAppChanged();
   }
 
   static String translate(String key) {

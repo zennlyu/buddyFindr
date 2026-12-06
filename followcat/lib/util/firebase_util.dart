@@ -4,15 +4,14 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:followcat/core/config/demo_config.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/core/app_log.dart';
-import 'package:followcat/compat/getx_shim.dart';
 
-class FirebaseUtil extends GetxService {
+class FirebaseUtil {
   static final FirebaseUtil _instance = FirebaseUtil._();
   factory FirebaseUtil() {
     return _instance;
   }
 
-  FirebaseUtil._() : super();
+  FirebaseUtil._();
   late FirebaseMessaging _firebaseMessaging;
   late FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin;
   int localMsgId = 1;

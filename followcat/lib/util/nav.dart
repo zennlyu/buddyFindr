@@ -33,6 +33,13 @@ class Nav {
   /// The current BuildContext, or null if the navigator is not mounted.
   static BuildContext? get context => key.currentContext;
 
+  /// Show a dialog on the root navigator (used by non-widget services).
+  static Future<T?> dialog<T>(Widget child) {
+    final ctx = context;
+    if (ctx == null) return Future<T?>.value();
+    return showDialog<T>(context: ctx, builder: (_) => child);
+  }
+
   /// Push a named route with optional arguments. Mirrors Nav.toNamed.
   /// Returns a Future that completes with the result popped from the route.
   static Future<T?> toNamed<T>(String name, {Object? arguments}) {
