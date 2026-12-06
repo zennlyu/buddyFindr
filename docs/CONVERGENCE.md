@@ -7,7 +7,7 @@
 
 | 维度 | 状态 |
 |---|---|
-| 仓库拓扑 | 三个独立 Git 仓库：根（Go/OpenAPI/docs）、`followcat/`（Flutter）、`followcat_web/`（Vue 旧站） |
+| 仓库拓扑 | **monorepo**：根仓库包含 Go 后端、OpenAPI、`followcat/` Flutter App、归档 Java 与只读 Web 快照 |
 | 治理分支 | `refactor/architecture-governance`（根与 followcat 各一个隔离 worktree） |
 | 后端 | Go 1.22，18 个测试包全绿；`gofmt`/`go vet` 零问题 |
 | 契约 | OpenAPI 72 paths / 80 ops / 73 schemas；路由↔契约双向 parity；`contract_lint.py` 通过 |

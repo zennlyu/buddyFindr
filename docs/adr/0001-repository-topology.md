@@ -1,6 +1,6 @@
 # ADR-0001 · 仓库拓扑：App/Web 与 umbrella 的关系
 
-- 状态：**accepted**（2026-12-06 批准方案 2，执行中）
+- 状态：**accepted / implemented**（2026-12-06 subtree 合并完成）
 - 日期：2026-12-06
 - 决策者：项目所有者
 
@@ -33,6 +33,13 @@ Flutter App（`followcat/`，570MB，1588 个跟踪文件）与 legacy Web（`fo
    Web 应用按 ADR-0005 归档到 `archived/followcat_web`。
 
 在决策前，根仓库用 `.gitignore` 显式忽略两个目录，防止误提交 gitlink。
+
+## 实施记录
+
+- `git subtree add --prefix=followcat followcat refactor/architecture-governance`（commit `9c0ee8f`）完成历史保留合并；
+- 根仓库现在跟踪 935 个 App 文件；`followcat/` 不再被 `.gitignore` 忽略；
+- 新增 `.github/workflows/app-ci.yml`，在 monorepo 内运行 App 的全部门禁与测试；
+- `followcat_web` 已按 ADR-0005 归档，源独立仓库可删除。
 
 ## 后果
 

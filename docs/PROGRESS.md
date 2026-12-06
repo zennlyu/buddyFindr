@@ -1027,3 +1027,16 @@
 - README 拓扑表标注归档；源独立仓库可由所有者删除。
 
 **WEB-01 完成**。
+
+---
+
+## Round 81 — 2026-12-06 · REPO-01：subtree monorepo
+
+- `git subtree add --prefix=followcat followcat refactor/architecture-governance` 成功（`9c0ee8f`）；
+- 根仓库现跟踪 935 个 App 文件，App 历史保留；
+- `.gitignore` 取消 `/followcat/` 忽略；
+- 新增 `.github/workflows/app-ci.yml`（analyze/ratchets/format/test）；
+- 根 README 拓扑更新为 monorepo；
+- root 内 `followcat` 的 analyze 0、全部门禁通过。
+
+**REPO-01 完成**。
