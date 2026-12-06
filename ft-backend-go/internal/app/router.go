@@ -5,6 +5,7 @@ package app
 
 import (
 	"net/http"
+	"time"
 
 	"github.com/go-chi/chi/v5"
 	"log/slog"
@@ -41,6 +42,12 @@ type Deps struct {
 
 	// HealthChecks are dependency probes for /readyz (postgres, redis).
 	HealthChecks map[string]httpserver.CheckFunc
+
+	// AuthRateLimit is the per-IP-and-path limit for public writes, per minute.
+	// Zero disables the middleware.
+	AuthRateLimit int
+	RateLimiter   httpserver.RateLimiter
+	TrustProxy    bool
 }
 
 // NewRouter builds the one canonical HTTP route topology.
@@ -51,8 +58,15 @@ func NewRouter(d Deps) chi.Router {
 	r.Use(httpserver.LoggerMiddleware(d.Logger))
 	r.Use(httpserver.CORSMiddleware(d.CORSOrigins))
 
-	// Public writes — signature verification applies, auth does not.
+	// Public writes — rate limit first, then signature verification (auth does
+	// not apply).
 	r.Group(func(r chi.Router) {
+		if d.RateLimiter != nil && d.AuthRateLimit > 0 {
+			r.Use(httpserver.RateLimitMiddleware(d.RateLimiter,
+				func(req *http.Request) string {
+					return "auth:" + httpserver.ClientIP(req, d.TrustProxy) + ":" + req.URL.Path
+				}, d.AuthRateLimit, time.Minute, d.Logger))
+		}
 		r.Use(httpserver.SignMiddleware(d.SignSecret, d.Logger))
 		for _, m := range d.PublicWrites {
 			m.Mount(r)

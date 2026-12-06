@@ -16,6 +16,9 @@ type Config struct {
 	HTTPAddr           string `env:"HTTP_ADDR" envDefault:":8080"`
 	AppEnv             string `env:"APP_ENV" envDefault:"dev"`
 	CORSAllowedOrigins string `env:"CORS_ALLOWED_ORIGINS" envDefault:""`
+	TrustProxy         bool   `env:"TRUST_PROXY" envDefault:"false"`
+	// AuthRateLimit caps public write requests per IP+path per minute; 0 disables.
+	AuthRateLimit int `env:"AUTH_RATE_LIMIT_PER_MINUTE" envDefault:"60"`
 
 	// JWT (问题4: 绝不硬编码)
 	JWTSecret     string        `env:"JWT_SECRET" envDefault:""`

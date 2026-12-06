@@ -2,7 +2,6 @@ package sms
 
 import (
 	"net/http"
-	"strconv"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-playground/validator/v10"
@@ -14,14 +13,15 @@ import (
 // Handler wires SMS HTTP endpoints. These are PUBLIC (no auth) so the rate
 // limiter is the primary abuse protection (修复问题6).
 type Handler struct {
-	svc    Service
-	v      *validator.Validate
-	logger *slog.Logger
+	svc        Service
+	v          *validator.Validate
+	logger     *slog.Logger
+	trustProxy bool
 }
 
 // NewHandler constructs the SMS handler.
-func NewHandler(svc Service, logger *slog.Logger) *Handler {
-	return &Handler{svc: svc, v: validator.New(), logger: logger}
+func NewHandler(svc Service, logger *slog.Logger, trustProxy bool) *Handler {
+	return &Handler{svc: svc, v: validator.New(), logger: logger, trustProxy: trustProxy}
 }
 
 // Mount registers SMS routes (public, no auth middleware).
@@ -60,7 +60,7 @@ func (h *Handler) sendSMSCode(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	target := req.Zone + req.Phone
-	ip := clientIP(r)
+	ip := httpserver.ClientIP(r, h.trustProxy)
 	if err := h.svc.SendVCode(r.Context(), target, ip); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
@@ -86,7 +86,7 @@ func (h *Handler) sendEmail(w http.ResponseWriter, r *http.Request) {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
-	ip := clientIP(r)
+	ip := httpserver.ClientIP(r, h.trustProxy)
 	if err := h.svc.SendVCode(r.Context(), req.Email, ip); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
@@ -95,23 +95,3 @@ func (h *Handler) sendEmail(w http.ResponseWriter, r *http.Request) {
 }
 
 // clientIP extracts the client IP, honoring X-Forwarded-For / X-Real-IP.
-func clientIP(r *http.Request) string {
-	if ip := r.Header.Get("X-Real-IP"); ip != "" {
-		return ip
-	}
-	if ip := r.Header.Get("X-Forwarded-For"); ip != "" {
-		return ip
-	}
-	host := r.RemoteAddr
-	for i := len(host) - 1; i >= 0; i-- {
-		if host[i] == ':' {
-			return host[:i]
-		}
-	}
-	return host
-}
-
-// decodeJSON is defined in dto.go as smsDecodeJSON.
-
-// guard against unused strconv import (used in helpers elsewhere).
-var _ = strconv.Itoa

@@ -139,7 +139,7 @@ func main() {
 	chatHandler := chat.NewHandler(chatSvc, logger)
 	notifyHandler := notify.NewHandler(notifySvc, logger)
 	uploadHandler := upload.NewHandler(uploadSvc, logger)
-	smsHandler := sms.NewHandler(smsSvc, logger)
+	smsHandler := sms.NewHandler(smsSvc, logger, cfg.TrustProxy)
 	configHandler := userconfig.NewHandler(userconfig.NewRepository(pool), logger)
 	// L1 stateless read handlers (public).
 	zoneHandler := zone.NewHandler(zone.NewRepository(pool), logger)
@@ -149,11 +149,14 @@ func main() {
 
 	// 9) The one canonical router topology (shared with test/api).
 	r := app.NewRouter(app.Deps{
-		Logger:       logger,
-		SignSecret:   cfg.SignSecret,
-		CORSOrigins:  cfg.CORSOrigins(),
-		AuthVerifier: authVerifierAdapter{svc: authSvc},
-		UploadDir:    cfg.UploadDir,
+		Logger:        logger,
+		SignSecret:    cfg.SignSecret,
+		CORSOrigins:   cfg.CORSOrigins(),
+		AuthVerifier:  authVerifierAdapter{svc: authSvc},
+		UploadDir:     cfg.UploadDir,
+		RateLimiter:   limiter,
+		AuthRateLimit: cfg.AuthRateLimit,
+		TrustProxy:    cfg.TrustProxy,
 		HealthChecks: map[string]httpserver.CheckFunc{
 			"postgres": func(ctx context.Context) error { return pool.Ping(ctx) },
 			"redis":    func(ctx context.Context) error { return rdb.Ping(ctx).Err() },

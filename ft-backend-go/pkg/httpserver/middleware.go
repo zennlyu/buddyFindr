@@ -6,6 +6,7 @@ import (
 	"crypto/md5"
 	"encoding/hex"
 	"errors"
+	"net"
 	"net/http"
 	"runtime/debug"
 	"strings"
@@ -126,6 +127,54 @@ func SignMiddleware(secret string, logger *slog.Logger) func(http.Handler) http.
 			next.ServeHTTP(w, r)
 		})
 	}
+}
+
+// ----------------------------------------------------------------------------
+// Rate limiting
+// ----------------------------------------------------------------------------
+
+// RateLimiter is implemented by pkg/ratelimit.TokenBucket and test stubs.
+type RateLimiter interface {
+	Allow(ctx context.Context, key string, limit int, window time.Duration) (bool, error)
+}
+
+// RateLimitMiddleware rejects requests over the per-key limit. Limiter errors
+// fail open (logged) so a Redis outage cannot take the API down.
+func RateLimitMiddleware(limiter RateLimiter, keyFn func(*http.Request) string,
+	limit int, window time.Duration, logger *slog.Logger) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			allowed, err := limiter.Allow(r.Context(), keyFn(r), limit, window)
+			if err != nil {
+				logger.Warn("rate limiter error; allowing request", slog.Any("err", err))
+				next.ServeHTTP(w, r)
+				return
+			}
+			if !allowed {
+				RespondError(w, r, logger, NewAppError(
+					http.StatusTooManyRequests, "RATE_LIMITED", "too many requests", nil))
+				return
+			}
+			next.ServeHTTP(w, r)
+		})
+	}
+}
+
+// ClientIP returns the caller address. proxy headers are only trusted when
+// trustProxy is enabled (deployments behind a known reverse proxy).
+func ClientIP(r *http.Request, trustProxy bool) string {
+	if trustProxy {
+		if xff := r.Header.Get("X-Forwarded-For"); xff != "" {
+			return strings.TrimSpace(strings.Split(xff, ",")[0])
+		}
+		if xr := r.Header.Get("X-Real-IP"); xr != "" {
+			return strings.TrimSpace(xr)
+		}
+	}
+	if host, _, err := net.SplitHostPort(r.RemoteAddr); err == nil {
+		return host
+	}
+	return r.RemoteAddr
 }
 
 // ----------------------------------------------------------------------------

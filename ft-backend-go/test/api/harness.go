@@ -163,13 +163,15 @@ func New(t *testing.T) *Harness {
 
 	// Use the exact production router topology.
 	h.Router = app.NewRouter(app.Deps{
-		Logger:       logger,
-		SignSecret:   SignSecret,
-		AuthVerifier: authVerifierAdapter{svc: h.AuthSvc},
-		UploadDir:    "./uploads",
+		Logger:        logger,
+		SignSecret:    SignSecret,
+		AuthVerifier:  authVerifierAdapter{svc: h.AuthSvc},
+		UploadDir:     "./uploads",
+		RateLimiter:   stubLimiter{},
+		AuthRateLimit: 1000,
 		PublicWrites: []app.Mounter{
 			auth.NewHandler(h.AuthSvc, logger),
-			sms.NewHandler(h.SmsSvc, logger),
+			sms.NewHandler(h.SmsSvc, logger, false),
 		},
 		PublicReads: []app.Mounter{
 			zone.NewHandler(h.ZoneRepo, logger),

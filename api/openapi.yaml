@@ -69,6 +69,8 @@ paths:
           $ref: '#/components/responses/InternalError'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
       operationId: post_checkEmail
       parameters:
       - name: FC-Sign
@@ -108,6 +110,8 @@ paths:
           $ref: '#/components/responses/InternalError'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
       operationId: post_checkUser
       parameters:
       - name: FC-Sign
@@ -147,6 +151,8 @@ paths:
           $ref: '#/components/responses/InternalError'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
       operationId: post_register
       parameters:
       - name: FC-Sign
@@ -186,6 +192,8 @@ paths:
           $ref: '#/components/responses/LoginFailed'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
       operationId: post_loginVcode
       parameters:
       - name: FC-Sign
@@ -225,6 +233,8 @@ paths:
           $ref: '#/components/responses/LoginFailed'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
       operationId: post_login
       parameters:
       - name: FC-Sign
@@ -377,6 +387,8 @@ paths:
           $ref: '#/components/responses/LoginFailed'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
       operationId: post_smsLogin
       parameters:
       - name: FC-Sign
@@ -416,6 +428,8 @@ paths:
           $ref: '#/components/responses/InternalError'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
       operationId: post_thirdLogin
       parameters:
       - name: FC-Sign
@@ -457,6 +471,8 @@ paths:
           $ref: '#/components/responses/InternalError'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
       operationId: post_refresh
       parameters:
       - name: FC-Sign
@@ -541,6 +557,8 @@ paths:
           $ref: '#/components/responses/LoginFailed'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
       operationId: post_emailLogin
       parameters:
       - name: FC-Sign
@@ -861,6 +879,8 @@ paths:
           $ref: '#/components/responses/InternalError'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
       operationId: post_resetUserPwd
       parameters:
       - name: FC-Sign
