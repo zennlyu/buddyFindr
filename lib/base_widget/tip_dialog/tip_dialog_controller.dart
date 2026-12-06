@@ -1,3 +1,3 @@
-import 'package:followcat/compat/getx_shim.dart' hide Response;
+import 'package:followcat/compat/getx_shim.dart';
 
 class TipDialogController extends GetxController {}

@@ -31,7 +31,7 @@ class GPSInfo {
   }
 
   static List<GPSInfo> listFromJson(List jsonList) {
-    return (jsonList.length ?? 0) == 0
+    return (jsonList.length) == 0
         ? []
         : jsonList.map((e) => GPSInfo.fromJson(e)).toList();
   }
@@ -53,7 +53,7 @@ class Gps {
   }
 
   static List<Gps> listFromJson(List jsonList) {
-    return (jsonList.length ?? 0) == 0
+    return (jsonList.length) == 0
         ? []
         : jsonList.map((e) => Gps.fromJson(e)).toList();
   }

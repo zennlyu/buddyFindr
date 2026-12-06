@@ -37,19 +37,7 @@ class RegisterLogic extends GetxController {
   }
 
   //类型切换
-  selectType(RegisterType v) {
-    return;
-    if (v == RegisterType.phone) {
-      controller.text = phoneText.value;
-    } else {
-      controller.text = emailText.value;
-    }
-    controller.selection = TextSelection.fromPosition(TextPosition(
-        affinity: TextAffinity.downstream,
-        offset: controller.text == "" ? 0 : controller.text.length));
-
-    registerType.value = v;
-  }
+  selectType(RegisterType v) {}
 
   //输入框
   input(v) {
@@ -82,16 +70,6 @@ class RegisterLogic extends GetxController {
         }
       });
       return;
-      await FComposer.compose(
-          FService.smsSend(phoneText.value, selectZone.value.country),
-          FRequestCallback(onSuccess: (d) {
-            FRoute.push(FRoute.registerCode, arguments: {
-              'zone': selectZone.value,
-              'phone': phoneText.value
-            });
-          }, parse: (data) {
-            return data;
-          }));
     } else {
       if (FUtil.isEmptyString(emailText.value)) {
         FTips.toast('Please Input Email'.tr);

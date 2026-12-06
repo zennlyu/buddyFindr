@@ -42,7 +42,7 @@ class _BubbleState extends State<Bubble> {
           backGroundColor: widget.backGroundColor ?? FColor.textClick,
           clipper:
               ChatBubbleClipper4(type: BubbleType.receiverBubble, radius: 3),
-          child: Text(widget.text ?? '',
+          child: Text(widget.text,
               style: FStyle.getHTS(16.sp, color: FColor.black)),
         );
       case FBubbleType.right:
@@ -50,17 +50,15 @@ class _BubbleState extends State<Bubble> {
           alignment: Alignment.bottomRight,
           backGroundColor: widget.backGroundColor ?? FColor.textClick,
           clipper: ChatBubbleClipper4(type: BubbleType.sendBubble, radius: 3),
-          child: Text(widget.text ?? '', style: FStyle.getWTS(16.sp)),
+          child: Text(widget.text, style: FStyle.getWTS(16.sp)),
         );
-        break;
       case FBubbleType.bottom:
         return ChatBubble(
           alignment: Alignment.topLeft,
           backGroundColor: widget.backGroundColor ?? FColor.textClick,
           clipper: ChatBubbleClipper9(type: BubbleType.sendBubble, radius: 3),
-          child: Text(widget.text ?? '', style: FStyle.getWTS(16.sp)),
+          child: Text(widget.text, style: FStyle.getWTS(16.sp)),
         );
-        break;
       default:
         return ChatBubble(
           alignment: Alignment.center,
@@ -73,7 +71,7 @@ class _BubbleState extends State<Bubble> {
             child: TextFormField(
               key: Key('${widget.text} chat'),
               textAlign: TextAlign.center,
-              initialValue: widget.text ?? '',
+              initialValue: widget.text,
               style: TextStyle(color: FColor.white),
               onChanged: widget.onChanged,
               decoration: InputDecoration(

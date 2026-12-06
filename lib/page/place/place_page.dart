@@ -34,7 +34,6 @@ class PlacePage extends StatefulWidget {
 class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
   final List<StreamSubscription<dynamic>> _subscriptions = [];
 
-  @override
   bool get wantKeepAlive => true; //关键代码：重写get wantKeepAlive并设置为true
   final logic = Get.put(PlaceLogic());
   GlobalKey rootWidgetKey = GlobalKey();
@@ -88,44 +87,42 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
   Future<Marker> Function(Cluster<Place>) get _markerBuilder =>
       (cluster) async {
         BitmapDescriptor icon = await ImageDraw.getMarkerBitmap(
-            (cluster.count ?? 0) == 1 ? 70 : 180,
+            (cluster.count) == 1 ? 70 : 180,
             subTitle: logic.mapDisplayModeIndex == 0 ? "pets" : "Losts",
             hexColor: logic.mapDisplayModeIndex == 0
                 ? FColor.colorBlue6C8AF4
                 : FColor.colorYellowFDBE1E,
-            text: (cluster.count ?? 0) == 1
-                ? ""
-                : (cluster.count ?? 0).toString());
+            text: (cluster.count) == 1 ? "" : (cluster.count).toString());
 
-        if ((cluster.count ?? 0) == 1) {
-          BitmapDescriptor img = logic.iconMap[cluster.items?.last.petId]!;
+        if ((cluster.count) == 1) {
+          BitmapDescriptor img = logic.iconMap[cluster.items.last.petId]!;
           if (logic.mapDisplayModeIndex == 0) {
-            img = logic.iconMap[cluster.items?.last.petId]!;
+            img = logic.iconMap[cluster.items.last.petId]!;
           } else if (logic.mapDisplayModeIndex == 1) {
-            img = logic.iconLostMap[cluster.items?.last.petId]!;
+            img = logic.iconLostMap[cluster.items.last.petId]!;
           } else if (logic.mapDisplayModeIndex == 2) {
-            img = logic.iconLocationMap[cluster.items?.last.petId]!;
+            img = logic.iconLocationMap[cluster.items.last.petId]!;
           }
           icon = img;
         }
         ;
 
         return Marker(
-            markerId: MarkerId(cluster.getId() ?? ''),
-            position: cluster.location ?? const LatLng(0, 0),
+            markerId: MarkerId(cluster.getId()),
+            position: cluster.location,
             anchor: Offset(0.5, 0.7),
             onTap: () {
-              if ((cluster.items?.length ?? 0) == 1) {
+              if (cluster.items.length == 1) {
                 if (logic.mapDisplayModeIndex == 0) {
-                  logic.onMarkerTapped(
-                      MarkerId(cluster.items?.last.petId ?? ''));
+                  logic
+                      .onMarkerTapped(MarkerId(cluster.items.last.petId ?? ''));
                 } else if (logic.mapDisplayModeIndex == 1) {
                   logic.onHelpMarkerTapped(
-                      MarkerId(cluster.items?.last.petId ?? ''));
+                      MarkerId(cluster.items.last.petId ?? ''));
                 }
               }
               AppLog.d('cluster---- $cluster');
-              cluster.items?.forEach((p) => AppLog.d(p));
+              cluster.items.forEach((p) => AppLog.d(p));
             },
             icon: icon);
       };

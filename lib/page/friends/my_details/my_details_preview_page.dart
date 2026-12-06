@@ -68,7 +68,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
                     margin: EdgeInsets.only(left: 34, right: 34, bottom: 20),
                     child: _infoCardItem(ctrl),
                   ),
-                  (ctrl.petPhotos ?? []).length == 0
+                  (ctrl.petPhotos).length == 0
                       ? Padding(
                           padding: EdgeInsets.fromLTRB(20, 0, 20, 390.0.h),
                           child: Row(
@@ -326,6 +326,5 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
         fit: BoxFit.fill,
       );
     }
-    return SizedBox();
   }
 }

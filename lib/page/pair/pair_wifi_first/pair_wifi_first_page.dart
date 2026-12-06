@@ -173,8 +173,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
                           bottom: 18.w, left: 36.w, right: 36.w),
                       child: Container(
                         alignment: Alignment.center,
-                        child:
-                            Text(wifiName ?? "", style: FStyle.getBTS(16.sp)),
+                        child: Text(wifiName, style: FStyle.getBTS(16.sp)),
                       )),
                   Obx(() => BorderWidget(
                         margin: EdgeInsets.only(

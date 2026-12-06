@@ -8,8 +8,6 @@ import 'package:followcat/compat/getx_shim.dart';
 import '../../base_widget/button_widget.dart';
 
 class PetProfilePickerPage extends StatefulWidget {
-  late Function function;
-
   @override
   State<PetProfilePickerPage> createState() => _PetProfilePickerPageState();
 }

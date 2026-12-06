@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/model/user_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
@@ -9,16 +7,23 @@ import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 
 import 'package:followcat/compat/getx_shim.dart';
-import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/session_store.dart';
+import 'package:followcat/util/countdown.dart';
 
 class BindEmailLogic extends GetxController {
+  late final Countdown _countdown = Countdown(
+    seconds: 60,
+    onTick: (remaining) => sendText.value = '$remaining ${'Second'.tr}',
+    onFinished: () {
+      sendText.value = 'send'.tr;
+      canSendCode = true;
+    },
+  );
+
   var code = ''.obs;
   var email = ''.obs;
   var sendText = '${'send'.tr}'.obs;
   bool canSendCode = true;
-  int codeLength = 60;
-  late Timer timer;
 
   inputEmail(v) {
     email.value = v;
@@ -68,22 +73,7 @@ class BindEmailLogic extends GetxController {
         await FComposer.compose(
             FService.emailLoginSendCode(email.value),
             FRequestCallback(onSuccess: (data) {
-              sendText.value = '$codeLength ${'Second'.tr}';
-              AppLog.d('sendText = ${sendText.value}');
-              timer.cancel();
-              timer = Timer.periodic(Duration(seconds: 1), (timer) {
-                if (codeLength == 0) {
-                  sendText.value = 'send'.tr;
-                  timer.cancel();
-                  codeLength = 60;
-                  canSendCode = true;
-                  timer = null!;
-                } else {
-                  codeLength = codeLength - 1;
-                  sendText.value = '$codeLength ${'Second'.tr}';
-                }
-                AppLog.d('sendText = ${sendText.value}');
-              });
+              _countdown.start();
             }, parse: (data) {
               return data;
             }, onComplete: (d) {

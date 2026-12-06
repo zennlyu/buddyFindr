@@ -9,7 +9,7 @@ import '../../base_widget/f_image.dart';
 import 'package:followcat/data/pet_store.dart';
 
 class UserPetBottomSheet extends StatefulWidget {
-  String petId;
+  final String petId;
   final Function? selFunction;
   final Function? addFunction;
 

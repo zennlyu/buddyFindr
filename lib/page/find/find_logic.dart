@@ -9,7 +9,6 @@ import 'package:followcat/base_widget/image_draw.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/common/storage_manager.dart';
 import 'package:followcat/core/app_log.dart';
-import 'package:followcat/model/pic_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
@@ -42,15 +41,11 @@ class FindLogic extends GetxController {
   );
   Map<PolylineId, Polyline> polylines = <PolylineId, Polyline>{}.obs;
 
-  int pngTimerNum = 0;
   String userMapId = 'UserFindLogicId';
-  late Timer timer;
-  late Timer pngTimer;
   var isAgree = false.obs;
   var currentType = FindType.finish.obs;
   var distance = 0.0.obs;
   var catInfo = <Widget>[].obs;
-  var picInfo = PicInfo().obs; //抓拍图片
   var percent;
 
   // 离线找猫需求变量组
@@ -96,10 +91,7 @@ class FindLogic extends GetxController {
           update();
         }
         //进入页面在开始轮询
-        _timer();
-      } else {
-        timer.cancel();
-      }
+      } else {}
     });
   }
 
@@ -109,8 +101,6 @@ class FindLogic extends GetxController {
     socket2.close();
     final GoogleMapController mapCtrl = await gmapCtrl.future;
     mapCtrl.dispose();
-    timer.cancel();
-    timer = null!;
   }
 
   onSocketEvent(RawSocketEvent e, RawDatagramSocket _bindSocket) {
@@ -206,25 +196,6 @@ class FindLogic extends GetxController {
       _updateLatLng();
       addPolyline();
     });
-    _timer();
-  }
-
-  _timer() {
-    return;
-    timer.cancel();
-    timer = Timer.periodic(Duration(seconds: 5), (timer) async {
-      if (currentType.value == FindType.focusing ||
-          currentType.value == FindType.voice) {
-        //重新获取位置
-        await LocationService().getCurrentPosition();
-        //计算距离
-        getDistance();
-        //重新绘制
-        await addPolyline();
-        getInfoList();
-        update();
-      }
-    });
   }
 
   clickAgree() {
@@ -269,6 +240,9 @@ class FindLogic extends GetxController {
       FLoading.dismiss();
     }
   }
+
+  // Camera capture is disabled; kept as a no-op for the existing entry point.
+  snapshot({flash}) async {}
 
   selectType(FindType type, BuildContext context) async {
     if (type == FindType.voice && currentType.value != FindType.voice) {
@@ -508,51 +482,6 @@ class FindLogic extends GetxController {
   }
 
   //拍照
-  snapshot({flash}) async {
-    return;
-    picInfo.value = PicInfo();
-    try {
-      FLoading.show();
-      String picId = await FComposer.compose(
-          FService.snapshot(PetStore().defaultCollarInfo.cid, flash: flash),
-          FRequestCallback(
-              onSuccess: (data) async {},
-              parse: (data) {
-                if (data != null) return data['picId'];
-                return null!;
-              }));
-      pngTimer.cancel();
-      pngTimer = null!;
-      pngTimerNum = 0;
-      await Future.delayed(Duration(seconds: 4), () async {
-        pngTimer = Timer.periodic(Duration(seconds: 2), (timer) async {
-          if (pngTimerNum < 8 && FUtil.isEmptyString(picInfo.value.path!)) {
-            pngTimerNum += 2;
-            picInfo.value = await FComposer.compose<PicInfo>(
-                    FService.getPic(picId),
-                    FRequestCallback(
-                        onSuccess: (data) async {},
-                        showNetworkErrorToast: false,
-                        parse: (data) {
-                          return PicInfo.fromJson(data);
-                        })) ??
-                PicInfo();
-          } else {
-            AppLog.d(
-                '拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value.path!) ? '获取不到照片' : '获取到照片'}');
-            if (FUtil.isEmptyString(picInfo.value.path!)) {
-              FTips.toast('Photo taking failed'.tr);
-            }
-            FLoading.dismiss();
-            pngTimer.cancel();
-            pngTimer = null!;
-            pngTimerNum = 0;
-          }
-        });
-        update();
-      });
-    } catch (e) {}
-  }
 
   Future getBatteryPercentage(CollarInfo item) async {
     percent = await FComposer.compose(FService.particularCollar(item.cid),

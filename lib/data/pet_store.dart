@@ -77,7 +77,7 @@ class PetStore {
     await loadCollars();
     eventBus.fire(UpdateCollarEvent());
     if (deleteC?.cid == defaultCollarInfo.cid) {
-      defaultCollarInfo = null!;
+      defaultCollarInfo = CollarInfo();
     }
   }
 

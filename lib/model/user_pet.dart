@@ -35,7 +35,7 @@ class UserPet {
   }
 
   static List<UserPet> listFromJson(List jsonList) {
-    return (jsonList.length ?? 0) == 0
+    return (jsonList.length) == 0
         ? []
         : jsonList.map((e) => UserPet.fromJson(e)).toList();
   }

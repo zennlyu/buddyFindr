@@ -202,7 +202,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
       try {
         final List<T> onlineItems = [];
         if (widget.onFind != null) {
-          onlineItems.addAll(await widget.onFind!(filter) ?? []);
+          onlineItems.addAll(await widget.onFind!(filter));
         }
 
         //Remove all old data

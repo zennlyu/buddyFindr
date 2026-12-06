@@ -209,7 +209,6 @@ class LoginLogic extends GetxController {
   @override
   void dispose() {
     _countdown.cancel();
-    codePwdController = null!;
     super.dispose();
   }
 }

@@ -154,10 +154,7 @@ class ImageDraw {
       ..color = status.isNotEmpty ? FColor.colorBlueE9EEFF : Colors.transparent;
     final double tagWidth = 40.0;
     final Paint shadowPaint = Paint()..color = Colors.red;
-    final double shadowWidth = 15.0;
 
-    final double imageOffset = shadowWidth;
-    final double spaceTop = 80.0;
     // Add shadow circle
     canvas.drawRRect(
         RRect.fromRectAndCorners(
@@ -220,7 +217,6 @@ class ImageDraw {
     final Radius radius = Radius.circular(size.width / 2);
     //消息底部
     final Paint tagPaint = Paint()..color = FColor.colorYellowFAC63F;
-    final double tagWidth = 40.0;
     final Paint shadowPaint = Paint()..color = FColor.white;
     final double shadowWidth = 15.0;
 

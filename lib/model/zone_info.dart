@@ -9,7 +9,7 @@ class ZoneInfo {
     zone = json['zone'];
   }
   static List<ZoneInfo> listFromJson(List jsonList) {
-    return (jsonList.length ?? 0) == 0
+    return (jsonList.length) == 0
         ? []
         : jsonList.map((e) => ZoneInfo.fromJson(e)).toList();
   }

@@ -6,7 +6,7 @@ import '../../base_widget/f_image.dart';
 import 'package:followcat/data/pet_store.dart';
 
 class PetBottomSheet extends StatefulWidget {
-  String petId;
+  final String petId;
   final Function function;
 
   PetBottomSheet(
@@ -38,6 +38,14 @@ class PetBottomSheet extends StatefulWidget {
 }
 
 class _PetBottomSheetState extends State<PetBottomSheet> {
+  late String selectedPetId;
+
+  @override
+  void initState() {
+    super.initState();
+    selectedPetId = widget.petId;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -56,7 +64,7 @@ class _PetBottomSheetState extends State<PetBottomSheet> {
           itemCount: PetStore().petInfoList.length,
           itemBuilder: (BuildContext context, int index) {
             return _petItem(PetStore().petInfoList[index],
-                PetStore().petInfoList[index].petId == widget.petId);
+                PetStore().petInfoList[index].petId == selectedPetId);
           },
         )),
         // SizedBox(height: 40,),
@@ -69,7 +77,7 @@ class _PetBottomSheetState extends State<PetBottomSheet> {
         onTap: () {
           widget.function(petInfo.petId);
           setState(() {
-            widget.petId = petInfo.petId!;
+            selectedPetId = petInfo.petId!;
           });
         },
         child: Column(

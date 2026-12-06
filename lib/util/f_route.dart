@@ -205,25 +205,25 @@ class FRoute {
   ];
 
   static push(String name, {arguments, Function? result}) {
-    Get.toNamed(name, arguments: arguments)?.then((value) {
+    Get.toNamed(name, arguments: arguments).then((value) {
       result?.call(value);
     });
   }
 
   static offNamed(String name, {arguments, Function? result}) {
-    Get.offNamed(name, arguments: arguments)?.then((value) {
+    Get.offNamed(name, arguments: arguments).then((value) {
       result?.call(value);
     });
   }
 
   static offAllNamed(String name, {arguments, Function? result}) {
-    Get.offAllNamed(name, arguments: arguments)?.then((value) {
+    Get.offAllNamed(name, arguments: arguments).then((value) {
       result?.call(value);
     });
   }
 
   static offAndToNamed(String name, {arguments, Function? result}) {
-    Get.offAndToNamed(name, arguments: arguments)?.then((value) {
+    Get.offAndToNamed(name, arguments: arguments).then((value) {
       result?.call(value);
     });
   }

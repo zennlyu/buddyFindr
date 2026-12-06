@@ -1,14 +1,11 @@
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/common/storage_manager.dart';
 import 'package:followcat/util/date_time_util.dart';
-import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart';
 import 'package:flutter_pickers/pickers.dart';
 import 'package:flutter_pickers/style/picker_style.dart';
-import 'package:flutter_pickers/time_picker/model/date_mode.dart';
-import 'package:flutter_pickers/time_picker/model/pduration.dart';
 import 'package:followcat/compat/getx_shim.dart';
 
 class FPickers {
@@ -35,7 +32,7 @@ class FPickers {
                 color: FColor.textHint,
               ),
             )),
-        selectData: initData ?? '', onConfirm: (p, position) {
+        selectData: initData, onConfirm: (p, position) {
       onConfirm(p);
     });
   }
@@ -59,35 +56,6 @@ class FPickers {
         // 当前时间
         currentTime: DateTime.now(),
         locale: language == 'zh_CN' ? LocaleType.zh : LocaleType.en);
-    return;
-    // 语言
-    Pickers.showDatePicker(
-      context,
-      pickerStyle: PickerStyle(
-          context: context,
-          cancelButton: Container(
-            alignment: Alignment.center,
-            padding: const EdgeInsets.only(left: 22, right: 12),
-            child: Icon(
-              Icons.close,
-              color: FColor.textHint,
-            ),
-          ),
-          commitButton: Container(
-            alignment: Alignment.center,
-            padding: const EdgeInsets.only(left: 12, right: 22),
-            child: Icon(
-              Icons.check,
-              color: FColor.textHint,
-            ),
-          )),
-      selectDate: getPDuration(initialDate),
-      maxDate: PDuration.now(),
-      mode: DateMode.YMD,
-      onConfirm: (PDuration p) {
-        selectedTime(getTimeString(p));
-      },
-    );
   }
 
   static showLanguage(BuildContext context, {Function? onResult}) {
@@ -147,26 +115,5 @@ class FPickers {
             )), onConfirm: (p, position) async {
       onResult?.call(position == 0 ? 'Imperial'.tr : 'Metric'.tr);
     });
-  }
-
-  static PDuration getPDuration(String date) {
-    if (FUtil.isEmptyString(date)) return null!;
-    return PDuration.parse(DateTime.parse(date));
-  }
-
-  static String getTimeString(PDuration time) {
-    String t = '${time.year}-';
-    if (time.month.toString().length == 1) {
-      t += '0${time.month}';
-    } else {
-      t += '${time.month}';
-    }
-    t += '-';
-    if (time.day.toString().length == 1) {
-      t += '0${time.day}';
-    } else {
-      t += '${time.day}';
-    }
-    return t;
   }
 }

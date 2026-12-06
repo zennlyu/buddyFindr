@@ -65,9 +65,6 @@ class _MarkerInfoState extends State<MarkerInfo> {
 
   @override
   Widget build(BuildContext context) {
-    bool isNotVisible = false; //不可见
-    AppLog.d(
-        'MarkerInfo ${widget.info?.pet?.petId == PetStore().defaultPetInfo.petId} isNotVisible = $isNotVisible');
     return RepaintBoundary(
       key: markerKey,
       child: Container(
@@ -86,20 +83,18 @@ class _MarkerInfoState extends State<MarkerInfo> {
                   alignment: Alignment.center,
                   children: [
                     Opacity(
-                      opacity: isNotVisible ? 0.1 : 0.4,
+                      opacity: 0.4,
                       // opacity: 1,
                       child: Container(
                         width: 60,
                         height: 60,
                         decoration: BoxDecoration(
-                            color: isNotVisible
-                                ? FColor.brandBlue
-                                : FColor.brandBlue,
+                            color: FColor.brandBlue,
                             borderRadius: BorderRadius.circular(100)),
                       ),
                     ),
                     Opacity(
-                      opacity: isNotVisible ? 0.1 : 1,
+                      opacity: 1,
                       child: Container(
                         width: 60,
                         height: 60,

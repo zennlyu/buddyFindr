@@ -6,9 +6,9 @@ import 'package:geocoding/geocoding.dart';
 import 'package:followcat/data/session_store.dart';
 
 abstract class FUtil {
-  static int lengthOfString(String string) => (string.length ?? 0);
+  static int lengthOfString(String string) => (string.length);
 
-  static int lengthOfList(List list) => (list.length ?? 0);
+  static int lengthOfList(List list) => (list.length);
 
   static bool isEmptyString(String string) => lengthOfString(string) == 0;
 

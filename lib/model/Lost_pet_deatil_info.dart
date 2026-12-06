@@ -50,7 +50,7 @@ class LostPet {
   }
 
   static List<LostPet> listFromJson(List jsonList) {
-    return (jsonList.length ?? 0) == 0
+    return (jsonList.length) == 0
         ? []
         : jsonList.map((e) => LostPet.fromJson(e)).toList();
   }

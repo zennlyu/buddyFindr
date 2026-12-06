@@ -17,7 +17,7 @@ import 'package:followcat/data/pet_store.dart';
 //自己的猫，可以编辑
 class SettingStatusPage extends StatelessWidget {
   final logic = Get.put(SettingStatusLogic());
-  CollarInfo? item =
+  final CollarInfo? item =
       PetStore().collarList.length == 0 ? null : PetStore().collarList[0];
   @override
   Widget build(BuildContext context) {

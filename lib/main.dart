@@ -23,7 +23,6 @@ import 'util/firebase_util.dart';
 import 'util/websocket_manager.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:followcat/core/app_log.dart';
-import 'package:followcat/data/breed_catalog.dart';
 
 main() async {
   WidgetsFlutterBinding.ensureInitialized();

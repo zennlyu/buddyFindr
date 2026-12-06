@@ -86,7 +86,6 @@ class _MessagePage extends State<MessagePage> {
     super.dispose();
   }
 
-  @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     AppLog.d('state = $state');
   }
@@ -158,14 +157,14 @@ class _MessagePage extends State<MessagePage> {
     for (ChatInfo infoJ in list) {
       bool isHas = false;
       for (ChatInfo infoK in chatList) {
-        if (infoJ.recipient?.petId == PetStore().defaultPetInfo?.petId ||
+        if (infoJ.recipient?.petId == PetStore().defaultPetInfo.petId ||
             infoJ.sender?.petId == PetStore().defaultPetInfo.petId) {
           String petIdK =
-              infoK.recipient?.petId == PetStore().defaultPetInfo?.petId
+              infoK.recipient?.petId == PetStore().defaultPetInfo.petId
                   ? infoK.sender?.petId
                   : infoK.recipient?.petId;
           String petIdJ =
-              infoJ.recipient?.petId == PetStore().defaultPetInfo?.petId
+              infoJ.recipient?.petId == PetStore().defaultPetInfo.petId
                   ? infoJ.sender?.petId
                   : infoJ.recipient?.petId;
           if (petIdK == petIdJ) {
@@ -189,14 +188,14 @@ class _MessagePage extends State<MessagePage> {
   void addChatList(List<ChatInfo> list) {
     for (ChatInfo infoJ in list) {
       for (ChatInfo infoK in chatList) {
-        if (infoJ.recipient?.petId == PetStore().defaultPetInfo?.petId ||
+        if (infoJ.recipient?.petId == PetStore().defaultPetInfo.petId ||
             infoJ.sender?.petId == PetStore().defaultPetInfo.petId) {
           String petIdK =
-              infoK.recipient?.petId == PetStore().defaultPetInfo?.petId
+              infoK.recipient?.petId == PetStore().defaultPetInfo.petId
                   ? infoK.sender?.petId
                   : infoK.recipient?.petId;
           String petIdJ =
-              infoJ.recipient?.petId == PetStore().defaultPetInfo?.petId
+              infoJ.recipient?.petId == PetStore().defaultPetInfo.petId
                   ? infoJ.sender?.petId
                   : infoJ.recipient?.petId;
           if (petIdK == petIdJ) {

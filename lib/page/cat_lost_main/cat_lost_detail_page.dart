@@ -69,7 +69,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                         context: context,
                         child: ListView(
                           children: [
-                            (ctrl.lostPetInfo.value.photos ?? []).length == 0
+                            (ctrl.lostPetInfo.value.photos).length == 0
                                 ? SizedBox()
                                 : buildSwiperItem(
                                     ctrl.lostPetInfo.value.photos),

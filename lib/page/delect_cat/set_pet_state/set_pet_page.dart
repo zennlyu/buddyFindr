@@ -21,11 +21,17 @@ class SetPetStateBottomSheet {
   }
 }
 
-class SetPetState extends StatelessWidget {
-  Function callbackT;
-  String value = '';
+class SetPetState extends StatefulWidget {
+  final Function callbackT;
 
   SetPetState(this.callbackT, {Key? key}) : super(key: key);
+
+  @override
+  State<SetPetState> createState() => _SetPetStateState();
+}
+
+class _SetPetStateState extends State<SetPetState> {
+  String value = '';
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +56,7 @@ class SetPetState extends StatelessWidget {
                         color: FColor.colorGrayF2F2F2),
                     child: TextField(
                       onSubmitted: (v) {
-                        callbackT(value);
+                        widget.callbackT(value);
                         Navigator.of(context).pop();
                       },
                       onChanged: (v) {
@@ -95,7 +101,7 @@ class SetPetState extends StatelessWidget {
                   width: 100,
                   child: ButtonWidget(
                       onTap: () {
-                        callbackT(value);
+                        widget.callbackT(value);
                         Navigator.of(context).pop();
                       },
                       radius: 30,

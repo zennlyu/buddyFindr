@@ -380,7 +380,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                 family = logic.selectPetInfo.isDog ? 2 : 1;
 
                 FRoute.push(FRoute.petProfilePickerPage,
-                    arguments: {"family": family ?? 1}, result: (v) {
+                    arguments: {"family": family}, result: (v) {
                   if (v != null) {
                     logic.avt.value = v;
                   }
@@ -777,7 +777,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
     var petid = logic.petId;
     var owner = ownerController.text;
     var zone = logic.selectZone.value.zone;
-    var avt = logic.avt.value ?? "";
+    var avt = logic.avt.value;
     var title = petTitleInputController.text;
     var name = nameInputController.text;
     var phone = mobileInputController.text;

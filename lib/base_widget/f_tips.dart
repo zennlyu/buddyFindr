@@ -37,8 +37,8 @@ class FTips {
 
   static void snackBar(String title, String message) {
     Get.snackbar(
-      title ?? '',
-      message ?? '',
+      title,
+      message,
       icon: Padding(
         padding: EdgeInsets.only(left: 12),
         child: Icon(

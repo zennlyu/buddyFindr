@@ -87,7 +87,6 @@ Widget NetSvgImgView(String url,
     LoadingErrorWidgetBuilder? errorWidget,
     bool showErr = true}) {
   if (url.endsWith(".svg")) return SizedBox();
-  https: //tag.followcat.net/res/avt/official/cat_shadow/1/1D4.svg
   // assets/avt/official/cat_shadow/1/1D4.svg
   // 'assets/icons/pair.gif'gif
   if (url.contains("/res/avt/")) {

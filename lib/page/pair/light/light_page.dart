@@ -10,7 +10,7 @@ import 'light_logic.dart';
 
 class LightPage extends StatelessWidget {
   final logic = Get.put(LightLogic());
-  TapGestureRecognizer recognizer = TapGestureRecognizer();
+  final TapGestureRecognizer recognizer = TapGestureRecognizer();
 
   @override
   Widget build(BuildContext context) {

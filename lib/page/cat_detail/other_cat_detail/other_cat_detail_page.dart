@@ -15,16 +15,22 @@ import 'other_cat_detail_logic.dart';
 import 'package:followcat/data/session_store.dart';
 
 //他人的猫，不可以编辑
-class OtherCatDetailPage extends StatelessWidget {
+class OtherCatDetailPage extends StatefulWidget {
+  @override
+  State<OtherCatDetailPage> createState() => _OtherCatDetailPageState();
+}
+
+class _OtherCatDetailPageState extends State<OtherCatDetailPage> {
   final logic = Get.put(OtherCatDetailLogic());
-  bool isFirst = true;
+
+  @override
+  void initState() {
+    super.initState();
+    logic.initData();
+  }
 
   @override
   Widget build(BuildContext context) {
-    if (isFirst) {
-      isFirst = false;
-      logic.initData();
-    }
     return GetBuilder<OtherCatDetailLogic>(
         init: OtherCatDetailLogic(),
         builder: (ctrl) => Scaffold(
@@ -63,7 +69,7 @@ class OtherCatDetailPage extends StatelessWidget {
                           child: Container(
                             padding: EdgeInsets.only(top: 10, bottom: 30),
                             alignment: Alignment.center,
-                            child: Text(ctrl.userId.value ?? '',
+                            child: Text(ctrl.userId.value,
                                 style: FStyle.getHTS(12.sp,
                                     decoration: TextDecoration.underline)),
                           ),
@@ -115,7 +121,7 @@ class OtherCatDetailPage extends StatelessWidget {
             Expanded(
                 child: Container(
               alignment: Alignment.center,
-              child: Text('${value ?? ''}', style: FStyle.getBTS(16.sp)),
+              child: Text('${value}', style: FStyle.getBTS(16.sp)),
             ))
           ],
         ));

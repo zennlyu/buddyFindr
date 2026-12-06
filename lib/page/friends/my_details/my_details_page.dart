@@ -60,7 +60,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                                 topLeft: Radius.circular(15),
                               )),
                           child: Text(
-                            ctrl.status.value ?? "Hello",
+                            ctrl.status.value,
                             style: FStyle.getBTS(14),
                           ),
                         ),

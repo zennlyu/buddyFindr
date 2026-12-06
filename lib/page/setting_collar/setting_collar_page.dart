@@ -9,8 +9,8 @@ import 'package:followcat/page/setting_pop_up/setting_pop_up_page.dart';
 import 'setting_collar_logic.dart';
 
 class SettingCollarPage extends StatelessWidget {
-  CollarInfo item = Get.arguments;
-  var timeStamp = new DateTime.now().millisecondsSinceEpoch; //时间戳
+  final CollarInfo item = Get.arguments;
+  final timeStamp = new DateTime.now().millisecondsSinceEpoch; //时间戳
 
   @override
   Widget build(BuildContext context) {
