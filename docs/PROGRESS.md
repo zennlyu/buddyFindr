@@ -1501,3 +1501,15 @@
 - 单元测试覆盖相对路径/过期/已签名/绝对 URL；全后端 18 包仍全绿。
 
 SEC-07 的代码侧准备完成；实际数据库回填仍需运维执行。
+
+---
+
+## Round 124 — 2026-12-06 · Flutter 测试恢复运行
+
+- 发现可通过克隆 Flutter SDK 到 workspace 并用可写 `HOME` 绕过本机 SDK 缓存只读限制；
+- `flutter test --no-pub` 现可运行（10 个测试全绿）；
+- 修复 `core_smoke_test` 缺少 `TestWidgetsFlutterBinding.ensureInitialized()` 导致的失败；
+- 新增 `AppController` / `AppState` 生命周期测试；
+- `flutter analyze --fatal-infos` 无问题。
+
+**APP-01 仍 active**：`place` 迁移现在至少有单测+analyze，但仍需设备 UI 冒烟。
