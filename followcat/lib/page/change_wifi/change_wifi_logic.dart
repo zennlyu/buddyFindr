@@ -5,20 +5,23 @@ import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_util.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:flutter/foundation.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/data/app_controller.dart';
+import 'package:followcat/util/nav.dart';
 
-class ChangeWifiLogic extends GetxController {
-  var password = ''.obs;
-  var wifi = ''.obs;
+class ChangeWifiLogic extends AppController {
+  final ValueNotifier<String> password = ValueNotifier<String>('');
+  final ValueNotifier<String> wifi = ValueNotifier<String>('');
 
-  var password2 = ''.obs;
-  var wifi2 = ''.obs;
+  final ValueNotifier<String> password2 = ValueNotifier<String>('');
+  final ValueNotifier<String> wifi2 = ValueNotifier<String>('');
 
-  var pswdHotspot1 = ''.obs;
-  var hotspot = ''.obs;
+  final ValueNotifier<String> pswdHotspot1 = ValueNotifier<String>('');
+  final ValueNotifier<String> hotspot = ValueNotifier<String>('');
 
-  var pswdHotspot2 = ''.obs;
-  var hotspot2 = ''.obs;
+  final ValueNotifier<String> pswdHotspot2 = ValueNotifier<String>('');
+  final ValueNotifier<String> hotspot2 = ValueNotifier<String>('');
 
   late CollarInfo collarInfo;
 
@@ -91,7 +94,7 @@ class ChangeWifiLogic extends GetxController {
           }, onSuccess: (data) async {
             FLoading.dismiss();
             collarInfo.wifis = wifiList;
-            Get.back();
+            Nav.back();
           }, parse: (data) {
             return data;
           }));
@@ -124,7 +127,7 @@ class ChangeWifiLogic extends GetxController {
           }, onSuccess: (data) async {
             FLoading.dismiss();
             collarInfo.hotspots = hotspotList;
-            Get.back();
+            Nav.back();
           }, parse: (data) {
             return data;
           }));
@@ -134,8 +137,22 @@ class ChangeWifiLogic extends GetxController {
   }
 
   @override
+  void dispose() {
+    password.dispose();
+    wifi.dispose();
+    password2.dispose();
+    wifi2.dispose();
+    pswdHotspot1.dispose();
+    hotspot.dispose();
+    pswdHotspot2.dispose();
+    hotspot2.dispose();
+    super.dispose();
+  }
+
+  @override
   void onInit() {
-    collarInfo = Get.arguments;
+    final args = Nav.arguments;
+    collarInfo = args is CollarInfo ? args : CollarInfo();
     if (FUtil.lengthOfList(collarInfo.wifis ?? []) > 0) {
       wifi.value = collarInfo.wifis![0].ssid ?? '';
       password.value = collarInfo.wifis![0].pwd ?? '';

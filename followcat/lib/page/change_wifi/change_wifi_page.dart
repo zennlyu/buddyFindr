@@ -7,7 +7,7 @@ import 'package:followcat/common/f_color.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -210,31 +210,33 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                       onChanged: (v) => logic.inputWifi(v, 1),
                     ),
                   ),
-                  Obx(() => BorderWidget(
-                        height: 40,
-                        margin: EdgeInsets.only(
-                            left: 36.w, right: 36.w, bottom: 0.w),
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            color: FColor.borderBg),
-                        child: TextFormField(
-                          textAlign: TextAlign.left,
-                          initialValue: logic.password.value,
-                          decoration: InputDecoration(
-                            border: InputBorder.none,
-                            focusedBorder: InputBorder.none,
-                            enabledBorder: InputBorder.none,
-                            contentPadding:
-                                const EdgeInsets.only(left: 10, bottom: 10),
-                            hintText: 'Password'.tr,
-                            hintStyle: FStyle.getHTS(
-                              14.sp,
+                  AnimatedBuilder(
+                      animation: logic,
+                      builder: (context, _) => BorderWidget(
+                            height: 40,
+                            margin: EdgeInsets.only(
+                                left: 36.w, right: 36.w, bottom: 0.w),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20),
+                                color: FColor.borderBg),
+                            child: TextFormField(
+                              textAlign: TextAlign.left,
+                              initialValue: logic.password.value,
+                              decoration: InputDecoration(
+                                border: InputBorder.none,
+                                focusedBorder: InputBorder.none,
+                                enabledBorder: InputBorder.none,
+                                contentPadding:
+                                    const EdgeInsets.only(left: 10, bottom: 10),
+                                hintText: 'Password'.tr,
+                                hintStyle: FStyle.getHTS(
+                                  14.sp,
+                                ),
+                              ),
+                              style: FStyle.getBTS(14.sp),
+                              onChanged: (v) => logic.inputWifiPassword(v, 1),
                             ),
-                          ),
-                          style: FStyle.getBTS(14.sp),
-                          onChanged: (v) => logic.inputWifiPassword(v, 1),
-                        ),
-                      )),
+                          )),
                   Container(
                     // padding: EdgeInsets.symmetric(vertical: 20.w, horizontal: 20.w),
                     padding: EdgeInsets.only(
@@ -276,31 +278,33 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                       onChanged: (v) => logic.inputWifi(v, 2),
                     ),
                   ),
-                  Obx(() => BorderWidget(
-                        height: 40,
-                        margin: EdgeInsets.only(
-                            left: 36.w, right: 36.w, bottom: 0.w),
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            color: FColor.borderBg),
-                        child: TextFormField(
-                          textAlign: TextAlign.left,
-                          initialValue: logic.password2.value,
-                          decoration: InputDecoration(
-                            border: InputBorder.none,
-                            focusedBorder: InputBorder.none,
-                            enabledBorder: InputBorder.none,
-                            contentPadding:
-                                const EdgeInsets.only(left: 10, bottom: 10),
-                            hintText: 'Password'.tr,
-                            hintStyle: FStyle.getHTS(
-                              14.sp,
+                  AnimatedBuilder(
+                      animation: logic,
+                      builder: (context, _) => BorderWidget(
+                            height: 40,
+                            margin: EdgeInsets.only(
+                                left: 36.w, right: 36.w, bottom: 0.w),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20),
+                                color: FColor.borderBg),
+                            child: TextFormField(
+                              textAlign: TextAlign.left,
+                              initialValue: logic.password2.value,
+                              decoration: InputDecoration(
+                                border: InputBorder.none,
+                                focusedBorder: InputBorder.none,
+                                enabledBorder: InputBorder.none,
+                                contentPadding:
+                                    const EdgeInsets.only(left: 10, bottom: 10),
+                                hintText: 'Password'.tr,
+                                hintStyle: FStyle.getHTS(
+                                  14.sp,
+                                ),
+                              ),
+                              style: FStyle.getBTS(14.sp),
+                              onChanged: (v) => logic.inputWifiPassword(v, 2),
                             ),
-                          ),
-                          style: FStyle.getBTS(14.sp),
-                          onChanged: (v) => logic.inputWifiPassword(v, 2),
-                        ),
-                      )),
+                          )),
 
                   Container(
                     // padding: EdgeInsets.symmetric(vertical: 20.w, horizontal: 20.w),
@@ -375,32 +379,35 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                       onChanged: (v) => logic.inputHotspot(v, 1),
                     ),
                   ),
-                  Obx(() => BorderWidget(
-                        margin: EdgeInsets.only(
-                          left: 36.w,
-                          right: 36.w,
-                        ),
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            color: FColor.borderBg),
-                        child: TextFormField(
-                          textAlign: TextAlign.left,
-                          initialValue: logic.pswdHotspot1.value,
-                          decoration: InputDecoration(
-                            border: InputBorder.none,
-                            focusedBorder: InputBorder.none,
-                            enabledBorder: InputBorder.none,
-                            contentPadding:
-                                const EdgeInsets.only(left: 10, bottom: 10),
-                            hintText: 'Password'.tr,
-                            hintStyle: FStyle.getHTS(
-                              14.sp,
+                  AnimatedBuilder(
+                      animation: logic,
+                      builder: (context, _) => BorderWidget(
+                            margin: EdgeInsets.only(
+                              left: 36.w,
+                              right: 36.w,
                             ),
-                          ),
-                          style: FStyle.getBTS(14.sp),
-                          onChanged: (v) => logic.inputHotspotPassword(v, 1),
-                        ),
-                      )),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20),
+                                color: FColor.borderBg),
+                            child: TextFormField(
+                              textAlign: TextAlign.left,
+                              initialValue: logic.pswdHotspot1.value,
+                              decoration: InputDecoration(
+                                border: InputBorder.none,
+                                focusedBorder: InputBorder.none,
+                                enabledBorder: InputBorder.none,
+                                contentPadding:
+                                    const EdgeInsets.only(left: 10, bottom: 10),
+                                hintText: 'Password'.tr,
+                                hintStyle: FStyle.getHTS(
+                                  14.sp,
+                                ),
+                              ),
+                              style: FStyle.getBTS(14.sp),
+                              onChanged: (v) =>
+                                  logic.inputHotspotPassword(v, 1),
+                            ),
+                          )),
                   // Container(height: 1,width: MediaQuery.of(context).size.width,color: Colors.grey,margin: EdgeInsets.only(bottom: 10.w)),
                   Container(
                     // padding: EdgeInsets.symmetric(vertical: 20.w, horizontal: 20.w),
@@ -442,30 +449,33 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                       onChanged: (v) => logic.inputHotspot(v, 2),
                     ),
                   ),
-                  Obx(() => BorderWidget(
-                        margin: EdgeInsets.only(
-                            left: 36.w, right: 36.w, bottom: 10.w),
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            color: FColor.borderBg),
-                        child: TextFormField(
-                          textAlign: TextAlign.left,
-                          initialValue: logic.pswdHotspot2.value,
-                          decoration: InputDecoration(
-                            border: InputBorder.none,
-                            focusedBorder: InputBorder.none,
-                            enabledBorder: InputBorder.none,
-                            contentPadding:
-                                const EdgeInsets.only(left: 10, bottom: 10),
-                            hintText: 'Password'.tr,
-                            hintStyle: FStyle.getHTS(
-                              14.sp,
+                  AnimatedBuilder(
+                      animation: logic,
+                      builder: (context, _) => BorderWidget(
+                            margin: EdgeInsets.only(
+                                left: 36.w, right: 36.w, bottom: 10.w),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20),
+                                color: FColor.borderBg),
+                            child: TextFormField(
+                              textAlign: TextAlign.left,
+                              initialValue: logic.pswdHotspot2.value,
+                              decoration: InputDecoration(
+                                border: InputBorder.none,
+                                focusedBorder: InputBorder.none,
+                                enabledBorder: InputBorder.none,
+                                contentPadding:
+                                    const EdgeInsets.only(left: 10, bottom: 10),
+                                hintText: 'Password'.tr,
+                                hintStyle: FStyle.getHTS(
+                                  14.sp,
+                                ),
+                              ),
+                              style: FStyle.getBTS(14.sp),
+                              onChanged: (v) =>
+                                  logic.inputHotspotPassword(v, 2),
                             ),
-                          ),
-                          style: FStyle.getBTS(14.sp),
-                          onChanged: (v) => logic.inputHotspotPassword(v, 2),
-                        ),
-                      )),
+                          )),
                   const SizedBox(
                     height: 30,
                   ),
@@ -479,7 +489,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                     onTap: () {
                       logic.okWifi();
                       logic.okHotspot();
-                      Get.back();
+                      Navigator.of(context).pop();
                     },
                   ),
                   const SizedBox(
