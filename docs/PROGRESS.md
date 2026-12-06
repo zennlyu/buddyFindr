@@ -1405,3 +1405,13 @@
 - shim 57→55；Obx 10→9；analyze 0。
 
 **APP-01 仍 active**：剩余 9 个 Obx。
+
+---
+
+## Round 116 — 2026-12-06 · APP-01 create-account 去 Rx
+
+- `CreateAccountLogic` 改 `AppController`，4 个 Rx 字段改 `ValueNotifier`；
+- 页面 Obx → AnimatedBuilder，去 shim；
+- shim 55→53；Obx 9→8；analyze 0。
+
+**APP-01 仍 active**：剩余 8 个 Obx。
