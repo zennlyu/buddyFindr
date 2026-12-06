@@ -171,3 +171,5 @@
 | DONE-82 | configapp 启动校验/默认值测试，后端测试包 17→18 | root `5b48da4` |
 | DONE-83 | 页面/模型 snake_case 标识符改为 lowerCamelCase（wire key 不变），infos 128→102 | followcat `3d86efb` |
 | DONE-84 | 修复 21 处 `Rx<T> == raw` 恒假比较（find 热点 UI/头像选中/地图模式），infos 102→81 | followcat `66f1021` |
+| DONE-85 | 修复 6 处 async gap 后使用 BuildContext；删除 login 的空 loading 辅助，infos 81→75 | followcat `c04d274` |
+| DONE-86 | 将 `use_build_context_synchronously` 与 `unrelated_type_equality_checks` 提升为 error | followcat `e2630bf` |

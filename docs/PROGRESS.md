@@ -568,3 +568,14 @@
 | `66f1021` | 21 处 `Rx<int>`/`Rx<String>`/`FindType.values` 与原始值比较恒为 false：`find_page` 的热点模式 UI、`pet_profile_picker` 头像选中高亮、`place_page` 地图模式分支、`place_logic` 选中标记分支现在读取 `.value`/`currentType.value`，恢复原本意图 | 0 errors / 0 warnings；infos 102→**81** |
 
 **Round 39 结束基线**：App 204 文件、0 errors / 0 warnings / 81 infos；arch 0；reachable 204/204；shim 123/123；ui 462/114/0；后端 18 包全绿。
+
+---
+
+## Round 40 — 2026-12-06 · 异步上下文安全 + 正确性 lint 上锁
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `c04d274` | `take_picture_bottom_sheet` 在 `pickImage` 后检查 `context.mounted`；丢失宠物发布在 `await postLost` 后检查 `mounted`；删除 login 中空的 `showLogin/hideLogin` 与未用 context 参数 | 0 errors / 0 warnings；infos 81→**75** |
+| `e2630bf` | `analysis_options.yaml` 将 `use_build_context_synchronously`、`unrelated_type_equality_checks` 提升为 **error**，CI 拒绝新增同类 bug | analyze 仍 0 errors |
+
+**Round 40 结束基线**：App 204 文件、0 errors / 0 warnings / 75 infos；arch 0；reachable 204/204；shim 123/123；ui 462/114/0；后端 18 包全绿。
