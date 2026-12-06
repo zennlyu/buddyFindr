@@ -9,7 +9,7 @@ import 'package:followcat/util/countdown.dart';
 class DelectedPetLogic extends GetxController {
   var pageController = PageController();
   var textController = TextEditingController();
-  var sendText = '${'Send'.tr}'.obs;
+  var sendText = 'Send'.tr.obs;
   bool canSendCode = true;
   var code = ''.obs;
 

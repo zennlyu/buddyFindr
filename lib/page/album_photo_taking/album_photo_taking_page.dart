@@ -22,7 +22,7 @@ import '../../util/f_util.dart';
 
 //图库
 class AlbumPhotoTakingPage extends StatefulWidget {
-  const AlbumPhotoTakingPage({Key? key}) : super(key: key);
+  const AlbumPhotoTakingPage({super.key});
 
   @override
   State<AlbumPhotoTakingPage> createState() => _AlbumPhotoTakingPageState();
@@ -83,7 +83,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                       reverseCurve: Curves.easeIn,
                     )),
                     child: logic.onPhotoTap == true
-                        ? Container(
+                        ? SizedBox(
                             width: MediaQuery.of(context).size.width / 2,
                             height: MediaQuery.of(context).size.height / 9,
                             child: const BallCirclePulseLoading(
@@ -227,7 +227,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                                       top: 0, left: 24, right: 24)
                                   : const EdgeInsets.only(
                                       top: 200, left: 24, right: 24),
-                              child: ctrl.picList.length == 0
+                              child: ctrl.picList.isEmpty
                                   ? Text(
                                       logic.onPhotoTap == false
                                           ? "Start to take your first shot on Followcat"

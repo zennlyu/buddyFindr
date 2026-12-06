@@ -11,8 +11,7 @@ class VoiceCatInfo extends StatefulWidget {
   final Function? getBitmapImage;
   final CollarInfo? info;
 
-  const VoiceCatInfo({Key? key, this.getBitmapImage, this.info})
-      : super(key: key);
+  const VoiceCatInfo({super.key, this.getBitmapImage, this.info});
 
   @override
   _VoiceCatInfoState createState() => _VoiceCatInfoState();
@@ -43,7 +42,7 @@ class _VoiceCatInfoState extends State<VoiceCatInfo> {
   Widget build(BuildContext context) {
     return RepaintBoundary(
       key: markerKey,
-      child: Container(
+      child: SizedBox(
         width: 160,
         height: 160,
         child: Column(

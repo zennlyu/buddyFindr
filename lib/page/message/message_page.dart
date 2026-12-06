@@ -33,7 +33,7 @@ class MessagePage extends StatefulWidget {
   const MessagePage(this.openEndDrawer);
 
   @override
-  _MessagePage createState() => new _MessagePage();
+  _MessagePage createState() => _MessagePage();
 }
 
 class _MessagePage extends State<MessagePage> {
@@ -54,7 +54,7 @@ class _MessagePage extends State<MessagePage> {
     });
 
     var chatHistory = StorageManager.sharedPreferences.getStringList(
-        FStorageKey.chatListHistory + "${PetStore().defaultPetInfo.petId}");
+        "${FStorageKey.chatListHistory}${PetStore().defaultPetInfo.petId}");
     if (chatHistory != null) {
       chatList = chatHistory.map((e) {
         return ChatInfo.fromJson(json.decode(e));
@@ -93,7 +93,7 @@ class _MessagePage extends State<MessagePage> {
   _initChatList() {
     chatList.clear();
     var chatHistory = StorageManager.sharedPreferences.getStringList(
-        FStorageKey.chatListHistory + "${PetStore().defaultPetInfo.petId}");
+        "${FStorageKey.chatListHistory}${PetStore().defaultPetInfo.petId}");
     // AppLog.d("本地缓存 chatHistory =========>${chatHistory.length}");
     if (chatHistory != null) {
       chatList = chatHistory.map((e) {
@@ -146,7 +146,7 @@ class _MessagePage extends State<MessagePage> {
   Future<void> saveChatList() async {
     //缓存聊天记录
     await StorageManager.sharedPreferences.setStringList(
-        FStorageKey.chatListHistory + "${PetStore().defaultPetInfo.petId}",
+        "${FStorageKey.chatListHistory}${PetStore().defaultPetInfo.petId}",
         chatList.map((e) {
           var a = e.toJson();
           return json.encode(a);

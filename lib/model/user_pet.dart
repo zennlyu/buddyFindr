@@ -41,16 +41,16 @@ class UserPet {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['userid'] = this.userid;
-    data['userName'] = this.userName;
-    data['petId'] = this.petId;
-    data['name'] = this.name;
-    data['avt'] = this.avt;
-    data['breed'] = this.breed;
-    data['gender'] = this.gender;
-    data['lo'] = this.lo;
-    data['la'] = this.la;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['userid'] = userid;
+    data['userName'] = userName;
+    data['petId'] = petId;
+    data['name'] = name;
+    data['avt'] = avt;
+    data['breed'] = breed;
+    data['gender'] = gender;
+    data['lo'] = lo;
+    data['la'] = la;
     return data;
   }
 }

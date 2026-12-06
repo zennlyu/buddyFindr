@@ -354,7 +354,7 @@ class FindLogic extends GetxController {
     AppLog.d('getInfoList');
     catInfo.value = [
       VoiceCatInfo(
-          key: Key('${PetStore().defaultCollarInfo.petId ?? ''}'),
+          key: Key(PetStore().defaultCollarInfo.petId ?? ''),
           info: PetStore().defaultCollarInfo,
           getBitmapImage: (img) {
             AppLog.d('CatInfo addMarker');
@@ -374,7 +374,7 @@ class FindLogic extends GetxController {
     AppLog.d('getInfoList');
     catInfo.value = [
       HotspotCatInfo(
-          key: Key('${PetStore().defaultCollarInfo.petId ?? ''}'),
+          key: Key(PetStore().defaultCollarInfo.petId ?? ''),
           info: PetStore().defaultCollarInfo,
           getBitmapImage: (img) {
             AppLog.d('CatInfo addMarker');
@@ -440,7 +440,7 @@ class FindLogic extends GetxController {
       LocationService().currentPosition.latitude,
       LocationService().currentPosition.longitude,
     ));
-    AppLog.d('Number of points: ' + points.length.toString());
+    AppLog.d('Number of points: ${points.length}');
     return points;
   }
 

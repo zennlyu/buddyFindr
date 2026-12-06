@@ -28,7 +28,7 @@ class PlacePage extends StatefulWidget {
   const PlacePage(this.openEndDrawer);
 
   @override
-  _PlacePage createState() => new _PlacePage();
+  _PlacePage createState() => _PlacePage();
 }
 
 class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
@@ -214,7 +214,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                 Container(
                                     margin: const EdgeInsets.all(10.0),
                                     width: 210,
-                                    decoration: new BoxDecoration(
+                                    decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(50.w),
                                     ),
                                     child: Stack(
@@ -397,7 +397,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                             child: Container(
                               height: 35,
                               // width: 270,
-                              decoration: new BoxDecoration(
+                              decoration: BoxDecoration(
                                   color: const Color.fromRGBO(0, 0, 0, 0.1),
                                   borderRadius: BorderRadius.circular(100.w)),
                               padding: const EdgeInsets.all(4),
@@ -635,7 +635,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
             onTap: () {
               // logic.openFindLoveModeShow();
             },
-            child: Container(
+            child: SizedBox(
               height: 40,
               width: 40,
             ));
@@ -757,9 +757,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                             height: 2,
                           ),
                           Text(
-                            (ctrl.selectedPetInfo.value.breed ?? "") +
-                                " ," +
-                                PetLabels.gender(ctrl.selectedPetInfo.value),
+                            "${ctrl.selectedPetInfo.value.breed ?? ""} ,${PetLabels.gender(ctrl.selectedPetInfo.value)}",
                             style: FStyle.getHTS(12, color: FColor.textHint),
                           ),
                           const SizedBox(

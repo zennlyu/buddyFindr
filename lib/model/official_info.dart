@@ -19,13 +19,13 @@ class OfficialInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['pid'] = this.pid;
-    data['mid'] = this.mid;
-    data['title'] = this.title;
-    data['body'] = this.body;
-    data['imageUrl'] = this.imageUrl;
-    data['ts'] = this.ts;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['pid'] = pid;
+    data['mid'] = mid;
+    data['title'] = title;
+    data['body'] = body;
+    data['imageUrl'] = imageUrl;
+    data['ts'] = ts;
     return data;
   }
 

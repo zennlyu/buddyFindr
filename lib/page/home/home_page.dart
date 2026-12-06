@@ -19,7 +19,7 @@ import 'package:followcat/data/app_ui_state.dart';
 
 class HomePage extends StatefulWidget {
   @override
-  _HomePage createState() => new _HomePage();
+  _HomePage createState() => _HomePage();
 }
 
 class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {

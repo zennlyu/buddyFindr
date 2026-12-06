@@ -14,10 +14,10 @@ class UserToken {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['userid'] = this.userid;
-    data['access_token'] = this.accessToken;
-    data['refresh_token'] = this.refreshToken;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['userid'] = userid;
+    data['access_token'] = accessToken;
+    data['refresh_token'] = refreshToken;
     return data;
   }
 }

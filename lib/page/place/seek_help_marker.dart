@@ -15,11 +15,11 @@ class SeekHelpMarker extends StatefulWidget {
   final bool isSelect;
 
   const SeekHelpMarker({
-    Key? key,
+    super.key,
     this.getBitmapImage,
     this.info,
     this.isSelect = false,
-  }) : super(key: key);
+  });
 
   @override
   _SeekHelpMarkerState createState() => _SeekHelpMarkerState();
@@ -69,7 +69,7 @@ class _SeekHelpMarkerState extends State<SeekHelpMarker> {
               margin: EdgeInsets.only(top: widget.info?.family == 2 ? 40 : 30),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(100),
-                child: Container(
+                child: SizedBox(
                   // color: FColor.black,
                   width: 60,
                   height: 60,
@@ -95,7 +95,7 @@ class _SeekHelpMarkerState extends State<SeekHelpMarker> {
                 ),
                 child: Text(
                   (widget.info?.reward ?? 0) > 0
-                      ? "Rewards ${"\$" + FUtil.rewardShow(widget.info?.reward ?? 0)}"
+                      ? "Rewards ${"\$${FUtil.rewardShow(widget.info?.reward ?? 0)}"}"
                       : (widget.info?.title ?? ''),
                   textAlign: TextAlign.center,
                   style: FStyle.getBTS(12, color: FColor.white),

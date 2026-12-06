@@ -6,7 +6,7 @@ import 'package:dio/dio.dart';
 import 'f_service_config.dart';
 
 class FServiceClient extends FHttpClient {
-  Set<String> ignoredPathSet = Set();
+  Set<String> ignoredPathSet = {};
   // Eager singleton. (Was a never-assigned `late final`, which threw
   // LateInitializationError on the first FService call — blocking startup.)
   static final FServiceClient instance = FServiceClient._();

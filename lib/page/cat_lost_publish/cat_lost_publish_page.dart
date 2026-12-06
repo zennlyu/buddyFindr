@@ -29,7 +29,7 @@ import 'package:followcat/data/session_store.dart';
 
 class CatLostPublishPage extends StatefulWidget {
   @override
-  _CatLostPublishPage createState() => new _CatLostPublishPage();
+  _CatLostPublishPage createState() => _CatLostPublishPage();
 }
 
 class _CatLostPublishPage extends State<CatLostPublishPage> {
@@ -628,7 +628,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                                     // var a= "${DateTime.parse(logic.lostDate.value).microsecondsSinceEpoch}";
                                   });
                                 },
-                                child: Container(
+                                child: SizedBox(
                                   width: 40,
                                   child: const FSvgImage(
                                     'assets/icons_v2.1/calendar.svg',

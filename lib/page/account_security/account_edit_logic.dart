@@ -23,7 +23,7 @@ class AccountEditPageLogic extends GetxController {
   var phoneType = false.obs;
   TextEditingController controller = TextEditingController();
   TextEditingController codeController = TextEditingController();
-  var sendText = '${'Send'.tr}'.obs;
+  var sendText = 'Send'.tr.obs;
   bool canSendCode = true;
 
   late final Countdown _countdown = Countdown(

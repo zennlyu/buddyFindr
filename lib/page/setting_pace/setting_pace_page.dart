@@ -10,7 +10,7 @@ import '../../common/f_color.dart';
 
 class SettingPacePage extends StatefulWidget {
   @override
-  _SettingPacePage createState() => new _SettingPacePage();
+  _SettingPacePage createState() => _SettingPacePage();
 }
 
 class _SettingPacePage extends State<SettingPacePage> {
@@ -182,7 +182,7 @@ class _SettingPacePage extends State<SettingPacePage> {
             ),
             Padding(
                 padding: const EdgeInsets.all(20),
-                child: Container(
+                child: SizedBox(
                   height: MediaQuery.of(context).size.height * 0.4,
                   child: BarChart(
                     BarChartData(

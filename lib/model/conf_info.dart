@@ -28,12 +28,12 @@ class ConfInfo {
   String get distanceCompany => measure == 0 ? "ft" : 'm'; //单位  3.281
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['lang'] = this.lang;
-    data['measure'] = this.measure;
-    data['recvOfficial'] = this.recvOfficial;
-    data['recvChat'] = this.recvChat;
-    data['visible'] = this.visible;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['lang'] = lang;
+    data['measure'] = measure;
+    data['recvOfficial'] = recvOfficial;
+    data['recvChat'] = recvChat;
+    data['visible'] = visible;
     return data;
   }
 }

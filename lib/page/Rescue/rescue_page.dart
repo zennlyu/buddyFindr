@@ -13,7 +13,7 @@ import '../../util/date_time_util.dart';
 import '../../util/f_util.dart';
 
 class RescuePage extends StatefulWidget {
-  const RescuePage({Key? key}) : super(key: key);
+  const RescuePage({super.key});
 
   @override
   State<RescuePage> createState() => _RescuePageState();
@@ -23,7 +23,7 @@ class _RescuePageState extends State<RescuePage> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<RescueLogic>(
-        tag: DateTime.now().millisecondsSinceEpoch.toString() + "RescueLogic",
+        tag: "${DateTime.now().millisecondsSinceEpoch}RescueLogic",
         init: RescueLogic(),
         builder: (ctrl) => Obx(() => Scaffold(
             appBar: const FAppBar(

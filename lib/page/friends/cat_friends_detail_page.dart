@@ -12,7 +12,7 @@ import 'cat_friends_detail_logic.dart';
 import 'package:followcat/core/app_log.dart';
 
 class CatFriendsDetailPage extends StatefulWidget {
-  const CatFriendsDetailPage({Key? key}) : super(key: key);
+  const CatFriendsDetailPage({super.key});
 
   @override
   State<CatFriendsDetailPage> createState() => _CatFriendsDetailPageState();
@@ -30,8 +30,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<CatFriendsDetailLogic>(
-        tag: DateTime.now().millisecondsSinceEpoch.toString() +
-            "CatFriendsDetailLogic",
+        tag: "${DateTime.now().millisecondsSinceEpoch}CatFriendsDetailLogic",
         init: CatFriendsDetailLogic(),
         builder: (ctrl) => Scaffold(
             appBar: FAppBar(title: ctrl.petInfo.value.name),
@@ -79,7 +78,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
                         const EdgeInsets.only(left: 34, right: 34, bottom: 20),
                     child: _infoCardItem(ctrl),
                   ),
-                  (ctrl.petInfo.value.photos ?? []).length == 0
+                  (ctrl.petInfo.value.photos ?? []).isEmpty
                       ? Padding(
                           padding: EdgeInsets.fromLTRB(20, 0, 20, 390.0.h),
                           child: Row(
@@ -278,7 +277,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
 
   //banner 图
   Widget buildSwiperItem(CatFriendsDetailLogic ctrl) {
-    return Container(
+    return SizedBox(
       height: MediaQuery.of(context).size.width,
       child: Swiper(
         // 横向
@@ -300,7 +299,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
         pagination: buildSwiperPagination(),
         //点击事件
         onTap: (index) {
-          AppLog.d(" 点击 " + index.toString());
+          AppLog.d(" 点击 $index");
         },
         // 相邻子条目视窗比例
         viewportFraction: 1,

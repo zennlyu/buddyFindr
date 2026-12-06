@@ -121,7 +121,7 @@ class _OtherCatDetailPageState extends State<OtherCatDetailPage> {
             Expanded(
                 child: Container(
               alignment: Alignment.center,
-              child: Text('${value}', style: FStyle.getBTS(16.sp)),
+              child: Text(value, style: FStyle.getBTS(16.sp)),
             ))
           ],
         ));

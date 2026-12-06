@@ -10,7 +10,7 @@ import 'package:followcat/compat/getx_shim.dart';
 
 class CatRegisterPage extends StatefulWidget {
   @override
-  _CatRegisterPage createState() => new _CatRegisterPage();
+  _CatRegisterPage createState() => _CatRegisterPage();
 }
 
 class _CatRegisterPage extends State<CatRegisterPage> {

@@ -96,7 +96,7 @@ class AccountSecurityPage extends StatelessWidget {
                         child: Text(title,
                             style: FStyle.getHTS(16.sp,
                                 color: FColor.primeColor))),
-                    Text('${value}',
+                    Text(value,
                         style: FStyle.getHTS(16.sp,
                             color: FColor.colorGray808080)),
                     SizedBox(width: 10.w),

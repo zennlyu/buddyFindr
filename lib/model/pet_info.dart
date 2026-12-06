@@ -73,36 +73,36 @@ class PetInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['petId'] = this.petId;
-    data['name'] = this.name;
-    data['avt'] = this.avt;
-    data['birthday'] = this.birthday;
-    data['gender'] = this.gender;
-    data['breed'] = this.breed;
-    data['lo'] = this.lo;
-    data['la'] = this.la;
-    data['weight'] = this.weight;
-    data['cert'] = this.cert;
-    data['status'] = this.status;
-    data['family'] = this.family;
-    data['photos'] = this.photos;
-    data['breedId'] = this.breed_id;
-    data['busi'] = this.busi;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['petId'] = petId;
+    data['name'] = name;
+    data['avt'] = avt;
+    data['birthday'] = birthday;
+    data['gender'] = gender;
+    data['breed'] = breed;
+    data['lo'] = lo;
+    data['la'] = la;
+    data['weight'] = weight;
+    data['cert'] = cert;
+    data['status'] = status;
+    data['family'] = family;
+    data['photos'] = photos;
+    data['breedId'] = breed_id;
+    data['busi'] = busi;
     return data;
   }
 
   Map<String, dynamic> toUpdateJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['name'] = this.name;
-    data['avt'] = this.avt;
-    data['birthday'] = this.birthday;
-    data['gender'] = this.gender;
-    data['breed_id'] = this.breed_id;
-    data['weight'] = this.weight;
-    data['cert'] = this.cert;
-    data['family'] = this.family;
-    data['photos'] = this.photos;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['name'] = name;
+    data['avt'] = avt;
+    data['birthday'] = birthday;
+    data['gender'] = gender;
+    data['breed_id'] = breed_id;
+    data['weight'] = weight;
+    data['cert'] = cert;
+    data['family'] = family;
+    data['photos'] = photos;
     return data;
   }
 }

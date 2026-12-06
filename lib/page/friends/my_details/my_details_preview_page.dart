@@ -13,7 +13,7 @@ import 'my_details_preview_logic.dart';
 import 'package:followcat/core/app_log.dart';
 
 class MyDetailPreviewPage extends StatefulWidget {
-  MyDetailPreviewPage({Key? key}) : super(key: key);
+  MyDetailPreviewPage({super.key});
   final logic = Get.put(MyDetailPreviewPageLogic());
 
   @override
@@ -69,7 +69,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
                         const EdgeInsets.only(left: 34, right: 34, bottom: 20),
                     child: _infoCardItem(ctrl),
                   ),
-                  (ctrl.petPhotos).length == 0
+                  (ctrl.petPhotos).isEmpty
                       ? Padding(
                           padding: EdgeInsets.fromLTRB(20, 0, 20, 390.0.h),
                           child: Row(
@@ -298,7 +298,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
         pagination: buildSwiperPagination(),
         //点击事件
         onTap: (index) {
-          AppLog.d(" 点击 " + index.toString());
+          AppLog.d(" 点击 $index");
         },
         // 相邻子条目视窗比例
         viewportFraction: 1,

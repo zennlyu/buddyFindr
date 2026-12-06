@@ -9,7 +9,7 @@ import 'package:followcat/util/countdown.dart';
 class DelectedAccountLogic extends GetxController {
   var pageController = PageController();
   var textController = TextEditingController();
-  var sendText = '${'Send'}'.obs;
+  var sendText = 'Send'.obs;
   bool canSendCode = true;
   var code = ''.obs;
 

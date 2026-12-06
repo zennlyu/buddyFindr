@@ -23,7 +23,7 @@ class TimeUtil {
             minute = '0$minute';
           }
 
-          return hour + ":" + minute;
+          return "$hour:$minute";
         } else {
           if (nowTime.day - msgTime.day == 1) {
             //昨天
@@ -34,11 +34,7 @@ class TimeUtil {
         }
       }
     }
-    return msgTime.year.toString() +
-        "/" +
-        msgTime.month.toString() +
-        "/" +
-        msgTime.day.toString();
+    return "${msgTime.year}/${msgTime.month}/${msgTime.day}";
   }
 
   static String _getWeekday(int weekday) {

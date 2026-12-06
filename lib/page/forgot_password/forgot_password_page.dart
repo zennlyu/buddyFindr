@@ -11,7 +11,7 @@ import 'forgot_password_logic.dart';
 
 class ForgotPasswordPage extends StatefulWidget {
   @override
-  _ForgotPasswordPage createState() => new _ForgotPasswordPage();
+  _ForgotPasswordPage createState() => _ForgotPasswordPage();
 }
 
 class _ForgotPasswordPage extends State<ForgotPasswordPage> {

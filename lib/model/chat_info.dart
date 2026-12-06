@@ -22,7 +22,7 @@ class ChatInfo {
     latestMsg = json['latest_msg'];
     unreadFlag = json['unread_flag'];
     msgType = json['msg_type'];
-    msg = json['msg'] != null ? new Msg.fromJson(json['msg']) : null;
+    msg = json['msg'] != null ? Msg.fromJson(json['msg']) : null;
     ts = json['ts'];
   }
   static List<ChatInfo> listFromJson(List jsonList) {
@@ -32,16 +32,16 @@ class ChatInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['mid'] = this.mid;
-    data['sender'] = this.sender;
-    data['recipient'] = this.recipient;
-    data['latest_msg'] = this.latestMsg;
-    data['msg_type'] = this.msgType;
-    if (this.msg != null) {
-      data['msg'] = this.msg?.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['mid'] = mid;
+    data['sender'] = sender;
+    data['recipient'] = recipient;
+    data['latest_msg'] = latestMsg;
+    data['msg_type'] = msgType;
+    if (msg != null) {
+      data['msg'] = msg?.toJson();
     }
-    data['ts'] = this.ts;
+    data['ts'] = ts;
     return data;
   }
 }
@@ -56,8 +56,8 @@ class Msg {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['text'] = this.text;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['text'] = text;
     return data;
   }
 }
@@ -78,11 +78,11 @@ class ChatUser {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['userid'] = this.userid;
-    data['pet_id'] = this.petId;
-    data['name'] = this.name;
-    data['avt'] = this.avt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['userid'] = userid;
+    data['pet_id'] = petId;
+    data['name'] = name;
+    data['avt'] = avt;
     return data;
   }
 }

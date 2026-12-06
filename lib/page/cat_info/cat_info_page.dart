@@ -147,8 +147,8 @@ class CatInfoPage extends StatelessWidget {
         title = 'Breeds'.tr;
         break;
       case InfoType.weight:
-        value = ctrl.weight.value.length > 0
-            ? (ctrl.weight.value + ' ' + ctrl.weightCompany.value)
+        value = ctrl.weight.value.isNotEmpty
+            ? ('${ctrl.weight.value} ${ctrl.weightCompany.value}')
             : "";
         title = 'Weight'.tr;
         break;

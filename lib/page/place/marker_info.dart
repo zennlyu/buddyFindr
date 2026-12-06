@@ -18,14 +18,13 @@ class MarkerInfo extends StatefulWidget {
   final bool isSelect;
 
   const MarkerInfo(
-      {Key? key,
+      {super.key,
       this.getBitmapImage,
       this.info,
       this.isChat = false,
       this.isSelect = false,
       this.isSearch,
-      this.isHospital})
-      : super(key: key);
+      this.isHospital});
 
   @override
   _MarkerInfoState createState() => _MarkerInfoState();
@@ -111,7 +110,7 @@ class _MarkerInfoState extends State<MarkerInfo> {
                 margin: const EdgeInsets.only(top: 30),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(100),
-                  child: Container(
+                  child: SizedBox(
                     width: 60,
                     height: 60,
                     child: image,

@@ -29,7 +29,7 @@ class UserPetBottomSheet extends StatefulWidget {
             borderRadius: BorderRadius.only(
                 topRight: Radius.circular(20), topLeft: Radius.circular(20))),
         builder: (context) {
-          return Container(
+          return SizedBox(
               height: 50.0 + (PetStore().petInfoList.length + 1) * 70,
               child: UserPetBottomSheet(petId, selFunction, addFunction));
         });
@@ -72,7 +72,7 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
         onTap: () async {
           widget.selFunction?.call(petInfo);
           PetStore().setDefaultPetInfo(petInfo);
-          FTips.toast("Switched to " + (petInfo.name ?? ''));
+          FTips.toast("Switched to ${petInfo.name ?? ''}");
           WebSocketManager().switchPet(petInfo.petId ?? '');
           // FRoute.offAll(FRoute.home);
           Navigator.pop(context);

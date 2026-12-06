@@ -55,7 +55,7 @@ class SimpleConfirmDialog extends StatefulWidget {
 class _SimpleConfirmState extends State<SimpleConfirmDialog> {
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: widget.width ?? 200,
       child: Column(
         mainAxisSize: MainAxisSize.min,

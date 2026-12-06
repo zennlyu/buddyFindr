@@ -12,7 +12,7 @@ import 'album_logic.dart';
 import 'package:followcat/core/app_log.dart';
 
 class AlbumPage extends StatefulWidget {
-  const AlbumPage({Key? key}) : super(key: key);
+  const AlbumPage({super.key});
 
   @override
   State<AlbumPage> createState() => _AlbumPageState();

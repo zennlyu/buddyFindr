@@ -31,7 +31,7 @@ class TakePictureBottomSheet {
     return await showModalBottomSheet(
         context: context,
         builder: (BuildContext context) {
-          return Container(
+          return SizedBox(
             height: 170.0,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -35,32 +35,32 @@ class UserInfo {
     if (json['wifis'] != null) {
       wifis = <WifiInfo>[];
       json['wifis'].forEach((v) {
-        wifis?.add(new WifiInfo.fromJson(v));
+        wifis?.add(WifiInfo.fromJson(v));
       });
     }
     if (json['hotspots'] != null) {
       hotspots = <WifiInfo>[];
       json['hotspots'].forEach((v) {
-        hotspots?.add(new WifiInfo.fromJson(v));
+        hotspots?.add(WifiInfo.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['userid'] = this.userid;
-    data['name'] = this.name;
-    data['avt'] = this.avt;
-    data['user'] = this.user;
-    data['phone'] = this.phone;
-    data['email'] = this.email;
-    data['birthday'] = this.birthday;
-    data['hasPwd'] = this.hasPwd;
-    if (this.wifis != null) {
-      data['wifis'] = this.wifis?.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['userid'] = userid;
+    data['name'] = name;
+    data['avt'] = avt;
+    data['user'] = user;
+    data['phone'] = phone;
+    data['email'] = email;
+    data['birthday'] = birthday;
+    data['hasPwd'] = hasPwd;
+    if (wifis != null) {
+      data['wifis'] = wifis?.map((v) => v.toJson()).toList();
     }
-    if (this.hotspots != null) {
-      data['hotspots'] = this.hotspots?.map((v) => v.toJson()).toList();
+    if (hotspots != null) {
+      data['hotspots'] = hotspots?.map((v) => v.toJson()).toList();
     }
     return data;
   }

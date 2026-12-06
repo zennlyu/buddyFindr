@@ -19,7 +19,7 @@ import '../delect_cat/delected_pet_page.dart';
 import 'cat_detail_logic.dart';
 
 class CatDetailPage extends StatefulWidget {
-  const CatDetailPage({Key? key}) : super(key: key);
+  const CatDetailPage({super.key});
 
   @override
   State<CatDetailPage> createState() => _CatDetailPageState();
@@ -303,7 +303,7 @@ class _CatDetailPageState extends State<CatDetailPage> {
         title = 'Breeds'.tr;
         break;
       case DetailType.weight:
-        value = ctrl.weight.value + ' ' + ctrl.weightCompany.value;
+        value = '${ctrl.weight.value} ${ctrl.weightCompany.value}';
         title = 'Weight'.tr;
         break;
       case DetailType.status:

@@ -11,7 +11,7 @@ class BreedInfo {
       cat = <String>[];
       json['cat'].forEach((v) {
         cat?.add(v['breed']);
-        catModels?.add(new PetIdInfo.fromJson(v));
+        catModels?.add(PetIdInfo.fromJson(v));
       });
     }
     if (json['dog'] != null) {
@@ -19,15 +19,15 @@ class BreedInfo {
       dog = <String>[];
       json['dog'].forEach((v) {
         dog?.add(v['breed']);
-        dogModels?.add(new PetIdInfo.fromJson(v));
+        dogModels?.add(PetIdInfo.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['cat'] = this.cat;
-    data['dog'] = this.dog;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['cat'] = cat;
+    data['dog'] = dog;
     return data;
   }
 }
@@ -44,9 +44,9 @@ class PetIdInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['breed'] = this.breed;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['breed'] = breed;
     return data;
   }
 }

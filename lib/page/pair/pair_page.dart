@@ -18,12 +18,12 @@ import 'package:followcat/core/app_log.dart';
 
 class PairPage extends StatefulWidget {
   @override
-  _PairPage createState() => new _PairPage();
+  _PairPage createState() => _PairPage();
 }
 
 class _PairPage extends State<PairPage> {
   final logic = Get.put(PairLogic());
-  Map<String, dynamic> scanResult = Map<String, dynamic>();
+  Map<String, dynamic> scanResult = <String, dynamic>{};
   String deviceId = '';
   String currentKey = BlufiKey.scanResult; //当前进行到开始扫码；
   bool initStop = false;

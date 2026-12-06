@@ -12,9 +12,8 @@ class PicInfo {
     userid = json['userid'];
     cid = json['cid'];
     path = json['path'];
-    location = json['location'] != null
-        ? new Location.fromJson(json['location'])
-        : null;
+    location =
+        json['location'] != null ? Location.fromJson(json['location']) : null;
   }
 
   static List<PicInfo> listFromJson(List jsonList) {
@@ -24,13 +23,13 @@ class PicInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['picId'] = this.picId;
-    data['userid'] = this.userid;
-    data['cid'] = this.cid;
-    data['path'] = this.path;
-    if (this.location != null) {
-      data['location'] = this.location?.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['picId'] = picId;
+    data['userid'] = userid;
+    data['cid'] = cid;
+    data['path'] = path;
+    if (location != null) {
+      data['location'] = location?.toJson();
     }
     return data;
   }
@@ -51,10 +50,10 @@ class Location {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['lo'] = this.lo;
-    data['la'] = this.la;
-    data['ts'] = this.ts;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['lo'] = lo;
+    data['la'] = la;
+    data['ts'] = ts;
     return data;
   }
 }

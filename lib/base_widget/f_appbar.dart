@@ -64,7 +64,7 @@ class _FAppBarState extends State<FAppBar> {
               titleFontWeight: widget.fontWeight),
       elevation: 0,
       leading: widget.needLeading
-          ? new IconButton(
+          ? IconButton(
               icon: widget.leading ??
                   const FSvgImage('assets/icons_v2.1/back.svg'),
               color: widget.color,

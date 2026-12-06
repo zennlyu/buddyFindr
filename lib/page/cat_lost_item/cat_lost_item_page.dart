@@ -5,7 +5,7 @@ import 'cat_lost_item_logic.dart';
 
 class CatLostItemPage extends StatefulWidget {
   @override
-  _CatLostItemPage createState() => new _CatLostItemPage();
+  _CatLostItemPage createState() => _CatLostItemPage();
 }
 
 class _CatLostItemPage extends State<CatLostItemPage> {

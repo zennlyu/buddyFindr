@@ -12,7 +12,7 @@ import 'package:followcat/data/session_store.dart';
 
 class ResetPasswordPage extends StatefulWidget {
   @override
-  _ResetPasswordPage createState() => new _ResetPasswordPage();
+  _ResetPasswordPage createState() => _ResetPasswordPage();
 }
 
 class _ResetPasswordPage extends State<ResetPasswordPage> {

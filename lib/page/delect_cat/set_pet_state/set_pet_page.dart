@@ -24,7 +24,7 @@ class SetPetStateBottomSheet {
 class SetPetState extends StatefulWidget {
   final Function callbackT;
 
-  const SetPetState(this.callbackT, {Key? key}) : super(key: key);
+  const SetPetState(this.callbackT, {super.key});
 
   @override
   State<SetPetState> createState() => _SetPetStateState();

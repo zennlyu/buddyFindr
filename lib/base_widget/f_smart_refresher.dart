@@ -15,8 +15,7 @@ class FSmartRefresher extends StatefulWidget {
       this.onRefresh,
       this.enablePullDown,
       this.enablePullUp,
-      Key? key})
-      : super(key: key);
+      super.key});
 
   @override
   _FSmartRefresherState createState() => _FSmartRefresherState();
@@ -35,7 +34,7 @@ class _FSmartRefresherState extends State<FSmartRefresher> {
             body = const Text("上拉加载更多");
           } else if (mode == LoadStatus.loading) {
             body = Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Container(
+              SizedBox(
                   width: 25,
                   height: 25,
                   child: const CircularProgressIndicator(strokeWidth: 3)),
@@ -47,7 +46,7 @@ class _FSmartRefresherState extends State<FSmartRefresher> {
           } else {
             body = const Text("没有更多数据了...");
           }
-          return Container(
+          return SizedBox(
             height: 50.0,
             child: Center(child: body),
           );
@@ -70,7 +69,7 @@ class _FSmartRefresherState extends State<FSmartRefresher> {
               alignment: Alignment.center,
               child:
                   Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Container(
+                SizedBox(
                     width: 25,
                     height: 25,
                     child: const CircularProgressIndicator(strokeWidth: 3)),

@@ -11,21 +11,21 @@ class GPSInfo {
   GPSInfo({this.pet, this.gps, this.user, this.image});
 
   GPSInfo.fromJson(Map<String, dynamic> json) {
-    pet = json['pet'] != null ? new PetInfo.fromJson(json['pet']) : null;
-    gps = json['gps'] != null ? new Gps.fromJson(json['gps']) : null;
-    user = json['user'] != null ? new User.fromJson(json['user']) : null;
+    pet = json['pet'] != null ? PetInfo.fromJson(json['pet']) : null;
+    gps = json['gps'] != null ? Gps.fromJson(json['gps']) : null;
+    user = json['user'] != null ? User.fromJson(json['user']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.pet != null) {
-      data['pet'] = this.pet?.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (pet != null) {
+      data['pet'] = pet?.toJson();
     }
-    if (this.gps != null) {
-      data['gps'] = this.gps?.toJson();
+    if (gps != null) {
+      data['gps'] = gps?.toJson();
     }
-    if (this.user != null) {
-      data['user'] = this.user?.toJson();
+    if (user != null) {
+      data['user'] = user?.toJson();
     }
     return data;
   }
@@ -59,11 +59,11 @@ class Gps {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['cid'] = this.cid;
-    data['lo'] = this.lo;
-    data['la'] = this.la;
-    data['ts'] = this.ts;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['cid'] = cid;
+    data['lo'] = lo;
+    data['la'] = la;
+    data['ts'] = ts;
     return data;
   }
 }
@@ -80,9 +80,9 @@ class User {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['userid'] = this.userid;
-    data['recvChat'] = this.recvChat;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['userid'] = userid;
+    data['recvChat'] = recvChat;
     return data;
   }
 }

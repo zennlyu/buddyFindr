@@ -18,7 +18,7 @@ import 'package:followcat/data/location_service.dart';
 import 'package:followcat/data/pet_store.dart';
 
 class CatLostDetailPage extends StatefulWidget {
-  const CatLostDetailPage({Key? key}) : super(key: key);
+  const CatLostDetailPage({super.key});
 
   @override
   State<CatLostDetailPage> createState() => _CatLostDetailPageState();
@@ -28,8 +28,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<CatLostDetailLogic>(
-        tag: DateTime.now().millisecondsSinceEpoch.toString() +
-            "CatLostDetailLogic",
+        tag: "${DateTime.now().millisecondsSinceEpoch}CatLostDetailLogic",
         init: CatLostDetailLogic(),
         builder: (ctrl) => Obx(() => Scaffold(
             appBar: FAppBar(
@@ -69,7 +68,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                         context: context,
                         child: ListView(
                           children: [
-                            (ctrl.lostPetInfo.value.photos).length == 0
+                            (ctrl.lostPetInfo.value.photos).isEmpty
                                 ? const SizedBox()
                                 : buildSwiperItem(
                                     ctrl.lostPetInfo.value.photos),
@@ -177,7 +176,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
               style: FStyle.getHTS(14, color: FColor.colorBlack4D4D4D),
             ),
           ),
-          Container(
+          SizedBox(
               // color: FColor.colorBlue5864CE,
               height: 180,
               child: Stack(
@@ -371,7 +370,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
 
   //banner 图
   Widget buildSwiperItem(List photos) {
-    return Container(
+    return SizedBox(
       height: MediaQuery.of(context).size.width,
       child: Swiper(
         // 横向
@@ -394,7 +393,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
         pagination: buildSwiperPagination(),
         //点击事件
         onTap: (index) {
-          AppLog.d(" 点击 " + index.toString());
+          AppLog.d(" 点击 $index");
         },
         // 相邻子条目视窗比例
         viewportFraction: 1,

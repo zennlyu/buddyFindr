@@ -11,7 +11,7 @@ import 'login_setpwd_logic.dart';
 class CreateAccountSetPwdPage extends StatefulWidget {
   @override
   _CreateAccountSetPwdPageState createState() =>
-      new _CreateAccountSetPwdPageState();
+      _CreateAccountSetPwdPageState();
 }
 
 class _CreateAccountSetPwdPageState extends State<CreateAccountSetPwdPage> {

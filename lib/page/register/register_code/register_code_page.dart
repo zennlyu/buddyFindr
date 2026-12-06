@@ -10,7 +10,7 @@ import 'register_code_logic.dart';
 
 class RegisterCodePage extends StatefulWidget {
   @override
-  _RegisterCodePage createState() => new _RegisterCodePage();
+  _RegisterCodePage createState() => _RegisterCodePage();
 }
 
 class _RegisterCodePage extends State<RegisterCodePage> {

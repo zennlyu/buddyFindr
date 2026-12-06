@@ -16,7 +16,7 @@ class CreateAccountLogic extends GetxController {
   var account = ''.obs;
   var email = ''.obs;
   var code = ''.obs;
-  var sendText = '${'Send'.tr}'.obs;
+  var sendText = 'Send'.tr.obs;
   bool canSendCode = true;
 
   TextEditingController controller = TextEditingController();

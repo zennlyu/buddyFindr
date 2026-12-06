@@ -10,7 +10,7 @@ import '../../util/f_util.dart';
 import 'cat_friends_logic.dart';
 
 class CatFriendsPage extends StatefulWidget {
-  CatFriendsPage({Key? key}) : super(key: key);
+  CatFriendsPage({super.key});
   final logic = Get.put(CatFriendsLogic());
 
   @override
@@ -39,8 +39,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<CatFriendsLogic>(
-        tag: DateTime.now().millisecondsSinceEpoch.toString() +
-            "CatFriendsLogic",
+        tag: "${DateTime.now().millisecondsSinceEpoch}CatFriendsLogic",
         init: CatFriendsLogic(),
         builder: (ctrl) => Scaffold(
             appBar: const FAppBar(
@@ -187,7 +186,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                     const SizedBox(
                       height: 3,
                     ),
-                    Text("${item.address ?? ""}", style: FStyle.getHTS(11)),
+                    Text(item.address ?? "", style: FStyle.getHTS(11)),
                   ],
                 ),
               ),

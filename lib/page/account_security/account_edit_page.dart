@@ -10,7 +10,7 @@ import '../../common/f_color.dart';
 import 'account_edit_logic.dart';
 
 class AccountEditPage extends StatefulWidget {
-  const AccountEditPage({Key? key}) : super(key: key);
+  const AccountEditPage({super.key});
 
   @override
   State<AccountEditPage> createState() => _AccountEditPageState();
@@ -121,7 +121,7 @@ class _AccountEditPageState extends State<AccountEditPage> {
   }
 
   _inputItem(AccountEditPageLogic ctrl, BuildContext context) {
-    return Container(
+    return SizedBox(
         height: 40,
         child: BorderWidget(
             margin: EdgeInsets.only(left: 20.w, right: 20.w),

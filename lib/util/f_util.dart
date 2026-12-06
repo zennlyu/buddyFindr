@@ -94,9 +94,7 @@ abstract class FUtil {
     } else {
       double num = Weight * 0.5;
       double downNum = num.truncateToDouble();
-      return (NumUtil.getNumByValueDouble(num, num - downNum == 0 ? 0 : 1))
-              .toString() +
-          "Kg";
+      return "${NumUtil.getNumByValueDouble(num, num - downNum == 0 ? 0 : 1)}Kg";
     }
   }
 

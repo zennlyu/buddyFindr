@@ -13,8 +13,7 @@ class StartMark extends StatefulWidget {
   final String? date;
   final String? image;
 
-  const StartMark({Key? key, this.getBitmapImage, this.date, this.image})
-      : super(key: key);
+  const StartMark({super.key, this.getBitmapImage, this.date, this.image});
 
   @override
   _StartMarkState createState() => _StartMarkState();
@@ -87,7 +86,7 @@ class _StartMarkState extends State<StartMark> {
               margin: const EdgeInsets.only(top: 30),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(100),
-                child: Container(
+                child: SizedBox(
                   width: 60,
                   height: 60,
                   child: image,

@@ -14,7 +14,7 @@ import 'login_logic.dart';
 
 class LoginPage extends StatefulWidget {
   @override
-  _LoginPage createState() => new _LoginPage();
+  _LoginPage createState() => _LoginPage();
 }
 
 class _LoginPage extends State<LoginPage> {

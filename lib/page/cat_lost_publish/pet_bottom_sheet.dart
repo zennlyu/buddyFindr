@@ -24,7 +24,7 @@ class PetBottomSheet extends StatefulWidget {
             borderRadius: BorderRadius.only(
                 topRight: Radius.circular(20), topLeft: Radius.circular(20))),
         builder: (context) {
-          return Container(
+          return SizedBox(
               height: 50.0 + PetStore().petInfoList.length * 70,
               child: PetBottomSheet(
                 petId,

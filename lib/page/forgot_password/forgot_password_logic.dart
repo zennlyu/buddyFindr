@@ -13,7 +13,7 @@ class ForgotPasswordLogic extends GetxController {
   var password = ''.obs;
 
   var eye = true.obs;
-  var sendText = '${'Send'.tr}'.obs;
+  var sendText = 'Send'.tr.obs;
   bool canSendCode = true;
   var code = ''.obs;
   TextEditingController controller = TextEditingController();

@@ -16,13 +16,13 @@ class DashBoard extends StatefulWidget {
   final double progress;
 
   const DashBoard({
-    Key? key,
+    super.key,
     this.width = 180,
     this.height = 180,
     this.min = 0,
     this.max = 100,
     this.progress = 0,
-  }) : super(key: key);
+  });
 
   @override
   State<DashBoard> createState() => _DashBoardState();

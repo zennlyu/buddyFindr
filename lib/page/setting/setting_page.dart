@@ -23,7 +23,7 @@ class SettingPage extends StatefulWidget {
   const SettingPage(this.openEndDrawer);
 
   @override
-  _SettingPage createState() => new _SettingPage();
+  _SettingPage createState() => _SettingPage();
 }
 
 class _SettingPage extends State<SettingPage> {
@@ -446,11 +446,11 @@ class _SettingPage extends State<SettingPage> {
   }
 
   Widget _spaceTaker() {
-    return GestureDetector(child: Container(width: 60, height: 60));
+    return GestureDetector(child: SizedBox(width: 60, height: 60));
   }
 
   Widget _cellulaData() {
-    return Container(
+    return SizedBox(
       width: 60,
       height: 21,
       child: GestureDetector(
@@ -462,7 +462,7 @@ class _SettingPage extends State<SettingPage> {
 
   Widget _signal(CollarInfo item) {
     int strength = 0;
-    if (PetStore().collarList.length != 0) {
+    if (PetStore().collarList.isNotEmpty) {
       if (PetStore().isNotCollarPet(PetStore().defaultPetInfo.petId)) {
         if (PetStore().defaultCollarInfo.online == true) {
           if (PetStore().defaultCollarInfo.networkInfo?.type == 1) {

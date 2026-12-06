@@ -24,7 +24,7 @@ class _DeviceRenamePageState extends State<DeviceRenamePage> {
           const SizedBox(
             height: 40,
           ),
-          Container(
+          SizedBox(
               height: 40,
               child: BorderWidget(
                   margin: EdgeInsets.only(left: 20.w, right: 20.w),

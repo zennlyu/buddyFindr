@@ -60,10 +60,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
     AppLog.d('聊天用户id = ${logic.friendUserId} 猫id = ${logic.friendPetId}');
     controller = TextEditingController();
     var chatHistory = StorageManager.sharedPreferences.getStringList(
-        FStorageKey.chatMessageListHistory +
-            (PetStore().defaultPetInfo.petId ?? '') +
-            "${logic.friendUserId}" +
-            "${logic.friendPetId}");
+        "${FStorageKey.chatMessageListHistory}${PetStore().defaultPetInfo.petId ?? ''}${logic.friendUserId}${logic.friendPetId}");
     if (chatHistory != null) {
       chatList = chatHistory.map((e) {
         return ChatInfo.fromJson(json.decode(e));
@@ -185,10 +182,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
   Future<void> saveChatList() async {
     //缓存聊天记录
     await StorageManager.sharedPreferences.setStringList(
-        FStorageKey.chatMessageListHistory +
-            (PetStore().defaultPetInfo.petId ?? '') +
-            "${logic.friendUserId}" +
-            "${logic.friendPetId}",
+        "${FStorageKey.chatMessageListHistory}${PetStore().defaultPetInfo.petId ?? ''}${logic.friendUserId}${logic.friendPetId}",
         chatList.map((e) {
           return json.encode(e.toJson());
         }).toList());
@@ -360,7 +354,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
                           bottomRight: Radius.circular(15)),
                     ),
                     child: Text(
-                      '${item.msg?.text ?? ''}',
+                      item.msg?.text ?? '',
                       textAlign: TextAlign.right,
                       style: FStyle.getHTS(16.sp, color: FColor.black),
                     ),
@@ -396,7 +390,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
                     ),
                   ),
                   child: Text(
-                    '${item.msg?.text ?? ''}',
+                    item.msg?.text ?? '',
                     textAlign: TextAlign.left,
                     style: FStyle.getHTS(16.sp, color: FColor.white),
                   ),

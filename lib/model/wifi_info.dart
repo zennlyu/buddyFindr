@@ -12,10 +12,10 @@ class WifiInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['name'] = this.name;
-    data['ssid'] = this.ssid;
-    data['pwd'] = this.pwd;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['name'] = name;
+    data['ssid'] = ssid;
+    data['pwd'] = pwd;
     return data;
   }
 }

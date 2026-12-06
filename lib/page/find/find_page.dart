@@ -22,7 +22,7 @@ class FindPage extends StatefulWidget {
   // );
 
   @override
-  _FindPage createState() => new _FindPage();
+  _FindPage createState() => _FindPage();
 }
 
 // class _FindPage extends State<FindPage> with AutomaticKeepAliveClientMixin {
@@ -149,7 +149,7 @@ class _FindPage extends State<FindPage> {
                             ctrl.currentType.value == FindType.focusing ||
                                     ctrl.currentType.value == FindType.finish
                                 ? Set<Polyline>.of(ctrl.polylines.values)
-                                : Set<Polyline>(),
+                                : <Polyline>{},
                       ),
                       Positioned(
                         top: 50,
@@ -252,7 +252,7 @@ class _FindPage extends State<FindPage> {
                       Positioned(
                           bottom: 30.w,
                           right: 10,
-                          child: Container(
+                          child: SizedBox(
                             height: 400,
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,

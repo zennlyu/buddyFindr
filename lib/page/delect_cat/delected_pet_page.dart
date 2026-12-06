@@ -20,7 +20,7 @@ class DelectedPetBottomSheet {
 class DelectedPetPage extends StatefulWidget {
   final String petName;
   final String petId;
-  const DelectedPetPage(this.petName, this.petId, {Key? key}) : super(key: key);
+  const DelectedPetPage(this.petName, this.petId, {super.key});
 
   @override
   State<DelectedPetPage> createState() => _DelectedPetPageState();

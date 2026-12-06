@@ -328,7 +328,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
                   height: 36.w,
                   radius: 100),
               const SizedBox(width: 5),
-              Bubble('${item.msg?.text ?? ''}',
+              Bubble(item.msg?.text ?? '',
                   fBubbleType: FBubbleType.left,
                   backGroundColor: FColor.primeColor),
             ],
@@ -341,7 +341,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            Bubble('${item.msg?.text ?? ''}', fBubbleType: FBubbleType.right),
+            Bubble(item.msg?.text ?? '', fBubbleType: FBubbleType.right),
             const SizedBox(width: 5),
             FImage('',
                 url: widget.sendUser?.avt ?? PetStore().defaultPetInfo.avt,

@@ -13,7 +13,7 @@ import 'setting_status_default_logic.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/pet_store.dart';
 
-EventBus eventBusCollarIndex = new EventBus();
+EventBus eventBusCollarIndex = EventBus();
 
 //自己的猫，可以编辑
 class SettingStatusDefaultPage extends StatefulWidget {
@@ -31,7 +31,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
   int strength = 1;
 
   CollarInfo? item =
-      PetStore().collarList.length == 0 ? null : PetStore().collarList[0];
+      PetStore().collarList.isEmpty ? null : PetStore().collarList[0];
 
   @override
   initState() {
@@ -42,7 +42,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
         "默认猫没有绑定项圈: ${PetStore().notCollarPetInfoList.contains(PetStore().defaultPetInfo)}");
     AppLog.d("未绑定项圈的数量: ${PetStore().notCollarPetInfoList.length}");
     eventBus.on<SwitchPetChatEvent>().listen((event) async {
-      if (PetStore().collarList.length != 0) {
+      if (PetStore().collarList.isNotEmpty) {
         if (PetStore()
             .notCollarPetInfoList
             .contains(PetStore().defaultPetInfo)) {
@@ -119,7 +119,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
         }
       }
     });
-    if (PetStore().collarList.length != 0) {
+    if (PetStore().collarList.isNotEmpty) {
       if (PetStore().notCollarPetInfoList.contains(PetStore().defaultPetInfo)) {
         strength = 0;
         AppLog.d(
@@ -223,7 +223,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
             onRefresh: () async {
               Get.appUpdate();
             },
-            child: PetStore().collarList.length == 0
+            child: PetStore().collarList.isEmpty
                 ? SingleChildScrollView(
                     child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,

@@ -16,7 +16,7 @@ class LogoutBottomSheet {
     return await showModalBottomSheet(
         context: context,
         builder: (BuildContext context) {
-          return Container(
+          return SizedBox(
             height: 256.0,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -78,7 +78,7 @@ class AddPetBottomSheet {
     return await showModalBottomSheet(
         context: context,
         builder: (BuildContext context) {
-          return Container(
+          return SizedBox(
             height: 256.0,
             child: ListView(
               children: <Widget>[

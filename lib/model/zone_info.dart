@@ -15,9 +15,9 @@ class ZoneInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['country'] = this.country;
-    data['zone'] = this.zone;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['country'] = country;
+    data['zone'] = zone;
     return data;
   }
 

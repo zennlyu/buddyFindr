@@ -9,7 +9,7 @@ import 'login_create_account_logic.dart';
 
 class CreateAccountPage extends StatefulWidget {
   @override
-  _CreateAccountPageState createState() => new _CreateAccountPageState();
+  _CreateAccountPageState createState() => _CreateAccountPageState();
 }
 
 class _CreateAccountPageState extends State<CreateAccountPage> {

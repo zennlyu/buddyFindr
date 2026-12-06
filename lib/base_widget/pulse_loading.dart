@@ -7,8 +7,7 @@ import 'package:flutter/material.dart';
 class BallCirclePulseLoading extends StatefulWidget {
   final BallStyle ballStyle;
 
-  const BallCirclePulseLoading({Key? key, required this.ballStyle})
-      : super(key: key);
+  const BallCirclePulseLoading({super.key, required this.ballStyle});
 
   @override
   State<BallCirclePulseLoading> createState() => _BallCirclePulseLoadingState();

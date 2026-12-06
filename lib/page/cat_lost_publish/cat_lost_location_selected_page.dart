@@ -10,7 +10,7 @@ import '../../base_widget/border_widget.dart';
 import 'package:followcat/core/app_log.dart';
 
 class LocationSelectedPage extends StatefulWidget {
-  const LocationSelectedPage({Key? key}) : super(key: key);
+  const LocationSelectedPage({super.key});
 
   @override
   _LocationSelectedPageState createState() => _LocationSelectedPageState();
@@ -115,7 +115,7 @@ class _LocationSelectedPageState extends State<LocationSelectedPage> {
                 Navigator.of(context).pop({
                   'lat': "${cameraPosition.target.latitude}",
                   'lon': "${cameraPosition.target.longitude}",
-                  "address": "${textController.text}",
+                  "address": textController.text,
                 });
                 AppLog.d("Address: ${textController.text}");
               },

@@ -22,7 +22,7 @@ class LoginLogic extends GetxController {
   var eye = true.obs;
   var lang = ''.obs;
   var isPwdLogin = false.obs;
-  var sendText = '${'Send'.tr}'.obs;
+  var sendText = 'Send'.tr.obs;
   bool canSendCode = true;
   var code = ''.obs;
   bool loginStatusTip = false;

@@ -22,7 +22,7 @@ class BindEmailLogic extends GetxController {
 
   var code = ''.obs;
   var email = ''.obs;
-  var sendText = '${'send'.tr}'.obs;
+  var sendText = 'send'.tr.obs;
   bool canSendCode = true;
 
   inputEmail(v) {

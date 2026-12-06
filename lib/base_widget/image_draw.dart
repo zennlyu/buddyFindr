@@ -123,7 +123,7 @@ class ImageDraw {
 
     Uint8List imageBytes = await getHttpMarker(url);
 
-    final Completer<ui.Image> completer = new Completer();
+    final Completer<ui.Image> completer = Completer();
 
     ui.decodeImageFromList(imageBytes, (ui.Image img) {
       return completer.complete(img);

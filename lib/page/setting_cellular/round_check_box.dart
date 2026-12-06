@@ -4,7 +4,7 @@ import 'package:followcat/common/f_color.dart';
 ///Widget that draw a beautiful checkbox rounded. Provided with animation if wanted
 class RoundCheckBox extends StatefulWidget {
   const RoundCheckBox({
-    Key? key,
+    super.key,
     this.isChecked,
     this.checkedWidget,
     this.uncheckedWidget,
@@ -17,7 +17,7 @@ class RoundCheckBox extends StatefulWidget {
     this.animationDuration,
     this.isRound = true,
     this.onTap,
-  }) : super(key: key);
+  });
 
   ///Define wether the checkbox is marked or not
   final bool? isChecked;

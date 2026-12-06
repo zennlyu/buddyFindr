@@ -56,23 +56,23 @@ class LostPet {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['petId'] = this.petId;
-    data['owner'] = this.owner;
-    data['zone'] = this.zone;
-    data['phone'] = this.phone;
-    data['email'] = this.email;
-    data['avt'] = this.avt;
-    data['name'] = this.name;
-    data['petId'] = this.petId;
-    data['name'] = this.name;
-    data['photos'] = this.photos;
-    data['title'] = this.title;
-    data['info'] = this.info;
-    data['reward'] = this.reward;
-    data['lostTs'] = this.lostTs;
-    data['lo'] = this.lo;
-    data['la'] = this.la;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['petId'] = petId;
+    data['owner'] = owner;
+    data['zone'] = zone;
+    data['phone'] = phone;
+    data['email'] = email;
+    data['avt'] = avt;
+    data['name'] = name;
+    data['petId'] = petId;
+    data['name'] = name;
+    data['photos'] = photos;
+    data['title'] = title;
+    data['info'] = info;
+    data['reward'] = reward;
+    data['lostTs'] = lostTs;
+    data['lo'] = lo;
+    data['la'] = la;
     return data;
   }
 }

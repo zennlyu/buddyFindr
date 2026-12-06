@@ -5,7 +5,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 class WebPage extends StatefulWidget {
   final String? initialUrl;
   final String? title;
-  const WebPage({this.initialUrl, this.title, Key? key}) : super(key: key);
+  const WebPage({this.initialUrl, this.title, super.key});
 
   @override
   State<WebPage> createState() => _WebPageState();

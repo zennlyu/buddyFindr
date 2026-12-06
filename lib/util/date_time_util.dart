@@ -2,7 +2,7 @@ import 'package:intl/intl.dart';
 
 class DateTimeUtil {
   static String getFormatTime(DateTime dateTime, {format = "yyyy-MM-dd"}) {
-    final f = new DateFormat(format);
+    final f = DateFormat(format);
 
     return f.format(dateTime);
   }

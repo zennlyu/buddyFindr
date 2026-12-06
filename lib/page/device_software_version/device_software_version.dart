@@ -43,7 +43,7 @@ class _DeviceSoftwareVersionPageState extends State<DeviceSoftwareVersionPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Container(
+                      SizedBox(
                         width: MediaQuery.of(context).size.width / 2,
                         height: MediaQuery.of(context).size.height / 7,
                         child: const BallCirclePulseLoading(
@@ -72,7 +72,7 @@ class _DeviceSoftwareVersionPageState extends State<DeviceSoftwareVersionPage> {
                       const SizedBox(
                         height: 20,
                       ),
-                      Container(
+                      SizedBox(
                         width: MediaQuery.of(context).size.width / 2.5,
                         child: Text(
                           "followcat software version is up to date",

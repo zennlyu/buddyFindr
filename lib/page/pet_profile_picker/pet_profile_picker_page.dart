@@ -81,7 +81,7 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                               onTap: () {
                                 ctrl.getPetAvatars(1);
                               },
-                              child: Container(
+                              child: SizedBox(
                                 width: 50,
                                 height: 50,
                                 child: FSvgImage(
@@ -96,7 +96,7 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                               onTap: () {
                                 ctrl.getPetAvatars(2);
                               },
-                              child: Container(
+                              child: SizedBox(
                                 width: 50,
                                 height: 50,
                                 child: FSvgImage(
@@ -111,7 +111,7 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                               onTap: () {
                                 ctrl.getPetAvatars(3);
                               },
-                              child: Container(
+                              child: SizedBox(
                                 width: 50,
                                 height: 50,
                                 child: FSvgImage(
@@ -126,7 +126,7 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                               onTap: () {
                                 ctrl.getPetAvatars(4);
                               },
-                              child: Container(
+                              child: SizedBox(
                                 width: 50,
                                 height: 50,
                                 child: FSvgImage(
@@ -141,7 +141,7 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                               onTap: () {
                                 ctrl.getPetAvatars(5);
                               },
-                              child: Container(
+                              child: SizedBox(
                                 width: 50,
                                 height: 50,
                                 child: FSvgImage(

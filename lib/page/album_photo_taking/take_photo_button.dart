@@ -8,11 +8,11 @@ class CameraButton extends StatefulWidget {
   final Function? onTap;
 
   const CameraButton({
-    Key? key,
+    super.key,
     this.captureMode,
     this.isRecording,
     this.onTap,
-  }) : super(key: key);
+  });
 
   @override
   _CameraButtonState createState() => _CameraButtonState();
@@ -52,9 +52,9 @@ class _CameraButtonState extends State<CameraButton>
       onTapDown: _onTapDown,
       onTapUp: _onTapUp,
       onTapCancel: _onTapCancel,
-      child: Container(
-        key: ValueKey('cameraButton' +
-            (widget.captureMode == CaptureModes.PHOTO ? 'Photo' : 'Video')),
+      child: SizedBox(
+        key: ValueKey(
+            'cameraButton${widget.captureMode == CaptureModes.PHOTO ? 'Photo' : 'Video'}'),
         height: 80,
         width: 80,
         child: Transform.scale(
@@ -79,7 +79,7 @@ class _CameraButtonState extends State<CameraButton>
       _animationController.reverse();
     });
 
-    this.widget.onTap?.call();
+    widget.onTap?.call();
   }
 
   _onTapCancel() {
@@ -106,7 +106,7 @@ class CameraButtonPainter extends CustomPainter {
     bgPainter.color = FColor.white.withValues(alpha: .5);
     canvas.drawCircle(center, radius, bgPainter);
 
-    if (this.captureMode == CaptureModes.VIDEO && this.isRecording == true) {
+    if (captureMode == CaptureModes.VIDEO && isRecording == true) {
       bgPainter.color = Colors.red;
       canvas.drawRRect(
           RRect.fromRectAndRadius(

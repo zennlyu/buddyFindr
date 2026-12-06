@@ -11,7 +11,7 @@ import 'register_logic.dart';
 
 class RegisterPage extends StatefulWidget {
   @override
-  _RegisterPage createState() => new _RegisterPage();
+  _RegisterPage createState() => _RegisterPage();
 }
 
 class _RegisterPage extends State<RegisterPage> {
@@ -126,7 +126,7 @@ class _RegisterPage extends State<RegisterPage> {
                           child: Container(
                             width: 77.w,
                             alignment: Alignment.center,
-                            child: Text('${ctrl.selectZone.value.toString()}',
+                            child: Text(ctrl.selectZone.value.toString(),
                                 style: FStyle.getHTS(16.sp)),
                           ),
                         ),

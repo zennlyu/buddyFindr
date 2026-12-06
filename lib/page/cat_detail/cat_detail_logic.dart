@@ -214,7 +214,7 @@ class CatDetailLogic extends GetxController {
     gender.value = (petInfo.gender ?? 0) > 2
         ? (petInfo.gender ?? 0) - 2
         : (petInfo.gender ?? 0);
-    weight.value = '${FUtil.getPetWeight(petInfo.weight ?? "")}';
+    weight.value = FUtil.getPetWeight(petInfo.weight ?? "");
     petPhotos.value = petInfo.photos ?? [];
     weightController.text = weight.value;
     weightController.selection = TextSelection.fromPosition(TextPosition(

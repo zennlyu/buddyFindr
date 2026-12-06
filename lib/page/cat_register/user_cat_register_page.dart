@@ -11,7 +11,7 @@ import 'package:followcat/compat/getx_shim.dart';
 
 class UserCatRegisterPage extends StatefulWidget {
   @override
-  _UserCatRegisterPage createState() => new _UserCatRegisterPage();
+  _UserCatRegisterPage createState() => _UserCatRegisterPage();
 }
 
 class _UserCatRegisterPage extends State<UserCatRegisterPage> {

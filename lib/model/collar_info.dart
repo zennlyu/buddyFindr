@@ -61,13 +61,13 @@ class CollarInfo {
     if (json['wifis'] != null) {
       wifis = <WifiInfo>[];
       json['wifis'].forEach((v) {
-        wifis?.add(new WifiInfo.fromJson(v));
+        wifis?.add(WifiInfo.fromJson(v));
       });
     }
     if (json['hotspots'] != null) {
       hotspots = <WifiInfo>[];
       json['hotspots'].forEach((v) {
-        hotspots?.add(new WifiInfo.fromJson(v));
+        hotspots?.add(WifiInfo.fromJson(v));
       });
     }
     networkInfo = json['network'] != null
@@ -76,35 +76,35 @@ class CollarInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['cid'] = this.cid;
-    data['userid'] = this.userid;
-    data['petId'] = this.petId;
-    data['mode'] = this.mode;
-    data['status'] = this.status;
-    data['battery'] = this.battery;
-    data['lo'] = this.lo;
-    data['la'] = this.la;
-    data['updateTs'] = this.updateTs;
-    data['avt'] = this.avt;
-    data['name'] = this.name;
-    data['version'] = this.version;
-    data['visible'] = this.visible;
-    data['online'] = this.online;
-    data['registered'] = this.registered;
-    if (this.networkInfo != null) {
-      data['network'] = this.networkInfo?.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['cid'] = cid;
+    data['userid'] = userid;
+    data['petId'] = petId;
+    data['mode'] = mode;
+    data['status'] = status;
+    data['battery'] = battery;
+    data['lo'] = lo;
+    data['la'] = la;
+    data['updateTs'] = updateTs;
+    data['avt'] = avt;
+    data['name'] = name;
+    data['version'] = version;
+    data['visible'] = visible;
+    data['online'] = online;
+    data['registered'] = registered;
+    if (networkInfo != null) {
+      data['network'] = networkInfo?.toJson();
     }
 
     // data['network'] = this.network;
     // data['rssi'] = this.rssi;
     // data['rssp'] = this.rssp;
 
-    if (this.wifis != null) {
-      data['wifi'] = this.wifis?.map((v) => v.toJson()).toList();
+    if (wifis != null) {
+      data['wifi'] = wifis?.map((v) => v.toJson()).toList();
     }
-    if (this.hotspots != null) {
-      data['hotspots'] = this.hotspots?.map((v) => v.toJson()).toList();
+    if (hotspots != null) {
+      data['hotspots'] = hotspots?.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -132,13 +132,13 @@ class CollarNetworkInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['type'] = this.type;
-    if (this.collarWifiInfo != null) {
-      data['wifi'] = this.collarWifiInfo?.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['type'] = type;
+    if (collarWifiInfo != null) {
+      data['wifi'] = collarWifiInfo?.toJson();
     }
-    if (this.cellularInfo != null) {
-      data['bs'] = this.cellularInfo?.toJson();
+    if (cellularInfo != null) {
+      data['bs'] = cellularInfo?.toJson();
     }
 
     return data;
@@ -157,9 +157,9 @@ class CollarWifiInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['ssid'] = this.ssid;
-    data['rssi'] = this.rssi;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['ssid'] = ssid;
+    data['rssi'] = rssi;
     return data;
   }
 }
@@ -176,9 +176,9 @@ class CellularInfo {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['cell_id'] = this.cell_id;
-    data['rsrp'] = this.rsrp;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['cell_id'] = cell_id;
+    data['rsrp'] = rsrp;
     return data;
   }
 }

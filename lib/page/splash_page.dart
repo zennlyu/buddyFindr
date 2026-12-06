@@ -66,7 +66,7 @@ class _SplashPageState extends State<SplashPage> {
   // 倒计时
   void countDown() {
     var _duration = const Duration(seconds: 3);
-    new Future.delayed(_duration, newHomePage);
+    Future.delayed(_duration, newHomePage);
   }
 
   void newHomePage() {

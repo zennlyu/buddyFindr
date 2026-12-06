@@ -94,7 +94,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   var isTouchMySelf = false.obs;
 
   late ClusterManager manager;
-  Set<Marker> markers = Set();
+  Set<Marker> markers = {};
   var markers_main = <MarkerId, Marker>{}.obs;
 
   List<Place> items = [];

@@ -35,8 +35,8 @@ class Cluster<T extends ClusterItem> {
   Cluster(this.items, this.location);
 
   Cluster.fromItems(Iterable<T> items)
-      : this.items = items,
-        this.location = LatLng(
+      : items = items,
+        location = LatLng(
             items.fold<double>(0.0, (p, c) => p + c.location.latitude) /
                 items.length,
             items.fold<double>(0.0, (p, c) => p + c.location.longitude) /
@@ -47,10 +47,7 @@ class Cluster<T extends ClusterItem> {
 
   /// Basic cluster marker id (matches original google_maps_cluster_manager).
   String getId() {
-    return location.latitude.toString() +
-        "_" +
-        location.longitude.toString() +
-        "_$count";
+    return "${location.latitude}_${location.longitude}_$count";
   }
 
   @override
@@ -73,19 +70,14 @@ class _ClusterPoint extends Clusterable {
         );
 
   _ClusterPoint.asCluster({
-    required double latitude,
-    required double longitude,
-    required int clusterId,
-    required int pointsSize,
-    String? childMarkerId,
+    required double super.latitude,
+    required double super.longitude,
+    required int super.clusterId,
+    required int super.pointsSize,
+    super.childMarkerId,
   })  : item = _EmptyItem(LatLng(latitude, longitude)),
         super(
-          latitude: latitude,
-          longitude: longitude,
           isCluster: true,
-          clusterId: clusterId,
-          pointsSize: pointsSize,
-          childMarkerId: childMarkerId,
         );
 }
 
@@ -110,7 +102,7 @@ class ClusterManager<T extends ClusterItem> {
     this.radius = 150,
     this.minZoom = 0,
     this.maxZoom = 20,
-  }) : this.markerBuilder = markerBuilder ?? _basicMarkerBuilder;
+  }) : markerBuilder = markerBuilder ?? _basicMarkerBuilder;
 
   /// Method to build markers from clusters.
   final Future<Marker> Function(Cluster<T>) markerBuilder;
