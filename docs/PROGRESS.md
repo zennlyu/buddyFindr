@@ -880,3 +880,14 @@
 - 使用 `FColor.danger` 替代 `Colors.red`；裸色值 107→104。
 
 **APP-02 完成**。
+
+---
+
+## Round 68 — 2026-12-06 · APP-01 前置：空 controller 清理
+
+- 删除 4 个无状态的 GetX controller：Help、Light、DeviceSoftwareVersion、AccountSecurity；
+- 去掉对应 `Get.put`/`GetBuilder` 包装；
+- AccountSecurity 改为普通 `StatefulWidget` + `setState`（保留编辑返回后刷新行为）；
+- App 文件 199→196；shim importers 117→113；analyze 0；全部门禁绿。
+
+**APP-01 仍 active**：下一步 login 状态切片（AppState + 路由）。
