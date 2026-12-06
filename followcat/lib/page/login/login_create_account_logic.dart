@@ -6,17 +6,18 @@ import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/data/app_controller.dart';
 
 import '../../data/auth_controller.dart';
 import '../../util/f_route.dart';
 import 'package:followcat/util/countdown.dart';
 
-class CreateAccountLogic extends GetxController {
-  var account = ''.obs;
-  var email = ''.obs;
-  var code = ''.obs;
-  var sendText = 'Send'.tr.obs;
+class CreateAccountLogic extends AppController {
+  final ValueNotifier<String> account = ValueNotifier<String>('');
+  final ValueNotifier<String> email = ValueNotifier<String>('');
+  final ValueNotifier<String> code = ValueNotifier<String>('');
+  final ValueNotifier<String> sendText = ValueNotifier<String>('Send'.tr);
   bool canSendCode = true;
 
   TextEditingController controller = TextEditingController();
@@ -138,6 +139,10 @@ class CreateAccountLogic extends GetxController {
   @override
   void dispose() {
     _countdown.cancel();
+    account.dispose();
+    email.dispose();
+    code.dispose();
+    sendText.dispose();
     super.dispose();
   }
 }
