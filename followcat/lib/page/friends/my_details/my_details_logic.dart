@@ -1,6 +1,8 @@
 import 'package:followcat/model/gps_info.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:flutter/foundation.dart';
+import 'package:followcat/data/app_controller.dart';
+import 'package:followcat/util/nav.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../base_widget/f_tips.dart';
@@ -15,16 +17,30 @@ import '../../../util/event_bus_action.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/pet_store.dart';
 
-class MyDetailPageLogic extends GetxController {
-  var petInfo = PetInfo().obs;
-  var petList = <UserPet>[].obs;
-  var isFollow = false.obs;
-  var friendPetId = ''.obs;
-  var userId = ''.obs;
-  var selectedPetInfoAddress = ''.obs;
-  var petPhotos = [].obs;
+class MyDetailPageLogic extends AppController {
+  final ValueNotifier<PetInfo> petInfo = ValueNotifier<PetInfo>(PetInfo());
+  List<UserPet> petList = <UserPet>[];
+  final ValueNotifier<bool> isFollow = ValueNotifier<bool>(false);
+  final ValueNotifier<String> friendPetId = ValueNotifier<String>('');
+  final ValueNotifier<String> userId = ValueNotifier<String>('');
+  final ValueNotifier<String> selectedPetInfoAddress =
+      ValueNotifier<String>('');
+  final ValueNotifier<List<dynamic>> petPhotos =
+      ValueNotifier<List<dynamic>>(<dynamic>[]);
 
-  var status = ''.obs;
+  final ValueNotifier<String> status = ValueNotifier<String>('');
+
+  @override
+  void dispose() {
+    petInfo.dispose();
+    isFollow.dispose();
+    friendPetId.dispose();
+    userId.dispose();
+    selectedPetInfoAddress.dispose();
+    petPhotos.dispose();
+    status.dispose();
+    super.dispose();
+  }
 
   @override
   void onInit() async {
@@ -38,10 +54,10 @@ class MyDetailPageLogic extends GetxController {
       String filePath =
           await TakePictureBottomSheet().cropImage(selectedImages.last.path);
       if (selectedImages.isNotEmpty) {
-        if (index == petPhotos.length || petPhotos.isEmpty) {
-          petPhotos.add(XFile(filePath));
+        if (index == petPhotos.value.length || petPhotos.value.isEmpty) {
+          petPhotos.value.add(XFile(filePath));
         } else {
-          petPhotos[index] = XFile(filePath);
+          petPhotos.value[index] = XFile(filePath);
         }
         update();
       } else {
@@ -69,9 +85,10 @@ class MyDetailPageLogic extends GetxController {
 
   initData() async {
     FLoading.show();
-    friendPetId.value = Get.arguments['petId'];
-    userId.value = Get.arguments['userId'];
-    isFollow.value = Get.arguments['follow'] == 1;
+    final args = Nav.arguments;
+    friendPetId.value = args is Map ? (args['petId'] ?? '') : '';
+    userId.value = args is Map ? (args['userId'] ?? '') : '';
+    isFollow.value = args is Map && args['follow'] == 1;
     petInfo.value =
         await FComposer.compose<PetInfo>(FService.petInfo(friendPetId.value),
                 FRequestCallback(parse: (data) {
@@ -87,7 +104,7 @@ class MyDetailPageLogic extends GetxController {
 
   pushPageImagePath() {
     List path = [];
-    for (var element in petPhotos) {
+    for (var element in petPhotos.value) {
       if (element is XFile) {
         path.add(element.path);
       } else {
@@ -113,7 +130,7 @@ class MyDetailPageLogic extends GetxController {
 
   save() async {
     FLoading.show();
-    var photos = petPhotos;
+    var photos = petPhotos.value;
     var index = [];
     if (photos.isNotEmpty) {
       for (var file in photos) {
@@ -131,7 +148,7 @@ class MyDetailPageLogic extends GetxController {
     }
 
     PetInfo newPetInfo = petInfo.value;
-    newPetInfo.photos = petPhotos;
+    newPetInfo.photos = petPhotos.value.cast<String>();
 
     await FComposer.compose(
         FService.updatePetInfo(petInfo.value.petId, newPetInfo.toUpdateJson()),

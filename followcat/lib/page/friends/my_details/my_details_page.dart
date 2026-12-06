@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
-import 'package:followcat/compat/getx_shim.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../base_widget/button_widget.dart';
@@ -44,8 +44,9 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
         builder: (context, _) => Scaffold(
             appBar: FAppBar(title: logic.petInfo.value.name),
             backgroundColor: FColor.white,
-            body: Obx(
-              () => SingleChildScrollView(
+            body: AnimatedBuilder(
+              animation: logic,
+              builder: (context, _) => SingleChildScrollView(
                   child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -254,8 +255,9 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
       child: GridView.builder(
           padding: EdgeInsets.zero,
           shrinkWrap: true,
-          itemCount:
-              logic.petPhotos.length < 4 ? logic.petPhotos.length + 1 : 4,
+          itemCount: logic.petPhotos.value.length < 4
+              ? logic.petPhotos.value.length + 1
+              : 4,
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2, mainAxisSpacing: 15, crossAxisSpacing: 15),
           itemBuilder: (context, index) => _photoChildItem(index, ctrl)),
@@ -280,22 +282,22 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                 // border: Border.all(color: Colors.grey.withOpacity(0.3)),
                 borderRadius: BorderRadius.circular(15),
               ),
-              child: logic.petPhotos.length < index + 1
+              child: logic.petPhotos.value.length < index + 1
                   ? const Icon(
                       CupertinoIcons.plus,
                       color: FColor.colorGray808080,
                     )
-                  : getPhotosUrl(logic.petPhotos[index]),
+                  : getPhotosUrl(logic.petPhotos.value[index]),
             ),
           ),
           Visibility(
-              visible: logic.petPhotos.length > index,
+              visible: logic.petPhotos.value.length > index,
               child: Positioned(
                   top: 0,
                   right: 0,
                   child: GestureDetector(
                     onTap: () {
-                      logic.petPhotos.removeAt(index);
+                      logic.petPhotos.value.removeAt(index);
                     },
                     child: Container(
                       padding: const EdgeInsets.only(top: 5),
