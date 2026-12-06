@@ -2,17 +2,7 @@ openapi: 3.0.3
 info:
   title: FurTrax API
   version: 1.0.0
-  description: "FurTrax (FollowCat / BuddyFindr) 后端 API 契约。\n\n本契约由以下两份原始文档反推生成，作为 Go 后端重构与 Flutter App\
-    \ 升级的并行开发起点：\n  - `followcat/references/API.md` —— App 端使用的完整 API 契约\n  - `followcat/references/webAPI.md`\
-    \ —— Web 端使用的精简 API 契约\n\n## 通用约定\n- 协议：测试环境 HTTP，正式环境 HTTPS；请求/响应均为 UTF-8 编码的 JSON。\n- 请求头 `Content-Type:\
-    \ application/json`（文件上传接口除外，使用 multipart/form-data）。\n- 认证：请求头 `Authorization: Bearer $access_token`。\n\
-    - 签名：所有 POST/PUT 请求需在请求头携带 `FC-Sign: $sign`，算法为 `hex(hmac_md5(secret_key, body))`。\n  > 注意：`PROJECT_REVIEW.md`\
-    \ 指出 secret_key 当前被硬编码在客户端源码中（P0 安全漏洞），本契约中\n  > 不写死密钥，仅描述签名机制。重构后密钥应由服务端按会话/设备下发，不得编译进客户端。\n- 错误响应统一格式：`{\"\
-    code\":401,\"reason\":\"UNAUTHORIZED\",\"message\":\"JWT token is missing\",\"metadata\":{}}`。\n-\
-    \ 静态资源（图片等）服务：`https://res.followcat.me`。\n\n## 已识别问题的新规范\n- `GET /v1/neighbours/lost_pets` 响应新增 `status`\
-    \ 字段（LOST/FOUND/RETURNED）以修复\"不过滤状态\"的 bug。\n- `GET /v1/user/{userid}` 新增 `403 Forbidden` 响应以修复\"\
-    用户信息接口无权限校验\"的 bug。\n- 验证码相关端点（`POST /v1/sms/send`、`POST /v1/vcode/*`、`POST /v1/sms/vcode`、`POST /v1/email/vcode`）新增\n\
-    \  `429 Too Many Requests` 响应，说明已引入 Redis 限流（同号 60s/1 次、每天 10 次、同 IP 每天 100 次）。\n"
+  description: "FurTrax (FollowCat / BuddyFindr) 后端 API 契约。\n\n本契约由以下两份原始文档反推生成，作为 Go 后端重构与 Flutter App 升级的并行开发起点：\n  - `followcat/references/API.md` —— App 端使用的完整 API 契约\n  - `followcat/references/webAPI.md` —— Web 端使用的精简 API 契约\n\n## 通用约定\n- 协议：测试环境 HTTP，正式环境 HTTPS；请求/响应均为 UTF-8 编码的 JSON。\n- 请求头 `Content-Type: application/json`（文件上传接口除外，使用 multipart/form-data）。\n- 认证：请求头 `Authorization: Bearer $access_token`。\n- 签名：所有 POST/PUT 请求需在请求头携带 `FC-Sign: $sign`，算法为 `hex(hmac_md5(secret_key, body))`。\n  > 注意：`PROJECT_REVIEW.md` 指出 secret_key 当前被硬编码在客户端源码中（P0 安全漏洞），本契约中\n  > 不写死密钥，仅描述签名机制。重构后密钥应由服务端按会话/设备下发，不得编译进客户端。\n- 错误响应统一格式：`{\"code\":401,\"reason\":\"UNAUTHORIZED\",\"message\":\"JWT token is missing\",\"metadata\":{}}`。\n- 静态资源（图片等）服务：`https://res.followcat.me`。\n\n## 已识别问题的新规范\n- `GET /v1/neighbours/lost_pets` 响应新增 `status` 字段（LOST/FOUND/RETURNED）以修复\"不过滤状态\"的 bug。\n- `GET /v1/user/{userid}` 新增 `403 Forbidden` 响应以修复\"用户信息接口无权限校验\"的 bug。\n- 验证码相关端点（`POST /v1/sms/send`、`POST /v1/vcode/*`、`POST /v1/sms/vcode`、`POST /v1/email/vcode`）新增\n  `429 Too Many Requests` 响应，说明已引入 Redis 限流（同号 60s/1 次、每天 10 次、同 IP 每天 100 次）。\n"
 externalDocs:
   description: 后端诊断报告（安全漏洞与已知 bug）
   url: https://github.com/zennlyu/FurTrax
@@ -67,7 +57,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '500':
@@ -99,7 +94,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '500':
@@ -131,7 +131,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/AuthTokenResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/AuthTokenResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '500':
@@ -163,7 +168,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/AuthTokenResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/AuthTokenResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '500':
@@ -195,7 +205,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/AuthTokenResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/AuthTokenResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '500':
@@ -221,7 +236,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ZonesResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/ZonesResponse'
         '500':
           $ref: '#/components/responses/InternalError'
       operationId: get_zones
@@ -249,7 +269,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '429':
@@ -287,7 +312,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '429':
@@ -321,7 +351,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/AuthTokenResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/AuthTokenResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '500':
@@ -359,7 +394,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/AuthTokenResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/AuthTokenResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '500':
@@ -391,7 +431,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/RefreshResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/RefreshResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -429,7 +474,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '429':
@@ -463,7 +513,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/AuthTokenResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/AuthTokenResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '500':
@@ -502,7 +557,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -542,7 +602,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserProfileResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/UserProfileResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -582,7 +647,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -610,7 +680,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -653,7 +728,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -696,7 +776,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -738,7 +823,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '500':
@@ -780,7 +870,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '429':
@@ -824,7 +919,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '429':
@@ -868,7 +968,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '429':
@@ -907,7 +1012,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -948,7 +1058,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -989,7 +1104,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PetIdResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/PetIdResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1023,7 +1143,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PetResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/PetResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '404':
@@ -1054,7 +1179,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1095,7 +1225,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1129,7 +1264,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PetListResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/PetListResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -1155,7 +1295,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1184,7 +1329,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/BreedsResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/BreedsResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -1214,7 +1364,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1247,7 +1402,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserConfResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/UserConfResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -1284,7 +1444,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UploadPathResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/UploadPathResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1316,7 +1481,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -1353,7 +1523,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UploadPathResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/UploadPathResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1386,7 +1561,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/AvatarsResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/AvatarsResponse'
         '500':
           $ref: '#/components/responses/InternalError'
       operationId: get_avatars
@@ -1413,7 +1593,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1447,7 +1632,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/LostPetInfoResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/LostPetInfoResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '404':
@@ -1472,7 +1662,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1498,7 +1693,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/LostPetListResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/LostPetListResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -1539,7 +1739,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/NearbyLostPetListResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/NearbyLostPetListResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1569,7 +1774,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1604,7 +1814,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -1643,7 +1858,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/LostCollectionListResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/LostCollectionListResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -1667,7 +1887,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1708,7 +1933,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1749,7 +1979,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1790,7 +2025,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PicIdResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/PicIdResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1831,7 +2071,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1872,7 +2117,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1913,7 +2163,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1954,7 +2209,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1988,7 +2248,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/CollarResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/CollarResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '404':
@@ -2027,10 +2292,15 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  ok:
-                    type: boolean
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      type: object
+                      properties:
+                        ok:
+                          type: boolean
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -2052,7 +2322,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/CollarListResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/CollarListResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -2078,7 +2353,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PetGpsResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/PetGpsResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '404':
@@ -2155,7 +2435,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/NeighboursResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/NeighboursResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -2191,7 +2476,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/TrackResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/TrackResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -2210,7 +2500,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PicResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/PicResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '404':
@@ -2254,7 +2549,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PicListResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/PicListResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -2282,7 +2582,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -2322,7 +2627,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -2348,7 +2658,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FollowListResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/FollowListResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -2374,7 +2689,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FollowListResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/FollowListResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -2409,7 +2729,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -2443,7 +2768,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/BlockedListResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/BlockedListResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -2551,7 +2881,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PushMsgListResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/PushMsgListResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -2577,7 +2912,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -2618,7 +2958,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/TagResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/TagResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '404':
@@ -2637,7 +2982,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -2669,7 +3019,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -2710,7 +3065,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -2743,7 +3103,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/TagListResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/TagListResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '500':
@@ -2776,7 +3141,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -2828,7 +3198,12 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/TagLostInfoResponse'
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/TagLostInfoResponse'
         '404':
           $ref: '#/components/responses/NotFound'
         '500':
@@ -3048,25 +3423,25 @@ components:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ErrorResponse'
+            $ref: '#/components/schemas/StandardResponse'
     Unauthorized:
       description: 未授权（access_token 缺失或过期）
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ErrorResponse'
+            $ref: '#/components/schemas/StandardResponse'
     Forbidden:
       description: 禁止访问（无权操作该资源）
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ErrorResponse'
+            $ref: '#/components/schemas/StandardResponse'
     NotFound:
       description: 资源不存在
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ErrorResponse'
+            $ref: '#/components/schemas/StandardResponse'
     TooManyRequests:
       description: '请求过于频繁（已触发 Redis 限流）。
 
@@ -3076,46 +3451,20 @@ components:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ErrorResponse'
+            $ref: '#/components/schemas/StandardResponse'
     LoginFailed:
       description: 登录失败
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ErrorResponse'
+            $ref: '#/components/schemas/StandardResponse'
     InternalError:
       description: 服务器内部错误
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ErrorResponse'
+            $ref: '#/components/schemas/StandardResponse'
   schemas:
-    ErrorResponse:
-      type: object
-      description: 统一错误响应
-      required:
-      - code
-      - reason
-      - message
-      - metadata
-      properties:
-        code:
-          type: integer
-          description: HTTP 状态码（如 401/403/500）
-          example: 401
-        reason:
-          type: string
-          description: 错误原因常量（如 UNAUTHORIZED/FORBIDDEN/INTERNAL）
-          example: UNAUTHORIZED
-        message:
-          type: string
-          description: 可展示给用户的错误信息
-          example: JWT token is missing
-        metadata:
-          type: object
-          description: 附加元数据（默认空对象）
-          additionalProperties: true
-          example: {}
     OkResponse:
       type: object
       description: 通用布尔结果响应
@@ -5170,9 +5519,10 @@ components:
     StandardResponse:
       type: object
       description: |
-        统一成功响应信封 (matches ft-backend-go pkg/httpserver/response.go StandardResponse).
-        所有 HTTP 端点的成功响应均使用此信封；`data` 字段的形状随端点变化
-        （参考各操作的 responses，其 schema 即为 `data` 的负载形状）。
+        统一响应信封 (matches ft-backend-go pkg/httpserver/response.go StandardResponse).
+        成功与错误响应都使用此信封：成功时 code=0 且 data 携带业务负载；错误时
+        code 复用 HTTP 状态码、data 省略、message 为安全文案。各操作的 200 响应以
+        allOf 引用本 schema，并在 data 中声明具体负载形状。
       required:
       - code
       - reason

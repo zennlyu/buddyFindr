@@ -60,7 +60,7 @@
 | ID | 状态 | 事项 | 证据 | 完成标准 |
 |---|---|---|---|---|
 | INFRA-01 | todo | OpenAPI 契约 lint（redocly/spectral）+ operationId 唯一性 + 路由 parity | 现有 CI 只 `yaml.safe_load` | CI 在契约漂移时失败 |
-| INFRA-02 | todo | `StandardResponse` 在 OpenAPI 中建模（当前 0/79 operation 使用该 schema） | `api/openapi.yaml` | 每条 operation 响应引用信封 schema |
+| INFRA-02 | done | `StandardResponse` 在 OpenAPI 中建模 | `api/openapi.yaml` | **完成证据**：77 条 200 响应以 `allOf` 引用信封；错误响应共用同一 schema；重复的 `ErrorResponse` 已删除；contract lint 强制 |
 | INFRA-03 | done | 生产部署：唯一 compose + 健康检查 + env 引导 | `deploy/docker-compose.yml` | 根重复 compose 已删；healthcheck 已在；**完成证据**：README/env 已按 deploy compose 重写 |
 | INFRA-04 | done | Go CI 缓存 + `-race`；测试目录已入库（本轮完成） | `.github/workflows/backend-ci.yml` | CI 绿；缓存命中  **完成证据**：setup-go cache；测试已入库；CI 现在真的执行 105 个集成测试。 |
 | INFRA-05 | done | 明确 `api/openapi.yaml` 变更也必须触发 CI（当前 paths 只匹配 `ft-backend-go/**`） | `backend-ci.yml` | 契约变更触发校验  **完成证据**：backend-ci paths 增加 `api/**` 与 contract lint。 |

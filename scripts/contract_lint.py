@@ -89,6 +89,29 @@ def main() -> int:
                 operation_ids[op_id] = f"{method.upper()} {path}"
             if "TODO" in str(op.get("summary", "")):
                 issues.append(f"{method.upper()} {path}: summary contains TODO")
+            # Every JSON 200 payload must be the StandardResponse envelope,
+            # except the dependency-free health probes.
+            ok = (op.get("responses") or {}).get("200")
+            if isinstance(ok, dict) and path not in ("/healthz", "/readyz"):
+                schema = (
+                    ((ok.get("content") or {}).get("application/json") or {}).get("schema")
+                )
+                if isinstance(schema, dict):
+                    direct = str(schema.get("$ref", "")).endswith("/StandardResponse")
+                    all_of = schema.get("allOf")
+                    enveloped = direct or (
+                        isinstance(all_of, list)
+                        and any(
+                            isinstance(part, dict)
+                            and str(part.get("$ref", "")).endswith("/StandardResponse")
+                            for part in all_of
+                        )
+                    )
+                    if not enveloped:
+                        issues.append(
+                            f"{method.upper()} {path}: 200 schema is not wrapped "
+                            "in StandardResponse"
+                        )
 
     for path, ref in walk_refs(doc):
         if not resolve(doc, ref):
