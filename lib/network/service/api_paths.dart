@@ -58,8 +58,6 @@ class ApiPaths {
       '/v1/pets/$petId?vcode=$vcode';
   static String petStatus(Object? petId) => '/v1/pets/$petId/status';
   static String pets(Object? userid) => '/v1/pets/$userid';
-  static String petGpsUpload(Object? petId) =>
-      '/v1/pet/$petId/gps'; // TODO(API-03): no Go route
 
   // ---- collar / gps ----
   static const collarBind = '/v1/collar';

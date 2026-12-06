@@ -236,11 +236,6 @@ abstract class FService {
     return put(ApiPaths.conf(SessionStore().userToken.userid), data: data);
   }
 
-  //更新没有项圈宠物的位置
-  static Future<Response> uploadPetNoCollarLocation(pet, lo, la) async {
-    return put(ApiPaths.petGpsUpload(pet), data: {'lo': lo, 'la': la});
-  }
-
   static Future<Response> getConf() async {
     return get(ApiPaths.conf(SessionStore().userToken.userid));
   }

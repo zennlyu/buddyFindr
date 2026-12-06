@@ -9,7 +9,6 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/app_ui_state.dart';
-import 'package:followcat/data/location_service.dart';
 import 'package:followcat/data/pet_store.dart';
 
 class HomeLogic extends GetxController {
@@ -18,9 +17,6 @@ class HomeLogic extends GetxController {
   Map<MarkerId, Marker> markers = <MarkerId, Marker>{}.obs;
 
   changeTabIndex(v) {
-    if (v == 0 && PetStore().collarList.isEmpty) {
-      uploadPetLocation();
-    }
     if (v == tabIndex.value) return;
     if (tabIndex.value == 0 && v != 0) {
       oldMode = StorageManager.sharedPreferences.getInt(FStorageKey.oldMode)!;
@@ -30,18 +26,6 @@ class HomeLogic extends GetxController {
     tabIndex.value = v;
 
     AppUiState().setHomeTabIndex(v);
-  }
-
-  uploadPetLocation() async {
-    await LocationService().getCurrentPosition();
-    await FComposer.compose(
-        FService.uploadPetNoCollarLocation(PetStore().defaultPetInfo.petId,
-            LocationService().longitude, LocationService().latitude),
-        FRequestCallback(
-            onSuccess: (data) async {},
-            parse: (data) {
-              return data;
-            }));
   }
 
   setMode() async {
