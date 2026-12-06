@@ -1330,3 +1330,14 @@
 - shim 71→69；Obx 21→20；analyze 0。
 
 **APP-01 仍 active**：剩余 20 个 Obx。
+
+---
+
+## Round 109 — 2026-12-06 · APP-01 account-edit 去 Rx
+
+- `AccountEditPageLogic` 改 `AppController`，10 个 Rx 字段改 `ValueNotifier`；
+- `Get.arguments` → `Nav.arguments`；
+- 页面 Obx → AnimatedBuilder，去 shim；
+- shim 69→67；Obx 20→19；analyze 0。
+
+**APP-01 仍 active**：剩余 19 个 Obx。
