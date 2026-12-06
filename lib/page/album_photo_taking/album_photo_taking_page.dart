@@ -32,7 +32,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
   late Timer pngTimer;
   int pngTimerNum = 0;
   var flash1 = 2;
-  var flash_color;
+  var flashColor;
   var timeout = const Duration(seconds: 4);
   final albumLogic = Get.put(AlbumLogic());
 

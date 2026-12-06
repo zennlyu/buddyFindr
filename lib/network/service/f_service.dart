@@ -340,8 +340,8 @@ abstract class FService {
   }
 
   // 删除图片
-  static Future<Response> deletePic(pic_id) async {
-    return delete(ApiPaths.picDelete(pic_id));
+  static Future<Response> deletePic(picId) async {
+    return delete(ApiPaths.picDelete(picId));
   }
 
   //社交

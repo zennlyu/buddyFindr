@@ -53,9 +53,9 @@ class CatLostItemLogic extends GetxController {
     super.onInit();
   }
 
-  updateLostPetInfo(TextEditingController Controller, Function imagesCallBack) {
+  updateLostPetInfo(TextEditingController controller, Function imagesCallBack) {
     avt.value = selectPetInfo.avt!;
-    Controller.text = selectPetInfo.name!;
+    controller.text = selectPetInfo.name!;
     imagesCallBack(selectPetInfo.photos);
   }
 

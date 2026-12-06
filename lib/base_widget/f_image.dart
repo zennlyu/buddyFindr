@@ -72,7 +72,7 @@ class FImage extends StatelessWidget {
             borderRadius: BorderRadius.circular(radius), //弧度
             child: FUtil.isNotEmptyString(url ?? '')
                 ? (url?.endsWith(".svg") ?? false)
-                    ? NetSvgImgView(url!,
+                    ? netSvgImgView(url!,
                         fit: fit, width: width, height: height, color: color)
                     : NetWorkImgView(url!,
                         fit: fit, width: width, height: height, color: color)
@@ -84,7 +84,7 @@ class FImage extends StatelessWidget {
   }
 }
 
-Widget NetSvgImgView(String url,
+Widget netSvgImgView(String url,
     {String placeholderImg = 'assets/icons_v2.1/placeholder_image.png',
     String resize = '', //oss图片压缩
     BoxFit fit = BoxFit.cover, //oss图片压缩

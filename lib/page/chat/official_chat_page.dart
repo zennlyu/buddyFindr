@@ -98,7 +98,7 @@ class _OfficialChatPageState extends State<OfficialChatPage> {
     );
   }
 
-  Widget _item(String, index) {
+  Widget _item(String text, int index) {
     // AppLog.d("============> ${item.isMy}, $nextMy");
     return Padding(
         padding: const EdgeInsets.symmetric(vertical: 5),
@@ -127,7 +127,7 @@ class _OfficialChatPageState extends State<OfficialChatPage> {
                         bottomRight: Radius.circular(15)),
                   ),
                   child: Text(
-                    String,
+                    text,
                     textAlign: TextAlign.left,
                     style: FStyle.getHTS(16.sp,
                         color: index == 1

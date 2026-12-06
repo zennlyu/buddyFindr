@@ -75,12 +75,12 @@ abstract class FUtil {
   }
 
   //宠物重量
-  static String getPetWeight(String Weight) {
+  static String getPetWeight(String weight) {
     if (SessionStore().confInfo.measure == 0) {
-      return Weight;
+      return weight;
     } else {
       // 0.45359237
-      double num = double.parse(Weight) * 0.5;
+      double num = double.parse(weight) * 0.5;
       double downNum = num.truncateToDouble();
       return (NumUtil.getNumByValueDouble(num, num - downNum == 0 ? 0 : 1))
           .toString();
@@ -88,11 +88,11 @@ abstract class FUtil {
   }
 
   //宠物重量带单位
-  static String getPetWeightUnit(double Weight) {
+  static String getPetWeightUnit(double weight) {
     if (SessionStore().confInfo.measure == 0) {
-      return "$Weight" + "Lb";
+      return "$weight" + "Lb";
     } else {
-      double num = Weight * 0.5;
+      double num = weight * 0.5;
       double downNum = num.truncateToDouble();
       return "${NumUtil.getNumByValueDouble(num, num - downNum == 0 ? 0 : 1)}Kg";
     }
@@ -103,11 +103,11 @@ abstract class FUtil {
   }
 
   //提交转换
-  static String uploadPetWeight(String Weight) {
+  static String uploadPetWeight(String weight) {
     if (SessionStore().confInfo.measure == 0) {
-      return Weight;
+      return weight;
     } else {
-      double num = double.parse(Weight) / 0.5;
+      double num = double.parse(weight) / 0.5;
       double downNum = num.truncateToDouble();
       return (NumUtil.getNumByValueDouble(num, num - downNum == 0 ? 0 : 1))
           .toString();
