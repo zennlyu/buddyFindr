@@ -494,3 +494,15 @@
 | `b4cabf3` | 95 处安全风格修正（key 构造器、花括号、@override、child 属性排序）；回退 8 个不该 const 的构造器并去掉重复 Key；20 个文件的 `createState` 返回类型改为 `State<Widget>` | 0 errors / 0 warnings；infos 318→**232** |
 
 **Round 32 结束基线**：App 204 文件、0 errors / 0 warnings / **232 infos**；arch 0；reachable 204/204；ui 462/114/0。
+
+---
+
+## Round 33 — 2026-12-06 · infos 232 → 143
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `414d4f7` | 迁移 13 处 `BitmapDescriptor.fromBytes`、5 处 `textScaleFactor`、2 处 Svg color→colorFilter；再应用 65 处安全修正（const、unused import、is_empty、final fields、空语句、字符串插值、forEach→for-in） | 0 errors / 0 warnings；infos 232→**143** |
+
+剩余 deprecated 仅 `setMapStyle`（5）与 `WillPopScope`（1），需要页面级迁移，已登记 `APP-FLUTTER-01`。
+
+**Round 33 结束基线**：App 204 文件、0 errors / 0 warnings / **143 infos**；arch 0；reachable 204/204；ui 462/114/0。
