@@ -154,7 +154,7 @@ func newHarness(t *testing.T, authRateLimit int, limiter httpserver.RateLimiter)
 	plainHasher := &plaintextHasher{}
 	h.AuthSvc = auth.NewServiceWithHasher(h.AuthRepo, h.jwt, h.VCode, plainHasher, "fb-app-id", "fb-app-secret", "google-client-id")
 	h.UserSvc = user.NewServiceWithHasherAndVCode(h.UserRepo, &secpassHasherAdapter{h: plaintextHasher{}}, h.VCode)
-	h.PetSvc = pet.NewService(h.PetRepo)
+	h.PetSvc = pet.NewServiceWithVCode(h.PetRepo, h.VCode, h.UserSvc)
 	h.LostPetSvc = lostpet.NewServiceWithPetVerifier(h.LostPetRepo, petVerifierAdapter{svc: h.PetSvc})
 	h.DeviceSvc = device.NewServiceWithVCode(h.DeviceRepo, h.VCode, deviceUserLookup{repo: h.UserRepo})
 	h.SocialSvc = social.NewService(h.SocialRepo)

@@ -46,6 +46,16 @@ type Repository interface {
 	Delete(ctx context.Context, id int64) error
 }
 
+// VCodeChecker verifies a one-time code (for pet deletion).
+type VCodeChecker interface {
+	CheckAndConsume(ctx context.Context, target, code string) error
+}
+
+// UserLookup resolves the caller's email/phone for code verification.
+type UserLookup interface {
+	ContactTarget(ctx context.Context, userID int64) (string, error)
+}
+
 // Service is the pet business-logic interface.
 type Service interface {
 	Create(ctx context.Context, userID int64, params CreatePetParams) (*Pet, error)
@@ -53,7 +63,7 @@ type Service interface {
 	ListByUser(ctx context.Context, userID int64) ([]*Pet, error)
 	Update(ctx context.Context, userID, petID int64, params CreatePetParams) (*Pet, error)
 	UpdateStatus(ctx context.Context, userID, petID int64, status string) error
-	Delete(ctx context.Context, userID, petID int64) error
+	Delete(ctx context.Context, userID, petID int64, vcode string) error
 	// VerifyOwnership returns nil if petID belongs to userID (修复问题1).
 	// Used by lostpet.Publish to confirm the pet belongs to the caller before
 	// publishing a lost record for it.
@@ -62,12 +72,19 @@ type Service interface {
 
 // service implements Service.
 type service struct {
-	repo Repository
+	repo   Repository
+	vcode  VCodeChecker
+	lookup UserLookup
 }
 
 // NewService constructs a pet Service.
 func NewService(repo Repository) Service {
 	return &service{repo: repo}
+}
+
+// NewServiceWithVCode enables confirmation-code verification on delete.
+func NewServiceWithVCode(repo Repository, vcode VCodeChecker, lookup UserLookup) Service {
+	return &service{repo: repo, vcode: vcode, lookup: lookup}
 }
 
 func (s *service) Create(ctx context.Context, userID int64, params CreatePetParams) (*Pet, error) {
@@ -106,13 +123,26 @@ func (s *service) UpdateStatus(ctx context.Context, userID, petID int64, status 
 	return s.repo.UpdateStatus(ctx, petID, status)
 }
 
-func (s *service) Delete(ctx context.Context, userID, petID int64) error {
+func (s *service) Delete(ctx context.Context, userID, petID int64, vcode string) error {
 	existing, err := s.repo.GetByID(ctx, petID)
 	if err != nil {
 		return err
 	}
 	if existing.UserID != userID {
 		return ErrForbidden
+	}
+	if vcode == "" || s.vcode == nil || s.lookup == nil {
+		return ErrInvalidVCode
+	}
+	target, err := s.lookup.ContactTarget(ctx, userID)
+	if err != nil {
+		return err
+	}
+	if target == "" {
+		return ErrInvalidVCode
+	}
+	if err := s.vcode.CheckAndConsume(ctx, target, vcode); err != nil {
+		return ErrInvalidVCode
 	}
 	return s.repo.Delete(ctx, petID)
 }

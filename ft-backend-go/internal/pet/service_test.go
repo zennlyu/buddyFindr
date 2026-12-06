@@ -116,16 +116,31 @@ func TestUpdate_AllowsOwner(t *testing.T) {
 	assert.Equal(t, "New", updated.Name)
 }
 
+type fakeVCode struct{ want string }
+
+func (f fakeVCode) CheckAndConsume(_ context.Context, _, code string) error {
+	if f.want != "" && code != f.want {
+		return ErrInvalidVCode
+	}
+	return nil
+}
+
+type fakeLookup struct{}
+
+func (fakeLookup) ContactTarget(context.Context, int64) (string, error) {
+	return "owner@example.com", nil
+}
+
 // TestDelete_RejectsNonOwner: only the owner can delete the pet.
 func TestDelete_RejectsNonOwner(t *testing.T) {
 	repo := newFakeRepo()
-	svc := NewService(repo)
+	svc := NewServiceWithVCode(repo, fakeVCode{}, fakeLookup{})
 	const owner int64 = 4
 	const other int64 = 5
 	p, err := svc.Create(context.Background(), owner, CreatePetParams{Name: "Pet", Family: 0})
 	require.NoError(t, err)
 
-	err = svc.Delete(context.Background(), other, p.ID)
+	err = svc.Delete(context.Background(), other, p.ID, "123456")
 	assert.ErrorIs(t, err, ErrForbidden)
 	// Pet still exists.
 	_, err = svc.Get(context.Background(), p.ID)
@@ -135,14 +150,27 @@ func TestDelete_RejectsNonOwner(t *testing.T) {
 // TestDelete_AllowsOwner: the owner can delete the pet.
 func TestDelete_AllowsOwner(t *testing.T) {
 	repo := newFakeRepo()
-	svc := NewService(repo)
+	svc := NewServiceWithVCode(repo, fakeVCode{}, fakeLookup{})
 	const owner int64 = 6
 	p, err := svc.Create(context.Background(), owner, CreatePetParams{Name: "Doomed", Family: 0})
 	require.NoError(t, err)
 
-	require.NoError(t, svc.Delete(context.Background(), owner, p.ID))
+	require.NoError(t, svc.Delete(context.Background(), owner, p.ID, "123456"))
 	_, err = svc.Get(context.Background(), p.ID)
 	assert.ErrorIs(t, err, ErrNotFound)
+}
+
+// TestDelete_RequiresVCode: deletion needs a non-empty confirmation code.
+func TestDelete_RequiresVCode(t *testing.T) {
+	repo := newFakeRepo()
+	svc := NewServiceWithVCode(repo, fakeVCode{}, fakeLookup{})
+	const owner int64 = 7
+	p, err := svc.Create(context.Background(), owner, CreatePetParams{Name: "Guarded", Family: 0})
+	require.NoError(t, err)
+
+	assert.ErrorIs(t, svc.Delete(context.Background(), owner, p.ID, ""), ErrInvalidVCode)
+	_, err = svc.Get(context.Background(), p.ID)
+	require.NoError(t, err)
 }
 
 // TestUpdateStatus_RejectsNonOwner: status mutation requires ownership.

@@ -129,7 +129,8 @@ func (h *Handler) delete(w http.ResponseWriter, r *http.Request) {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
 	}
-	if err := h.svc.Delete(r.Context(), uid, id); err != nil {
+	vcode := r.URL.Query().Get("vcode")
+	if err := h.svc.Delete(r.Context(), uid, id, vcode); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}

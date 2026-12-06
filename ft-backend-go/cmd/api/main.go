@@ -115,7 +115,7 @@ func main() {
 	userSvc := user.NewServiceWithVCode(userRepo, smsSvc)
 	// L3-L4: real pgx-backed pet + lostpet repos; pet service verifies
 	// ownership of a pet before a lost record is published for it (问题1).
-	petSvc := pet.NewService(pet.NewRepository(pool))
+	petSvc := pet.NewServiceWithVCode(pet.NewRepository(pool), smsSvc, userSvc)
 	lostpetSvc := lostpet.NewServiceWithPetVerifier(lostpet.NewRepository(pool), petVerifierAdapter{svc: petSvc})
 	deviceSvc := device.NewServiceWithVCode(device.NewRepository(pool), smsSvc, userSvc)
 	// L5-L7: real pgx-backed social repo (Follow/Unfollow/Block/Unblock/List*).

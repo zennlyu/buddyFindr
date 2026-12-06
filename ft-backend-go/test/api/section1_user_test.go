@@ -464,10 +464,12 @@ func TestDeletePet_OwnerOnly(t *testing.T) {
 	defer h.Close()
 	u1 := h.AuthRepo.SeedUser("d1@example.com", "", "")
 	u2 := h.AuthRepo.SeedUser("d2@example.com", "", "")
+	h.UserRepo.SeedProfile(u1.ID, "d1", "d1@example.com")
+	h.VCode.SeedVCode("d1@example.com", "123456")
 	p := h.PetRepo.SeedPet(5005, u1.ID, "deletepet")
 	resp, b := h.DoSigned(t, http.MethodDelete, "/v1/pets/"+itoa(p.ID), nil, u2.ID)
 	h.MustError(t, http.StatusForbidden, "FORBIDDEN", resp, b)
-	resp, b = h.DoSigned(t, http.MethodDelete, "/v1/pets/"+itoa(p.ID), nil, u1.ID)
+	resp, b = h.DoSigned(t, http.MethodDelete, "/v1/pets/"+itoa(p.ID)+"?vcode=123456", nil, u1.ID)
 	var data struct {
 		OK bool `json:"ok"`
 	}

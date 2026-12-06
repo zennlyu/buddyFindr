@@ -1245,6 +1245,12 @@ paths:
         schema:
           type: string
         description: Bearer access_token, e.g. 'Bearer eyJ...'
+      - name: vcode
+        in: query
+        required: true
+        schema:
+          type: string
+        description: 删除宠物的邮箱/短信验证码
   /v1/breeds:
     get:
       tags:
