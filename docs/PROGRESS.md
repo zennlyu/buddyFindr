@@ -1394,3 +1394,14 @@
 - shim 59→57；Obx 14→10；analyze 0。
 
 **APP-01 仍 active**：剩余 10 个 Obx。
+
+---
+
+## Round 115 — 2026-12-06 · APP-01 other-cat-detail 去 Rx
+
+- `OtherCatDetailLogic` 改 `AppController`，Rx 字段改 `ValueNotifier`；
+- `Get.arguments` → `Nav.arguments`；
+- 页面 Obx → AnimatedBuilder，去 shim；
+- shim 57→55；Obx 10→9；analyze 0。
+
+**APP-01 仍 active**：剩余 9 个 Obx。
