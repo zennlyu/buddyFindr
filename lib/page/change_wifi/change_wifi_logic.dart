@@ -67,7 +67,6 @@ class ChangeWifiLogic extends GetxController {
   }
 
   okWifi() async {
-    print('w = ${wifi.value} p = ${password.value}');
     if (FUtil.isEmptyString(wifi.value) ||
         FUtil.isEmptyString(password.value)) {
       FTips.toast('Please enter the first WiFi and password'.tr);
@@ -102,7 +101,6 @@ class ChangeWifiLogic extends GetxController {
   }
 
   okHotspot() async {
-    print('w = ${hotspot.value} p = ${pswd_hotspot1.value}');
     if (FUtil.isEmptyString(hotspot.value) ||
         FUtil.isEmptyString(pswd_hotspot1.value)) {
       FTips.toast('Please enter the first WiFi and pswd_hotspot1'.tr);
