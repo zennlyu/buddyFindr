@@ -1289,3 +1289,14 @@
 - shim 81→79；Obx 25→24；analyze 0。
 
 **APP-01 仍 active**：剩余 24 个 Obx。
+
+---
+
+## Round 105 — 2026-12-06 · APP-01 profile-picker / friends-detail 去 Rx
+
+- `PetProfilePickerLogic`、`CatFriendsDetailLogic` 改 `AppController` + `ValueNotifier`；
+- `Get.arguments` → `Nav.arguments`；
+- 两页 `Obx` → `AnimatedBuilder`，去 shim；
+- shim 79→75；Obx 24→22；analyze 0。
+
+**APP-01 仍 active**：剩余 22 个 Obx。
