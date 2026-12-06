@@ -167,7 +167,7 @@
 | DONE-78 | ARCHITECTURE.md 全面校准到当前代码（分层/store/门禁/契约） | root `58e8c21` |
 | DONE-79 | 修正 helper/参数命名，infos 137→128 | followcat `9fb670d` |
 | DONE-80 | 删除 GetX shim 中无调用的 API（Rx 别名/assignAll/toggle/context/height） | followcat `9773677` |
-| DONE-81 | 新增 shim importer 棘轮（123 基线）并接入 CI | followcat `6ce23a5` |
+| DONE-81 | 新增 shim importer 棘轮（基线 123→118）并接入 CI | followcat `6ce23a5` |
 | DONE-82 | configapp 启动校验/默认值测试，后端测试包 17→18 | root `5b48da4` |
 | DONE-83 | 页面/模型 snake_case 标识符改为 lowerCamelCase（wire key 不变），infos 128→102 | followcat `3d86efb` |
 | DONE-84 | 修复 21 处 `Rx<T> == raw` 恒假比较（find 热点 UI/头像选中/地图模式），infos 102→81 | followcat `66f1021` |
@@ -183,3 +183,4 @@
 | DONE-94 | 15 个受保护端点的 401 回归测试，防止路由被误挂到公开组 | root `3d352cf` |
 | DONE-95 | Auth/Sign 中间件 9 个单测（缺失/伪造/篡改/body 还原/GET 放行/密钥缺失） | root `6d6e782` |
 | DONE-96 | 删除 IDE 模板 TODO 与 4 个空 lifecycle override | followcat `052075b` |
+| DONE-97 | 删除 3 个无导航路由/页面；新增 `route_check.dart` 防重复路径/孤立路由/表不一致 | followcat `82d9e07` |

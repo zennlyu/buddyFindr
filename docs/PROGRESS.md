@@ -671,3 +671,13 @@
 | `052075b` | 删除 11 处 IDE 生成的 `TODO: implement …` 注释；删除 4 个仅调用 `super.*()` 的空 override；真实 `TODO(API-03)` 标记保留 | analyze 仍 0 diagnostics；arch/reachable/shim/ui/api_path 全绿 |
 
 **Round 49 结束基线**：App 204 文件、0/0/0；arch 0；reachable 204/204；shim 123/123；ui 213/110/0；后端 18 包全绿。
+
+---
+
+## Round 50 — 2026-12-06 · 死路由清扫 + 路由一致性门禁
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `82d9e07` | `route_check.dart` 发现 `changeHotspot`/`settingPace`/`catLostItem` 三个已声明、已注册但无人跳转的路由；删除路由与页面（204→199 文件）。工具同时校验重复 path、GetPage/常量不一致、无调用方路由，并接入 CI | route 46/46 OK；reachable 199/199；shim 基线 123→118；colors 110→107；analyze 0 diagnostics |
+
+**Round 50 结束基线**：App 199 文件、0/0/0；routes 46；arch 0；reachable 199/199；shim 118/118；ui 213/107/0；后端 18 包全绿。
