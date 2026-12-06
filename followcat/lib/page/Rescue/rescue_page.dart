@@ -1,6 +1,5 @@
 import 'package:followcat/page/Rescue/rescue_logic.dart';
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/util/f_route.dart';
 
 import '../../base_widget/f_appbar.dart';
@@ -37,96 +36,100 @@ class _RescuePageState extends State<RescuePage> {
   Widget build(BuildContext context) {
     return AnimatedBuilder(
         animation: logic,
-        builder: (context, _) => Obx(() => Scaffold(
-            appBar: const FAppBar(
-              title: "Rescue",
-            ),
-            backgroundColor: FColor.white,
-            body: Column(
-              children: [
-                Container(
-                    width: 170,
-                    height: 30,
-                    decoration: BoxDecoration(
-                      color: FColor.colorGrayF2F2F2,
-                      borderRadius: BorderRadius.circular(34),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        InkWell(
-                          onTap: () {
-                            logic.setType(RescueType.mine);
-                          },
-                          child: Container(
-                            width: 80,
-                            height: 26,
-                            margin: const EdgeInsets.only(right: 5),
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: logic.currentType.value == RescueType.mine
-                                  ? FColor.colorYellowFFB40C
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Text(
-                              "${logic.mineList.length} Mine",
-                              style: FStyle.getHTS(
-                                12,
-                                color:
-                                    logic.currentType.value == RescueType.mine
+        builder: (context, _) => AnimatedBuilder(
+            animation: logic,
+            builder: (context, _) => Scaffold(
+                appBar: const FAppBar(
+                  title: "Rescue",
+                ),
+                backgroundColor: FColor.white,
+                body: Column(
+                  children: [
+                    Container(
+                        width: 170,
+                        height: 30,
+                        decoration: BoxDecoration(
+                          color: FColor.colorGrayF2F2F2,
+                          borderRadius: BorderRadius.circular(34),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            InkWell(
+                              onTap: () {
+                                logic.setType(RescueType.mine);
+                              },
+                              child: Container(
+                                width: 80,
+                                height: 26,
+                                margin: const EdgeInsets.only(right: 5),
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color:
+                                      logic.currentType.value == RescueType.mine
+                                          ? FColor.colorYellowFFB40C
+                                          : Colors.transparent,
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Text(
+                                  "${logic.mineList.value.length} Mine",
+                                  style: FStyle.getHTS(
+                                    12,
+                                    color: logic.currentType.value ==
+                                            RescueType.mine
                                         ? FColor.white
                                         : FColor.colorGrayB2B2B2,
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                        ),
-                        InkWell(
-                          onTap: () {
-                            logic.setType(RescueType.saved);
-                          },
-                          child: Container(
-                            width: 80,
-                            height: 26,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                                color:
-                                    logic.currentType.value == RescueType.saved
+                            InkWell(
+                              onTap: () {
+                                logic.setType(RescueType.saved);
+                              },
+                              child: Container(
+                                width: 80,
+                                height: 26,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                    color: logic.currentType.value ==
+                                            RescueType.saved
                                         ? FColor.colorYellowFFB40C
                                         : Colors.transparent,
-                                borderRadius: BorderRadius.circular(16)),
-                            child: Text(
-                              "${logic.saveList.length}  Rescuing ",
-                              style: FStyle.getHTS(12,
-                                  color: logic.currentType.value ==
-                                          RescueType.saved
-                                      ? FColor.white
-                                      : FColor.colorGrayB2B2B2),
+                                    borderRadius: BorderRadius.circular(16)),
+                                child: Text(
+                                  "${logic.saveList.value.length}  Rescuing ",
+                                  style: FStyle.getHTS(12,
+                                      color: logic.currentType.value ==
+                                              RescueType.saved
+                                          ? FColor.white
+                                          : FColor.colorGrayB2B2B2),
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
-                      ],
-                    )),
-                Expanded(
-                    child: MediaQuery.removePadding(
-                        context: context,
-                        removeTop: true,
-                        child: ListView.builder(
-                            itemCount: FUtil.lengthOfList(logic.petList),
-                            itemBuilder: (context, index) {
-                              return RemoveItem(
-                                logic.currentType.value == RescueType.mine
-                                    ? _mineItem(logic.petList[index], logic)
-                                    : _saveItem(logic.petList[index], logic),
-                                index,
-                                remove: (v) {
-                                  LostPetGpsInfo info = logic.petList[v];
-                                  logic.deletedLostInfo(info.petId);
-                                },
-                              );
-                            })))
-              ],
-            ))));
+                          ],
+                        )),
+                    Expanded(
+                        child: MediaQuery.removePadding(
+                            context: context,
+                            removeTop: true,
+                            child: ListView.builder(
+                                itemCount: FUtil.lengthOfList(logic.petList),
+                                itemBuilder: (context, index) {
+                                  return RemoveItem(
+                                    logic.currentType.value == RescueType.mine
+                                        ? _mineItem(logic.petList[index], logic)
+                                        : _saveItem(
+                                            logic.petList[index], logic),
+                                    index,
+                                    remove: (v) {
+                                      LostPetGpsInfo info = logic.petList[v];
+                                      logic.deletedLostInfo(info.petId);
+                                    },
+                                  );
+                                })))
+                  ],
+                ))));
   }
 
   Widget _mineItem(LostPetGpsInfo info, RescueLogic logic) {

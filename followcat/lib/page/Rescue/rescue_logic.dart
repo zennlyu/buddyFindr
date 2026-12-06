@@ -1,4 +1,5 @@
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:flutter/foundation.dart';
+import 'package:followcat/data/app_controller.dart';
 
 import 'package:followcat/core/event_bus.dart';
 import '../../model/lost_pet_gps_info.dart';
@@ -12,24 +13,36 @@ import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/social_store.dart';
 import 'package:followcat/data/location_service.dart';
 
-class RescueLogic extends GetxController with SubscriptionTracker {
+class RescueLogic extends AppController with SubscriptionTracker {
+  @override
+  @override
+  void dispose() {
+    currentType.dispose();
+    mineList.dispose();
+    saveList.dispose();
+    super.dispose();
+  }
+
   @override
   void onClose() {
     cancelAll();
     super.onClose();
   }
 
-  var currentType = RescueType.mine.obs;
+  final ValueNotifier<RescueType> currentType =
+      ValueNotifier<RescueType>(RescueType.mine);
 
   setType(RescueType type) {
     currentType.value = type;
     update();
   }
 
-  var mineList = <LostPetGpsInfo>[].obs;
-  var saveList = <LostPetGpsInfo>[].obs;
+  final ValueNotifier<List<LostPetGpsInfo>> mineList =
+      ValueNotifier<List<LostPetGpsInfo>>(<LostPetGpsInfo>[]);
+  final ValueNotifier<List<LostPetGpsInfo>> saveList =
+      ValueNotifier<List<LostPetGpsInfo>>(<LostPetGpsInfo>[]);
   List get petList =>
-      currentType.value == RescueType.mine ? mineList : saveList;
+      currentType.value == RescueType.mine ? mineList.value : saveList.value;
 
   @override
   void onInit() async {
