@@ -1,6 +1,6 @@
 # FurTrax 硬件路线决策记录
 
-> 本文件追踪硬件产品方向的重大决策。完整方案见 [`../../DESIGN_HARDWARE.md`](../../DESIGN_HARDWARE.md)。
+> 本文件追踪硬件产品方向的重大决策。完整方案见 [`DESIGN_HARDWARE.md`](DESIGN_HARDWARE.md)。
 
 ---
 

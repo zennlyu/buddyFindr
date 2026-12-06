@@ -1,0 +1,92 @@
+# FurTrax 治理任务池
+
+> 唯一权威的任务/决策清单。状态：`todo` | `doing` | `blocked` | `done` | `dropped`。
+> 每个任务必须能独立验证、独立提交。完成时把证据写进 `PROGRESS.md`。
+> 最后更新：2026-12-06（Round 1）
+
+## P0 — 安全与不可逆事项（需要人或外部操作）
+
+| ID | 状态 | 事项 | 证据 | 下一步 |
+|---|---|---|---|---|
+| SEC-01 | blocked | 轮换 FC-Sign HMAC secret（Java 时代泄漏）并清理 3 个仓库历史 | `followcat/references/API.md`、`webAPI.md`；`followcat_web/src/config/axios.js`；`docs/history/PROJECT_REVIEW_2026-07.md` | 用户在新环境生成新 secret；`git filter-repo` 清理历史（不可逆，需确认）；当前工作树中的明文已替换为 REDACTED |
+| SEC-02 | blocked | 轮换 web 端 Mapbox / AMap / FingerprintJS / Google / WeChat 凭据 | `followcat_web` 的 `lostInfo.vue`、`index.html`、`main.js`、`login.vue` | 用户轮换；退役 web 应用后一并失效（ADR-0005） |
+| REPO-01 | blocked | 决定 App/Web 与 umbrella 仓库的关系 | 两目录为独立 git repo，未被上层跟踪；上层 CI 无法构建 App | 在 [ADR-0001](adr/0001-repository-topology.md) 的三方案中选择；推荐 subtree 合并为真正 monorepo |
+
+## P0 — 契约/产品决策
+
+| ID | 状态 | 事项 | 证据 | 建议 |
+|---|---|---|---|---|
+| API-01 | blocked | `tag/*`、`tags`、`email/login`、`email/vcode`、`vcode/detach` 契约有、Go 未实现（10 个 operation） | `api/openapi.yaml` vs `ft-backend-go/internal/` | 若无吊牌业务承诺：从 OpenAPI 删除；否则补实现（先写 ADR） |
+| API-02 | blocked | 线上存在但未记录的 3 条路由：`DELETE /v1/collar/{cid}`、`GET /healthz`、`GET /uploads/*` | `device/handler.go`、`cmd/api/main.go` | 补进 OpenAPI（安全）。`/uploads/*` 需定义访问控制策略 |
+| API-03 | blocked | 10 个 App 调用路径不在契约（`/v1/check_phone`、`/v1/pet/blocked` 等） | `followcat/lib/network/service/f_service.dart` | 逐条决定：改 App 或补契约；禁止两边各说各话 |
+| APP-01 | blocked | 决定 Flutter 状态管理终局：shim → 单一 `AppState` + go_router | `provider`/`go_router` 已声明但零引用 | 见 [ADR-0004](adr/0004-app-state-and-routing.md)；建议先做 AppState 再删 registry |
+| APP-02 | blocked | 删除重复页面（114 对相似页面 / 22 簇） | `my_details` 两套、`setting_status_default*` 三套、`pair`≡`pairFirst` | 产品确认 canonical 页面后删除未路由副本 |
+| WEB-01 | blocked | `followcat_web` 处置 | 9/18 端点后端已不存在；签名写死 `'666'`；2023 年后无提交 | 建议归档只读（ADR-0005），不现代化 |
+
+## P1 — 后端（可自主执行）
+
+| ID | 状态 | 事项 | 证据 | 完成标准 |
+|---|---|---|---|---|
+| BE-01 | todo | 统一领域错误 → HTTP 映射（目前 4 种形态，未映射的 403/404 会变 500） | `pet/device mapErr`、`lostpet` 内联 if、`user` 内联 2 分支 | 领域错误使用 `httpserver.AppError` 哨兵；`RespondError` 一处映射；新增表驱动测试 |
+| BE-02 | todo | 所有权校验下沉到 service（user 在 handler+service 各一份；pet/lostpet 在 service） | `user/handler.go`、`user/service.go` | handler 只传 requesterID；service 单测覆盖 403 |
+| BE-03 | todo | 提取唯一 router 组装点 `httpserver.BuildRouter(deps)`；`main` 与 `test/api/harness` 共用 | `main.go:156-198` ≡ `harness.go:180-207` | 删除 harness 的 mount 复制；集成测试覆盖真实组装 |
+| BE-04 | todo | 路由 ↔ OpenAPI 双向 parity 测试（机器强制） | 当前 10 缺失 / 3 未记录 | `go test ./internal/contract` 失败即 CI 红 |
+| BE-05 | todo | 删除 chat/notify 重复的 `Hub`/`Conn` 接口与 4 个 adapter | `chat/service.go` ≡ `notify/service.go`；`main.go` adapters | `Hub`/`Conn` 只存在于 `pkg/ws`；适配器归零 |
+| BE-06 | todo | 文件名与内容一致：`chat/repository.go`（实为 service 实现）、`auth/repository.go`（类型/错误/JWT） | — | `git mv` + 包内引用更新，无逻辑变化 |
+| BE-07 | todo | 统一分页（4 种协议）与时间戳（`TS string` vs int64） | `notify/chat/device/lostpet` | 一个 `Page` 类型 + 一个解析器；契约同步 |
+| BE-08 | todo | `/healthz` 增加 Postgres/Redis readiness 探针（区分 liveness/readiness） | `main.go` 常量 `{"status":"ok"}` | 依赖不可用时 readiness 503 |
+| BE-09 | todo | `config` 包改名（用户配置）避免与 `configapp` 混淆；同时统一 zone/breed/avatar 的薄读取模式 | — | 名称不歧义；模式一致 |
+| BE-10 | todo | 真实 SMS/FCM SDK 接入或明确标注 stub（当前 stub 在真实链路中静默成功） | `platform/aliyun_sms.go`、`platform.go` | 生产环境启动即报错或以 feature flag 显式禁用 |
+
+## P1 — App（可自主执行的部分）
+
+| ID | 状态 | 事项 | 证据 | 完成标准 |
+|---|---|---|---|---|
+| APP-03 | todo | 单一 token 写入路径：删除 `FService.addHeader/removeHeader`，只保留 `AuthInterceptor` | `user_data.dart:92,119`；`f_service.dart` | 登录/刷新/登出只经过拦截器；集成测试覆盖 401 刷新 |
+| APP-04 | todo | 网络层返回 `Result<T>`，删除 `null as T`；把 11 处页面/组件内请求移入 logic | `f_composer.dart`；3 个 base_widget；8 个 page | 非空泛型不再抛 `_TypeError`；`base_widget` 中 `FComposer` 0 处 |
+| APP-05 | todo | 修复 `UserInfo` 序列化 key 不一致（`wifi` vs `wifis`）并加 round-trip 测试 | `model/user_info.dart` | 测试通过 |
+| APP-06 | todo | 删除 27 个零引用 Dart 文件（约 3500 LOC）与死路由 | `page/place/map.dart` 等 | `dart analyze` 无新增；引用图无入边 |
+| APP-07 | todo | 清理 pubspec：移除 7 个未用依赖、4 个 codegen 依赖；`blufi_plugin` 固定版本；二选一 toast/storage/carousel | `pubspec.yaml` | `flutter pub get` 通过；无 unused 依赖 |
+| APP-08 | todo | 设计系统收敛：裸色值/字号/间距迁到 token；统一 dialog/toast/loading | `f_color.dart`、`f_tips.dart` 等 | 新增 UI 检查脚本；禁止新增裸色值 |
+| APP-09 | todo | i18n：143 处 CJK 硬编码 + 用户可见拼写错误 | `lib/` | CI 脚本禁止 `language.dart` 外新增 CJK 字面量 |
+| APP-10 | todo | 修复 3 处泄漏的 `eventBus` 订阅（home_page 每次 build 重复订阅） | `home_page.dart:50-59` | 导航往返测试监听器数量不增长 |
+| APP-11 | todo | 拆分上帝对象 `UserData`/`BaseData` → `SessionStore/PetStore/CollarStore/AppEventBus` | 478 引用 / 76 文件 | 逐 store 迁移，最终删除旧类 |
+| APP-12 | todo | 架构规则脚本 `tool/arch_check.dart`（禁止 base_widget→network、model→data、main.dart 反向依赖） | — | 接入 app CI |
+
+## P1 — 仓库/基础设施
+
+| ID | 状态 | 事项 | 证据 | 完成标准 |
+|---|---|---|---|---|
+| INFRA-01 | todo | OpenAPI 契约 lint（redocly/spectral）+ operationId 唯一性 + 路由 parity | 现有 CI 只 `yaml.safe_load` | CI 在契约漂移时失败 |
+| INFRA-02 | todo | `StandardResponse` 在 OpenAPI 中建模（当前 0/79 operation 使用该 schema） | `api/openapi.yaml` | 每条 operation 响应引用信封 schema |
+| INFRA-03 | todo | 生产部署：指纹化镜像 tag、健康检查、迁移 job 顺序 | `deploy/docker-compose.yml` | `docker compose config` 可用；有 `.env` 引导说明 |
+| INFRA-04 | todo | Go CI 缓存 + `-race`；测试目录已入库（本轮完成） | `.github/workflows/backend-ci.yml` | CI 绿；缓存命中 |
+| INFRA-05 | todo | 明确 `api/openapi.yaml` 变更也必须触发 CI（当前 paths 只匹配 `ft-backend-go/**`） | `backend-ci.yml` | 契约变更触发校验 |
+| INFRA-06 | todo | 仓库产物清理：`followcat/references/` 32MB 二进制（exe/dll/bin）移到外部存储或 LFS | `followcat` | clone 体积显著下降；文档保留说明 |
+| INFRA-07 | todo | Web 仓库清理（仅当决定不立即归档）：删除 `.DS_Store`×3、`.idea/`×5、二选一 lockfile | `followcat_web` | `git ls-files` 无 IDE/OS 文件 |
+
+## P2 — 防回归与长期
+
+| ID | 状态 | 事项 | 完成标准 |
+|---|---|---|---|
+| GOV-01 | todo | Go 架构测试：禁止跨领域 import（白名单 secpass）、禁止 repo 引入 httpserver | `go test ./internal/arch` |
+| GOV-02 | todo | Go deadcode 门禁（`golang.org/x/tools/cmd/deadcode`） | CI 无新增死代码 |
+| GOV-03 | todo | App analyzer 基线棘轮：warnings 269 → 逐批下降；format 纳入 CI | CI 三门全绿 |
+| GOV-04 | todo | 文档数量上限：ARCHITECTURE/PROGRESS/TASK_POOL/ADR/history + 产品文档；禁止新增会话日志到根目录 | 根目录仅 README + LICENSE |
+
+## 已完成（本轮及此前）
+
+| ID | 事项 | 证据 |
+|---|---|---|
+| DONE-01 | 建立隔离 worktree（root + app），基线提交 | `refactor/architecture-governance` 分支 |
+| DONE-02 | 根 `.gitignore` 不再吞掉 `test/`/`scripts/`；105 个集成测试入库 | commit `1e530b5` |
+| DONE-03 | 移除 17MB 编译产物 `ft-backend-go/api` | `1e530b5` |
+| DONE-04 | 删除死代码 ~750 LOC（server.go、ws/handler、noop_stubs、signature、queries、死符号） | `e0f0ca1`、`16a22db`、`e16c2f0` |
+| DONE-05 | 统一 7×decodeJSON / 5×parseID / 4×ctxUserID 到 `pkg/httpserver` | `b8722d9` |
+| DONE-06 | WS/notify 身份与响应信封统一；测试密钥去泄漏 | `ea2d37c` |
+| DONE-07 | CORS 配置真正生效 + 表驱动测试 | `88e9b8d` |
+| DONE-08 | App P0 启动缺陷修复（Get facade 递归、6 单例、FLoading、timer） | followcat `6d36d29` |
+| DONE-09 | App 密钥明文替换 + 重复配置删除（`.gitignore.staged`、`pubspec.target.yaml`） | followcat `d6a60f2` |
+| DONE-10 | 根 docker-compose 删除（唯一 compose 在 `ft-backend-go/deploy/`）；env 示例对齐 | 本轮 |
+| DONE-11 | 文档收敛：历史移到 `docs/history/`，硬件文档归位 `docs/hardware/`，建立本文件/ARCHITECTURE/PROGRESS/ADR | 本轮 |
+| DONE-12 | App CI 移入 App 仓库（正确触发路径 + 版本匹配）；根仓库删除永不触发的 app-ci | 本轮 |

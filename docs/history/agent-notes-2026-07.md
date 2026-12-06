@@ -1,5 +1,7 @@
 # FurTrax — long-term project notes
 
+> **HISTORICAL — distilled from an agent session memory (2026-07-28).** Tooling gotchas are still useful; task state is superseded.
+
 ## Project
 BuddyFindr / FurTrax pet social + GPS-tracking app. Strangler-fig migration:
 - Backend: Java Spring Boot → Go (`ft-backend-go/`), consumed via `api/openapi.yaml`

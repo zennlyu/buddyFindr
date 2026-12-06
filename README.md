@@ -1,22 +1,19 @@
-# 🐾 BuddyFindr / FurTrax
+# 🐾 FurTrax / BuddyFindr
 
-宠物社交 + GPS 追踪应用。后端由 Java Spring Boot 重写为 **Go**（`ft-backend-go/`），移动端为 **Flutter**（`followcat/`）。
+宠物社交 + GPS 追踪产品。Go 后端 + Flutter App + OpenAPI 契约。
 
-> **Demo 模式（默认）**：App 无需任何后端、密钥或第三方服务即可跑起来 —— 内置 `DemoAdapter` 直接返回 Go 后端的 `StandardResponse {code,message,data}` 信封，完整网络/解析链路（`FComposer → FRequestCallback.parse`）零改动离线运行。适合快速预览与 CI。
+## 🧭 先看仓库拓扑（重要）
 
-## 🧭 仓库结构
+这个工作区里有 **三个 git 仓库**，不是单一 monorepo：
 
-```
-.
-├── ft-backend-go/          # ✅ 当前活跃后端（Go 1.22+ / chi / pgx / redis）
-├── archived/
-│   └── ft-backend-java/    # 🗄️ 已下线的旧 Java Spring Boot 后端（归档，见下方说明）
-├── followcat/              # Flutter 客户端（Dart 3 / Flutter 3.x）
-├── api/openapi.yaml        # Go 后端 OpenAPI 3.0 契约（70 路径 / 103 schemas）
-├── DESIGN_HARDWARE.md      # 宠物硬件设计方案（路线对比/BOM/路线图/华强北采购/AI 功能）
-├── docker-compose.yml      # Postgres + Redis（后端基础设施）
-└── .github/workflows/      # backend-ci.yml (Go) + app-ci.yml (Flutter)
-```
+| 目录 | 内容 | 仓库 | 当前状态 |
+|---|---|---|---|
+| `.` | Go 后端、OpenAPI、归档 Java、文档 | `zennlyu/FurTrax` | ✅ 活跃 |
+| `followcat/` | Flutter App | `zennlyu/followcat-backup`（独立 `.git`） | ✅ 活跃，**不被根仓库跟踪** |
+| `followcat_web/` | Vue 2 吊牌网页 | `zennlyu/followcat_web`（独立 `.git`） | ⛔ legacy，建议归档（ADR-0005） |
+
+因此：**上层 `git clone` 不包含 App**；App 的 CI 在 `followcat/.github/workflows/ci.yml`。
+拓扑统一的决策见 [`docs/adr/0001-repository-topology.md`](docs/adr/0001-repository-topology.md)（待拍板）。
 
 ## 🚀 快速开始
 
@@ -25,59 +22,83 @@
 ```bash
 cd followcat
 flutter pub get
-flutter run            # 默认即 Demo 模式：不连后端、不初始化 Firebase、不申请定位
+flutter run            # 默认 Demo：不连后端、不初始化 Firebase、不申请定位
 ```
 
-判定规则（`lib/core/config/demo_config.dart`）：
-- 未传入 `SIGN_SECRET` dart-define → Demo 自动开启；
-- 或显式 `flutter run --dart-define=DEMO_MODE=true`。
-
-Demo 模式下：`/v1/breeds`、`/v1/login`、`/v1/user/<id>`、`/v1/pets/<id>` 等返回固定的 `StandardResponse` 信封（`code:0, message:"ok"`），整套 UI 与数据流可正常浏览。
+判定规则（`lib/core/config/demo_config.dart`）：未传 `SIGN_SECRET` 或显式
+`--dart-define=DEMO_MODE=true` → Demo。`DemoAdapter` 直接返回 Go 后端的
+`StandardResponse {code,message,reason,data}` 信封，完整网络/解析链路离线运行。
 
 ### 方式二：接入真实 Go 后端
 
 ```bash
-# 1) 启动基础设施
-docker compose up -d postgres redis
+# 1) 基础设施（唯一 compose 文件）
+docker compose -f ft-backend-go/deploy/docker-compose.yml up -d postgres redis
 
 # 2) 配置并运行后端
 cd ft-backend-go
-cp .env.example .env    # 填入真实密钥（绝不入库）
+cp .env.example .env               # 填入真实密钥（绝不入库）
 go run ./cmd/migrate up
-go run ./cmd/api        # 健康检查 GET http://localhost:8080/healthz
+go run ./cmd/api                   # GET http://localhost:8080/healthz
 
-# 3) 用真实后端跑 App
+# 3) App 连真实后端
 cd ../followcat
 flutter run --dart-define=SIGN_SECRET=<your-sign-secret> \
             --dart-define=API_BASE_URL=http://localhost:8080
 ```
 
-## ✅ 功能特性
+> `ft-backend-go/.env` 至少需要 `JWT_SECRET`（≥32 字节）、`SIGN_SECRET`、`DB_DSN`；
+> 缺失时进程启动即失败（`internal/configapp`）。
 
-- 🔐 用户管理（邮箱 / 短信验证码 / 第三方登录，JWT 双令牌）
-- 🐕 宠物档案、多宠物、品种、状态
-- 🚨 走失宠物发布、GPS 定位、附近走失查询
-- 📱 设备（项圈）管理、FCM 推送
-- 💬 社交（关注/粉丝/拉黑）+ WebSocket 聊天/通知（多设备、离线消息）
-- 🔒 请求签名（FC-Sign HMAC-MD5）+ Bearer 鉴权
+## ✅ 功能
 
-## 🏭 后端（Go）
+- 用户：邮箱/短信验证码/第三方登录，JWT 双令牌
+- 宠物档案、多宠物、品种、状态
+- 走失发布、PostGIS 附近查询、收藏
+- 设备（项圈）绑定、GPS/轨迹、FCM 推送
+- 社交（关注/拉黑）+ WebSocket 聊天/通知（多设备、离线消息）
+- 请求签名（FC-Sign HMAC-MD5）+ Bearer 鉴权
 
-详见 [`ft-backend-go/README.md`](ft-backend-go/README.md)。要点：
+## 🏭 后端
 
 - 路由 `chi`；DB `pgx/v5`；Redis `go-redis`；WS `nhooyr.io/websocket`；JWT `golang-jwt/v5`
 - 统一 `StandardResponse` 信封；所有写请求带 FC-Sign；受保护路由带 Authorization
-- 测试：`go test ./...`（`-race`，含 105 个 HTTP 集成测试）
+- 测试：`go test ./...`（`CGO_ENABLED=0` 于受限沙箱；含 105 个 HTTP 集成测试）
+- 细节：[`ft-backend-go/README.md`](ft-backend-go/README.md)
 
-## 📜 Java 后端下线说明（L8 绞杀者迁移）
+验证基线：
 
-旧 Java Spring Boot 后端已完成向 Go 的迁移，并按下线计划 **归档** 至
-`archived/ft-backend-java/`（保留历史，可回退）。代码层面已无任何外部引用；
-CI（`.github/workflows/backend-ci.yml`）仅构建 Go 后端，Java 构建管道已移除。
+```bash
+cd ft-backend-go
+gofmt -l . && go vet ./... && go test -count=1 ./...
+cd ../followcat && dart analyze     # 0 errors
+```
 
-> 生产切流（nginx 灰度、Postman 契约回归、24h 观察）属运维动作，需另行在部署环境执行；
-> 详见 `ft-backend-go/docs/L8_DECOMMISSION_PLAN.md`。本仓库当前聚焦代码级下线 + Demo 可跑。
+## 📜 契约
+
+[`api/openapi.yaml`](api/openapi.yaml) 是唯一对外接口定义（当前 70 paths / 79 operations /
+121 schemas）。**注意**：契约与 Go 路由仍有已知漂移（tag/email 家族未实现、3 条线上路由未记录），
+跟踪于 [`docs/TASK_POOL.md`](docs/TASK_POOL.md) 的 `API-01..03`。
+
+## 📚 文档地图
+
+| 文档 | 用途 |
+|---|---|
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | 当前真实架构、模块边界、修改定位指南 |
+| [`docs/TASK_POOL.md`](docs/TASK_POOL.md) | 唯一任务/决策清单（含 blocked 项） |
+| [`docs/PROGRESS.md`](docs/PROGRESS.md) | 已完成的治理与验证证据 |
+| [`docs/adr/`](docs/adr/) | 架构决策记录 |
+| [`docs/hardware/`](docs/hardware/) | 硬件方案与决策日志 |
+| [`docs/history/`](docs/history/) | 过期文档/会话日志（只读，勿作为现状依据） |
+| [`ft-backend-go/docs/L8_DECOMMISSION_PLAN.md`](ft-backend-go/docs/L8_DECOMMISSION_PLAN.md) | Java 后端下线的运维 runbook |
+
+## 🗄️ 归档
+
+`archived/ft-backend-java/` 是已下线的 Java Spring Boot 后端（L8 绞杀者迁移），
+只读参考；生产切流属运维动作，见 L8 runbook。
 
 ## 🤝 贡献
 
-欢迎提交 Issue / Pull Request。许可证见 `LICENSE`。
+- 任何跨端改动：同时更新 `api/openapi.yaml` 与调用方，并跑契约检查（待建立）。
+- 不新增平行实现；先查 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) §8 的“已删除平行实现”清单。
+- 许可证见 [`LICENSE`](LICENSE)。

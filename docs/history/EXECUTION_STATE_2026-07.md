@@ -9,6 +9,8 @@
 # Owner: subagent name or "main"
 # ============================================================================
 
+> **HISTORICAL — superseded by [`../PROGRESS.md`](../PROGRESS.md) and [`../TASK_POOL.md`](../TASK_POOL.md).** This file is an agent session log, preserved for decision archaeology only.
+
 meta:
   project: FurTrax
   start_date: 2026-07-25

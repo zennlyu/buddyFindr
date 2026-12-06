@@ -1,5 +1,7 @@
 # FurTrax 项目重构总结
 
+> **HISTORICAL — point-in-time summary (2026-07-25).** Some claims (gofmt, schema counts, test counts) are no longer true. Current state: [`../ARCHITECTURE.md`](../ARCHITECTURE.md).
+
 > 日期：2026-07-25
 > 范围：后端 Java → Go 重写 + Flutter App 升级
 

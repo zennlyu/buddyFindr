@@ -1,5 +1,7 @@
 # 🐾 BuddyFindr 项目审查报告
 
+> **HISTORICAL — do not use for code navigation.** This review targets the retired Java backend (`ft-backend/`), now at `archived/ft-backend-java/`. Open security items were carried forward to [`../TASK_POOL.md`](../TASK_POOL.md).
+
 > 审查日期：2026-07-25
 > 审查范围：`ft-backend/` 后端代码、配置、Docker 部署
 > 架构：Spring Boot 3.2 + PostgreSQL + Redis + WebSocket

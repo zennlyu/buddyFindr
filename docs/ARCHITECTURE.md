@@ -1,0 +1,168 @@
+# FurTrax 架构地图（Current State）
+
+> 状态：**治理进行中**（2026-12）。本文件描述“现在真实的样子”，不是理想蓝图。
+> 变更本文件的前提：架构决策已落地并合并。历史与决策考古见 [`history/`](history/)。
+
+---
+
+## 1. 产品与运行时
+
+宠物社交 + GPS 追踪。一条业务链路横跨四个部分：
+
+```
+Flutter App (followcat)          Go API (ft-backend-go)            Postgres (PostGIS) + Redis
+ 页面 / 控制器  ── HTTP+FC-Sign ──▶  handler → service → repo  ──▶  users/pets/collars/lost_pets/
+  Dio + envelope  ── WS(Bearer) ──▶  chat/notify WS hub        ──▶  gps_points/chat_*/push_messages
+        │                                   │
+        └── OpenAPI 契约（api/openapi.yaml）─┘（唯一对外接口定义）
+```
+
+- Demo 模式：未提供 `SIGN_SECRET` 时 App 自动离线运行（`DemoAdapter` 返回标准信封），无需后端。
+- 旧 Vue 2 网站在 `followcat_web/`，**不是当前产品的一部分**（见 ADR-0005）。
+
+## 2. 仓库拓扑（当前现实，重要）
+
+| 仓库 | 路径 | 内容 | 是否被上层 Git 跟踪 |
+|---|---|---|---|
+| 上层（umbrella） | `FurTrax/` | Go 后端、OpenAPI、归档 Java、docs | — |
+| App | `followcat/` | Flutter 客户端（独立 `.git`，独立 remote） | **否**（被上层 `.gitignore` 忽略） |
+| Web（legacy） | `followcat_web/` | Vue 2 吊牌网页（独立 `.git`） | **否** |
+
+后果：
+- `git clone` 上层仓库**拿不到 App**；上层 CI 无法构建 App。
+- 三个仓库的 “commit” 语义不同；并行 Agent 必须进入各自目录操作。
+- 上层 `git add followcat` 会写入一个 gitlink 并静默丢掉 App 文件——已被 `.gitignore` 阻止。
+
+> 决策未定：是否合并为真正 monorepo（subtree/submodule）。见 [ADR-0001](adr/0001-repository-topology.md) 与 [`TASK_POOL.md`](TASK_POOL.md) 的 `REPO-01`。
+
+## 3. 后端（`ft-backend-go/`）
+
+### 3.1 分层与依赖方向
+
+```
+cmd/api ──▶ internal/<domain>/handler ──▶ service ──▶ repository ──▶ pgx / Redis
+   │                    │                    │
+   └────────────────────┴──▶ pkg/httpserver（信封/中间件/身份/解码）
+                            pkg/ws（Hub/Conn）
+                            pkg/{postgres,redisx,ratelimit,observability}
+```
+
+规则（已生效的少数几条）：
+- `handler` 不直接使用 `pgx`；SQL 只在 `repo*.go`。
+- `repo` 不依赖 `pkg/httpserver`。
+- 领域包之间只允许共享内核依赖（当前：`auth/user → secpass`）。
+- 跨域协作通过接口适配（例如 `lostpet` 通过 `PetVerifier` 验证宠物归属）。
+
+### 3.2 领域包
+
+| 包 | 职责 | 备注 |
+|---|---|---|
+| `auth` | 注册/登录/JWT/第三方/验证码校验 | `repository.go` 实际含类型+错误+JWT 配置（命名待治理） |
+| `user` | 用户资料、偏好、注销 | 所有权校验目前在 handler 与 service 各一处 |
+| `pet` / `lostpet` | 宠物 CRUD、走失发布/附近/收藏 | PostGIS `ST_DWithin` |
+| `device` | 项圈、GPS、轨迹、图片、邻居 | 最大领域；无 service 单测 |
+| `social` | 关注/拉黑 | |
+| `chat` / `notify` | WS 聊天/推送、离线消息 | `chat/repository.go` 实际是 service 实现（命名待治理） |
+| `sms` | 验证码 + Redis 限流 | |
+| `upload` | multipart → 本地磁盘 | `UPLOAD_BASE_URL` 已生效 |
+| `config` | 用户配置 | 包名与 `configapp`（环境配置）易混 |
+| `zone` / `breed` / `avatar` | L1 无状态读 | 无 service 层（薄读取，可接受但需统一） |
+| `configapp` | 环境变量唯一加载点 | `Config.Validate()` 启动即校验 |
+| `platform` | 阿里云短信/邮件/FCM 适配器（stub） | 真实 SDK 未接入 |
+
+### 3.3 HTTP 边界（唯一标准实现）
+
+`pkg/httpserver` 拥有且只拥有这些横切能力：
+- `StandardResponse{code,reason,message,data}` + `RespondOK/RespondError`
+- `UserIDFromRequest` / `UserIDFromContext`（身份）
+- `PathID`（数字路径参数）
+- `DecodeJSON`（解码 + `validator` 校验，统一 `VALIDATION_FAILED`）
+- `SignMiddleware`（FC-Sign HMAC-MD5，仅写请求）、`AuthMiddleware`、`CORSMiddleware`、`Logger/Recover/RequestID`
+- 领域包不得再各自实现上述任意一项（`tool/arch_check` 将强制）。
+
+## 4. App（`followcat/`）
+
+### 4.1 分层（当前真实依赖，含违规）
+
+```
+main.dart（全局 eventBus，37 个文件反向依赖）
+  page/ (152 文件, 69% LOC) ──▶ network/ (101 边) ──▶ Dio/interceptors ──▶ 后端
+        │                     └─▶ data/ (74 边)         │
+        ├─▶ model/                                   composer (envelope 解包)
+        └─▶ compat/getx_shim.dart (151 importers)      mock/demo_adapter
+  base_widget/ (34 文件) ──▶ network/ (3 文件直接发请求：违规)
+```
+
+已知违规（治理目标见 [`TASK_POOL.md`](TASK_POOL.md)）：
+- `page → network/data` 直接访问；`base_widget → network`。
+- `model → data`（模型读取全局状态）。
+- `network → base_widget`（网络层弹 toast）。
+- `data/user_data.dart` 是上帝对象（auth/pets/collars/WS/geolocation/navigation）。
+
+### 4.2 状态与导航（短期现实）
+
+- 兼容层 `compat/getx_shim.dart` 自实现 GetX 语义（Rx/Obx/GetBuilder/路由）。
+- `provider` 与 `go_router` 已在 `pubspec.yaml` 中声明，但**零引用**；`GetMaterialApp` 仍是入口。
+- 决策：保留 shim 作为过渡、逐步迁移到单一 `AppState` + go_router；不得新增 shim API。见 [ADR-0004](adr/0004-app-state-and-routing.md)。
+
+### 4.3 设计系统
+
+- 颜色 token 在 `common/f_color.dart`（38 个），但仍有 555 处裸 `Color(0x..)`。
+- 文本样式/间距/圆角大量内联（82 `TextStyle(`, 69 `fontSize:`, 433 `EdgeInsets.*`）。
+- 对话框 5 套、Toast 3 套、Loading 3 套；禁止新增第 4 套，迁移清单在任务池。
+
+## 5. 契约与数据所有权
+
+| 概念 | 权威来源 | 说明 |
+|---|---|---|
+| HTTP 接口 | `api/openapi.yaml` | 当前与 Go 路由存在漂移（tag/email 家族未实现、3 条线上路由未记录） |
+| 响应信封 | `pkg/httpserver.StandardResponse` | `code=0` 成功；错误时 `code` 复用 HTTP 状态 |
+| 鉴权 | `pkg/httpserver.AuthMiddleware` + `auth.JWTManager` | Bearer access token；WS 同样用 header |
+| 请求签名 | `pkg/httpserver.SignMiddleware`（服务端）/ `lib/core/util/fc_sign.dart`（客户端） | 仅写请求 |
+| 数据库 schema | `ft-backend-go/migrations/000001_init_schema.up.sql` | 唯一 migration；`pkg/postgres/queries` 已删除（无 sqlc） |
+| 环境变量 | `internal/configapp/config.go` + `.env.example` | 仅 `configapp` 解析 |
+| App 构建期密钥 | `lib/core/config/app_secrets.dart`（仅 `SIGN_SECRET`） | 其余第三方密钥未使用，已删 |
+| 硬件方案 | `docs/hardware/DESIGN_HARDWARE.md` + `decision-log.md` | 决策 D-001 待拍板 |
+
+## 6. 修改定位指南（Locality of Change）
+
+| 要改什么 | 只改这里 |
+|---|---|
+| 新增/修改 API 端点 | `api/openapi.yaml` + `internal/<domain>/{handler,service,repo}.go` + `cmd/api/main.go` 的 Mount（同一提交） |
+| 响应/错误格式 | `pkg/httpserver/response.go`（领域层只返回 `AppError`/领域错误） |
+| 身份解析 | `pkg/httpserver/request.go` |
+| 环境变量 | `internal/configapp/config.go` + `.env.example` |
+| 数据库 schema | `migrations/` 新 migration（禁止改历史 migration） |
+| App 请求 | `lib/network/service/f_service.dart`（端点常量）+ `lib/core/util/fc_sign.dart`（签名） |
+| App 主题色 | `lib/common/f_color.dart` + `theme.dart`（禁止新增裸色值） |
+| 页面路由 | `lib/util/f_route.dart`（迁移期） |
+| 文档 | 本文件 + `TASK_POOL.md` + `PROGRESS.md`；历史进 `history/` |
+
+## 7. 验证命令
+
+```bash
+# 后端（沙箱内需要自定义缓存目录；本机可直接 go test）
+cd ft-backend-go
+gofmt -l .                 # 必须无输出
+go vet ./...
+CGO_ENABLED=0 go test -count=1 ./...   # 14 个包
+
+# App
+cd followcat
+dart analyze               # 基线：0 errors（269 warnings / 2520 infos）
+dart format --output=none --set-exit-if-changed lib test   # 尚未纳入 CI
+dart test 或 flutter test  # 需要完整 Flutter 工具链
+
+# 契约
+python3 - <<'PY'  # 见 tool/contract_check.py（待建立）
+PY
+```
+
+## 8. 已删除的平行实现（不要复活）
+
+- `pkg/httpserver/server.go` 的第二套 router/shutdown（已删；唯一组装点是 `cmd/api/main.go`）。
+- `pkg/ws/handler.go` 的 `/v1/ws` 第三套 WS 端点（已删；chat/notify 各自持有端点）。
+- `cmd/api/noop_stubs.go` 的 9 个 noop repo（已删；全部使用真实 pgx repo）。
+- `internal/signature` 的第三份 FC-Sign 实现（已删；`SignMiddleware` 唯一）。
+- `pkg/postgres/queries/*.sql`（已删；无 sqlc 管线）。
+- 6 份 `decodeJSON`、5 份 `parseID`、4 份 `ctxUserID`（已删；统一到 `pkg/httpserver`）。

@@ -15,7 +15,7 @@ info:
     \  `429 Too Many Requests` 响应，说明已引入 Redis 限流（同号 60s/1 次、每天 10 次、同 IP 每天 100 次）。\n"
 externalDocs:
   description: 后端诊断报告（安全漏洞与已知 bug）
-  url: https://github.com/buddyfindr/PROJECT_REVIEW.md
+  url: https://github.com/zennlyu/FurTrax
 servers:
 - url: http://139.159.243.184
   description: 测试环境（HTTP）
