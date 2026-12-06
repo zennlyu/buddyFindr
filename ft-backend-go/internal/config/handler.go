@@ -72,7 +72,7 @@ func (h *Handler) updateUserConf(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req updateUserConfReq
-	if err := decodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}

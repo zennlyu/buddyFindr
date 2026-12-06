@@ -38,9 +38,9 @@ func (h *Handler) Mount(r chi.Router) {
 }
 
 func (h *Handler) create(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
+	uid := httpserver.UserIDFromRequest(r)
 	var req CreatePetParams
-	if err := petDecodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
@@ -53,7 +53,7 @@ func (h *Handler) create(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) get(w http.ResponseWriter, r *http.Request) {
-	id, err := parseID(chi.URLParam(r, "pet_id"))
+	id, err := httpserver.PathID(r, "pet_id")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
@@ -67,14 +67,14 @@ func (h *Handler) get(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) update(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
-	id, err := parseID(chi.URLParam(r, "pet_id"))
+	uid := httpserver.UserIDFromRequest(r)
+	id, err := httpserver.PathID(r, "pet_id")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
 	}
 	var req CreatePetParams
-	if err := petDecodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
@@ -86,8 +86,8 @@ func (h *Handler) update(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) updateStatus(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
-	id, err := parseID(chi.URLParam(r, "pet_id"))
+	uid := httpserver.UserIDFromRequest(r)
+	id, err := httpserver.PathID(r, "pet_id")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
@@ -95,7 +95,7 @@ func (h *Handler) updateStatus(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Status string `json:"status" validate:"required"`
 	}
-	if err := petDecodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
@@ -108,12 +108,12 @@ func (h *Handler) updateStatus(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) listByUser(w http.ResponseWriter, r *http.Request) {
 	// 修复问题1/7: path userid must equal the authenticated userID.
-	pathUID, err := parseID(chi.URLParam(r, "userid"))
+	pathUID, err := httpserver.PathID(r, "userid")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
 	}
-	uid := ctxUserID(r)
+	uid := httpserver.UserIDFromRequest(r)
 	if uid != pathUID {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrForbidden)
 		return
@@ -127,8 +127,8 @@ func (h *Handler) listByUser(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) delete(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
-	id, err := parseID(chi.URLParam(r, "pet_id"))
+	uid := httpserver.UserIDFromRequest(r)
+	id, err := httpserver.PathID(r, "pet_id")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
@@ -141,11 +141,6 @@ func (h *Handler) delete(w http.ResponseWriter, r *http.Request) {
 }
 
 // ctxUserID reads the authenticated userID from ctx (修复问题1).
-func ctxUserID(r *http.Request) int64 {
-	s := httpserver.UserIDFromContext(r.Context())
-	id, _ := strconv.ParseInt(s, 10, 64)
-	return id
-}
 
 // mapErr translates domain ErrNotFound → 404 so callers see the right status.
 func mapErr(err error) error {
@@ -153,10 +148,6 @@ func mapErr(err error) error {
 		return httpserver.ErrNotFound
 	}
 	return err
-}
-
-func parseID(s string) (int64, error) {
-	return strconv.ParseInt(s, 10, 64)
 }
 
 // decodeJSON is shared request decoding + validation (defined in dto.go).

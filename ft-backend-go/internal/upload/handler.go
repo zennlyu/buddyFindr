@@ -2,7 +2,6 @@ package upload
 
 import (
 	"net/http"
-	"strconv"
 
 	"github.com/go-chi/chi/v5"
 	"log/slog"
@@ -37,7 +36,7 @@ func (h *Handler) uploadLostPet(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) upload(w http.ResponseWriter, r *http.Request, cat Category) {
-	uid := ctxUserID(r)
+	uid := httpserver.UserIDFromRequest(r)
 	uuidStr := chi.URLParam(r, "uuid")
 
 	// Max 10 MB.
@@ -61,17 +60,11 @@ func (h *Handler) upload(w http.ResponseWriter, r *http.Request, cat Category) {
 }
 
 func (h *Handler) deleteAvatar(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
+	uid := httpserver.UserIDFromRequest(r)
 	uuidStr := chi.URLParam(r, "uuid")
 	if err := h.svc.Delete(r.Context(), uid, CategoryAvatar, uuidStr); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
-}
-
-func ctxUserID(r *http.Request) int64 {
-	s := httpserver.UserIDFromContext(r.Context())
-	id, _ := strconv.ParseInt(s, 10, 64)
-	return id
 }

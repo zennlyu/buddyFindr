@@ -38,9 +38,9 @@ func (h *Handler) Mount(r chi.Router) {
 }
 
 func (h *Handler) publish(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
+	uid := httpserver.UserIDFromRequest(r)
 	var req PublishParams
-	if err := decodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
@@ -62,7 +62,7 @@ func (h *Handler) publish(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) get(w http.ResponseWriter, r *http.Request) {
-	petID, err := parseID(chi.URLParam(r, "pet_id"))
+	petID, err := httpserver.PathID(r, "pet_id")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
@@ -76,8 +76,8 @@ func (h *Handler) get(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) delete(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
-	petID, err := parseID(chi.URLParam(r, "pet_id"))
+	uid := httpserver.UserIDFromRequest(r)
+	petID, err := httpserver.PathID(r, "pet_id")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
@@ -90,7 +90,7 @@ func (h *Handler) delete(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) listByUser(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
+	uid := httpserver.UserIDFromRequest(r)
 	list, err := h.svc.ListByUser(r.Context(), uid)
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
@@ -116,25 +116,15 @@ func (h *Handler) listNearby(w http.ResponseWriter, r *http.Request) {
 	httpserver.RespondOK(w, map[string]interface{}{"list": list})
 }
 
-func ctxUserID(r *http.Request) int64 {
-	s := httpserver.UserIDFromContext(r.Context())
-	id, _ := strconv.ParseInt(s, 10, 64)
-	return id
-}
-
-func parseID(s string) (int64, error) {
-	return strconv.ParseInt(s, 10, 64)
-}
-
 // collect implements POST /v1/lost_collection.
 // 修复问题1: body userid must match the authenticated userID.
 func (h *Handler) collect(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
+	uid := httpserver.UserIDFromRequest(r)
 	var req struct {
 		UserID int64 `json:"userid" validate:"required"`
 		PetID  int64 `json:"pet_id" validate:"required"`
 	}
-	if err := decodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
@@ -153,13 +143,13 @@ func (h *Handler) collect(w http.ResponseWriter, r *http.Request) {
 // uncollect implements DELETE /v1/lost_collection/{userid}/{pet_id}.
 // 修复问题1: path userid must match the authenticated userID.
 func (h *Handler) uncollect(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
-	pathUID, err := parseID(chi.URLParam(r, "userid"))
+	uid := httpserver.UserIDFromRequest(r)
+	pathUID, err := httpserver.PathID(r, "userid")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
 	}
-	petID, err := parseID(chi.URLParam(r, "pet_id"))
+	petID, err := httpserver.PathID(r, "pet_id")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
@@ -178,8 +168,8 @@ func (h *Handler) uncollect(w http.ResponseWriter, r *http.Request) {
 // listCollections implements GET /v1/lost_collection/{userid}.
 // 修复问题1: path userid must match the authenticated userID.
 func (h *Handler) listCollections(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
-	pathUID, err := parseID(chi.URLParam(r, "userid"))
+	uid := httpserver.UserIDFromRequest(r)
+	pathUID, err := httpserver.PathID(r, "userid")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return

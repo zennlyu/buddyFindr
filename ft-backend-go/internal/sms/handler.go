@@ -55,7 +55,7 @@ func (h *Handler) sendSMSVCode(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) sendSMSCode(w http.ResponseWriter, r *http.Request) {
 	var req sendSMSReq
-	if err := smsDecodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
@@ -83,7 +83,7 @@ func (h *Handler) sendEmailReset(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) sendEmail(w http.ResponseWriter, r *http.Request) {
 	var req sendEmailReq
-	if err := smsDecodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}

@@ -2,7 +2,6 @@ package social
 
 import (
 	"net/http"
-	"strconv"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-playground/validator/v10"
@@ -38,7 +37,7 @@ func (h *Handler) follow(w http.ResponseWriter, r *http.Request) {
 		PetID       int64 `json:"pet_id" validate:"required"`
 		FriendPetID int64 `json:"friend_pet_id" validate:"required"`
 	}
-	if err := decodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
@@ -50,12 +49,12 @@ func (h *Handler) follow(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) unfollow(w http.ResponseWriter, r *http.Request) {
-	petID, err := parseID(chi.URLParam(r, "pet_id"))
+	petID, err := httpserver.PathID(r, "pet_id")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
 	}
-	friendPetID, err := parseID(chi.URLParam(r, "friend_pet_id"))
+	friendPetID, err := httpserver.PathID(r, "friend_pet_id")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
@@ -68,7 +67,7 @@ func (h *Handler) unfollow(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) listFollowing(w http.ResponseWriter, r *http.Request) {
-	petID, err := parseID(chi.URLParam(r, "pet_id"))
+	petID, err := httpserver.PathID(r, "pet_id")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
@@ -82,7 +81,7 @@ func (h *Handler) listFollowing(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) listFollowers(w http.ResponseWriter, r *http.Request) {
-	petID, err := parseID(chi.URLParam(r, "pet_id"))
+	petID, err := httpserver.PathID(r, "pet_id")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
@@ -100,7 +99,7 @@ func (h *Handler) block(w http.ResponseWriter, r *http.Request) {
 		PetID       int64 `json:"pet_id" validate:"required"`
 		FriendPetID int64 `json:"friend_pet_id" validate:"required"`
 	}
-	if err := decodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
@@ -112,7 +111,7 @@ func (h *Handler) block(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) listBlocked(w http.ResponseWriter, r *http.Request) {
-	petID, err := parseID(chi.URLParam(r, "pet_id"))
+	petID, err := httpserver.PathID(r, "pet_id")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
@@ -123,8 +122,4 @@ func (h *Handler) listBlocked(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	httpserver.RespondOK(w, map[string]interface{}{"list": list})
-}
-
-func parseID(s string) (int64, error) {
-	return strconv.ParseInt(s, 10, 64)
 }

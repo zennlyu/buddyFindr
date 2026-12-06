@@ -98,7 +98,7 @@ func (h *Handler) updateProfile(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var req updateProfileReq
-	if err := decodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
@@ -124,7 +124,7 @@ func (h *Handler) updatePassword(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req updatePasswordReq
-	if err := decodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
@@ -148,7 +148,7 @@ func (h *Handler) updateFCMToken(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req updateFCMTokenReq
-	if err := decodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
@@ -200,7 +200,7 @@ func (h *Handler) updateWifi(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req updateWifiReq
-	if err := decodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
@@ -231,7 +231,7 @@ func (h *Handler) updateHotspot(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req updateHotspotReq
-	if err := decodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}

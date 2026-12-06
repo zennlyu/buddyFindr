@@ -47,7 +47,7 @@ func (h *Handler) Mount(r chi.Router) {
 
 func (h *Handler) bind(w http.ResponseWriter, r *http.Request) {
 	var req BindParams
-	if err := decodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
@@ -60,12 +60,12 @@ func (h *Handler) bind(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) setMode(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
+	uid := httpserver.UserIDFromRequest(r)
 	cid := chi.URLParam(r, "cid")
 	var req struct {
 		Mode int `json:"mode" validate:"oneof=0 1 2"`
 	}
-	if err := decodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
@@ -77,12 +77,12 @@ func (h *Handler) setMode(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) setVisible(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
+	uid := httpserver.UserIDFromRequest(r)
 	cid := chi.URLParam(r, "cid")
 	var req struct {
 		Visible int `json:"visible" validate:"oneof=0 1"`
 	}
-	if err := decodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
@@ -94,13 +94,13 @@ func (h *Handler) setVisible(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) snapshot(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
+	uid := httpserver.UserIDFromRequest(r)
 	cid := chi.URLParam(r, "cid")
 	var req struct {
 		Type  int `json:"type" validate:"oneof=0 1 2"`
 		Flash int `json:"flash" validate:"oneof=0 1 2"`
 	}
-	if err := decodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
@@ -113,12 +113,12 @@ func (h *Handler) snapshot(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) buzz(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
+	uid := httpserver.UserIDFromRequest(r)
 	cid := chi.URLParam(r, "cid")
 	var req struct {
 		Open int `json:"open" validate:"oneof=0 1"`
 	}
-	if err := decodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
@@ -130,13 +130,13 @@ func (h *Handler) buzz(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) hotspot(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
+	uid := httpserver.UserIDFromRequest(r)
 	cid := chi.URLParam(r, "cid")
 	var req struct {
 		Type     int       `json:"type" validate:"oneof=1 2 3"`
 		Hotspots []Hotspot `json:"hotspots" validate:"required,dive"`
 	}
-	if err := decodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
@@ -152,7 +152,7 @@ func (h *Handler) battery(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Battery int `json:"battery" validate:"min=0,max=100"`
 	}
-	if err := decodeJSON(r, h.v, &req); err != nil {
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
@@ -164,7 +164,7 @@ func (h *Handler) battery(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) reset(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
+	uid := httpserver.UserIDFromRequest(r)
 	cid := chi.URLParam(r, "cid")
 	if err := h.svc.Reset(r.Context(), uid, cid); err != nil {
 		httpserver.RespondError(w, r, h.logger, mapErr(err))
@@ -174,7 +174,7 @@ func (h *Handler) reset(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) unbind(w http.ResponseWriter, r *http.Request) {
-	uid := ctxUserID(r)
+	uid := httpserver.UserIDFromRequest(r)
 	cid := chi.URLParam(r, "cid")
 	vcode := r.URL.Query().Get("vcode")
 	if err := h.svc.Unbind(r.Context(), uid, cid, vcode); err != nil {
@@ -186,12 +186,12 @@ func (h *Handler) unbind(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) listByUser(w http.ResponseWriter, r *http.Request) {
 	// 修复问题1: path userid must equal the authenticated userID.
-	pathUID, err := parseID(chi.URLParam(r, "userid"))
+	pathUID, err := httpserver.PathID(r, "userid")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
 	}
-	uid := ctxUserID(r)
+	uid := httpserver.UserIDFromRequest(r)
 	if uid != pathUID {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrForbidden)
 		return
@@ -219,7 +219,7 @@ func (h *Handler) get(w http.ResponseWriter, r *http.Request) {
 // ----------------------------------------------------------------------------
 
 func (h *Handler) getPetGps(w http.ResponseWriter, r *http.Request) {
-	petID, err := parseID(chi.URLParam(r, "pet_id"))
+	petID, err := httpserver.PathID(r, "pet_id")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
@@ -233,7 +233,7 @@ func (h *Handler) getPetGps(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) getTrack(w http.ResponseWriter, r *http.Request) {
-	petID, err := parseID(chi.URLParam(r, "pet_id"))
+	petID, err := httpserver.PathID(r, "pet_id")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
@@ -264,12 +264,12 @@ func (h *Handler) getPic(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) listPics(w http.ResponseWriter, r *http.Request) {
 	// 修复问题1: path userid must equal the authenticated userID.
-	pathUID, err := parseID(chi.URLParam(r, "userid"))
+	pathUID, err := httpserver.PathID(r, "userid")
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
 		return
 	}
-	uid := ctxUserID(r)
+	uid := httpserver.UserIDFromRequest(r)
 	if uid != pathUID {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrForbidden)
 		return
@@ -346,12 +346,6 @@ func (h *Handler) listNeighbours(w http.ResponseWriter, r *http.Request) {
 	httpserver.RespondOK(w, map[string]interface{}{"list": list})
 }
 
-func ctxUserID(r *http.Request) int64 {
-	s := httpserver.UserIDFromContext(r.Context())
-	id, _ := strconv.ParseInt(s, 10, 64)
-	return id
-}
-
 // mapErr translates domain errors (ErrForbidden, ErrNotFound,
 // ErrInvalidVCode) into the canonical httpserver.AppError equivalents so
 // RespondError emits the correct HTTP status (403 / 404 / 401) instead of
@@ -367,8 +361,4 @@ func mapErr(err error) error {
 		return httpserver.ErrUnauthorized
 	}
 	return err
-}
-
-func parseID(s string) (int64, error) {
-	return strconv.ParseInt(s, 10, 64)
 }
