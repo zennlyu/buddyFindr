@@ -1,15 +1,22 @@
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:flutter/foundation.dart';
+import 'package:followcat/data/app_controller.dart';
 import '../pairing_actions.dart';
 
-class PairWifiFirstLogic extends GetxController with PairingActions {
-  var account = ''.obs;
-  var password = ''.obs;
-  var eye = true.obs;
+class PairWifiFirstLogic extends AppController with PairingActions {
+  final ValueNotifier<String> password = ValueNotifier<String>('');
+  final ValueNotifier<bool> eye = ValueNotifier<bool>(true);
   inputPassword(v) {
     password.value = v;
   }
 
   clickEye() {
     eye.value = !eye.value;
+  }
+
+  @override
+  void dispose() {
+    password.dispose();
+    eye.dispose();
+    super.dispose();
   }
 }

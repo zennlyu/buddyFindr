@@ -14,7 +14,8 @@ import 'package:blufi_plugin/blufi_plugin.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/util/nav.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -43,7 +44,9 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
   String cid = "";
   String petId = "";
   String deviceId = "";
-  Map<String, dynamic> p = Get.arguments;
+  Map<String, dynamic> p = Nav.arguments is Map
+      ? Map<String, dynamic>.from(Nav.arguments as Map)
+      : <String, dynamic>{};
   // FRoute.push(FRoute.pairWifi, arguments: p);
 
   inputWifiName(v) {
@@ -54,13 +57,11 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
   void initState() {
     logic.start();
     initConnectivity();
-    if (Get.arguments != null) {
-      cid = Get.arguments['cid'];
-      petId = Get.arguments['pet_id'];
-      deviceId = Get.arguments['device_id'];
-      AppLog.d(
-          "from pairPage: $cid $petId $deviceId ${SessionStore().userToken.userid}");
-    }
+    cid = p['cid'];
+    petId = p['pet_id'];
+    deviceId = p['device_id'];
+    AppLog.d(
+        "from pairPage: $cid $petId $deviceId ${SessionStore().userToken.userid}");
     _connectivitySubscription =
         _connectivity.onConnectivityChanged.listen(_updateConnectionStatus);
 
@@ -179,50 +180,53 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
                         alignment: Alignment.center,
                         child: Text(wifiName, style: FStyle.getBTS(16.sp)),
                       )),
-                  Obx(() => BorderWidget(
-                        margin: EdgeInsets.only(
-                            left: 36.w, right: 36.w, bottom: 10.w),
-                        decoration: BoxDecoration(
-                          color: FColor.colorGrayF2F2F2,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: TextFormField(
-                          textAlign: TextAlign.center,
-                          obscureText: logic.eye.value,
-                          decoration: InputDecoration(
-                              border: InputBorder.none,
-                              focusedBorder: InputBorder.none,
-                              enabledBorder: InputBorder.none,
-                              contentPadding: const EdgeInsets.only(left: 10),
-                              hintText: 'Password'.tr,
-                              hintStyle: FStyle.getHTS(
-                                14.sp,
-                              ),
-                              prefixIcon: const Padding(
-                                  padding:
-                                      EdgeInsets.symmetric(horizontal: 10)),
-                              suffixIcon: GestureDetector(
-                                onTap: () {
-                                  logic.clickEye();
-                                },
-                                child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 10),
-                                    child: SizedBox(
-                                      width: 20,
-                                      height: 20,
-                                      child: FSvgImage(
-                                        'assets/icons_v2.1/pwd_eyes.svg',
-                                        color: logic.eye.value
-                                            ? FColor.color9
-                                            : FColor.textClick,
-                                      ),
-                                    )),
-                              )),
-                          style: FStyle.getBTS(14.sp),
-                          onChanged: logic.inputPassword,
-                        ),
-                      )),
+                  AnimatedBuilder(
+                      animation: logic,
+                      builder: (context, _) => BorderWidget(
+                            margin: EdgeInsets.only(
+                                left: 36.w, right: 36.w, bottom: 10.w),
+                            decoration: BoxDecoration(
+                              color: FColor.colorGrayF2F2F2,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: TextFormField(
+                              textAlign: TextAlign.center,
+                              obscureText: logic.eye.value,
+                              decoration: InputDecoration(
+                                  border: InputBorder.none,
+                                  focusedBorder: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
+                                  contentPadding:
+                                      const EdgeInsets.only(left: 10),
+                                  hintText: 'Password'.tr,
+                                  hintStyle: FStyle.getHTS(
+                                    14.sp,
+                                  ),
+                                  prefixIcon: const Padding(
+                                      padding:
+                                          EdgeInsets.symmetric(horizontal: 10)),
+                                  suffixIcon: GestureDetector(
+                                    onTap: () {
+                                      logic.clickEye();
+                                    },
+                                    child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 10),
+                                        child: SizedBox(
+                                          width: 20,
+                                          height: 20,
+                                          child: FSvgImage(
+                                            'assets/icons_v2.1/pwd_eyes.svg',
+                                            color: logic.eye.value
+                                                ? FColor.color9
+                                                : FColor.textClick,
+                                          ),
+                                        )),
+                                  )),
+                              style: FStyle.getBTS(14.sp),
+                              onChanged: logic.inputPassword,
+                            ),
+                          )),
                   SizedBox(height: 60.h),
                   ButtonWidget(
                     radius: 31.w,
@@ -271,10 +275,11 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
     await PetStore().loadCollars();
     eventBus.fire(UpdateCollarListEvent());
     // navigate after setup
-    if (Get.arguments != null && Get.arguments['form'] == FRoute.pairWifi) {
+    if (p['form'] == FRoute.pairWifi) {
       // from edit flow
-      Get.back();
-      Get.back();
+      if (!mounted) return;
+      Navigator.of(context).pop();
+      Navigator.of(context).pop();
     } else {
       FRoute.push(FRoute.home);
     }
