@@ -7,28 +7,31 @@ import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/data/app_controller.dart';
 
 import '../../common/f_color.dart';
 import '../../model/zone_info.dart';
 import 'package:followcat/util/countdown.dart';
 
-class LoginLogic extends GetxController {
+class LoginLogic extends AppController {
   // var account = 'nml@followcat.us'.obs;
   // var password = '123456789'.obs;
-  var account = ''.obs;
-  var password = ''.obs;
-  var agree = false.obs;
-  var eye = true.obs;
-  var lang = ''.obs;
-  var isPwdLogin = false.obs;
-  var sendText = 'Send'.tr.obs;
+  final ValueNotifier<String> account = ValueNotifier<String>('');
+  final ValueNotifier<String> password = ValueNotifier<String>('');
+  final ValueNotifier<bool> agree = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> eye = ValueNotifier<bool>(true);
+  final ValueNotifier<String> lang = ValueNotifier<String>('');
+  final ValueNotifier<bool> isPwdLogin = ValueNotifier<bool>(false);
+  final ValueNotifier<String> sendText = ValueNotifier<String>('Send'.tr);
   bool canSendCode = true;
-  var code = ''.obs;
+  final ValueNotifier<String> code = ValueNotifier<String>('');
   bool loginStatusTip = false;
   TextEditingController codePwdController = TextEditingController();
-  var selectZone = ZoneInfo().obs;
-  var zoneList = <ZoneInfo>[].obs;
+  final ValueNotifier<ZoneInfo> selectZone =
+      ValueNotifier<ZoneInfo>(ZoneInfo());
+  final ValueNotifier<List<ZoneInfo>> zoneList =
+      ValueNotifier<List<ZoneInfo>>(<ZoneInfo>[]);
 
   late final Countdown _countdown = Countdown(
     seconds: 60,
@@ -51,7 +54,9 @@ class LoginLogic extends GetxController {
           return ZoneInfo.listFromJson(data['list']);
         })) ??
         <ZoneInfo>[];
-    if (FUtil.isNotEmptyList(zoneList)) selectZone.value = zoneList[0];
+    if (FUtil.isNotEmptyList(zoneList.value)) {
+      selectZone.value = zoneList.value[0];
+    }
     super.onInit();
   }
 
@@ -193,6 +198,16 @@ class LoginLogic extends GetxController {
   @override
   void dispose() {
     _countdown.cancel();
+    account.dispose();
+    password.dispose();
+    agree.dispose();
+    eye.dispose();
+    lang.dispose();
+    isPwdLogin.dispose();
+    sendText.dispose();
+    code.dispose();
+    selectZone.dispose();
+    zoneList.dispose();
     super.dispose();
   }
 }
