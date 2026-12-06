@@ -39,14 +39,15 @@ class PicInfo {
 class Location {
   double? lo;
   double? la;
-  String? ts;
+  int? ts; // unix seconds; the contract types it as integer
 
   Location({this.lo, this.la, this.ts});
 
   Location.fromJson(Map<String, dynamic> json) {
     lo = json['lo'];
     la = json['la'];
-    ts = json['ts'];
+    final rawTs = json['ts'];
+    ts = rawTs is int ? rawTs : int.tryParse(rawTs?.toString() ?? '');
   }
 
   Map<String, dynamic> toJson() {
