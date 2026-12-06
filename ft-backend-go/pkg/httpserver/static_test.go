@@ -28,6 +28,19 @@ func TestStaticFiles(t *testing.T) {
 			t.Fatalf("nosniff header = %q", got)
 		}
 	})
+	t.Run("refuses path traversal", func(t *testing.T) {
+		parent := filepath.Dir(dir)
+		if err := os.WriteFile(filepath.Join(parent, "secret.txt"), []byte("secret"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		for _, p := range []string{"/../secret.txt", "/%2e%2e/secret.txt"} {
+			rec := httptest.NewRecorder()
+			h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, p, nil))
+			if rec.Code == http.StatusOK && rec.Body.String() == "secret" {
+				t.Fatalf("%s leaked a file outside the root", p)
+			}
+		}
+	})
 	t.Run("refuses directory listing", func(t *testing.T) {
 		for _, p := range []string{"/", "/sub/"} {
 			rec := httptest.NewRecorder()
