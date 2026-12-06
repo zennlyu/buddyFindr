@@ -47,7 +47,6 @@ class SettingCollarPage extends StatelessWidget {
                   FRoute.push(FRoute.deviceSoftwareVersion, arguments: item);
                 }),
                 _item('FollowCare+'.tr, 'Expires: 2022/4/8'.tr, () {}),
-                // _item('Reset'.tr, ''.tr, () {}),
                 const Expanded(child: SizedBox()),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

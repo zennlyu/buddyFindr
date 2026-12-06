@@ -172,7 +172,6 @@ class _FindPage extends State<FindPage> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 // Text('${ctrl.distance}${SessionStore().confInfo.distanceCompany}',style: FStyle.getHTS(64.sp,color: FColor.colorC)),
-                                // Text('${PetStore().defaultPetInfo.name} is aournd,\nplease be pationt.'.tr,style: FStyle.getHTS(24.sp,color: FColor.colorC))
                               ],
                             ),
                           ),
