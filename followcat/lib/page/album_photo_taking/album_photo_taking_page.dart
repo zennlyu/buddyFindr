@@ -6,13 +6,10 @@ import 'package:followcat/common/f_color.dart';
 import 'package:followcat/page/album/album_logic.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_route.dart';
-import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'album_photo_taking_logic.dart';
 import 'take_photo_button.dart';
 import 'dart:async';
-
-import 'package:followcat/model/pic_info.dart';
 
 import 'package:photo_view/photo_view.dart';
 
@@ -29,7 +26,6 @@ class AlbumPhotoTakingPage extends StatefulWidget {
 class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
     with SingleTickerProviderStateMixin {
   final AlbumPhotoTakingLogic logic = AlbumPhotoTakingLogic();
-  var picInfo = PicInfo().obs; //抓拍图片
   late Timer pngTimer;
   int pngTimerNum = 0;
   var flash1 = 2;
@@ -228,7 +224,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                                       top: 0, left: 24, right: 24)
                                   : const EdgeInsets.only(
                                       top: 200, left: 24, right: 24),
-                              child: logic.picList.isEmpty
+                              child: logic.picList.value.isEmpty
                                   ? Text(
                                       logic.onPhotoTap == false
                                           ? "Start to take your first shot on Followcat"
@@ -240,7 +236,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                                   : PhotoView(
                                       // backgroundDecoration: BoxDecoration(color: FColor.white),
                                       imageProvider: NetworkImage(FUtil.getUrl(
-                                          logic.picList.reversed
+                                          logic.picList.value.reversed
                                                   .toList()[0]
                                                   .path ??
                                               '')),
