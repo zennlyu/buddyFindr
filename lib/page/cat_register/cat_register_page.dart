@@ -34,13 +34,13 @@ class _CatRegisterPage extends State<CatRegisterPage> {
               body: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(child: SizedBox()),
+                  const Expanded(child: SizedBox()),
                   Container(
-                    margin: EdgeInsets.only(left: 33),
+                    margin: const EdgeInsets.only(left: 33),
                     child: Text('Hello !\nPlease register your \nfirst pet',
                         style: FStyle.getBTS(36), textAlign: TextAlign.left),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 50,
                   ),
                   GestureDetector(
@@ -60,7 +60,7 @@ class _CatRegisterPage extends State<CatRegisterPage> {
 
                   Center(
                     child: Container(
-                      margin: EdgeInsets.only(top: 20, bottom: 20),
+                      margin: const EdgeInsets.only(top: 20, bottom: 20),
                       width: 106.sp,
                       height: 1,
                       color: FColor.colorGrayB2B2B2,
@@ -81,7 +81,7 @@ class _CatRegisterPage extends State<CatRegisterPage> {
                         ),
                       ))),
 
-                  Expanded(child: SizedBox()),
+                  const Expanded(child: SizedBox()),
                   ButtonWidget(
                     height: 40.w,
                     radius: 31.w,
@@ -95,7 +95,7 @@ class _CatRegisterPage extends State<CatRegisterPage> {
                       });
                     },
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 60,
                   )
                   // Container(

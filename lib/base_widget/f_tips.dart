@@ -21,7 +21,7 @@ class FTips {
       textPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       radius: 10.0,
       duration: Duration(seconds: durationTime),
-      backgroundColor: Color(0x80000000),
+      backgroundColor: const Color(0x80000000),
     );
   }
 
@@ -39,7 +39,7 @@ class FTips {
     Get.snackbar(
       title,
       message,
-      icon: Padding(
+      icon: const Padding(
         padding: EdgeInsets.only(left: 12),
         child: Icon(
           Icons.error,

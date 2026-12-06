@@ -74,7 +74,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
     _listenChatInfo();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       Future.delayed(
-          Duration(milliseconds: 100),
+          const Duration(milliseconds: 100),
           () => scrollController
               .jumpTo(scrollController.position.maxScrollExtent));
     });
@@ -100,7 +100,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
       if (Platform.isAndroid && _focusNode.hasFocus) {
         if (isKeyboardActived) {
           Future.delayed(
-              Duration(milliseconds: 100),
+              const Duration(milliseconds: 100),
               () => scrollController
                   .jumpTo(scrollController.position.maxScrollExtent));
           // isKeyboardActived = false;
@@ -144,7 +144,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
         saveChatList();
         setState(() {});
         Future.delayed(
-            Duration(milliseconds: 200),
+            const Duration(milliseconds: 200),
             () => scrollController
                 .jumpTo(scrollController.position.maxScrollExtent));
       } else {
@@ -159,7 +159,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
         saveChatList();
         setState(() {});
         Future.delayed(
-            Duration(milliseconds: 200),
+            const Duration(milliseconds: 200),
             () => scrollController
                 .jumpTo(scrollController.position.maxScrollExtent));
       }
@@ -269,7 +269,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
                       border: InputBorder.none,
                       focusedBorder: InputBorder.none,
                       enabledBorder: InputBorder.none,
-                      contentPadding: EdgeInsets.only(left: 15),
+                      contentPadding: const EdgeInsets.only(left: 15),
                       hintText: '',
                       hintStyle: FStyle.getHTS(
                         18.sp,
@@ -336,7 +336,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
     if (item.isMine(SessionStore().userToken.userid)) {
       //他人
       return Padding(
-          padding: EdgeInsets.symmetric(vertical: 5),
+          padding: const EdgeInsets.symmetric(vertical: 5),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
@@ -350,9 +350,9 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
                     constraints: BoxConstraints(
                       maxWidth: MediaQuery.of(context).size.width - 180,
                     ),
-                    margin: EdgeInsets.only(bottom: 40),
-                    padding: EdgeInsets.fromLTRB(15, 4.5, 15, 4.5),
-                    decoration: BoxDecoration(
+                    margin: const EdgeInsets.only(bottom: 40),
+                    padding: const EdgeInsets.fromLTRB(15, 4.5, 15, 4.5),
+                    decoration: const BoxDecoration(
                       color: FColor.colorBlueE9ECFF,
                       borderRadius: BorderRadius.only(
                           topLeft: Radius.circular(15),
@@ -372,7 +372,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
     }
     //自己
     return Padding(
-        padding: EdgeInsets.symmetric(vertical: 5),
+        padding: const EdgeInsets.symmetric(vertical: 5),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment: MainAxisAlignment.end,
@@ -385,9 +385,9 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
                   constraints: BoxConstraints(
                     maxWidth: MediaQuery.of(context).size.width - 180,
                   ),
-                  margin: EdgeInsets.only(bottom: 40),
-                  padding: EdgeInsets.fromLTRB(15, 4.5, 15, 4.5),
-                  decoration: BoxDecoration(
+                  margin: const EdgeInsets.only(bottom: 40),
+                  padding: const EdgeInsets.fromLTRB(15, 4.5, 15, 4.5),
+                  decoration: const BoxDecoration(
                     color: FColor.colorBlue6C7AF4,
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(15),

@@ -12,7 +12,7 @@ import 'cat_friends_detail_logic.dart';
 import 'package:followcat/core/app_log.dart';
 
 class CatFriendsDetailPage extends StatefulWidget {
-  CatFriendsDetailPage({Key? key}) : super(key: key);
+  const CatFriendsDetailPage({Key? key}) : super(key: key);
 
   @override
   State<CatFriendsDetailPage> createState() => _CatFriendsDetailPageState();
@@ -41,19 +41,19 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
                   child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     height: 10,
                   ),
                   Row(
                     children: [
-                      SizedBox(
+                      const SizedBox(
                         width: 80,
                       ),
                       GestureDetector(
                         onTap: () {},
                         child: Container(
-                          padding: EdgeInsets.fromLTRB(15, 5, 15, 5),
-                          decoration: BoxDecoration(
+                          padding: const EdgeInsets.fromLTRB(15, 5, 15, 5),
+                          decoration: const BoxDecoration(
                               color: FColor.colorBlueE9ECFF,
                               borderRadius: BorderRadius.only(
                                 topRight: Radius.circular(15),
@@ -71,11 +71,12 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
                     ],
                   ),
                   Container(
-                    margin: EdgeInsets.only(left: 34, right: 34),
+                    margin: const EdgeInsets.only(left: 34, right: 34),
                     child: _contentItem(ctrl),
                   ),
                   Container(
-                    margin: EdgeInsets.only(left: 34, right: 34, bottom: 20),
+                    margin:
+                        const EdgeInsets.only(left: 34, right: 34, bottom: 20),
                     child: _infoCardItem(ctrl),
                   ),
                   (ctrl.petInfo.value.photos ?? []).length == 0
@@ -111,35 +112,35 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(
+        const SizedBox(
           height: 20,
         ),
         Text(
           ctrl.petInfo.value.name ?? "",
           style: FStyle.getBTS(16),
         ),
-        SizedBox(
+        const SizedBox(
           height: 5,
         ),
         Text(
           "${(ctrl.petInfo.value.birthday ?? "").isEmpty ? "0" : FUtil.getAgeByBri(DateTime.parse(ctrl.petInfo.value.birthday ?? "2022-10-10"))} years old,${FUtil.getPetWeightUnit(double.parse(ctrl.petInfo.value.weight ?? '0'))}",
           style: FStyle.getHTS(12),
         ),
-        SizedBox(
+        const SizedBox(
           height: 5,
         ),
         Text(
           "${ctrl.petInfo.value.breed}, ${PetLabels.gender(ctrl.petInfo.value)}",
           style: FStyle.getHTS(12),
         ),
-        SizedBox(
+        const SizedBox(
           height: 5,
         ),
         Text(
           ctrl.selectedPetInfoAddress.value,
           style: FStyle.getHTS(12),
         ),
-        SizedBox(
+        const SizedBox(
           height: 20,
         ),
         Row(
@@ -174,7 +175,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
                 decoration: BoxDecoration(
                     color: FColor.colorBlue6C8AF4,
                     borderRadius: BorderRadius.circular(30)),
-                child: SizedBox(
+                child: const SizedBox(
                   width: 18,
                   height: 18,
                   child: FSvgImage(
@@ -195,7 +196,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
     return Row(
       children: [
         Container(
-            margin: EdgeInsets.only(right: 10),
+            margin: const EdgeInsets.only(right: 10),
             alignment: Alignment.centerRight,
             height: 70,
             width: 70,
@@ -208,7 +209,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
                 height: 70,
               ),
             )),
-        Expanded(child: SizedBox()),
+        const Expanded(child: SizedBox()),
         GestureDetector(
           onTap: () {
             FRoute.push(FRoute.catFriendsPage,
@@ -227,7 +228,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
             ],
           ),
         ),
-        SizedBox(
+        const SizedBox(
           width: 20,
         ),
         GestureDetector(
@@ -254,11 +255,11 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
 
   // 分页指示器
   buildSwiperPagination() {
-    return SwiperPagination(
+    return const SwiperPagination(
       //指示器显示的位置
       alignment: Alignment.bottomCenter, // 位置 Alignment.bottomCenter 底部中间
       // 距离调整
-      margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+      margin: EdgeInsets.fromLTRB(0, 0, 0, 5),
 
       // 指示器构建
       builder: DotSwiperPaginationBuilder(

@@ -44,7 +44,7 @@ class _OfficialChatPageState extends State<OfficialChatPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: FAppBar(title: 'Followcat'),
+      appBar: const FAppBar(title: 'Followcat'),
       backgroundColor: FColor.white,
       body: Column(
         // mainAxisSize: MainAxisSize.min,
@@ -99,11 +99,11 @@ class _OfficialChatPageState extends State<OfficialChatPage> {
   Widget _item(String, index) {
     // AppLog.d("============> ${item.isMy}, $nextMy");
     return Padding(
-        padding: EdgeInsets.symmetric(vertical: 5),
+        padding: const EdgeInsets.symmetric(vertical: 5),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            FImage('assets/icons_v2.1/maomao.png',
+            const FImage('assets/icons_v2.1/maomao.png',
                 url: '', width: 50, height: 50, radius: 100),
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -113,11 +113,13 @@ class _OfficialChatPageState extends State<OfficialChatPage> {
                   constraints: BoxConstraints(
                     maxWidth: MediaQuery.of(context).size.width - 120,
                   ),
-                  margin: EdgeInsets.only(bottom: 40),
-                  padding: EdgeInsets.fromLTRB(15, 4.5, 15, 4.5),
+                  margin: const EdgeInsets.only(bottom: 40),
+                  padding: const EdgeInsets.fromLTRB(15, 4.5, 15, 4.5),
                   decoration: BoxDecoration(
-                    color: index == 1 ? Color(0xFF1A1A1A) : Color(0xFFF5F5F5),
-                    borderRadius: BorderRadius.only(
+                    color: index == 1
+                        ? const Color(0xFF1A1A1A)
+                        : const Color(0xFFF5F5F5),
+                    borderRadius: const BorderRadius.only(
                         topLeft: Radius.circular(15),
                         topRight: Radius.circular(15),
                         bottomRight: Radius.circular(15)),
@@ -126,8 +128,9 @@ class _OfficialChatPageState extends State<OfficialChatPage> {
                     String,
                     textAlign: TextAlign.left,
                     style: FStyle.getHTS(16.sp,
-                        color:
-                            index == 1 ? Color(0xFFB3FC03) : Color(0xFFF13C03)),
+                        color: index == 1
+                            ? const Color(0xFFB3FC03)
+                            : const Color(0xFFF13C03)),
                   ),
                 ),
               ],

@@ -22,7 +22,7 @@ import '../../util/f_util.dart';
 
 //图库
 class AlbumPhotoTakingPage extends StatefulWidget {
-  AlbumPhotoTakingPage({Key? key}) : super(key: key);
+  const AlbumPhotoTakingPage({Key? key}) : super(key: key);
 
   @override
   State<AlbumPhotoTakingPage> createState() => _AlbumPhotoTakingPageState();
@@ -65,12 +65,12 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
         height: 150,
         color: FColor.black,
         alignment: Alignment.center,
-        padding: EdgeInsets.symmetric(horizontal: 15),
+        padding: const EdgeInsets.symmetric(horizontal: 15),
         child: Column(
           children: <Widget>[
             Text("Click the button",
                 style: FStyle.getHTS(18, color: FColor.white)),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             Stack(
@@ -86,7 +86,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                         ? Container(
                             width: MediaQuery.of(context).size.width / 2,
                             height: MediaQuery.of(context).size.height / 9,
-                            child: BallCirclePulseLoading(
+                            child: const BallCirclePulseLoading(
                               ballStyle: BallStyle(
                                 size: 10,
                                 color: FColor.white,
@@ -95,7 +95,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                             ),
                           )
                         : CameraButton(
-                            key: ValueKey('cameraButton'),
+                            key: const ValueKey('cameraButton'),
                             // captureMode: captureMode.value,
                             // isRecording: isRecording,
                             onTap: () {
@@ -124,12 +124,12 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                         onTap: () {
                           FRoute.push(FRoute.album);
                         },
-                        child: FSvgImage(
+                        child: const FSvgImage(
                           "assets/icons/album_simplify.svg",
                           width: 80,
                           height: 80,
                         )),
-                    SizedBox(
+                    const SizedBox(
                       width: 100,
                     ),
                     GestureDetector(
@@ -223,8 +223,9 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                       : Expanded(
                           child: Container(
                               margin: logic.anotherTimer == true
-                                  ? EdgeInsets.only(top: 0, left: 24, right: 24)
-                                  : EdgeInsets.only(
+                                  ? const EdgeInsets.only(
+                                      top: 0, left: 24, right: 24)
+                                  : const EdgeInsets.only(
                                       top: 200, left: 24, right: 24),
                               child: ctrl.picList.length == 0
                                   ? Text(

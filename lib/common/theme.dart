@@ -7,19 +7,19 @@ final ThemeData amsTheme = ThemeData(
     fontFamily: 'ddin',
     brightness: Brightness.light,
     primaryColor: FColor.textClick,
-    primaryColorLight: Color(0xffbbdefb),
+    primaryColorLight: const Color(0xffbbdefb),
     primaryColorDark: FColor.textClick,
-    canvasColor: Color(0xfffafafa),
-    scaffoldBackgroundColor: Color(0xfffafafa),
-    cardColor: Color(0xffffffff),
-    dividerColor: Color(0x1f000000),
-    highlightColor: Color(0x66bcbcbc),
-    splashColor: Color(0x66c8c8c8),
-    unselectedWidgetColor: Color(0x8a000000),
-    disabledColor: Color(0x61000000),
-    secondaryHeaderColor: Color(0xffe3f2fd),
-    hintColor: Color(0x8a000000),
-    buttonTheme: ButtonThemeData(
+    canvasColor: const Color(0xfffafafa),
+    scaffoldBackgroundColor: const Color(0xfffafafa),
+    cardColor: const Color(0xffffffff),
+    dividerColor: const Color(0x1f000000),
+    highlightColor: const Color(0x66bcbcbc),
+    splashColor: const Color(0x66c8c8c8),
+    unselectedWidgetColor: const Color(0x8a000000),
+    disabledColor: const Color(0x61000000),
+    secondaryHeaderColor: const Color(0xffe3f2fd),
+    hintColor: const Color(0x8a000000),
+    buttonTheme: const ButtonThemeData(
       textTheme: ButtonTextTheme.normal,
       minWidth: 88,
       height: 36,
@@ -51,7 +51,7 @@ final ThemeData amsTheme = ThemeData(
         brightness: Brightness.light,
       ),
     ),
-    textTheme: TextTheme(
+    textTheme: const TextTheme(
       displayLarge: TextStyle(
         color: Color(0x8a000000),
         fontSize: 20.0,
@@ -99,7 +99,7 @@ final ThemeData amsTheme = ThemeData(
         fontStyle: FontStyle.normal,
       ),
     ),
-    primaryTextTheme: TextTheme(
+    primaryTextTheme: const TextTheme(
       bodySmall: TextStyle(
         color: Color(0xb3ffffff),
         fontSize: 16,
@@ -119,7 +119,7 @@ final ThemeData amsTheme = ThemeData(
         fontStyle: FontStyle.normal,
       ),
     ),
-    inputDecorationTheme: InputDecorationTheme(
+    inputDecorationTheme: const InputDecorationTheme(
       labelStyle: TextStyle(
         color: Color(0xdd000000),
         fontSize: null,
@@ -217,17 +217,17 @@ final ThemeData amsTheme = ThemeData(
         borderRadius: BorderRadius.all(Radius.circular(4.0)),
       ),
     ),
-    iconTheme: IconThemeData(
+    iconTheme: const IconThemeData(
       color: Color(0xdd000000),
       opacity: 1,
       size: 24,
     ),
-    primaryIconTheme: IconThemeData(
+    primaryIconTheme: const IconThemeData(
       color: Color(0xffffffff),
       opacity: 1,
       size: 24,
     ),
-    sliderTheme: SliderThemeData(
+    sliderTheme: const SliderThemeData(
       activeTrackColor: null,
       inactiveTrackColor: null,
       disabledActiveTrackColor: null,
@@ -250,12 +250,12 @@ final ThemeData amsTheme = ThemeData(
         fontStyle: FontStyle.normal,
       ),
     ),
-    tabBarTheme: TabBarThemeData(
+    tabBarTheme: const TabBarThemeData(
       indicatorSize: TabBarIndicatorSize.tab,
       labelColor: Color(0xffffffff),
       unselectedLabelColor: Color(0xb2ffffff),
     ),
-    chipTheme: ChipThemeData(
+    chipTheme: const ChipThemeData(
       backgroundColor: Color(0x1f000000),
       brightness: Brightness.light,
       deleteIconColor: Color(0xde000000),
@@ -283,7 +283,7 @@ final ThemeData amsTheme = ThemeData(
         style: BorderStyle.none,
       )),
     ),
-    dialogTheme: DialogThemeData(
+    dialogTheme: const DialogThemeData(
         shape: RoundedRectangleBorder(
       side: BorderSide(
         color: Color(0xff000000),
@@ -292,7 +292,8 @@ final ThemeData amsTheme = ThemeData(
       ),
       borderRadius: BorderRadius.all(Radius.circular(0.0)),
     )),
-    appBarTheme: AppBarTheme(systemOverlayStyle: SystemUiOverlayStyle.light),
+    appBarTheme:
+        const AppBarTheme(systemOverlayStyle: SystemUiOverlayStyle.light),
     colorScheme: ColorScheme.fromSwatch().copyWith(secondary: FColor.textClick),
     checkboxTheme: CheckboxThemeData(
       fillColor:
@@ -301,7 +302,7 @@ final ThemeData amsTheme = ThemeData(
           return null;
         }
         if (states.contains(WidgetState.selected)) {
-          return Color(0xff1e88e5);
+          return const Color(0xff1e88e5);
         }
         return null;
       }),
@@ -313,7 +314,7 @@ final ThemeData amsTheme = ThemeData(
           return null;
         }
         if (states.contains(WidgetState.selected)) {
-          return Color(0xff1e88e5);
+          return const Color(0xff1e88e5);
         }
         return null;
       }),
@@ -325,7 +326,7 @@ final ThemeData amsTheme = ThemeData(
           return null;
         }
         if (states.contains(WidgetState.selected)) {
-          return Color(0xff1e88e5);
+          return const Color(0xff1e88e5);
         }
         return null;
       }),
@@ -335,9 +336,9 @@ final ThemeData amsTheme = ThemeData(
           return null;
         }
         if (states.contains(WidgetState.selected)) {
-          return Color(0xff1e88e5);
+          return const Color(0xff1e88e5);
         }
         return null;
       }),
     ),
-    bottomAppBarTheme: BottomAppBarThemeData(color: Color(0xffffffff)));
+    bottomAppBarTheme: const BottomAppBarThemeData(color: Color(0xffffffff)));

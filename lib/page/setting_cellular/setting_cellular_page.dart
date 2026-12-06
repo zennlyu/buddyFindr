@@ -30,11 +30,11 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
         appBar: FAppBar(title: 'Cellular Data'.tr),
         body: Column(
           children: [
-            SizedBox(
+            const SizedBox(
               height: 80,
             ),
             Container(
-              padding: EdgeInsets.only(left: 23),
+              padding: const EdgeInsets.only(left: 23),
               alignment: Alignment.bottomLeft,
               child: Text("Data Usage", style: FStyle.getBTS(18)
                   // TextStyle(
@@ -44,12 +44,12 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
                   ),
             ),
             Container(
-              padding: EdgeInsets.all(10.0),
+              padding: const EdgeInsets.all(10.0),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(30),
               ),
               child: LinearPercentIndicator(
-                barRadius: Radius.circular(100),
+                barRadius: const Radius.circular(100),
                 animation: true,
                 lineHeight: 20.0,
                 animationDuration: 1000,
@@ -58,7 +58,7 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
               ),
             ),
             Container(
-              padding: EdgeInsets.only(left: 23),
+              padding: const EdgeInsets.only(left: 23),
               alignment: Alignment.bottomLeft,
               child: RichText(
                 text: TextSpan(
@@ -80,29 +80,29 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
               //     //   fontSize: 20.0),
               // ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 80,
             ),
             Container(
-              padding: EdgeInsets.only(left: 23),
+              padding: const EdgeInsets.only(left: 23),
               alignment: Alignment.bottomLeft,
               child: Text("Subscription", style: FStyle.getBTS(18)),
             ),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             Container(
-              padding: EdgeInsets.only(left: 23),
+              padding: const EdgeInsets.only(left: 23),
               alignment: Alignment.bottomLeft,
               child: Text(
                   "Your free trial for 10MB plan will be expired at June,03,2022",
                   style: FStyle.getHTS(12)),
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             Container(
-              margin: EdgeInsets.all(0),
+              margin: const EdgeInsets.all(0),
               width: MediaQuery.of(context).size.width,
               child: SizedBox(
                 height: 180,
@@ -111,7 +111,7 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
                     physics: const BouncingScrollPhysics(),
                     itemCount: items.length,
                     scrollDirection: Axis.vertical,
-                    padding: EdgeInsets.all(0),
+                    padding: const EdgeInsets.all(0),
                     itemBuilder: (ctx, index) {
                       return GestureDetector(
                         onTap: () {
@@ -125,8 +125,8 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
                         },
                         child: AnimatedContainer(
                             duration: const Duration(milliseconds: 200),
-                            margin:
-                                EdgeInsets.only(left: 20, right: 20, top: 15),
+                            margin: const EdgeInsets.only(
+                                left: 20, right: 20, top: 15),
                             width: 110,
                             height: 43,
                             decoration: BoxDecoration(
@@ -151,7 +151,7 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
                                       borderRadius: BorderRadius.circular(25)),
                                   width: 100,
                                   height: 40,
-                                  margin: EdgeInsets.all(4),
+                                  margin: const EdgeInsets.all(4),
                                   duration: const Duration(milliseconds: 200),
                                   child: Center(
                                     child: Text(
@@ -167,7 +167,7 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
                                   ),
                                 ),
                                 Padding(
-                                  padding: EdgeInsets.only(left: 5),
+                                  padding: const EdgeInsets.only(left: 5),
                                   child: Text(
                                     items[index],
                                     style: FStyle.getHTS(
@@ -180,7 +180,8 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
                                   ),
                                 ),
                                 Padding(
-                                  padding: EdgeInsets.only(left: 50, right: 10),
+                                  padding: const EdgeInsets.only(
+                                      left: 50, right: 10),
                                   child: RoundCheckBox(
                                     size: 15,
                                     checkedWidget: const Icon(
@@ -188,8 +189,8 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
                                       color: FColor.white,
                                       size: 10,
                                     ),
-                                    checkedColor: Color(0xFF3C78FF),
-                                    uncheckedColor: Color(0x003C78FF),
+                                    checkedColor: const Color(0xFF3C78FF),
+                                    uncheckedColor: const Color(0x003C78FF),
                                     border: Border.all(
                                         color: current == index
                                             ? FColor.colorBlue108
@@ -206,7 +207,7 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
                     }),
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 40,
             ),
             ButtonWidget(

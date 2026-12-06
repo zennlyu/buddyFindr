@@ -26,7 +26,7 @@ class _RescuePageState extends State<RescuePage> {
         tag: DateTime.now().millisecondsSinceEpoch.toString() + "RescueLogic",
         init: RescueLogic(),
         builder: (ctrl) => Obx(() => Scaffold(
-            appBar: FAppBar(
+            appBar: const FAppBar(
               title: "Rescue",
             ),
             backgroundColor: FColor.white,
@@ -49,7 +49,7 @@ class _RescuePageState extends State<RescuePage> {
                           child: Container(
                             width: 80,
                             height: 26,
-                            margin: EdgeInsets.only(right: 5),
+                            margin: const EdgeInsets.only(right: 5),
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
                               color: ctrl.currentType.value == RescueType.Mine
@@ -122,8 +122,8 @@ class _RescuePageState extends State<RescuePage> {
         FRoute.push(FRoute.catLostMain, arguments: {"petId": info.petId});
       },
       child: Container(
-        margin: EdgeInsets.all(20),
-        padding: EdgeInsets.all(15),
+        margin: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(15),
         height: 100,
         decoration: BoxDecoration(
             color: FColor.white,
@@ -139,7 +139,7 @@ class _RescuePageState extends State<RescuePage> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
-              margin: EdgeInsets.only(right: 20),
+              margin: const EdgeInsets.only(right: 20),
               alignment: Alignment.centerRight,
               height: 70,
               width: 70,
@@ -198,8 +198,8 @@ class _RescuePageState extends State<RescuePage> {
         FRoute.push(FRoute.catLostMain, arguments: {"petId": info.petId});
       },
       child: Container(
-          margin: EdgeInsets.all(20),
-          padding: EdgeInsets.only(left: 15, top: 15, bottom: 15),
+          margin: const EdgeInsets.all(20),
+          padding: const EdgeInsets.only(left: 15, top: 15, bottom: 15),
           height: 100,
           decoration: BoxDecoration(
               color: FColor.white,
@@ -220,14 +220,14 @@ class _RescuePageState extends State<RescuePage> {
                 height: 70,
                 radius: 35,
               ),
-              SizedBox(
+              const SizedBox(
                 width: 20,
               ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    constraints: BoxConstraints(
+                    constraints: const BoxConstraints(
                       maxWidth: 170,
                     ),
                     child: Text(
@@ -238,13 +238,13 @@ class _RescuePageState extends State<RescuePage> {
                           color: FColor.black, fontWeight: FontWeight.bold),
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 5,
                   ),
                   Row(
                     children: [
                       Text("Lost", style: FStyle.getHTS(11)),
-                      FSvgImage(
+                      const FSvgImage(
                         'assets/icons_v2.1/colcok.svg',
                         width: 13,
                         height: 12,
@@ -254,13 +254,13 @@ class _RescuePageState extends State<RescuePage> {
                               DateTime.fromMicrosecondsSinceEpoch(
                                   int.parse(info.lostTs!) * 1000)),
                           style: FStyle.getHTS(11)),
-                      FSvgImage(
+                      const FSvgImage(
                         'assets/icons_v2.1/location_d.svg',
                         width: 13,
                         height: 12,
                       ),
                       Container(
-                        constraints: BoxConstraints(
+                        constraints: const BoxConstraints(
                           maxWidth: 60,
                         ),
                         child: Text(
@@ -271,7 +271,7 @@ class _RescuePageState extends State<RescuePage> {
                       )
                     ],
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 5,
                   ),
                   Text(
@@ -297,9 +297,9 @@ class _RescuePageState extends State<RescuePage> {
                 child: Container(
                   alignment: Alignment.center,
                   color: FColor.white,
-                  padding: EdgeInsets.only(right: 10),
+                  padding: const EdgeInsets.only(right: 10),
                   // height: 50,
-                  child: FSvgImage(
+                  child: const FSvgImage(
                     'assets/icons_v2.1/start.svg',
                     width: 15,
                     height: 15,

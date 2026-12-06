@@ -13,7 +13,7 @@ class StartMark extends StatefulWidget {
   final String? date;
   final String? image;
 
-  StartMark({Key? key, this.getBitmapImage, this.date, this.image})
+  const StartMark({Key? key, this.getBitmapImage, this.date, this.image})
       : super(key: key);
 
   @override
@@ -37,7 +37,7 @@ class _StartMarkState extends State<StartMark> {
         fit: BoxFit.fill,
       );
     } else {
-      image = Stack(
+      image = const Stack(
         children: [
           Align(
             alignment: AlignmentDirectional.center,
@@ -84,7 +84,7 @@ class _StartMarkState extends State<StartMark> {
           alignment: Alignment.center,
           children: [
             Container(
-              margin: EdgeInsets.only(top: 30),
+              margin: const EdgeInsets.only(top: 30),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(100),
                 child: Container(
@@ -96,14 +96,14 @@ class _StartMarkState extends State<StartMark> {
             ),
             Container(
               // height: 40,
-              padding: EdgeInsets.fromLTRB(10, 5, 10, 5),
-              margin: EdgeInsets.only(bottom: 40),
-              constraints: BoxConstraints(minWidth: 60),
+              padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
+              margin: const EdgeInsets.only(bottom: 40),
+              constraints: const BoxConstraints(minWidth: 60),
               decoration: BoxDecoration(
                 color:
                     isStyle ? FColor.colorBlue6C7AF4 : FColor.colorBlueE9ECFF,
-                borderRadius: BorderRadius.all(Radius.circular(30)),
-                boxShadow: [
+                borderRadius: const BorderRadius.all(Radius.circular(30)),
+                boxShadow: const [
                   BoxShadow(
                       color: Color(0x25434560),
                       offset: Offset(1, 1), //阴影y轴偏移量
@@ -133,7 +133,7 @@ class _StartMarkState extends State<StartMark> {
               ),
             ),
             Container(
-              margin: EdgeInsets.only(bottom: 10),
+              margin: const EdgeInsets.only(bottom: 10),
               child: FSvgImage(
                 'assets/icons_v2.1/chatBottom.svg',
                 width: 16,

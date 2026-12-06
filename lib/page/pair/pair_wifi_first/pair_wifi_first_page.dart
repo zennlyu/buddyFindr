@@ -154,11 +154,11 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
               body: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  NavBackItem(),
-                  SizedBox(height: 20),
+                  const NavBackItem(),
+                  const SizedBox(height: 20),
                   Container(
                     alignment: Alignment.centerLeft,
-                    margin: EdgeInsets.only(left: 33),
+                    margin: const EdgeInsets.only(left: 33),
                     child: Text('Network setting',
                         style: FStyle.getBTS(36.sp),
                         textAlign: TextAlign.center),
@@ -189,12 +189,12 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
                               border: InputBorder.none,
                               focusedBorder: InputBorder.none,
                               enabledBorder: InputBorder.none,
-                              contentPadding: EdgeInsets.only(left: 10),
+                              contentPadding: const EdgeInsets.only(left: 10),
                               hintText: 'Password'.tr,
                               hintStyle: FStyle.getHTS(
                                 14.sp,
                               ),
-                              prefixIcon: Padding(
+                              prefixIcon: const Padding(
                                   padding:
                                       EdgeInsets.symmetric(horizontal: 10)),
                               suffixIcon: GestureDetector(
@@ -202,8 +202,8 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
                                   ctrl.clickEye();
                                 },
                                 child: Padding(
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 10),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 10),
                                     child: SizedBox(
                                       width: 20,
                                       height: 20,
@@ -240,7 +240,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
                       FRoute.push(FRoute.home);
                     },
                   ),
-                  SizedBox(height: 50)
+                  const SizedBox(height: 50)
                 ],
               ),
             ));

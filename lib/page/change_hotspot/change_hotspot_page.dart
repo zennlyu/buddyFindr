@@ -26,7 +26,7 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
               appBar: FAppBar(title: 'Change Hotspot'.tr),
               bottomNavigationBar: SafeArea(
                 child: Padding(
-                    padding: EdgeInsets.only(bottom: 50),
+                    padding: const EdgeInsets.only(bottom: 50),
                     child: ButtonWidget(
                       color: FColor.colorBlue6C8AF4,
                       radius: 70,
@@ -53,7 +53,7 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                             border: InputBorder.none,
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
-                            contentPadding: EdgeInsets.only(left: 10),
+                            contentPadding: const EdgeInsets.only(left: 10),
                             isCollapsed: true,
                             hintText: 'First Hotspot'.tr,
                             hintStyle: FStyle.getHTS(
@@ -77,12 +77,12 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                                 border: InputBorder.none,
                                 focusedBorder: InputBorder.none,
                                 enabledBorder: InputBorder.none,
-                                contentPadding: EdgeInsets.only(left: 10),
+                                contentPadding: const EdgeInsets.only(left: 10),
                                 hintText: 'Password'.tr,
                                 hintStyle: FStyle.getHTS(
                                   14.sp,
                                 ),
-                                prefixIcon: Padding(
+                                prefixIcon: const Padding(
                                     padding:
                                         EdgeInsets.symmetric(horizontal: 10)),
                                 suffixIcon: GestureDetector(
@@ -90,8 +90,8 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                                     ctrl.clickHotspotEye(1);
                                   },
                                   child: Padding(
-                                      padding:
-                                          EdgeInsets.symmetric(horizontal: 10),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 10),
                                       child: SizedBox(
                                         width: 20,
                                         height: 20,
@@ -108,11 +108,11 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                           ),
                         )),
                     // Container(height: 1,width: MediaQuery.of(context).size.width,color: Colors.grey,margin: EdgeInsets.only(bottom: 10.w)),
-                    SizedBox(
+                    const SizedBox(
                       height: 20,
                     ),
 
-                    SizedBox(
+                    const SizedBox(
                       height: 20,
                     ),
                     BorderWidget(
@@ -128,7 +128,7 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                             border: InputBorder.none,
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
-                            contentPadding: EdgeInsets.only(left: 10),
+                            contentPadding: const EdgeInsets.only(left: 10),
                             isCollapsed: true,
                             hintText: 'Second Hotspot'.tr,
                             hintStyle: FStyle.getHTS(
@@ -152,12 +152,12 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                                 border: InputBorder.none,
                                 focusedBorder: InputBorder.none,
                                 enabledBorder: InputBorder.none,
-                                contentPadding: EdgeInsets.only(left: 10),
+                                contentPadding: const EdgeInsets.only(left: 10),
                                 hintText: 'Password'.tr,
                                 hintStyle: FStyle.getHTS(
                                   14.sp,
                                 ),
-                                prefixIcon: Padding(
+                                prefixIcon: const Padding(
                                     padding:
                                         EdgeInsets.symmetric(horizontal: 10)),
                                 suffixIcon: GestureDetector(
@@ -165,8 +165,8 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                                     ctrl.clickHotspotEye(2);
                                   },
                                   child: Padding(
-                                      padding:
-                                          EdgeInsets.symmetric(horizontal: 10),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 10),
                                       child: SizedBox(
                                         width: 20,
                                         height: 20,
@@ -182,11 +182,11 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                             onChanged: (v) => logic.inputHotspotPassword(v, 2),
                           ),
                         )),
-                    SizedBox(
+                    const SizedBox(
                       height: 20,
                     ),
 
-                    SizedBox(
+                    const SizedBox(
                       height: 20,
                     ),
                     BorderWidget(
@@ -202,7 +202,7 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                             border: InputBorder.none,
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
-                            contentPadding: EdgeInsets.only(left: 10),
+                            contentPadding: const EdgeInsets.only(left: 10),
                             isCollapsed: true,
                             hintText: 'Third Hotspot'.tr,
                             hintStyle: FStyle.getHTS(
@@ -226,12 +226,12 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                                 border: InputBorder.none,
                                 focusedBorder: InputBorder.none,
                                 enabledBorder: InputBorder.none,
-                                contentPadding: EdgeInsets.only(left: 10),
+                                contentPadding: const EdgeInsets.only(left: 10),
                                 hintText: 'Password'.tr,
                                 hintStyle: FStyle.getHTS(
                                   14.sp,
                                 ),
-                                prefixIcon: Padding(
+                                prefixIcon: const Padding(
                                     padding:
                                         EdgeInsets.symmetric(horizontal: 10)),
                                 suffixIcon: GestureDetector(
@@ -239,8 +239,8 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                                     ctrl.clickHotspotEye(3);
                                   },
                                   child: Padding(
-                                      padding:
-                                          EdgeInsets.symmetric(horizontal: 10),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 10),
                                       child: SizedBox(
                                         width: 20,
                                         height: 20,

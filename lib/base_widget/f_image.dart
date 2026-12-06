@@ -12,7 +12,7 @@ class FSvgImage extends StatelessWidget {
   final double radius;
   final String? url;
 
-  FSvgImage(this.name,
+  const FSvgImage(this.name,
       {this.width, this.height, this.color, this.radius = 0, this.url});
 
   @override
@@ -46,7 +46,7 @@ class FImage extends StatelessWidget {
   final String? url;
   final BoxFit fit;
 
-  FImage(this.name,
+  const FImage(this.name,
       {this.width,
       this.fit = BoxFit.fill,
       this.height,
@@ -86,7 +86,7 @@ Widget NetSvgImgView(String url,
     PlaceholderWidgetBuilder? placeholder,
     LoadingErrorWidgetBuilder? errorWidget,
     bool showErr = true}) {
-  if (url.endsWith(".svg")) return SizedBox();
+  if (url.endsWith(".svg")) return const SizedBox();
   // assets/avt/official/cat_shadow/1/1D4.svg
   // 'assets/icons/pair.gif'gif
   if (url.contains("/res/avt/")) {

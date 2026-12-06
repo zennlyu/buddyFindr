@@ -13,7 +13,7 @@ class Bubble extends StatefulWidget {
   final Color? backGroundColor;
   final FBubbleType fBubbleType;
   final ValueChanged<String>? onChanged;
-  Bubble(this.text,
+  const Bubble(this.text,
       {this.backGroundColor,
       this.fBubbleType = FBubbleType.top,
       this.onChanged});
@@ -72,9 +72,9 @@ class _BubbleState extends State<Bubble> {
               key: Key('${widget.text} chat'),
               textAlign: TextAlign.center,
               initialValue: widget.text,
-              style: TextStyle(color: FColor.white),
+              style: const TextStyle(color: FColor.white),
               onChanged: widget.onChanged,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                   border: UnderlineInputBorder(
                       borderSide: BorderSide(color: FColor.white)),
                   focusedBorder: UnderlineInputBorder(

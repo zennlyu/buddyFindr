@@ -110,7 +110,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
               padding: EdgeInsets.only(left: 20.w, top: 30.w),
               child: Row(
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     width: 20,
                   ),
                   Expanded(
@@ -126,7 +126,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
               padding: EdgeInsets.only(left: 20.w, right: 38.w, top: 5.w),
               child: Row(
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     width: 20,
                   ),
                   Expanded(
@@ -142,7 +142,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
               padding: EdgeInsets.symmetric(vertical: 20.w, horizontal: 20.w),
               child: Row(
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     width: 20,
                   ),
                   Expanded(
@@ -193,7 +193,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                     border: InputBorder.none,
                     focusedBorder: InputBorder.none,
                     enabledBorder: InputBorder.none,
-                    contentPadding: EdgeInsets.only(left: 10),
+                    contentPadding: const EdgeInsets.only(left: 10),
                     isCollapsed: true,
                     hintText: 'First Wifi'.tr,
                     hintStyle: FStyle.getHTS(
@@ -216,7 +216,8 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                       border: InputBorder.none,
                       focusedBorder: InputBorder.none,
                       enabledBorder: InputBorder.none,
-                      contentPadding: EdgeInsets.only(left: 10, bottom: 10),
+                      contentPadding:
+                          const EdgeInsets.only(left: 10, bottom: 10),
                       hintText: 'Password'.tr,
                       hintStyle: FStyle.getHTS(
                         14.sp,
@@ -232,7 +233,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                   left: 20.w, right: 38.w, bottom: 20.w, top: 20.w),
               child: Row(
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     width: 20,
                   ),
                   Expanded(
@@ -256,7 +257,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                     border: InputBorder.none,
                     focusedBorder: InputBorder.none,
                     enabledBorder: InputBorder.none,
-                    contentPadding: EdgeInsets.only(left: 10),
+                    contentPadding: const EdgeInsets.only(left: 10),
                     isCollapsed: true,
                     hintText: 'Second Wifi'.tr,
                     hintStyle: FStyle.getHTS(
@@ -279,7 +280,8 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                       border: InputBorder.none,
                       focusedBorder: InputBorder.none,
                       enabledBorder: InputBorder.none,
-                      contentPadding: EdgeInsets.only(left: 10, bottom: 10),
+                      contentPadding:
+                          const EdgeInsets.only(left: 10, bottom: 10),
                       hintText: 'Password'.tr,
                       hintStyle: FStyle.getHTS(
                         14.sp,
@@ -295,7 +297,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
               padding: EdgeInsets.only(left: 20.w, top: 30.w),
               child: Row(
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     width: 20,
                   ),
                   Expanded(
@@ -311,7 +313,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
               padding: EdgeInsets.only(left: 20.w, right: 38.w, top: 5.w),
               child: Row(
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     width: 20,
                   ),
                   Expanded(
@@ -329,7 +331,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                   left: 20.w, right: 38.w, bottom: 20.w, top: 20.w),
               child: Row(
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     width: 20,
                   ),
                   Expanded(
@@ -352,7 +354,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                     border: InputBorder.none,
                     focusedBorder: InputBorder.none,
                     enabledBorder: InputBorder.none,
-                    contentPadding: EdgeInsets.only(left: 10),
+                    contentPadding: const EdgeInsets.only(left: 10),
                     isCollapsed: true,
                     hintText: 'First Hotspot'.tr,
                     hintStyle: FStyle.getHTS(
@@ -377,7 +379,8 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                       border: InputBorder.none,
                       focusedBorder: InputBorder.none,
                       enabledBorder: InputBorder.none,
-                      contentPadding: EdgeInsets.only(left: 10, bottom: 10),
+                      contentPadding:
+                          const EdgeInsets.only(left: 10, bottom: 10),
                       hintText: 'Password'.tr,
                       hintStyle: FStyle.getHTS(
                         14.sp,
@@ -394,7 +397,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                   left: 20.w, right: 38.w, bottom: 20.w, top: 20.w),
               child: Row(
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     width: 20,
                   ),
                   Expanded(
@@ -417,7 +420,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                     border: InputBorder.none,
                     focusedBorder: InputBorder.none,
                     enabledBorder: InputBorder.none,
-                    contentPadding: EdgeInsets.only(left: 10),
+                    contentPadding: const EdgeInsets.only(left: 10),
                     isCollapsed: true,
                     hintText: 'Second Hotspot'.tr,
                     hintStyle: FStyle.getHTS(
@@ -440,7 +443,8 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                       border: InputBorder.none,
                       focusedBorder: InputBorder.none,
                       enabledBorder: InputBorder.none,
-                      contentPadding: EdgeInsets.only(left: 10, bottom: 10),
+                      contentPadding:
+                          const EdgeInsets.only(left: 10, bottom: 10),
                       hintText: 'Password'.tr,
                       hintStyle: FStyle.getHTS(
                         14.sp,
@@ -450,7 +454,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                     onChanged: (v) => logic.inputHotspotPassword(v, 2),
                   ),
                 )),
-            SizedBox(
+            const SizedBox(
               height: 30,
             ),
             ButtonWidget(
@@ -465,7 +469,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                 Get.back();
               },
             ),
-            SizedBox(
+            const SizedBox(
               height: 30,
             ),
           ],

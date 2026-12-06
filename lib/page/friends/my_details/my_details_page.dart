@@ -36,12 +36,12 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                   child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     height: 10,
                   ),
                   Row(
                     children: [
-                      SizedBox(
+                      const SizedBox(
                         width: 80,
                       ),
                       GestureDetector(
@@ -51,8 +51,8 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                           });
                         },
                         child: Container(
-                          padding: EdgeInsets.fromLTRB(15, 5, 15, 5),
-                          decoration: BoxDecoration(
+                          padding: const EdgeInsets.fromLTRB(15, 5, 15, 5),
+                          decoration: const BoxDecoration(
                               color: FColor.colorBlueE9ECFF,
                               borderRadius: BorderRadius.only(
                                 topRight: Radius.circular(15),
@@ -68,15 +68,16 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                     ],
                   ),
                   Container(
-                    margin: EdgeInsets.only(left: 34, right: 34),
+                    margin: const EdgeInsets.only(left: 34, right: 34),
                     child: _contentItem(ctrl),
                   ),
                   Container(
-                    margin: EdgeInsets.only(left: 34, right: 34, bottom: 20),
+                    margin:
+                        const EdgeInsets.only(left: 34, right: 34, bottom: 20),
                     child: _infoCardItem(ctrl),
                   ),
                   _photoItem(ctrl),
-                  SizedBox(
+                  const SizedBox(
                     height: 20,
                   ),
                   ButtonWidget(
@@ -89,7 +90,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                       ctrl.save();
                     },
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 10,
                   ),
                   GestureDetector(
@@ -118,7 +119,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                           )
                         ],
                       ))),
-                  SizedBox(
+                  const SizedBox(
                     height: 30,
                   ),
                 ],
@@ -130,35 +131,35 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(
+        const SizedBox(
           height: 20,
         ),
         Text(
           ctrl.petInfo.value.name ?? "",
           style: FStyle.getBTS(16),
         ),
-        SizedBox(
+        const SizedBox(
           height: 5,
         ),
         Text(
           "${FUtil.getAgeByBri(DateTime.parse(ctrl.petInfo.value.birthday ?? "2022-10-10"))} years old, ${ctrl.petInfo.value.weight}Lb",
           style: FStyle.getHTS(12),
         ),
-        SizedBox(
+        const SizedBox(
           height: 5,
         ),
         Text(
           "${ctrl.petInfo.value.breed}, ${PetLabels.gender(ctrl.petInfo.value)}",
           style: FStyle.getHTS(12),
         ),
-        SizedBox(
+        const SizedBox(
           height: 5,
         ),
         Text(
           ctrl.selectedPetInfoAddress.value,
           style: FStyle.getHTS(12),
         ),
-        SizedBox(
+        const SizedBox(
           height: 20,
         ),
         Text(
@@ -173,7 +174,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
     return Row(
       children: [
         Container(
-            margin: EdgeInsets.only(
+            margin: const EdgeInsets.only(
               right: 10,
             ),
             alignment: Alignment.centerRight,
@@ -183,7 +184,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(200),
-                  child: FImage(
+                  child: const FImage(
                     'assets/icons/cat.png',
                     url:
                         "https://tag.followcat.net/res/lostpet/1567079582559899648/3e5c36b7-62db-4aa8-9b34-36b04061cdeb",
@@ -202,7 +203,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                     ))
               ],
             )),
-        Expanded(child: SizedBox()),
+        const Expanded(child: SizedBox()),
         Column(
           children: [
             Text(
@@ -215,7 +216,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
             )
           ],
         ),
-        SizedBox(
+        const SizedBox(
           width: 20,
         ),
         Column(
@@ -241,7 +242,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
           padding: EdgeInsets.zero,
           shrinkWrap: true,
           itemCount: ctrl.petPhotos.length < 4 ? ctrl.petPhotos.length + 1 : 4,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2, mainAxisSpacing: 15, crossAxisSpacing: 15),
           itemBuilder: (context, index) => _photoChildItem(index, ctrl)),
     );
@@ -266,7 +267,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                 borderRadius: BorderRadius.circular(15),
               ),
               child: ctrl.petPhotos.length < index + 1
-                  ? Icon(
+                  ? const Icon(
                       CupertinoIcons.plus,
                       color: FColor.colorGray808080,
                     )
@@ -283,15 +284,15 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                       ctrl.petPhotos.removeAt(index);
                     },
                     child: Container(
-                      padding: EdgeInsets.only(top: 5),
+                      padding: const EdgeInsets.only(top: 5),
                       width: 20,
                       height: 20,
                       decoration: BoxDecoration(
                           color: FColor.black.withValues(alpha: 0.5),
-                          borderRadius: BorderRadius.only(
+                          borderRadius: const BorderRadius.only(
                             topRight: Radius.circular(15),
                           )),
-                      child: Icon(
+                      child: const Icon(
                         CupertinoIcons.clear_thick,
                         color: FColor.white,
                         size: 10,
@@ -323,6 +324,6 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
         fit: BoxFit.fill,
       );
     }
-    return SizedBox();
+    return const SizedBox();
   }
 }

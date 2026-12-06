@@ -82,7 +82,7 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
                     endDrawer: EndDrawerPage(),
                     body: TabBarView(
                       controller: tabController,
-                      physics: NeverScrollableScrollPhysics(),
+                      physics: const NeverScrollableScrollPhysics(),
                       children: [
                         PlacePage(openEndDrawer),
                         MessagePage(openEndDrawer),
@@ -98,7 +98,7 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
                     bottomNavigationBar: SafeArea(
                       child: Obx(() => Container(
                             height: 65,
-                            decoration: BoxDecoration(
+                            decoration: const BoxDecoration(
                               color: FColor.white,
                               borderRadius: BorderRadius.only(
                                   topLeft: Radius.circular(20),
@@ -172,7 +172,7 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
                 })),
         onWillPop: () async {
           if (DateTime.now().difference(_lastPressed) >
-              Duration(
+              const Duration(
                 milliseconds: 1500,
               )) {
             FTips.toast('out_app'.tr);

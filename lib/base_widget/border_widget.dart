@@ -8,7 +8,7 @@ class BorderWidget extends StatefulWidget {
   final EdgeInsetsGeometry? margin;
   final double? width;
   final BoxDecoration? decoration;
-  BorderWidget(
+  const BorderWidget(
       {required this.child,
       this.margin,
       this.width,

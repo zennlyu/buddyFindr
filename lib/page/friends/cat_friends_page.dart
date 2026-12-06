@@ -43,7 +43,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
             "CatFriendsLogic",
         init: CatFriendsLogic(),
         builder: (ctrl) => Scaffold(
-            appBar: FAppBar(
+            appBar: const FAppBar(
               title: "Friends",
             ),
             backgroundColor: FColor.white,
@@ -52,7 +52,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                     Container(
                         width: 170,
                         height: 30,
-                        margin: EdgeInsets.only(bottom: 10),
+                        margin: const EdgeInsets.only(bottom: 10),
                         decoration: BoxDecoration(
                           color: FColor.colorGrayF2F2F2,
                           borderRadius: BorderRadius.circular(34),
@@ -67,7 +67,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                               child: Container(
                                 width: 80,
                                 height: 26,
-                                margin: EdgeInsets.only(right: 5),
+                                margin: const EdgeInsets.only(right: 5),
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
                                   color: ctrl.currentType.value ==
@@ -117,7 +117,8 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                             removeTop: true,
                             context: context,
                             child: Padding(
-                              padding: EdgeInsets.only(top: 10, bottom: 10),
+                              padding:
+                                  const EdgeInsets.only(top: 10, bottom: 10),
                               child: ListView.builder(
                                   itemCount: FUtil.lengthOfList(ctrl.petList),
                                   itemBuilder: (context, index) =>
@@ -138,8 +139,9 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
           });
         },
         child: Container(
-          margin: EdgeInsets.only(top: 10, left: 20, right: 20, bottom: 10),
-          padding: EdgeInsets.all(15),
+          margin:
+              const EdgeInsets.only(top: 10, left: 20, right: 20, bottom: 10),
+          padding: const EdgeInsets.all(15),
           height: 100,
           decoration: BoxDecoration(
               color: FColor.white,
@@ -155,7 +157,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
-                margin: EdgeInsets.only(right: 15),
+                margin: const EdgeInsets.only(right: 15),
                 alignment: Alignment.centerRight,
                 height: 70,
                 width: 70,
@@ -177,12 +179,12 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                       style: FStyle.getHTS(18,
                           color: FColor.black, fontWeight: FontWeight.bold),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 3,
                     ),
                     Text("${item.breed}, ${FUtil.getPetGender(item.gender!)} ",
                         style: FStyle.getHTS(11)),
-                    SizedBox(
+                    const SizedBox(
                       height: 3,
                     ),
                     Text("${item.address ?? ""}", style: FStyle.getHTS(11)),
@@ -190,7 +192,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                 ),
               ),
               ctrl.currentType.value == FollowType.follower
-                  ? SizedBox()
+                  ? const SizedBox()
                   : Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -206,7 +208,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                                 },
                                 title: 'Unfollow?');
                           },
-                          child: FSvgImage(
+                          child: const FSvgImage(
                             'assets/icons_v2.1/start_blue.svg',
                             width: 18,
                             height: 17,
@@ -214,7 +216,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                         ),
                       ],
                     ),
-              SizedBox(
+              const SizedBox(
                 width: 5,
               ),
             ],

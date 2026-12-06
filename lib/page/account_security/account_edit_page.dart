@@ -49,7 +49,7 @@ class _AccountEditPageState extends State<AccountEditPage> {
               (ctrl.navTitle.value == 'Account ID' ||
                       ctrl.navTitle.value == 'Email')
                   ? _sendCodeItem(ctrl, context)
-                  : SizedBox(),
+                  : const SizedBox(),
               ctrl.slogan.value.isNotEmpty
                   ? Padding(
                       padding: EdgeInsets.only(left: 30.w, top: 12),
@@ -57,18 +57,18 @@ class _AccountEditPageState extends State<AccountEditPage> {
                         ctrl.slogan.value,
                         style: FStyle.getHTS(12, color: FColor.colorGray808080),
                       ))
-                  : SizedBox(),
-              Expanded(child: SizedBox()),
+                  : const SizedBox(),
+              const Expanded(child: SizedBox()),
               ButtonWidget(
                 color: FColor.colorBlue6C8AF4,
                 radius: 20,
-                margin: EdgeInsets.only(left: 36, right: 36, bottom: 8),
+                margin: const EdgeInsets.only(left: 36, right: 36, bottom: 8),
                 title: 'Set',
                 onTap: () {
                   ctrl.saveEvent(context);
                 },
               ),
-              SizedBox(
+              const SizedBox(
                 height: 100,
               )
             ]))));
@@ -76,7 +76,7 @@ class _AccountEditPageState extends State<AccountEditPage> {
 
   _sendCodeItem(AccountEditPageLogic ctrl, BuildContext context) {
     return Container(
-        margin: EdgeInsets.only(top: 12),
+        margin: const EdgeInsets.only(top: 12),
         height: 40,
         child: BorderWidget(
             margin: EdgeInsets.only(left: 20.w, right: 20.w),
@@ -95,7 +95,7 @@ class _AccountEditPageState extends State<AccountEditPage> {
                     border: InputBorder.none,
                     focusedBorder: InputBorder.none,
                     enabledBorder: InputBorder.none,
-                    contentPadding: EdgeInsets.only(bottom: 5, left: 15),
+                    contentPadding: const EdgeInsets.only(bottom: 5, left: 15),
                     hintStyle: FStyle.getHTS(14.sp),
                     hintText: 'Send verification code'.tr,
                   ),
@@ -106,7 +106,7 @@ class _AccountEditPageState extends State<AccountEditPage> {
                     ctrl.sendCode();
                   },
                   child: Container(
-                    padding: EdgeInsets.only(left: 20, right: 10),
+                    padding: const EdgeInsets.only(left: 20, right: 10),
                     width: 70,
                     alignment: Alignment.center,
                     child: Text(ctrl.sendText.value,
@@ -140,15 +140,15 @@ class _AccountEditPageState extends State<AccountEditPage> {
                     border: InputBorder.none,
                     focusedBorder: InputBorder.none,
                     enabledBorder: InputBorder.none,
-                    contentPadding: EdgeInsets.only(top: 10, left: 15),
+                    contentPadding: const EdgeInsets.only(top: 10, left: 15),
                     hintStyle: FStyle.getHTS(14.sp),
                     hintText: 'Please Enter'.tr,
                     suffixIcon: GestureDetector(
                       onTap: ctrl.cleanName,
                       behavior: HitTestBehavior.opaque,
                       child: Container(
-                        padding: EdgeInsets.symmetric(vertical: 10),
-                        child: FSvgImage(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: const FSvgImage(
                           'assets/icons_v2.1/info_shut.svg',
                           width: 13,
                           height: 15,
@@ -174,24 +174,24 @@ class _AccountEditPageState extends State<AccountEditPage> {
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
                             Container(
-                              padding: EdgeInsets.only(right: 5),
+                              padding: const EdgeInsets.only(right: 5),
                               child: Text(
                                 '+${ctrl.selectZone.value.zone.toString()}',
                                 textAlign: TextAlign.right,
                                 style: FStyle.getBTS(12),
                               ),
                             ),
-                            FSvgImage(
+                            const FSvgImage(
                               'assets/icons_v2.1/jiantou.svg',
                               width: 10,
                               height: 6,
                             ),
-                            SizedBox(
+                            const SizedBox(
                               width: 10,
                             )
                           ],
                         ))
-                    : SizedBox(),
+                    : const SizedBox(),
               ],
             )));
   }

@@ -13,7 +13,7 @@ class AboutPage extends StatelessWidget {
     return GetBuilder<AboutLogic>(
         init: AboutLogic(),
         builder: (ctrl) => Scaffold(
-              appBar: FAppBar(title: 'About'),
+              appBar: const FAppBar(title: 'About'),
               backgroundColor: FColor.white,
               body: Padding(
                 padding: EdgeInsets.only(left: 33.w, right: 25.w, top: 44.w),

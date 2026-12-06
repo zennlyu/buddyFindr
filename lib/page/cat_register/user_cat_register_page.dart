@@ -30,18 +30,18 @@ class _UserCatRegisterPage extends State<UserCatRegisterPage> {
     return GetBuilder<CatRegisterLogic>(
         init: CatRegisterLogic(),
         builder: (ctrl) => Scaffold(
-              appBar: FAppBar(title: "Add Pet"),
+              appBar: const FAppBar(title: "Add Pet"),
               body: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: 25),
-                  Expanded(child: SizedBox()),
+                  const SizedBox(height: 25),
+                  const Expanded(child: SizedBox()),
                   Center(
                     // margin: EdgeInsets.only(left: 33),
                     child: Text('I want to add a',
                         style: FStyle.getBTS(36), textAlign: TextAlign.center),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 50,
                   ),
                   GestureDetector(
@@ -60,7 +60,7 @@ class _UserCatRegisterPage extends State<UserCatRegisterPage> {
                       ))),
                   Center(
                     child: Container(
-                      margin: EdgeInsets.only(top: 20, bottom: 20),
+                      margin: const EdgeInsets.only(top: 20, bottom: 20),
                       width: 106.sp,
                       height: 1,
                       color: FColor.colorGrayB2B2B2,
@@ -80,7 +80,7 @@ class _UserCatRegisterPage extends State<UserCatRegisterPage> {
                                   : FColor.textClick),
                         ),
                       ))),
-                  Expanded(child: SizedBox()),
+                  const Expanded(child: SizedBox()),
                   ButtonWidget(
                     height: 40.w,
                     radius: 31.w,
@@ -94,7 +94,7 @@ class _UserCatRegisterPage extends State<UserCatRegisterPage> {
                       });
                     },
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 50,
                   ),
                 ],

@@ -15,7 +15,7 @@ class DashBoard extends StatefulWidget {
   final double max;
   final double progress;
 
-  DashBoard({
+  const DashBoard({
     Key? key,
     this.width = 180,
     this.height = 180,
@@ -33,28 +33,28 @@ class _DashBoardState extends State<DashBoard> {
   Widget build(BuildContext context) => GetBuilder<DashBoardLogic>(
         init: DashBoardLogic(),
         builder: (ctrl) => Scaffold(
-          appBar: FAppBar(title: "Track Setting"),
+          appBar: const FAppBar(title: "Track Setting"),
           body: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
               Stack(alignment: AlignmentDirectional.center, children: [
                 ctrl.item.mode == 0
-                    ? FImage(
+                    ? const FImage(
                         "assets/icons/watch_light1.png",
                         width: 300,
                         height: 300,
                       )
                     : ctrl.item.mode == 1
-                        ? FImage(
+                        ? const FImage(
                             "assets/icons/watch_middle.png",
                             width: 300,
                             height: 300,
                           )
-                        : FImage(
+                        : const FImage(
                             "assets/icons/watch_high.png",
                             width: 300,
                             height: 300,
@@ -67,7 +67,7 @@ class _DashBoardState extends State<DashBoard> {
                 maxLines: 2,
                 textAlign: TextAlign.center,
               ),
-              SizedBox(
+              const SizedBox(
                 height: 8,
               ),
               Text(
@@ -80,9 +80,9 @@ class _DashBoardState extends State<DashBoard> {
               Center(
                 child: Container(
                   // margin:  EdgeInsets.all(100),
-                  margin: EdgeInsets.only(
+                  margin: const EdgeInsets.only(
                       left: 100, right: 100, bottom: 100, top: 30),
-                  padding: EdgeInsets.only(top: 25, bottom: 25),
+                  padding: const EdgeInsets.only(top: 25, bottom: 25),
                   decoration: BoxDecoration(
                       color: FColor.white,
                       borderRadius: BorderRadius.circular((25)),
@@ -96,7 +96,7 @@ class _DashBoardState extends State<DashBoard> {
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       InkWell(
-                        child: Icon(Icons.remove),
+                        child: const Icon(Icons.remove),
                         onTap: () {
                           setState(() {
                             if (ctrl.item.mode! <= 2 && ctrl.item.mode! >= 1) {
@@ -109,7 +109,7 @@ class _DashBoardState extends State<DashBoard> {
                         },
                       ),
                       InkWell(
-                        child: Icon(Icons.add),
+                        child: const Icon(Icons.add),
                         onTap: () {
                           setState(() {
                             if (ctrl.item.mode! <= 1 && ctrl.item.mode! >= 0) {

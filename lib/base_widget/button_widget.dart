@@ -14,7 +14,7 @@ class ButtonWidget extends StatefulWidget {
   final TextStyle? style;
   final bool showShadow;
 
-  ButtonWidget(
+  const ButtonWidget(
       {this.child,
       this.margin,
       this.showShadow = true,

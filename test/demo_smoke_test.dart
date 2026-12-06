@@ -57,7 +57,7 @@ void main() {
       final options = RequestOptions(path: '/v1/breeds');
       final res = await adapter.fetch(
         options,
-        Stream<Uint8List>.empty(),
+        const Stream<Uint8List>.empty(),
         null,
       );
 

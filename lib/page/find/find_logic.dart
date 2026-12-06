@@ -108,7 +108,7 @@ class FindLogic extends GetxController {
       case RawSocketEvent.read:
         {
           Datagram dg = _bindSocket.receive()!;
-          var decoder = Utf8Decoder();
+          var decoder = const Utf8Decoder();
           String msg = decoder.convert(dg.data); // 将UTF8数据解码
           AppLog.d(
               '收到来自${dg.address.toString()}:${dg.port}的数据：${dg.data.length}字节数据 内容:$msg');
@@ -192,7 +192,7 @@ class FindLogic extends GetxController {
     update();
     //不延迟的话执行绘制可能会出错
     getDistance();
-    Future.delayed(Duration(seconds: 2), () {
+    Future.delayed(const Duration(seconds: 2), () {
       _updateLatLng();
       addPolyline();
     });
@@ -249,7 +249,7 @@ class FindLogic extends GetxController {
       await buzz(1, onSuccess: () {
         currentType.value = FindType.voice;
         update();
-        Future.delayed(Duration(seconds: 60), () async {
+        Future.delayed(const Duration(seconds: 60), () async {
           if (currentType.value == FindType.voice) {
             await buzz(0, onSuccess: () {
               currentType.value = FindType.voiceFinish;
@@ -277,7 +277,7 @@ class FindLogic extends GetxController {
         await _updateLatLng();
         await getInfoList();
 
-        Future.delayed(Duration(seconds: 2), () {
+        Future.delayed(const Duration(seconds: 2), () {
           currentType.value = FindType.finish;
           update();
         });
@@ -318,7 +318,7 @@ class FindLogic extends GetxController {
       points: _createPoints(),
     );
     polylines[polylineId] = polyline;
-    await Future.delayed(Duration(milliseconds: 500), () {});
+    await Future.delayed(const Duration(milliseconds: 500), () {});
     // await getInfoList();
     update();
   }
@@ -400,7 +400,7 @@ class FindLogic extends GetxController {
     Image image = await ImageDraw.getImageFromPath(
         FUtil.getUrl(PetStore().defaultCollarInfo.avt ?? ''));
     BitmapDescriptor icon =
-        await ImageDraw.getMarkerIcon(image, Size(120, 120));
+        await ImageDraw.getMarkerIcon(image, const Size(120, 120));
     addMarker(latLng, PetStore().defaultCollarInfo.petId ?? '', icon);
     //添加用户
     addUser();
@@ -423,7 +423,7 @@ class FindLogic extends GetxController {
     final Marker marker = Marker(
       markerId: markerId,
       position: latLng,
-      anchor: Offset(0.5, 0.5),
+      anchor: const Offset(0.5, 0.5),
       icon: icon,
     );
     markers[markerId] = marker;

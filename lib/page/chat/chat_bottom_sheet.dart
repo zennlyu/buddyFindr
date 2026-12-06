@@ -32,7 +32,7 @@ class ChatBottomSheet extends StatefulWidget {
   final Function? updateFollow;
   final ChatUser? sendUser;
 
-  ChatBottomSheet(this.friendPetId, this.friendUserId, this.friendPetAvt,
+  const ChatBottomSheet(this.friendPetId, this.friendUserId, this.friendPetAvt,
       this.friendPetName,
       {this.updateFollow, this.sendUser});
 
@@ -119,7 +119,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
         chatList.add(chatInfo);
         setState(() {});
         Future.delayed(
-            Duration(milliseconds: 200),
+            const Duration(milliseconds: 200),
             () => scrollController
                 .jumpTo(scrollController.position.maxScrollExtent));
       } else {
@@ -206,15 +206,16 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
                   child: Row(
                     children: [
                       Text(widget.friendPetName, style: FStyle.getBTS(17.sp)),
-                      Expanded(child: SizedBox()),
+                      const Expanded(child: SizedBox()),
                       GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: () {
                           follow();
                         },
                         child: isFollow
-                            ? FSvgImage('assets/icons/favorite.svg')
-                            : FSvgImage('assets/icons/favorite_border.svg'),
+                            ? const FSvgImage('assets/icons/favorite.svg')
+                            : const FSvgImage(
+                                'assets/icons/favorite_border.svg'),
                       )
                     ],
                   ),
@@ -245,7 +246,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
                                 border: InputBorder.none,
                                 focusedBorder: InputBorder.none,
                                 enabledBorder: InputBorder.none,
-                                contentPadding: EdgeInsets.only(left: 10),
+                                contentPadding: const EdgeInsets.only(left: 10),
                                 counterText: '',
                                 hintStyle: TextStyle(
                                     fontSize: 14.sp, color: FColor.textHint),
@@ -317,7 +318,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
     if (item.isMine(SessionStore().userToken.userid)) {
       //他人
       return Padding(
-          padding: EdgeInsets.symmetric(vertical: 5),
+          padding: const EdgeInsets.symmetric(vertical: 5),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -326,7 +327,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
                   width: 36.w,
                   height: 36.w,
                   radius: 100),
-              SizedBox(width: 5),
+              const SizedBox(width: 5),
               Bubble('${item.msg?.text ?? ''}',
                   fBubbleType: FBubbleType.left,
                   backGroundColor: FColor.primeColor),
@@ -335,13 +336,13 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
     }
     //自己
     return Padding(
-        padding: EdgeInsets.symmetric(vertical: 5),
+        padding: const EdgeInsets.symmetric(vertical: 5),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
             Bubble('${item.msg?.text ?? ''}', fBubbleType: FBubbleType.right),
-            SizedBox(width: 5),
+            const SizedBox(width: 5),
             FImage('',
                 url: widget.sendUser?.avt ?? PetStore().defaultPetInfo.avt,
                 width: 36.w,

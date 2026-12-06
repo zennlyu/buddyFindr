@@ -153,11 +153,11 @@ class _PairWifiPage extends State<PairWifiPage> {
               body: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  NavBackItem(),
-                  SizedBox(height: 20),
+                  const NavBackItem(),
+                  const SizedBox(height: 20),
                   Container(
                     alignment: Alignment.centerLeft,
-                    margin: EdgeInsets.only(left: 33),
+                    margin: const EdgeInsets.only(left: 33),
                     child: Text('Network setting',
                         style: FStyle.getBTS(36.sp),
                         textAlign: TextAlign.center),
@@ -165,8 +165,8 @@ class _PairWifiPage extends State<PairWifiPage> {
                   SizedBox(height: 40.w),
                   Container(
                     alignment: Alignment.centerLeft,
-                    padding: EdgeInsets.only(bottom: 20),
-                    margin: EdgeInsets.only(left: 33),
+                    padding: const EdgeInsets.only(bottom: 20),
+                    margin: const EdgeInsets.only(left: 33),
                     child: Text('Wi-Fi',
                         style: FStyle.getBTS(21.sp),
                         textAlign: TextAlign.center),
@@ -185,7 +185,7 @@ class _PairWifiPage extends State<PairWifiPage> {
                           border: InputBorder.none,
                           focusedBorder: InputBorder.none,
                           enabledBorder: InputBorder.none,
-                          contentPadding: EdgeInsets.only(left: 10),
+                          contentPadding: const EdgeInsets.only(left: 10),
                           isCollapsed: true,
                           hintText: 'First Wi-Fi'.tr,
                           hintStyle: FStyle.getHTS(
@@ -209,7 +209,7 @@ class _PairWifiPage extends State<PairWifiPage> {
                           border: InputBorder.none,
                           focusedBorder: InputBorder.none,
                           enabledBorder: InputBorder.none,
-                          contentPadding: EdgeInsets.only(left: 10),
+                          contentPadding: const EdgeInsets.only(left: 10),
                           isCollapsed: true,
                           hintText: 'Password'.tr,
                           hintStyle: FStyle.getHTS(
@@ -222,8 +222,8 @@ class _PairWifiPage extends State<PairWifiPage> {
                   SizedBox(height: 20.h),
                   Container(
                     alignment: Alignment.centerLeft,
-                    padding: EdgeInsets.only(bottom: 20),
-                    margin: EdgeInsets.only(left: 33),
+                    padding: const EdgeInsets.only(bottom: 20),
+                    margin: const EdgeInsets.only(left: 33),
                     child: Text('Hotspot (Emergency connection)',
                         style: FStyle.getBTS(21.sp),
                         textAlign: TextAlign.center),
@@ -242,7 +242,7 @@ class _PairWifiPage extends State<PairWifiPage> {
                           border: InputBorder.none,
                           focusedBorder: InputBorder.none,
                           enabledBorder: InputBorder.none,
-                          contentPadding: EdgeInsets.only(left: 10),
+                          contentPadding: const EdgeInsets.only(left: 10),
                           isCollapsed: true,
                           hintText: 'Hotspot ID *'.tr,
                           hintStyle: FStyle.getHTS(
@@ -266,7 +266,7 @@ class _PairWifiPage extends State<PairWifiPage> {
                           border: InputBorder.none,
                           focusedBorder: InputBorder.none,
                           enabledBorder: InputBorder.none,
-                          contentPadding: EdgeInsets.only(left: 10),
+                          contentPadding: const EdgeInsets.only(left: 10),
                           isCollapsed: true,
                           hintText: 'Password *'.tr,
                           hintStyle: FStyle.getHTS(
@@ -278,7 +278,7 @@ class _PairWifiPage extends State<PairWifiPage> {
                   ),
                   SizedBox(height: 20.h),
                   Container(
-                    margin: EdgeInsets.only(left: 33, right: 33),
+                    margin: const EdgeInsets.only(left: 33, right: 33),
                     child: Text(
                         'Please fill in your phone’s hotspot, it can be useful when in emergent case (in no WiFi and no cellular environment).',
                         style:
@@ -309,7 +309,7 @@ class _PairWifiPage extends State<PairWifiPage> {
                       Get.back();
                     },
                   ),
-                  SizedBox(height: 50)
+                  const SizedBox(height: 50)
                 ],
               ),
             ));

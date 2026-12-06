@@ -7,7 +7,7 @@ class CameraButton extends StatefulWidget {
   final bool? isRecording;
   final Function? onTap;
 
-  CameraButton({
+  const CameraButton({
     Key? key,
     this.captureMode,
     this.isRecording,
@@ -22,7 +22,7 @@ class _CameraButtonState extends State<CameraButton>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late double _scale;
-  Duration _duration = Duration(milliseconds: 100);
+  Duration _duration = const Duration(milliseconds: 100);
 
   @override
   void initState() {
@@ -116,7 +116,7 @@ class CameraButtonPainter extends CustomPainter {
                 size.width - (17 * 2),
                 size.height - (17 * 2),
               ),
-              Radius.circular(12.0)),
+              const Radius.circular(12.0)),
           bgPainter);
     } else {
       bgPainter.color =

@@ -18,7 +18,7 @@ class DetachCollarBottomSheet {
 class DetachCollarPage extends StatefulWidget {
   final String cId;
 
-  DetachCollarPage(this.cId);
+  const DetachCollarPage(this.cId);
 
   @override
   State<DetachCollarPage> createState() => _DetachCollarPageState();
@@ -47,14 +47,14 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
         height: 180,
         child: PageView(
           controller: logic.pageController,
-          physics: NeverScrollableScrollPhysics(),
+          physics: const NeverScrollableScrollPhysics(),
           children: [stepPage1(), stepPage2(), stepPage3()],
         ));
   }
 
   Widget stepPage1() {
     return Container(
-        margin: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
+        margin: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -80,7 +80,7 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
                           height: 30,
                           child: Text("Yes", style: FStyle.getBTS(12)),
                         ))),
-                SizedBox(
+                const SizedBox(
                   width: 20,
                 ),
                 Expanded(
@@ -107,7 +107,7 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
 
   Widget stepPage2() {
     return Container(
-        margin: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 15),
+        margin: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 15),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -118,7 +118,7 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
                 style: FStyle.getBTS(14, color: FColor.colorGray808080)),
             Container(
                 height: 40,
-                margin: EdgeInsets.only(top: 15),
+                margin: const EdgeInsets.only(top: 15),
                 child: BorderWidget(
                     margin: EdgeInsets.only(left: 20.w, right: 20.w),
                     decoration: BoxDecoration(
@@ -144,7 +144,7 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
                             contentPadding:
-                                EdgeInsets.only(bottom: 10, left: 15),
+                                const EdgeInsets.only(bottom: 10, left: 15),
                             hintStyle: FStyle.getHTS(14.sp),
                             hintText: 'Code',
                           ),
@@ -155,7 +155,7 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
                             logic.sendCode();
                           },
                           child: Container(
-                            padding: EdgeInsets.only(left: 20, right: 10),
+                            padding: const EdgeInsets.only(left: 20, right: 10),
                             width: 70,
                             alignment: Alignment.center,
                             child: Text(logic.sendText.value,
@@ -167,7 +167,7 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
                         )
                       ],
                     ))),
-            SizedBox(
+            const SizedBox(
               height: 15,
             ),
             Row(
@@ -191,7 +191,7 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
                           child: Text("Remove",
                               style: FStyle.getBTS(12, color: Colors.red)),
                         ))),
-                SizedBox(
+                const SizedBox(
                   width: 20,
                 ),
                 Expanded(
@@ -218,19 +218,19 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
 
   Widget stepPage3() {
     return Container(
-        margin: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
+        margin: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text("Delete Account?", style: FStyle.getBTS(18)),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             Text("Thanks for your presious time. You’re welcome to come back?",
                 textAlign: TextAlign.center,
                 style: FStyle.getBTS(14, color: FColor.colorGray808080)),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             ButtonWidget(

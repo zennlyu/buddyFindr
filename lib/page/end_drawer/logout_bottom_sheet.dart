@@ -35,7 +35,7 @@ class LogoutBottomSheet {
                     child: Text(
                       '@${SessionStore().userInfo.name}',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Color(0xff979797)),
+                      style: const TextStyle(color: Color(0xff979797)),
                     )),
                 GestureDetector(
                   onTap: () {

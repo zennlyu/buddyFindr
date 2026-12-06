@@ -5,7 +5,7 @@ class RemoveItem extends StatefulWidget {
   final Widget child;
   final Function? remove;
   final int index;
-  RemoveItem(this.child, this.index, {this.remove});
+  const RemoveItem(this.child, this.index, {this.remove});
 
   @override
   _RemoveItemState createState() => _RemoveItemState();

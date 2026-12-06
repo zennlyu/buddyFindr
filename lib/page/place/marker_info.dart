@@ -17,7 +17,7 @@ class MarkerInfo extends StatefulWidget {
   final bool? isHospital;
   final bool isSelect;
 
-  MarkerInfo(
+  const MarkerInfo(
       {Key? key,
       this.getBitmapImage,
       this.info,
@@ -69,7 +69,7 @@ class _MarkerInfoState extends State<MarkerInfo> {
       key: markerKey,
       child: Container(
         // color: Colors.red,
-        constraints: BoxConstraints(
+        constraints: const BoxConstraints(
           maxWidth: 240,
         ),
         // height: widget.info.pet.status?.isNotEmpty == true ? 230:170,
@@ -78,7 +78,7 @@ class _MarkerInfoState extends State<MarkerInfo> {
           children: [
             if (widget.info?.pet?.petId == PetStore().defaultPetInfo.petId)
               Container(
-                margin: EdgeInsets.only(top: 30),
+                margin: const EdgeInsets.only(top: 30),
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
@@ -108,7 +108,7 @@ class _MarkerInfoState extends State<MarkerInfo> {
               ),
             if (widget.info?.pet?.petId != PetStore().defaultPetInfo.petId)
               Container(
-                margin: EdgeInsets.only(top: 30),
+                margin: const EdgeInsets.only(top: 30),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(100),
                   child: Container(
@@ -119,14 +119,14 @@ class _MarkerInfoState extends State<MarkerInfo> {
                 ),
               ),
             Container(
-                padding: EdgeInsets.fromLTRB(10, 5, 10, 5),
-                margin: EdgeInsets.only(bottom: 40),
+                padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
+                margin: const EdgeInsets.only(bottom: 40),
                 decoration: BoxDecoration(
                   color: widget.isSelect
                       ? FColor.colorBlue6C7AF4
                       : FColor.colorBlueE9EEFF,
-                  borderRadius: BorderRadius.all(Radius.circular(30)),
-                  boxShadow: [
+                  borderRadius: const BorderRadius.all(Radius.circular(30)),
+                  boxShadow: const [
                     BoxShadow(
                         color: Color(0x25434560),
                         offset: Offset(1, 1), //阴影y轴偏移量
@@ -144,7 +144,7 @@ class _MarkerInfoState extends State<MarkerInfo> {
                       color: widget.isSelect ? FColor.white : FColor.black),
                 )),
             Container(
-              margin: EdgeInsets.only(bottom: 10),
+              margin: const EdgeInsets.only(bottom: 10),
               child: FSvgImage(
                 'assets/icons_v2.1/chatBottom.svg',
                 width: 16,

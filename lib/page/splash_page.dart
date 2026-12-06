@@ -17,7 +17,7 @@ class _SplashPageState extends State<SplashPage> {
         body: Container(
             height: double.infinity,
             width: double.infinity,
-            decoration: BoxDecoration(color: FColor.colorBlue6C7EF4
+            decoration: const BoxDecoration(color: FColor.colorBlue6C7EF4
                 // gradient: LinearGradient(
                 //     begin: Alignment.topCenter,
                 //     end: Alignment.bottomCenter,
@@ -65,7 +65,7 @@ class _SplashPageState extends State<SplashPage> {
 
   // 倒计时
   void countDown() {
-    var _duration = new Duration(seconds: 3);
+    var _duration = const Duration(seconds: 3);
     new Future.delayed(_duration, newHomePage);
   }
 

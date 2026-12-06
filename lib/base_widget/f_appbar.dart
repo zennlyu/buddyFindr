@@ -33,7 +33,7 @@ class FAppBar extends StatefulWidget implements PreferredSizeWidget {
   final Widget? leading;
   final bool needLeading;
   final Widget? titleWidget;
-  FAppBar(
+  const FAppBar(
       {this.title,
       this.elevation,
       this.backAction,
@@ -50,7 +50,7 @@ class FAppBar extends StatefulWidget implements PreferredSizeWidget {
   _FAppBarState createState() => _FAppBarState();
 
   @override
-  Size get preferredSize => Size.fromHeight(56.0);
+  Size get preferredSize => const Size.fromHeight(56.0);
 }
 
 class _FAppBarState extends State<FAppBar> {
@@ -65,7 +65,8 @@ class _FAppBarState extends State<FAppBar> {
       elevation: 0,
       leading: widget.needLeading
           ? new IconButton(
-              icon: widget.leading ?? FSvgImage('assets/icons_v2.1/back.svg'),
+              icon: widget.leading ??
+                  const FSvgImage('assets/icons_v2.1/back.svg'),
               color: widget.color,
               onPressed: () {
                 widget.backAction?.call();
@@ -79,7 +80,7 @@ class _FAppBarState extends State<FAppBar> {
       /// 为了适配安卓标题居中
       centerTitle: true,
       backgroundColor: widget.backgroundColor,
-      iconTheme: IconThemeData(),
+      iconTheme: const IconThemeData(),
       actions: widget.actions,
     );
   }
@@ -92,7 +93,7 @@ class TitleText extends StatelessWidget {
   //默认标准粗体
   final FontWeight? titleFontWeight;
 
-  TitleText({this.titleContent, this.titleColor, this.titleFontWeight});
+  const TitleText({this.titleContent, this.titleColor, this.titleFontWeight});
 
   @override
   Widget build(BuildContext context) {
@@ -108,7 +109,7 @@ class NavBackItem extends StatefulWidget {
   final VoidCallback? backAction;
   final String? navTitle;
   final Widget? rightChild;
-  NavBackItem({this.backAction, this.navTitle, this.rightChild});
+  const NavBackItem({this.backAction, this.navTitle, this.rightChild});
   @override
   State<NavBackItem> createState() => _NavBackItemState();
 }
@@ -117,14 +118,14 @@ class _NavBackItemState extends State<NavBackItem> {
   @override
   Widget build(BuildContext context) {
     return Container(
-        margin: EdgeInsets.only(top: 30),
+        margin: const EdgeInsets.only(top: 30),
         // color: Colors.red,
         height: 45,
         child: Stack(children: [
           Positioned(
             left: 0,
             child: IconButton(
-              icon: FSvgImage(
+              icon: const FSvgImage(
                 'assets/icons_v2.1/back.svg',
                 width: 45,
                 height: 45,
@@ -145,7 +146,7 @@ class _NavBackItemState extends State<NavBackItem> {
           ),
           Positioned(
             right: 0,
-            child: widget.rightChild ?? SizedBox(),
+            child: widget.rightChild ?? const SizedBox(),
           ),
         ]));
   }
@@ -153,7 +154,7 @@ class _NavBackItemState extends State<NavBackItem> {
 
 class BottomLine extends StatefulWidget {
   final EdgeInsetsGeometry? margin;
-  BottomLine({this.margin});
+  const BottomLine({this.margin});
 
   @override
   State<BottomLine> createState() => _BottomLineState();
@@ -163,7 +164,7 @@ class _BottomLineState extends State<BottomLine> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: widget.margin ?? EdgeInsets.only(left: 0, right: 0),
+      margin: widget.margin ?? const EdgeInsets.only(left: 0, right: 0),
       height: 1,
       color: FColor.colorGrayE6E6E6,
     );

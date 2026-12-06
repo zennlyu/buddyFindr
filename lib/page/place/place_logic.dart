@@ -98,7 +98,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   var markers_main = <MarkerId, Marker>{}.obs;
 
   List<Place> items = [];
-  final CameraPosition parisCameraPosition =
+  CameraPosition parisCameraPosition =
       CameraPosition(target: LatLng(48.856613, 2.352222), zoom: 12.0);
 
   var generatedMapMarkers = <MarkerId, Marker>{}.obs;
@@ -123,7 +123,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   late BuildContext context;
   Completer<GoogleMapController> gMapCtrl = Completer();
 
-  CameraPosition mapCenter = CameraPosition(
+  CameraPosition mapCenter = const CameraPosition(
     target: LatLng(22.75398559, 113.9257981),
     zoom: 3,
   );
@@ -390,7 +390,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
         .toList();
 
     update();
-    await Future.delayed(Duration(milliseconds: 500));
+    await Future.delayed(const Duration(milliseconds: 500));
     // manager.updateMarkers;
     manager.updateMap();
   }
@@ -597,7 +597,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
           zoom: 20)));
     }
 
-    Future.delayed(Duration(seconds: 2), () => focusing.value = false);
+    Future.delayed(const Duration(seconds: 2), () => focusing.value = false);
     //getInfoList();
   }
 
@@ -637,7 +637,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     final Polyline polyline = polylineSource(polylineId, list);
     polylines[polylineId] = polyline;
     DateTime dateTime = DateTime.now();
-    DateTime dateTime1 = DateTime.now().subtract(Duration(days: 1));
+    DateTime dateTime1 = DateTime.now().subtract(const Duration(days: 1));
     if (list.isNotEmpty) {
       infoList.clear();
       infoList.value = [
@@ -695,7 +695,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     final Polyline polyline = polylineSource(polylineId, list);
     polylines[polylineId] = polyline;
     DateTime dateTime = DateTime.now();
-    DateTime dateTime1 = DateTime.now().subtract(Duration(days: 7));
+    DateTime dateTime1 = DateTime.now().subtract(const Duration(days: 7));
     if (list.isNotEmpty) {
       infoList.clear();
       infoList.value = [
@@ -753,7 +753,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     final Polyline polyline = polylineSource(polylineId, list);
     polylines[polylineId] = polyline;
     DateTime dateTime = DateTime.now();
-    DateTime dateTime1 = DateTime.now().subtract(Duration(days: 30));
+    DateTime dateTime1 = DateTime.now().subtract(const Duration(days: 30));
     if (list.isNotEmpty) {
       infoList.clear();
       infoList.value = [

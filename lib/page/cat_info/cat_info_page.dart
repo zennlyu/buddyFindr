@@ -26,7 +26,7 @@ class CatInfoPage extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        NavBackItem(),
+                        const NavBackItem(),
                         SizedBox(height: 25.h),
                         Container(
                           margin: EdgeInsets.only(left: 33.w),
@@ -80,7 +80,7 @@ class CatInfoPage extends StatelessWidget {
                                               color: FColor.borderBg,
                                               alignment: Alignment.center,
                                               child: ctrl.url.value.isEmpty
-                                                  ? SizedBox(
+                                                  ? const SizedBox(
                                                       width: 100,
                                                       height: 100,
                                                     )
@@ -104,7 +104,7 @@ class CatInfoPage extends StatelessWidget {
                                     )),
                               ))
                         ]),
-                        SizedBox(height: 20),
+                        const SizedBox(height: 20),
                         _inputItem(InfoType.name, ctrl, context),
                         _inputItem(InfoType.gender, ctrl, context),
                         _inputItem(InfoType.breeds, ctrl, context),
@@ -194,7 +194,7 @@ class CatInfoPage extends StatelessWidget {
                               focusedBorder: InputBorder.none,
                               enabledBorder: InputBorder.none,
                               contentPadding:
-                                  EdgeInsets.only(left: 15, top: 10),
+                                  const EdgeInsets.only(left: 15, top: 10),
                               hintStyle: FStyle.getHTS(
                                 14.sp,
                               ),
@@ -203,8 +203,9 @@ class CatInfoPage extends StatelessWidget {
                                 onTap: ctrl.cleanName,
                                 behavior: HitTestBehavior.opaque,
                                 child: Container(
-                                    padding: EdgeInsets.symmetric(vertical: 10),
-                                    child: FSvgImage(
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 10),
+                                    child: const FSvgImage(
                                       'assets/icons_v2.1/info_shut.svg',
                                       width: 13,
                                       height: 15,
@@ -266,7 +267,7 @@ class CatInfoPage extends StatelessWidget {
                                 Expanded(
                                     child: Container(
                                   alignment: Alignment.centerLeft,
-                                  padding: EdgeInsets.only(left: 15),
+                                  padding: const EdgeInsets.only(left: 15),
                                   child: Text(
                                       FUtil.isEmptyString(value)
                                           ? 'Please Select'.tr
@@ -282,12 +283,12 @@ class CatInfoPage extends StatelessWidget {
                                           ? 13.w
                                           : 15.w),
                                   child: type == InfoType.birthday
-                                      ? FSvgImage(
+                                      ? const FSvgImage(
                                           'assets/icons_v2.1/calendar.svg',
                                           width: 13,
                                           height: 15,
                                         )
-                                      : FSvgImage(
+                                      : const FSvgImage(
                                           'assets/icons_v2.1/jiantou.svg',
                                           width: 10,
                                           height: 6,
@@ -314,7 +315,7 @@ class CatInfoPage extends StatelessWidget {
                   color: FColor.colorGrayF2F2F2),
               child: genderItem()),
         ),
-        SizedBox(
+        const SizedBox(
           width: 10,
         ),
         BorderWidget(
@@ -329,7 +330,7 @@ class CatInfoPage extends StatelessWidget {
             },
             child: Container(
                 alignment: Alignment.center,
-                margin: EdgeInsets.all(5),
+                margin: const EdgeInsets.all(5),
                 // width: 80,
                 decoration: BoxDecoration(
                   color: logic.spayed.value
@@ -338,7 +339,7 @@ class CatInfoPage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Padding(
-                  padding: EdgeInsets.fromLTRB(12, 4, 12, 4),
+                  padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
                   child: Text(
                     "Spayed",
                     style: FStyle.getHTS(12,
@@ -359,7 +360,7 @@ class CatInfoPage extends StatelessWidget {
       return Row(
         // mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SizedBox(
+          const SizedBox(
             width: 5,
           ),
           GestureDetector(
@@ -370,7 +371,7 @@ class CatInfoPage extends StatelessWidget {
             child: Container(
                 alignment: Alignment.center,
                 width: width * 0.5,
-                margin: EdgeInsets.only(top: 5, bottom: 5),
+                margin: const EdgeInsets.only(top: 5, bottom: 5),
                 decoration: BoxDecoration(
                   color: logic.genderInt.value == 1
                       ? FColor.colorBlue6C8AF4
@@ -378,7 +379,7 @@ class CatInfoPage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Padding(
-                  padding: EdgeInsets.fromLTRB(12, 4, 12, 4),
+                  padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
                   child: Text(
                     "Male",
                     style: FStyle.getHTS(12,
@@ -387,7 +388,7 @@ class CatInfoPage extends StatelessWidget {
                   ),
                 )),
           ),
-          Expanded(
+          const Expanded(
             child: SizedBox(),
           ),
           GestureDetector(
@@ -396,7 +397,7 @@ class CatInfoPage extends StatelessWidget {
               logic.setGender(2);
             },
             child: Container(
-                margin: EdgeInsets.only(top: 5, bottom: 5),
+                margin: const EdgeInsets.only(top: 5, bottom: 5),
                 width: width * 0.5,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
@@ -406,7 +407,7 @@ class CatInfoPage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Padding(
-                  padding: EdgeInsets.fromLTRB(12, 4, 12, 4),
+                  padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
                   child: Text(
                     "Female",
                     style: FStyle.getHTS(12,
@@ -415,7 +416,7 @@ class CatInfoPage extends StatelessWidget {
                   ),
                 )),
           ),
-          SizedBox(
+          const SizedBox(
             width: 5,
           ),
         ],

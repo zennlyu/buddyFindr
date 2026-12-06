@@ -24,7 +24,7 @@ class SetPetStateBottomSheet {
 class SetPetState extends StatefulWidget {
   final Function callbackT;
 
-  SetPetState(this.callbackT, {Key? key}) : super(key: key);
+  const SetPetState(this.callbackT, {Key? key}) : super(key: key);
 
   @override
   State<SetPetState> createState() => _SetPetStateState();
@@ -36,7 +36,7 @@ class _SetPetStateState extends State<SetPetState> {
   @override
   Widget build(BuildContext context) {
     return Container(
-        margin: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
+        margin: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -48,7 +48,7 @@ class _SetPetStateState extends State<SetPetState> {
                 )),
             Container(
                 height: 40,
-                margin: EdgeInsets.only(top: 10),
+                margin: const EdgeInsets.only(top: 10),
                 child: BorderWidget(
                     margin: EdgeInsets.only(left: 20.w, right: 20.w),
                     decoration: BoxDecoration(
@@ -69,12 +69,13 @@ class _SetPetStateState extends State<SetPetState> {
                         border: InputBorder.none,
                         focusedBorder: InputBorder.none,
                         enabledBorder: InputBorder.none,
-                        contentPadding: EdgeInsets.only(bottom: 10, left: 15),
+                        contentPadding:
+                            const EdgeInsets.only(bottom: 10, left: 15),
                         hintStyle: FStyle.getHTS(14.sp),
                         hintText: 'Please Enter',
                       ),
                     ))),
-            SizedBox(
+            const SizedBox(
               height: 15,
             ),
             Row(

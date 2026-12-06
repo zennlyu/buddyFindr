@@ -53,7 +53,7 @@ class _LoginWelcomePageState extends State<LoginWelcomePage> {
                     style: FStyle.getBTS(32),
                   ),
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 80,
                 ),
                 thirdTypeItem("Google", () {
@@ -63,7 +63,7 @@ class _LoginWelcomePageState extends State<LoginWelcomePage> {
                 thirdTypeItem("Facebook", () {
                   logic.signInWithFaceBook();
                 }),
-                SizedBox(
+                const SizedBox(
                   height: 10,
                 ),
                 Row(
@@ -84,7 +84,7 @@ class _LoginWelcomePageState extends State<LoginWelcomePage> {
                     ))
                   ],
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 20,
                 ),
                 ButtonWidget(
@@ -98,7 +98,7 @@ class _LoginWelcomePageState extends State<LoginWelcomePage> {
                 ),
                 Container(
                     alignment: Alignment.centerLeft,
-                    margin: EdgeInsets.only(top: 7),
+                    margin: const EdgeInsets.only(top: 7),
                     padding: EdgeInsets.only(
                       bottom: 45.w,
                     ),
@@ -115,7 +115,7 @@ class _LoginWelcomePageState extends State<LoginWelcomePage> {
                               ..onTap = () {
                                 Navigator.of(context).push(
                                     CupertinoPageRoute(builder: (context) {
-                                  return WebPage(
+                                  return const WebPage(
                                     initialUrl:
                                         'http://www.bgwxc.com/module/article/article.php?tid=5&aid=2',
                                     title: '用户协议',
@@ -134,7 +134,7 @@ class _LoginWelcomePageState extends State<LoginWelcomePage> {
                               ..onTap = () {
                                 Navigator.of(context).push(
                                     CupertinoPageRoute(builder: (context) {
-                                  return WebPage(
+                                  return const WebPage(
                                     initialUrl:
                                         'http://www.bgwxc.com/module/article/article.php?tid=5&aid=2',
                                     title: '用户协议',
@@ -145,7 +145,7 @@ class _LoginWelcomePageState extends State<LoginWelcomePage> {
                     )),
                 Container(
                     alignment: Alignment.centerLeft,
-                    margin: EdgeInsets.only(top: 50),
+                    margin: const EdgeInsets.only(top: 50),
                     padding: EdgeInsets.only(
                       bottom: 45.w,
                     ),
@@ -200,7 +200,7 @@ class _LoginWelcomePageState extends State<LoginWelcomePage> {
     return GestureDetector(
       onTap: function,
       child: Container(
-        margin: EdgeInsets.only(top: 10, bottom: 10),
+        margin: const EdgeInsets.only(top: 10, bottom: 10),
         height: 40.h,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
@@ -214,7 +214,7 @@ class _LoginWelcomePageState extends State<LoginWelcomePage> {
             FSvgImage(
               svgName,
             ),
-            SizedBox(
+            const SizedBox(
               width: 10,
             ),
             Text(

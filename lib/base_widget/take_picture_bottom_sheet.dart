@@ -39,7 +39,7 @@ class TakePictureBottomSheet {
                 ListTile(
                   title: Text('Photograph'.tr,
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Color(0xff979797))),
+                      style: const TextStyle(color: Color(0xff979797))),
                   onTap: () async {
                     XFile? image = await _picker.pickImage(
                         source: ImageSource.camera,
@@ -54,7 +54,7 @@ class TakePictureBottomSheet {
                 ListTile(
                   title: Text('Select From Album'.tr,
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Color(0xff979797))),
+                      style: const TextStyle(color: Color(0xff979797))),
                   onTap: () async {
                     XFile? image = await _picker.pickImage(
                         source: ImageSource.gallery,
@@ -75,7 +75,7 @@ class TakePictureBottomSheet {
                       width: MediaQuery.of(context).size.width,
                       child: Text('Cancel'.tr,
                           textAlign: TextAlign.center,
-                          style: TextStyle(color: Color(0xff979797)))),
+                          style: const TextStyle(color: Color(0xff979797)))),
                 ),
               ],
             ),

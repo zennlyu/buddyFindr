@@ -71,9 +71,9 @@ class _SettingPacePage extends State<SettingPacePage> {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             Container(
-                margin: EdgeInsets.all(10.0),
+                margin: const EdgeInsets.all(10.0),
                 width: 390,
                 decoration: BoxDecoration(
                     color: FColor.borderBg,
@@ -91,7 +91,7 @@ class _SettingPacePage extends State<SettingPacePage> {
                         physics: const BouncingScrollPhysics(),
                         itemCount: items.length,
                         scrollDirection: Axis.horizontal,
-                        padding: EdgeInsets.only(left: 5, right: 5),
+                        padding: const EdgeInsets.only(left: 5, right: 5),
                         itemBuilder: (ctx, index) {
                           return GestureDetector(
                             onTap: () {
@@ -102,7 +102,7 @@ class _SettingPacePage extends State<SettingPacePage> {
                             },
                             child: AnimatedContainer(
                               duration: const Duration(milliseconds: 200),
-                              margin: EdgeInsets.only(top: 5, bottom: 5),
+                              margin: const EdgeInsets.only(top: 5, bottom: 5),
                               width: MediaQuery.of(context).size.width / 3.24,
                               height: 30,
                               decoration: BoxDecoration(
@@ -121,7 +121,7 @@ class _SettingPacePage extends State<SettingPacePage> {
                   ),
                 )),
             Padding(
-              padding: EdgeInsets.all(20),
+              padding: const EdgeInsets.all(20),
               child: current == 0
                   ? Column(
                       mainAxisAlignment: MainAxisAlignment.start,
@@ -181,7 +181,7 @@ class _SettingPacePage extends State<SettingPacePage> {
                         ),
             ),
             Padding(
-                padding: EdgeInsets.all(20),
+                padding: const EdgeInsets.all(20),
                 child: Container(
                   height: MediaQuery.of(context).size.height * 0.4,
                   child: BarChart(
@@ -208,10 +208,10 @@ class _SettingPacePage extends State<SettingPacePage> {
                             ),
                           ),
                         ),
-                        topTitles: AxisTitles(
+                        topTitles: const AxisTitles(
                           sideTitles: SideTitles(showTitles: false),
                         ),
-                        rightTitles: AxisTitles(
+                        rightTitles: const AxisTitles(
                           sideTitles: SideTitles(showTitles: false),
                         ),
                       ),

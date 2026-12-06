@@ -14,7 +14,7 @@ class SeekHelpMarker extends StatefulWidget {
   final LostPetGpsInfo? info;
   final bool isSelect;
 
-  SeekHelpMarker({
+  const SeekHelpMarker({
     Key? key,
     this.getBitmapImage,
     this.info,
@@ -78,10 +78,10 @@ class _SeekHelpMarkerState extends State<SeekHelpMarker> {
               ),
             ),
             Container(
-                margin: EdgeInsets.only(bottom: 40),
-                padding: EdgeInsets.fromLTRB(10, 5, 10, 5),
+                margin: const EdgeInsets.only(bottom: 40),
+                padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
                 // constraints: BoxConstraints(minWidth: 130),
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: FColor.colorYellowFDBE1E,
                   borderRadius: BorderRadius.all(Radius.circular(30)),
                   boxShadow: [
@@ -101,8 +101,8 @@ class _SeekHelpMarkerState extends State<SeekHelpMarker> {
                   style: FStyle.getBTS(12, color: FColor.white),
                 )),
             Container(
-              margin: EdgeInsets.only(bottom: 10),
-              child: FSvgImage(
+              margin: const EdgeInsets.only(bottom: 10),
+              child: const FSvgImage(
                 'assets/icons_v2.1/chatBottom.svg',
                 width: 16,
                 height: 12,

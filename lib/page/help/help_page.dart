@@ -15,13 +15,13 @@ class HelpPage extends StatelessWidget {
     return GetBuilder<HelpLogic>(
         init: HelpLogic(),
         builder: (ctrl) => Scaffold(
-              appBar: FAppBar(
+              appBar: const FAppBar(
                 title: "Q&A",
               ),
               backgroundColor: FColor.white,
               body: Column(
                 children: [
-                  SizedBox(height: 20),
+                  const SizedBox(height: 20),
                   _item('How to connect the device'.tr, () {}),
                   _item('What if I have more than 6 cats'.tr, () {}),
                   _item('What follow-mood should I use'.tr, () {}),
@@ -43,7 +43,7 @@ class HelpPage extends StatelessWidget {
                               ),
                               alignment: Alignment.bottomLeft,
                             ),
-                            FSvgImage('assets/icons/help_message.svg')
+                            const FSvgImage('assets/icons/help_message.svg')
                           ],
                         )),
                   )
@@ -63,7 +63,8 @@ class HelpPage extends StatelessWidget {
         child: Row(
           children: [
             Expanded(child: Text(title, style: FStyle.getBTS(16.sp))),
-            Icon(Icons.keyboard_arrow_right, size: 20, color: FColor.textHint),
+            const Icon(Icons.keyboard_arrow_right,
+                size: 20, color: FColor.textHint),
           ],
         ),
       ),

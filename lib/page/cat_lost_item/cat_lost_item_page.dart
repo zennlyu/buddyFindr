@@ -24,7 +24,7 @@ class _CatLostItemPage extends State<CatLostItemPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromRGBO(245, 245, 245, 1),
+      backgroundColor: const Color.fromRGBO(245, 245, 245, 1),
       appBar: FAppBar(
         title: "Jimmy Lost".tr,
         needLeading: false,
@@ -34,14 +34,14 @@ class _CatLostItemPage extends State<CatLostItemPage> {
           Container(
             width: MediaQuery.of(context).size.width,
             height: 500,
-            padding: EdgeInsets.all(25.0),
-            decoration: BoxDecoration(
+            padding: const EdgeInsets.all(25.0),
+            decoration: const BoxDecoration(
                 color: Color.fromRGBO(123, 236, 200, 1),
                 borderRadius: BorderRadius.only(
                   bottomLeft: Radius.circular(50.0),
                   bottomRight: Radius.circular(50.0),
                 )),
-            child: Center(
+            child: const Center(
               child: Stack(
                 children: [
                   Center(

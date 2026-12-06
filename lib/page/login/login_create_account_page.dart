@@ -21,7 +21,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
       init: CreateAccountLogic(),
       builder: (ctrl) => Scaffold(
           backgroundColor: FColor.white,
-          appBar: FAppBar(),
+          appBar: const FAppBar(),
           body: Stack(
             children: [
               SizedBox(
@@ -53,7 +53,8 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                                   border: InputBorder.none,
                                   focusedBorder: InputBorder.none,
                                   enabledBorder: InputBorder.none,
-                                  contentPadding: EdgeInsets.only(left: 15),
+                                  contentPadding:
+                                      const EdgeInsets.only(left: 15),
                                   hintText: 'ID'.tr,
                                   hintStyle: FStyle.getHTS(
                                     14.sp,
@@ -75,7 +76,8 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                                   border: InputBorder.none,
                                   focusedBorder: InputBorder.none,
                                   enabledBorder: InputBorder.none,
-                                  contentPadding: EdgeInsets.only(left: 15),
+                                  contentPadding:
+                                      const EdgeInsets.only(left: 15),
                                   hintText: 'Email'.tr,
                                   hintStyle: FStyle.getHTS(
                                     14.sp,
@@ -100,8 +102,8 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                                     border: InputBorder.none,
                                     focusedBorder: InputBorder.none,
                                     enabledBorder: InputBorder.none,
-                                    contentPadding:
-                                        EdgeInsets.only(left: 15, bottom: 13),
+                                    contentPadding: const EdgeInsets.only(
+                                        left: 15, bottom: 13),
                                     hintText: 'Verification code'.tr,
                                     hintStyle: FStyle.getHTS(
                                       14.sp,
@@ -118,8 +120,8 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                                     ctrl.checkID();
                                   },
                                   child: Container(
-                                    padding:
-                                        EdgeInsets.only(left: 20, right: 10),
+                                    padding: const EdgeInsets.only(
+                                        left: 20, right: 10),
                                     width: 80,
                                     // alignment: Alignment.center,
                                     child: Text(ctrl.sendText.value,

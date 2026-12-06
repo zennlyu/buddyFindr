@@ -43,10 +43,10 @@ class _AlbumPageState extends State<AlbumPage> {
                     onPressed: () {
                       FRoute.push(FRoute.albumPhotoTaking);
                     },
-                    icon: FSvgImage('assets/icons/camera_shoot.svg',
+                    icon: const FSvgImage('assets/icons/camera_shoot.svg',
                         color: FColor.white),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     width: 10,
                   )
                 ],
@@ -62,7 +62,7 @@ class _AlbumPageState extends State<AlbumPage> {
                             FUtil.lengthOfList(ctrl.picList),
                             (index) => PhotoView(
                               backgroundDecoration:
-                                  BoxDecoration(color: FColor.black),
+                                  const BoxDecoration(color: FColor.black),
                               imageProvider: NetworkImage(FUtil.getUrl(
                                   ctrl.picList.reversed.toList()[index].path ??
                                       '')),
@@ -87,7 +87,8 @@ class _AlbumPageState extends State<AlbumPage> {
                                         behavior: HitTestBehavior.opaque,
                                         onTap: () => ctrl.select(index),
                                         child: Container(
-                                            margin: EdgeInsets.only(right: 1),
+                                            margin:
+                                                const EdgeInsets.only(right: 1),
                                             child: FImage(
                                               '',
                                               url: FUtil.getUrl(ctrl
@@ -107,7 +108,7 @@ class _AlbumPageState extends State<AlbumPage> {
                         children: [
                           Expanded(
                               child: IconButton(
-                            icon: FSvgImage(
+                            icon: const FSvgImage(
                               'assets/icons/download.svg',
                               color: FColor.white,
                             ),
@@ -122,7 +123,7 @@ class _AlbumPageState extends State<AlbumPage> {
                           )),
                           Expanded(
                               child: IconButton(
-                            icon: FSvgImage(
+                            icon: const FSvgImage(
                               'assets/icons/sync.svg',
                               color: FColor.white,
                             ),
@@ -133,7 +134,7 @@ class _AlbumPageState extends State<AlbumPage> {
                           )),
                           Expanded(
                               child: IconButton(
-                            icon: Icon(
+                            icon: const Icon(
                               Icons.delete,
                               color: FColor.white,
                             ),

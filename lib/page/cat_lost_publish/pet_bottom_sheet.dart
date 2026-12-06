@@ -9,7 +9,7 @@ class PetBottomSheet extends StatefulWidget {
   final String petId;
   final Function function;
 
-  PetBottomSheet(
+  const PetBottomSheet(
     this.petId,
     this.function, {
     Key? key,
@@ -20,7 +20,7 @@ class PetBottomSheet extends StatefulWidget {
     return showModalBottomSheet(
         context: context,
         isScrollControlled: true,
-        shape: RoundedRectangleBorder(
+        shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.only(
                 topRight: Radius.circular(20), topLeft: Radius.circular(20))),
         builder: (context) {
@@ -55,7 +55,7 @@ class _PetBottomSheetState extends State<PetBottomSheet> {
             color: FColor.colorGrayD9D9D9,
             borderRadius: BorderRadius.circular(2),
           ),
-          margin: EdgeInsets.only(top: 10, bottom: 30),
+          margin: const EdgeInsets.only(top: 10, bottom: 30),
           width: 40,
           height: 4,
         ),
@@ -86,7 +86,7 @@ class _PetBottomSheetState extends State<PetBottomSheet> {
           children: [
             Container(
               height: 70,
-              padding: EdgeInsets.only(left: 15, right: 15),
+              padding: const EdgeInsets.only(left: 15, right: 15),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -97,7 +97,7 @@ class _PetBottomSheetState extends State<PetBottomSheet> {
                     url: petInfo.avt,
                     radius: 100,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     width: 10,
                   ),
                   Expanded(
@@ -111,14 +111,14 @@ class _PetBottomSheetState extends State<PetBottomSheet> {
                         width: 24,
                         height: 24,
                       )),
-                  SizedBox(width: 10),
+                  const SizedBox(width: 10),
                 ],
               ),
             ),
             Container(
               color: FColor.colorGrayE6E6E6,
               height: 1,
-              margin: EdgeInsets.only(left: 15, right: 15),
+              margin: const EdgeInsets.only(left: 15, right: 15),
             )
           ],
         ));

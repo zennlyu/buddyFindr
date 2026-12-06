@@ -19,7 +19,7 @@ class AccountSecurityPage extends StatelessWidget {
         init: AccountSecurityLogic(),
         builder: (ctrl) => Scaffold(
               backgroundColor: FColor.white,
-              appBar: FAppBar(title: 'Account Security'),
+              appBar: const FAppBar(title: 'Account Security'),
               body: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -64,7 +64,7 @@ class AccountSecurityPage extends StatelessWidget {
                       logic.update();
                     });
                   }),
-                  Expanded(child: SizedBox()),
+                  const Expanded(child: SizedBox()),
                   TextButton(
                     onPressed: () {
                       DelectedAccountBottomSheet.show(context);
@@ -100,7 +100,7 @@ class AccountSecurityPage extends StatelessWidget {
                         style: FStyle.getHTS(16.sp,
                             color: FColor.colorGray808080)),
                     SizedBox(width: 10.w),
-                    Icon(Icons.keyboard_arrow_right,
+                    const Icon(Icons.keyboard_arrow_right,
                         size: 20, color: FColor.textHint),
                   ],
                 ),

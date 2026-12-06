@@ -38,7 +38,7 @@ class SimpleConfirmDialog extends StatefulWidget {
             ));
   }
 
-  SimpleConfirmDialog(
+  const SimpleConfirmDialog(
       {required this.width,
       required this.title,
       required this.content,
@@ -62,7 +62,7 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Container(
-              padding: EdgeInsetsDirectional.only(top: 20, start: 20),
+              padding: const EdgeInsetsDirectional.only(top: 20, start: 20),
               alignment: Alignment.center,
               child: Text(
                 widget.title!,
@@ -71,7 +71,7 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
               )),
           Container(
             alignment: AlignmentDirectional.center,
-            margin: EdgeInsetsDirectional.only(
+            margin: const EdgeInsetsDirectional.only(
               start: 20,
               end: 20,
               top: 20,
@@ -79,13 +79,13 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
             child: Text(
               widget.content,
               textScaleFactor: 1,
-              style: TextStyle(fontSize: 14),
+              style: const TextStyle(fontSize: 14),
             ),
           ),
-          SizedBox(
+          const SizedBox(
             height: 20,
           ),
-          Divider(
+          const Divider(
             thickness: 1,
             height: 1,
             color: FColor.dividerGray,

@@ -22,7 +22,7 @@ class DemoConfig {
 
   /// True if a real FC-Sign secret was provided (i.e. real backend mode).
   static final bool _hasSignSecret =
-      String.fromEnvironment('SIGN_SECRET', defaultValue: '').isNotEmpty;
+      const String.fromEnvironment('SIGN_SECRET', defaultValue: '').isNotEmpty;
 
   /// Whether the app should run as a self-contained demo.
   static final bool enabled = _explicit || !_hasSignSecret;

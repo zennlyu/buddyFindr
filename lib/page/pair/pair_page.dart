@@ -81,7 +81,7 @@ class _PairPage extends State<PairPage> {
               }
               if (initStop) {
                 BlufiPlugin.instance.scanDeviceInfo(filterString: 'BLUFI');
-                Future.delayed(Duration(seconds: 8), () {
+                Future.delayed(const Duration(seconds: 8), () {
                   if (haveBlufi) {
                     _fail(message: 'start_blufi_tip'.tr);
                     AppLog.d('请确保打开手机蓝牙和项圈准备好');
@@ -104,7 +104,7 @@ class _PairPage extends State<PairPage> {
             case BlufiKey.peripheralConnect:
               if (info.value.toString() == '1') {
                 // AppLog.d('Blufi 链接成功');
-                Future.delayed(Duration(seconds: 3), () {
+                Future.delayed(const Duration(seconds: 3), () {
                   currentKey = BlufiKey.peripheralConnect; // 当前进行到链接成功；
                   // 链接成功后 发送激活数据
                   _sendData();
@@ -163,8 +163,8 @@ class _PairPage extends State<PairPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            NavBackItem(),
-            SizedBox(height: 20),
+            const NavBackItem(),
+            const SizedBox(height: 20),
             Container(
               alignment: Alignment.centerLeft,
               padding: EdgeInsets.symmetric(horizontal: 30.w),
@@ -175,7 +175,7 @@ class _PairPage extends State<PairPage> {
             Container(
               child: Image.asset('assets/icons/pair.gif'),
             ),
-            SizedBox(height: 80),
+            const SizedBox(height: 80),
             ButtonWidget(
               radius: 31.w,
               height: 40.w,
@@ -216,21 +216,21 @@ class _PairPage extends State<PairPage> {
               behavior: HitTestBehavior.opaque,
               child: Container(
                 alignment: Alignment.centerLeft,
-                padding: EdgeInsets.only(left: 30, top: 15),
+                padding: const EdgeInsets.only(left: 30, top: 15),
                 child: Text('I don’t see a light'.tr,
                     style: FStyle.getBTS(12.sp, color: FColor.textClick),
                     textAlign: TextAlign.center),
               ),
             ),
             Container(
-              margin: EdgeInsets.only(left: 15, right: 15, top: 7),
+              margin: const EdgeInsets.only(left: 15, right: 15, top: 7),
               height: 0.5,
               width: double.infinity,
               color: FColor.colorGrayE6E6E6,
             ),
             Container(
                 alignment: Alignment.centerLeft,
-                margin: EdgeInsets.only(left: 30, top: 7),
+                margin: const EdgeInsets.only(left: 30, top: 7),
                 padding: EdgeInsets.only(
                   bottom: 45.w,
                 ),

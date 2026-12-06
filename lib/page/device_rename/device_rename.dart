@@ -15,13 +15,13 @@ class _DeviceRenamePageState extends State<DeviceRenamePage> {
   @override
   Widget build(context) {
     return Scaffold(
-        appBar: FAppBar(
+        appBar: const FAppBar(
           title: 'Name',
         ),
         backgroundColor: FColor.white,
         // appBar: FAppBar(title: 'Account Security'.tr),
         body: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          SizedBox(
+          const SizedBox(
             height: 40,
           ),
           Container(
@@ -42,14 +42,15 @@ class _DeviceRenamePageState extends State<DeviceRenamePage> {
                           border: InputBorder.none,
                           focusedBorder: InputBorder.none,
                           enabledBorder: InputBorder.none,
-                          contentPadding: EdgeInsets.only(top: 10, left: 15),
+                          contentPadding:
+                              const EdgeInsets.only(top: 10, left: 15),
                           hintStyle: FStyle.getHTS(14.sp),
                           hintText: 'Please Enter'.tr,
                           suffixIcon: GestureDetector(
                             behavior: HitTestBehavior.opaque,
                             child: Container(
-                              padding: EdgeInsets.symmetric(vertical: 10),
-                              child: FSvgImage(
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              child: const FSvgImage(
                                 'assets/icons_v2.1/info_shut.svg',
                                 width: 13,
                                 height: 15,

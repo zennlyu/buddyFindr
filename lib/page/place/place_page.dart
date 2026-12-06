@@ -25,7 +25,7 @@ import 'package:followcat/data/pet_store.dart';
 class PlacePage extends StatefulWidget {
   final Function openEndDrawer;
 
-  PlacePage(this.openEndDrawer);
+  const PlacePage(this.openEndDrawer);
 
   @override
   _PlacePage createState() => new _PlacePage();
@@ -110,7 +110,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
         return Marker(
             markerId: MarkerId(cluster.getId()),
             position: cluster.location,
-            anchor: Offset(0.5, 0.7),
+            anchor: const Offset(0.5, 0.7),
             onTap: () {
               if (cluster.items.length == 1) {
                 if (logic.mapDisplayModeIndex == 0) {
@@ -202,17 +202,17 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                             child: Stack(
                               children: [
                                 Container(
-                                  margin: EdgeInsets.all(10.0),
+                                  margin: const EdgeInsets.all(10.0),
                                   width: 210,
                                   height: 40,
-                                  child: FSvgImage(
+                                  child: const FSvgImage(
                                     'assets/icons_v2.1/topBar.svg',
                                     height: 210,
                                     width: 40,
                                   ),
                                 ),
                                 Container(
-                                    margin: EdgeInsets.all(10.0),
+                                    margin: const EdgeInsets.all(10.0),
                                     width: 210,
                                     decoration: new BoxDecoration(
                                       borderRadius: BorderRadius.circular(50.w),
@@ -220,18 +220,22 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                     child: Stack(
                                       children: [
                                         AnimatedContainer(
-                                          duration: Duration(milliseconds: 230),
+                                          duration:
+                                              const Duration(milliseconds: 230),
                                           margin: ctrl.mapDisplayModeIndex == 0
-                                              ? EdgeInsets.only(left: 5)
+                                              ? const EdgeInsets.only(left: 5)
                                               : ctrl.mapDisplayModeIndex == 1
-                                                  ? EdgeInsets.only(left: 75)
-                                                  : EdgeInsets.only(left: 145),
+                                                  ? const EdgeInsets.only(
+                                                      left: 75)
+                                                  : const EdgeInsets.only(
+                                                      left: 145),
                                           child: Container(
-                                            margin: EdgeInsets.only(top: 5),
+                                            margin:
+                                                const EdgeInsets.only(top: 5),
                                             width: 60,
                                             height: 30,
                                             decoration: BoxDecoration(
-                                              color: Color(0xFF404040),
+                                              color: const Color(0xFF404040),
                                               borderRadius:
                                                   BorderRadius.circular(20),
                                             ),
@@ -248,8 +252,9 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                                     ctrl.openMapModeTapIndex(0);
                                                   },
                                                   child: Container(
-                                                    margin: EdgeInsets.only(
-                                                        top: 7.5, left: 5),
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                            top: 7.5, left: 5),
                                                     width: 60,
                                                     height: 25,
                                                     child: FSvgImage(
@@ -264,8 +269,9 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                                     ctrl.openMapModeTapIndex(1);
                                                   },
                                                   child: Container(
-                                                    margin: EdgeInsets.only(
-                                                        top: 7.5, left: 10),
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                            top: 7.5, left: 10),
                                                     width: 60,
                                                     height: 25,
                                                     // color: Colors.yellow,
@@ -281,8 +287,9 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                                     ctrl.openMapModeTapIndex(2);
                                                   },
                                                   child: Container(
-                                                    margin: EdgeInsets.only(
-                                                        top: 7.5, left: 10),
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                            top: 7.5, left: 10),
                                                     width: 60,
                                                     height: 25,
                                                     // color: Colors.green,
@@ -347,7 +354,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                               crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
-                                SizedBox(height: 10),
+                                const SizedBox(height: 10),
                                 _headItem(ctrl),
                                 SizedBox(
                                     height: ctrl.mapDisplayModeIndex.value == 0
@@ -359,18 +366,18 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                 _secondOptionItem(
                                     ctrl.mapDisplayModeIndex.value),
                                 // SizedBox(height: 200.h),
-                                Expanded(child: SizedBox()),
+                                const Expanded(child: SizedBox()),
                                 GestureDetector(
                                     onTap: ctrl.clickFocusing,
                                     child: Container(
                                       decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.all(
+                                          borderRadius: const BorderRadius.all(
                                               Radius.circular(20)),
                                           boxShadow: <BoxShadow>[
                                             BoxShadow(
                                                 blurRadius: 10,
                                                 offset: Offset.zero,
-                                                color: Color(0xFF6C7AF4)
+                                                color: const Color(0xFF6C7AF4)
                                                     .withValues(alpha: 0.5))
                                           ]),
                                       child: Image.asset(
@@ -391,9 +398,9 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                               height: 35,
                               // width: 270,
                               decoration: new BoxDecoration(
-                                  color: Color.fromRGBO(0, 0, 0, 0.1),
+                                  color: const Color.fromRGBO(0, 0, 0, 0.1),
                                   borderRadius: BorderRadius.circular(100.w)),
-                              padding: EdgeInsets.all(4),
+                              padding: const EdgeInsets.all(4),
                               child: Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceAround,
@@ -414,7 +421,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                             color: logic.dateOfIndex.value == 0
                                                 ? FColor.colorBlue5864CE
                                                 : Colors.transparent),
-                                        child: Text(
+                                        child: const Text(
                                           "Last Day",
                                           textAlign: TextAlign.center,
                                           style: TextStyle(
@@ -422,7 +429,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                               color: FColor.white),
                                         ),
                                       )),
-                                  SizedBox(
+                                  const SizedBox(
                                     width: 10,
                                   ),
                                   GestureDetector(
@@ -440,7 +447,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                             color: logic.dateOfIndex.value == 1
                                                 ? FColor.colorBlue5864CE
                                                 : Colors.transparent),
-                                        child: Text(
+                                        child: const Text(
                                           "Last Week",
                                           textAlign: TextAlign.center,
                                           style: TextStyle(
@@ -448,7 +455,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                               color: FColor.white),
                                         ),
                                       )),
-                                  SizedBox(
+                                  const SizedBox(
                                     width: 10,
                                   ),
                                   GestureDetector(
@@ -466,7 +473,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                             color: logic.dateOfIndex.value == 2
                                                 ? FColor.colorBlue5864CE
                                                 : Colors.transparent),
-                                        child: Text(
+                                        child: const Text(
                                           "Last Month",
                                           textAlign: TextAlign.center,
                                           style: TextStyle(
@@ -492,7 +499,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                   Stack(alignment: Alignment.center, children: [
                                 Container(
                                   decoration: BoxDecoration(
-                                    color: Color(0xFFF96D64)
+                                    color: const Color(0xFFF96D64)
                                         .withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(100),
                                   ),
@@ -501,7 +508,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                 ),
                                 Container(
                                   decoration: BoxDecoration(
-                                    color: Color(0xFFF96D64)
+                                    color: const Color(0xFFF96D64)
                                         .withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(50),
                                   ),
@@ -533,7 +540,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                   Stack(alignment: Alignment.center, children: [
                                 Container(
                                   decoration: BoxDecoration(
-                                    color: Color(0xFFD264F9)
+                                    color: const Color(0xFFD264F9)
                                         .withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(100),
                                   ),
@@ -542,7 +549,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                 ),
                                 Container(
                                   decoration: BoxDecoration(
-                                    color: Color(0xFFFD681B)
+                                    color: const Color(0xFFFD681B)
                                         .withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(50),
                                   ),
@@ -568,12 +575,12 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                 text: TextSpan(
                                     text: logic.stepNum.value,
                                     style: FStyle.getBTS(64,
-                                        color: Color(0xFF0000A4)),
+                                        color: const Color(0xFF0000A4)),
                                     children: <TextSpan>[
                                       TextSpan(
                                         text: 'Steps',
                                         style: FStyle.getBTS(16,
-                                            color: Color(0xFF0000A4)),
+                                            color: const Color(0xFF0000A4)),
                                       ),
                                     ]),
                               ),
@@ -591,7 +598,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
         widget = GestureDetector(
             onTap: () =>
                 FRoute.push(FRoute.catFriendsPage, arguments: {"catId": ""}),
-            child: SizedBox(
+            child: const SizedBox(
               height: 40,
               width: 40,
               child: FSvgImage(
@@ -602,7 +609,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
       case 1:
         widget = GestureDetector(
             onTap: () => FRoute.push(FRoute.rescuePage),
-            child: SizedBox(
+            child: const SizedBox(
               height: 40,
               width: 40,
               child: FSvgImage(
@@ -611,7 +618,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
             ));
         break;
       default:
-        widget = SizedBox(
+        widget = const SizedBox(
           width: 40,
           height: 40,
         );
@@ -645,10 +652,10 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                       offset: Offset.zero,
                       color: Colors.grey.withValues(alpha: 0.5))
                 ]),
-                child: FSvgImage('assets/icons_v2.1/map_add.svg')));
+                child: const FSvgImage('assets/icons_v2.1/map_add.svg')));
         break;
       default:
-        widget = SizedBox(
+        widget = const SizedBox(
           width: 40,
           height: 40,
         );
@@ -695,8 +702,8 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
         });
       },
       child: Container(
-        margin: EdgeInsets.only(left: 23, right: 23),
-        padding: EdgeInsets.all(15),
+        margin: const EdgeInsets.only(left: 23, right: 23),
+        padding: const EdgeInsets.all(15),
         width: MediaQuery.of(context).size.width - 46,
         height: 150,
         decoration: BoxDecoration(
@@ -716,7 +723,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                 Stack(
                   children: [
                     Container(
-                      margin: EdgeInsets.only(right: 10),
+                      margin: const EdgeInsets.only(right: 10),
                       alignment: Alignment.centerRight,
                       height: 70,
                       width: 70,
@@ -730,14 +737,14 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                     ),
                   ],
                 ),
-                SizedBox(
+                const SizedBox(
                   width: 10,
                 ),
                 logic.mapDisplayModeIndex == 0
                     ? Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(
+                          const SizedBox(
                             height: 5,
                           ),
                           Text(
@@ -746,7 +753,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                 color: FColor.black,
                                 fontWeight: FontWeight.bold),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 2,
                           ),
                           Text(
@@ -755,13 +762,13 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                 PetLabels.gender(ctrl.selectedPetInfo.value),
                             style: FStyle.getHTS(12, color: FColor.textHint),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 2,
                           ),
                           Container(
                             // margin: EdgeInsets.only(top: 5),
-                            constraints:
-                                BoxConstraints(maxWidth: 180, minHeight: 30),
+                            constraints: const BoxConstraints(
+                                maxWidth: 180, minHeight: 30),
                             child: Text(
                               ctrl.selectedPetInfoAddress.value,
                               overflow: TextOverflow.ellipsis,
@@ -778,7 +785,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                           //   height: 5,
                           // ),
                           Container(
-                            constraints: BoxConstraints(
+                            constraints: const BoxConstraints(
                               maxWidth: 170,
                             ),
                             child: Text(
@@ -790,13 +797,13 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                   fontWeight: FontWeight.bold),
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 5,
                           ),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
-                              FSvgImage(
+                              const FSvgImage(
                                 'assets/icons_v2.1/colcok.svg',
                                 width: 13,
                                 height: 12,
@@ -809,19 +816,19 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                   style: FStyle.getHTS(12)),
                             ],
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 5,
                           ),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
-                              FSvgImage(
+                              const FSvgImage(
                                 'assets/icons_v2.1/location_d.svg',
                                 width: 13,
                                 height: 12,
                               ),
                               Container(
-                                constraints: BoxConstraints(
+                                constraints: const BoxConstraints(
                                   maxWidth: 120,
                                 ),
                                 child: Text(
@@ -832,7 +839,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                               )
                             ],
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 5,
                           ),
                           Text(
@@ -845,7 +852,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                       ),
               ],
             ),
-            Expanded(child: SizedBox()),
+            const Expanded(child: SizedBox()),
             logic.isTouchMySelf.value
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -857,7 +864,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                           });
                         },
                         child: Container(
-                            decoration: BoxDecoration(
+                            decoration: const BoxDecoration(
                                 color: FColor.colorBlue6C7EF4,
                                 borderRadius: BorderRadius.only(
                                     bottomLeft: Radius.circular(30),
@@ -882,7 +889,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                           decoration: BoxDecoration(
                               color: FColor.colorBlueE9EEFF,
                               borderRadius: BorderRadius.circular(30)),
-                          child: SizedBox(
+                          child: const SizedBox(
                             width: 16,
                             height: 12,
                             child: FSvgImage(
@@ -941,14 +948,14 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                               color: FColor.colorBlue6C8AF4,
                               borderRadius: BorderRadius.circular(30)),
                           child: logic.mapDisplayModeIndex.value == 1
-                              ? SizedBox(
+                              ? const SizedBox(
                                   width: 16,
                                   height: 12,
                                   child: FSvgImage(
                                     'assets/icons_v2.1/map_eyes.svg',
                                   ),
                                 )
-                              : SizedBox(
+                              : const SizedBox(
                                   width: 18,
                                   height: 18,
                                   child: FSvgImage(

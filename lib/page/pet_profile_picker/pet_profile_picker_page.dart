@@ -24,7 +24,7 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
     return GetBuilder<PetProfilePickerLogic>(
         init: PetProfilePickerLogic(),
         builder: (ctrl) => Obx(() => Scaffold(
-            appBar: FAppBar(title: "Pick a profile"),
+            appBar: const FAppBar(title: "Pick a profile"),
             backgroundColor: FColor.white,
             body: Column(
               children: [
@@ -32,12 +32,12 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        SizedBox(),
+                        const SizedBox(),
                         SizedBox(
                           width: 120,
                           height: 40,
                           child: ButtonWidget(
-                            margin: EdgeInsets.only(right: 30),
+                            margin: const EdgeInsets.only(right: 30),
                             color: FColor.colorBlue6C8AF4,
                             radius: 20,
                             style: FStyle.getHTS(12, color: FColor.white),
@@ -59,10 +59,10 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                     height: 160,
                   ),
                 ),
-                SizedBox(height: 40),
+                const SizedBox(height: 40),
                 Container(
-                    padding: EdgeInsets.only(top: 10),
-                    decoration: BoxDecoration(
+                    padding: const EdgeInsets.only(top: 10),
+                    decoration: const BoxDecoration(
                         color: FColor.black,
                         borderRadius: BorderRadius.only(
                             topRight: Radius.circular(20),
@@ -155,8 +155,9 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                           ],
                         ),
                         Container(
-                          color: Color(0xff888991),
-                          margin: EdgeInsets.only(left: 20, right: 20, top: 10),
+                          color: const Color(0xff888991),
+                          margin: const EdgeInsets.only(
+                              left: 20, right: 20, top: 10),
                           height: 1,
                         )
                       ],
@@ -164,7 +165,7 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                 Expanded(
                     child: Container(
                   color: FColor.black,
-                  padding: EdgeInsets.only(left: 30, right: 30, top: 20),
+                  padding: const EdgeInsets.only(left: 30, right: 30, top: 20),
                   child: GridView.builder(
                       padding: EdgeInsets.zero,
                       shrinkWrap: true,

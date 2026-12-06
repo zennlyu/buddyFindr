@@ -20,18 +20,18 @@ class LightPage extends StatelessWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          NavBackItem(),
-          SizedBox(height: 20),
+          const NavBackItem(),
+          const SizedBox(height: 20),
           Container(
             alignment: Alignment.centerLeft,
-            margin: EdgeInsets.only(left: 33),
+            margin: const EdgeInsets.only(left: 33),
             child: Text('Not seeing a light',
                 style: FStyle.getBTS(36.sp), textAlign: TextAlign.center),
           ),
           SizedBox(height: 50.w),
           Container(
             alignment: Alignment.centerLeft,
-            margin: EdgeInsets.only(left: 33),
+            margin: const EdgeInsets.only(left: 33),
             child: Text(
                 'Long click for the buttom\n or Try charging the divice for 30 mins'
                     .tr,
@@ -41,7 +41,7 @@ class LightPage extends StatelessWidget {
             alignment: Alignment.center,
             child: Image.asset('assets/icons/pair.gif'),
           ),
-          Expanded(child: SizedBox()),
+          const Expanded(child: SizedBox()),
           ButtonWidget(
             radius: 31.w,
             height: 40.w,
@@ -54,7 +54,7 @@ class LightPage extends StatelessWidget {
           ),
           Container(
               alignment: Alignment.centerLeft,
-              margin: EdgeInsets.only(left: 33),
+              margin: const EdgeInsets.only(left: 33),
               padding: EdgeInsets.only(
                 top: 10.w,
                 bottom: 45.w,

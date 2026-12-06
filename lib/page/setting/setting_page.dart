@@ -20,7 +20,7 @@ import 'package:followcat/data/pet_store.dart';
 
 class SettingPage extends StatefulWidget {
   final Function openEndDrawer;
-  SettingPage(this.openEndDrawer);
+  const SettingPage(this.openEndDrawer);
 
   @override
   _SettingPage createState() => new _SettingPage();
@@ -31,9 +31,9 @@ class _SettingPage extends State<SettingPage> {
   late String toast;
   final logic = Get.put(SettingLogic());
   TapGestureRecognizer recognizerLogin = TapGestureRecognizer();
-  Color c = Color(0xff6A6AAF);
-  Color c2 = Color(0xffCCCCFF);
-  Color c1 = Color(0xffE6E6E6);
+  Color c = const Color(0xff6A6AAF);
+  Color c2 = const Color(0xffCCCCFF);
+  Color c1 = const Color(0xffE6E6E6);
   int petInfoListLength = FUtil.lengthOfList(PetStore().petInfoList);
 
   @override
@@ -58,7 +58,7 @@ class _SettingPage extends State<SettingPage> {
           // color: Colors.greenAccent,
           ),
       child: Container(
-          margin: EdgeInsets.only(left: 10, right: 10),
+          margin: const EdgeInsets.only(left: 10, right: 10),
           width: MediaQuery.of(context).size.width,
           height: 30,
           child: Row(
@@ -112,7 +112,7 @@ class _SettingPage extends State<SettingPage> {
                     ),
                   ],
                 )),
-            Padding(padding: EdgeInsets.only(right: 20))
+            const Padding(padding: EdgeInsets.only(right: 20))
           ],
         ),
         body: RefreshIndicator(
@@ -121,7 +121,7 @@ class _SettingPage extends State<SettingPage> {
             eventBus.fire(UpdateCollarListEvent());
           },
           child: ListView(children: [
-            SizedBox(height: 30),
+            const SizedBox(height: 30),
             ...List.generate(petInfoListLength, (index) => _item(index, ctrl))
                 .toList(),
           ]),
@@ -156,7 +156,7 @@ class _SettingPage extends State<SettingPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: EdgeInsets.only(left: 15),
+                  padding: const EdgeInsets.only(left: 15),
                   child: Text(
                     "${PetStore().petInfoList[index].name}",
                     style: FStyle.getHTS(13),
@@ -200,7 +200,7 @@ class _SettingPage extends State<SettingPage> {
             Container(
               margin: EdgeInsets.only(
                   left: 20.w, right: 20.w, bottom: 20.w, top: 1.w),
-              child: FSvgImage("assets/icons/status_reminder.svg"),
+              child: const FSvgImage("assets/icons/status_reminder.svg"),
             ),
         ],
       );
@@ -229,7 +229,7 @@ class _SettingPage extends State<SettingPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
-                        padding: EdgeInsets.only(left: 15),
+                        padding: const EdgeInsets.only(left: 15),
                         child: Text(
                           "${PetStore().petInfoList[index].name}",
                           style: FStyle.getHTS(13),
@@ -286,7 +286,7 @@ class _SettingPage extends State<SettingPage> {
               ),
               if (PetStore().defaultPetInfo.petId ==
                   PetStore().petInfoList[index].petId)
-                Positioned(
+                const Positioned(
                   top: 3,
                   right: 20,
                   child: FSvgImage("assets/icons/status_reminder.svg"),
@@ -316,7 +316,7 @@ class _SettingPage extends State<SettingPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
-                      padding: EdgeInsets.only(left: 15),
+                      padding: const EdgeInsets.only(left: 15),
                       child: Text(
                         "${PetStore().petInfoList[index].name}",
                         style: FStyle.getHTS(13),
@@ -370,7 +370,7 @@ class _SettingPage extends State<SettingPage> {
             ),
             if (PetStore().defaultPetInfo.petId ==
                 PetStore().petInfoList[index].petId)
-              Positioned(
+              const Positioned(
                 top: 3,
                 right: 20,
                 child: FSvgImage("assets/icons/status_reminder.svg"),
@@ -456,7 +456,7 @@ class _SettingPage extends State<SettingPage> {
       child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () async {},
-          child: FSvgImage('assets/icons/percenter.svg', width: 130)),
+          child: const FSvgImage('assets/icons/percenter.svg', width: 130)),
     );
   }
 
@@ -531,22 +531,23 @@ class _SettingPage extends State<SettingPage> {
     ;
     return Container(
       decoration: BoxDecoration(
-          color: Color.fromRGBO(242, 242, 242, 0.5),
+          color: const Color.fromRGBO(242, 242, 242, 0.5),
           borderRadius: BorderRadius.circular(100)),
       width: 60.w,
       height: 60.w,
       child: strength == 1
-          ? FSvgImage('assets/icons/wifi_high.svg', width: 100)
+          ? const FSvgImage('assets/icons/wifi_high.svg', width: 100)
           : strength == 2
-              ? FSvgImage('assets/icons/setting_wifi.svg', width: 100)
+              ? const FSvgImage('assets/icons/setting_wifi.svg', width: 100)
               : strength == 3
-                  ? FSvgImage('assets/icons/wifi_low.svg', width: 100)
+                  ? const FSvgImage('assets/icons/wifi_low.svg', width: 100)
                   : strength == 4
-                      ? FSvgImage('assets/icons/cellular_high.svg', width: 100)
+                      ? const FSvgImage('assets/icons/cellular_high.svg',
+                          width: 100)
                       : strength == 5
-                          ? FSvgImage('assets/icons/cellular_middle.svg',
+                          ? const FSvgImage('assets/icons/cellular_middle.svg',
                               width: 100)
-                          : FSvgImage('assets/icons/cellular_low.svg',
+                          : const FSvgImage('assets/icons/cellular_low.svg',
                               width: 50),
     );
   }
@@ -554,7 +555,7 @@ class _SettingPage extends State<SettingPage> {
   Widget _powerMode(petId, cId, CollarInfo collarInfo) {
     return Container(
       decoration: BoxDecoration(
-          color: Color.fromRGBO(242, 242, 242, 0),
+          color: const Color.fromRGBO(242, 242, 242, 0),
           borderRadius: BorderRadius.circular(100)),
       width: 60.w,
       height: 60.w,

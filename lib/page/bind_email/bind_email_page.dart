@@ -26,7 +26,7 @@ class _BindEmailPage extends State<BindEmailPage> {
               ),
               body: Column(
                 children: [
-                  Expanded(child: SizedBox()),
+                  const Expanded(child: SizedBox()),
                   BorderWidget(
                     margin:
                         EdgeInsets.only(left: 36.w, right: 36.w, bottom: 18.w),
@@ -37,7 +37,7 @@ class _BindEmailPage extends State<BindEmailPage> {
                             border: InputBorder.none,
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
-                            contentPadding: EdgeInsets.only(left: 10),
+                            contentPadding: const EdgeInsets.only(left: 10),
                             isCollapsed: true,
                             hintText: 'email'.tr,
                             hintStyle: FStyle.getHTS(
@@ -76,7 +76,7 @@ class _BindEmailPage extends State<BindEmailPage> {
                       )
                     ],
                   ),*/
-                  Expanded(child: SizedBox()),
+                  const Expanded(child: SizedBox()),
                   ButtonWidget(
                     radius: 31.w,
                     height: 65.w,
@@ -86,7 +86,7 @@ class _BindEmailPage extends State<BindEmailPage> {
                       ctrl.bind();
                     },
                   ),
-                  SizedBox(height: 50)
+                  const SizedBox(height: 50)
                 ],
               ),
             ));

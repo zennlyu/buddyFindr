@@ -30,7 +30,7 @@ import 'package:followcat/data/pet_store.dart';
 class MessagePage extends StatefulWidget {
   final Function openEndDrawer;
 
-  MessagePage(this.openEndDrawer);
+  const MessagePage(this.openEndDrawer);
 
   @override
   _MessagePage createState() => new _MessagePage();
@@ -235,7 +235,7 @@ class _MessagePage extends State<MessagePage> {
                             FRoute.push(FRoute.catFriendsPage,
                                 arguments: {"catId": ""});
                           },
-                          child: SizedBox(
+                          child: const SizedBox(
                             width: 40,
                             height: 40,
                             child: FSvgImage(
@@ -243,7 +243,7 @@ class _MessagePage extends State<MessagePage> {
                             ),
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           width: 16,
                         ),
                         GestureDetector(
@@ -280,7 +280,7 @@ class _MessagePage extends State<MessagePage> {
                       ],
                     )
                   ])),
-          SizedBox(
+          const SizedBox(
             height: 10,
           ),
           Expanded(
@@ -328,11 +328,11 @@ class _MessagePage extends State<MessagePage> {
       },
       behavior: HitTestBehavior.opaque,
       child: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
             border: Border(
           bottom: BorderSide(width: 0.2, color: FColor.textHint),
         )),
-        margin: EdgeInsets.symmetric(horizontal: 28),
+        margin: const EdgeInsets.symmetric(horizontal: 28),
         height: 70,
         alignment: Alignment.centerLeft,
         child: Row(
@@ -346,7 +346,7 @@ class _MessagePage extends State<MessagePage> {
                 width: 40,
                 child: Stack(
                   children: [
-                    FImage(
+                    const FImage(
                       'assets/icons_v2.1/maomao.png',
                       url: '',
                       width: 40,
@@ -379,10 +379,11 @@ class _MessagePage extends State<MessagePage> {
                 children: [
                   Text("Followcat", style: FStyle.getBTS(16.sp)),
                   Container(
-                    padding: EdgeInsets.symmetric(vertical: 5),
+                    padding: const EdgeInsets.symmetric(vertical: 5),
                     child: Text('Battery 10% remaining',
                         overflow: TextOverflow.ellipsis,
-                        style: FStyle.getHTS(12.sp, color: Color(0xFFF13C03))),
+                        style: FStyle.getHTS(12.sp,
+                            color: const Color(0xFFF13C03))),
                   )
                 ],
               ),
@@ -426,11 +427,11 @@ class _MessagePage extends State<MessagePage> {
       },
       behavior: HitTestBehavior.opaque,
       child: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
             border: Border(
           bottom: BorderSide(width: 0.2, color: FColor.textHint),
         )),
-        margin: EdgeInsets.symmetric(horizontal: 28),
+        margin: const EdgeInsets.symmetric(horizontal: 28),
         height: 70,
         alignment: Alignment.centerLeft,
         child: Row(
@@ -477,7 +478,7 @@ class _MessagePage extends State<MessagePage> {
                 children: [
                   Text(chatUser.name ?? '', style: FStyle.getBTS(16.sp)),
                   Container(
-                    padding: EdgeInsets.symmetric(vertical: 5),
+                    padding: const EdgeInsets.symmetric(vertical: 5),
                     child: Text(item.latestMsg ?? '',
                         overflow: TextOverflow.ellipsis,
                         style: FStyle.getHTS(12.sp)),

@@ -80,7 +80,7 @@ class ImageDraw {
     final Canvas canvas = Canvas(pictureRecorder);
     final Radius radius = Radius.circular(size.width / 2);
     final Paint shadowPaint = Paint()..color = Colors.blue.withAlpha(100);
-    final double shadowWidth = 15.0;
+    const double shadowWidth = 15.0;
     final Paint borderPaint = Paint()..color = FColor.white;
     // Add shadow circle
     canvas.drawRRect(
@@ -152,7 +152,7 @@ class ImageDraw {
     //消息底部
     final Paint tagPaint = Paint()
       ..color = status.isNotEmpty ? FColor.colorBlueE9EEFF : Colors.transparent;
-    final double tagWidth = 40.0;
+    const double tagWidth = 40.0;
     final Paint shadowPaint = Paint()..color = Colors.red;
 
     // Add shadow circle
@@ -166,10 +166,10 @@ class ImageDraw {
     canvas.drawRRect(
         RRect.fromRectAndCorners(
           Rect.fromLTWH(size.width / 2, 10, 150, 70),
-          topLeft: Radius.circular(30),
-          topRight: Radius.circular(30),
+          topLeft: const Radius.circular(30),
+          topRight: const Radius.circular(30),
           // bottomLeft: radius,
-          bottomRight: Radius.circular(30),
+          bottomRight: const Radius.circular(30),
         ),
         tagPaint);
 
@@ -186,7 +186,7 @@ class ImageDraw {
             size.width / 2 + 10, tagWidth / 2 - textPainter.height / 2 + 25));
 
     // Oval for the image
-    Rect oval = Rect.fromLTWH(0, 80, 150, 150 / 1.7);
+    Rect oval = const Rect.fromLTWH(0, 80, 150, 150 / 1.7);
 
     // Add path for oval image
     canvas.clipPath(Path()..addOval(oval));
@@ -218,10 +218,10 @@ class ImageDraw {
     //消息底部
     final Paint tagPaint = Paint()..color = FColor.colorYellowFAC63F;
     final Paint shadowPaint = Paint()..color = FColor.white;
-    final double shadowWidth = 15.0;
+    const double shadowWidth = 15.0;
 
-    final double imageOffset = shadowWidth;
-    final double spaceTop = 0.0;
+    const double imageOffset = shadowWidth;
+    const double spaceTop = 0.0;
     // Add shadow circle
     canvas.drawRRect(
         RRect.fromRectAndCorners(
@@ -238,10 +238,10 @@ class ImageDraw {
     canvas.drawRRect(
         RRect.fromRectAndCorners(
           Rect.fromLTWH(0, size.height - 70, size.width, 70),
-          topLeft: Radius.circular(30),
-          topRight: Radius.circular(30),
-          bottomLeft: Radius.circular(30),
-          bottomRight: Radius.circular(30),
+          topLeft: const Radius.circular(30),
+          topRight: const Radius.circular(30),
+          bottomLeft: const Radius.circular(30),
+          bottomRight: const Radius.circular(30),
         ),
         tagPaint);
 
@@ -295,13 +295,13 @@ class ImageDraw {
     //消息底部
     final Paint tagPaint = Paint()
       ..color = status.isNotEmpty ? Colors.blue : Colors.transparent;
-    final double tagWidth = 40.0;
+    const double tagWidth = 40.0;
 
     final Paint shadowPaint = Paint()..color = FColor.white;
-    final double shadowWidth = 15.0;
+    const double shadowWidth = 15.0;
 
-    final double imageOffset = shadowWidth;
-    final double spaceTop = 100.0;
+    const double imageOffset = shadowWidth;
+    const double spaceTop = 100.0;
     // Add shadow circle
     canvas.drawRRect(
         RRect.fromRectAndCorners(
@@ -316,7 +316,7 @@ class ImageDraw {
     // Add tag circle
     canvas.drawRRect(
         RRect.fromRectAndCorners(
-          Rect.fromLTWH(0, 0, 140, 50),
+          const Rect.fromLTWH(0, 0, 140, 50),
           // topLeft: radius,
           // topRight: radius,
           // bottomLeft: radius,
@@ -328,7 +328,7 @@ class ImageDraw {
     TextPainter textPainter = TextPainter(textDirection: TextDirection.ltr);
     textPainter.text = TextSpan(
       text: status,
-      style: TextStyle(fontSize: 35.0, color: FColor.white),
+      style: const TextStyle(fontSize: 35.0, color: FColor.white),
     );
     textPainter.layout();
     textPainter.paint(canvas, Offset(0, tagWidth / 2 - textPainter.height / 2));

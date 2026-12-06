@@ -23,7 +23,7 @@ class _CreateAccountSetPwdPageState extends State<CreateAccountSetPwdPage> {
       init: LoginSetPwdLogic(),
       builder: (ctrl) => Scaffold(
           backgroundColor: FColor.white,
-          appBar: FAppBar(),
+          appBar: const FAppBar(),
           body: Stack(
             children: [
               SizedBox(
@@ -57,7 +57,7 @@ class _CreateAccountSetPwdPageState extends State<CreateAccountSetPwdPage> {
                                     focusedBorder: InputBorder.none,
                                     enabledBorder: InputBorder.none,
                                     contentPadding:
-                                        EdgeInsets.only(left: 15, top: 5),
+                                        const EdgeInsets.only(left: 15, top: 5),
                                     hintText: 'New Password'.tr,
                                     hintStyle: FStyle.getHTS(
                                       14.sp,
@@ -67,7 +67,7 @@ class _CreateAccountSetPwdPageState extends State<CreateAccountSetPwdPage> {
                                         ctrl.clickEye1();
                                       },
                                       child: Padding(
-                                          padding: EdgeInsets.symmetric(
+                                          padding: const EdgeInsets.symmetric(
                                               horizontal: 10),
                                           child: SizedBox(
                                             width: 20,
@@ -97,7 +97,7 @@ class _CreateAccountSetPwdPageState extends State<CreateAccountSetPwdPage> {
                                     focusedBorder: InputBorder.none,
                                     enabledBorder: InputBorder.none,
                                     contentPadding:
-                                        EdgeInsets.only(left: 15, top: 5),
+                                        const EdgeInsets.only(left: 15, top: 5),
                                     hintText: 'Confirm password'.tr,
                                     hintStyle: FStyle.getHTS(
                                       14.sp,
@@ -107,7 +107,7 @@ class _CreateAccountSetPwdPageState extends State<CreateAccountSetPwdPage> {
                                         ctrl.clickEye2();
                                       },
                                       child: Padding(
-                                          padding: EdgeInsets.symmetric(
+                                          padding: const EdgeInsets.symmetric(
                                               horizontal: 10),
                                           child: SizedBox(
                                             width: 20,

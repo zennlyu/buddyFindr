@@ -20,7 +20,7 @@ class DelectedPetBottomSheet {
 class DelectedPetPage extends StatefulWidget {
   final String petName;
   final String petId;
-  DelectedPetPage(this.petName, this.petId, {Key? key}) : super(key: key);
+  const DelectedPetPage(this.petName, this.petId, {Key? key}) : super(key: key);
 
   @override
   State<DelectedPetPage> createState() => _DelectedPetPageState();
@@ -41,14 +41,14 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
         height: 180,
         child: PageView(
           controller: logic.pageController,
-          physics: NeverScrollableScrollPhysics(),
+          physics: const NeverScrollableScrollPhysics(),
           children: [stepPage1(), stepPage2(), stepPage3()],
         )));
   }
 
   Widget stepPage1() {
     return Container(
-        margin: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
+        margin: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -76,7 +76,7 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
                           child: Text("Remove",
                               style: FStyle.getBTS(12, color: Colors.red)),
                         ))),
-                SizedBox(
+                const SizedBox(
                   width: 20,
                 ),
                 Expanded(
@@ -103,7 +103,7 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
 
   Widget stepPage2() {
     return Container(
-        margin: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
+        margin: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -113,7 +113,7 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
                 style: FStyle.getBTS(14, color: FColor.colorGray808080)),
             Container(
                 height: 40,
-                margin: EdgeInsets.only(top: 20),
+                margin: const EdgeInsets.only(top: 20),
                 child: BorderWidget(
                     margin: EdgeInsets.only(left: 20.w, right: 20.w),
                     decoration: BoxDecoration(
@@ -138,7 +138,7 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
                             contentPadding:
-                                EdgeInsets.only(bottom: 10, left: 15),
+                                const EdgeInsets.only(bottom: 10, left: 15),
                             hintStyle: FStyle.getHTS(14.sp),
                             hintText: 'Code',
                           ),
@@ -149,7 +149,7 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
                             logic.sendCode(widget.petId);
                           },
                           child: Container(
-                            padding: EdgeInsets.only(left: 20, right: 10),
+                            padding: const EdgeInsets.only(left: 20, right: 10),
                             width: 70,
                             alignment: Alignment.center,
                             child: Text(logic.sendText.value,
@@ -161,7 +161,7 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
                         )
                       ],
                     ))),
-            SizedBox(
+            const SizedBox(
               height: 15,
             ),
             Row(
@@ -182,7 +182,7 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
                           child: Text("Remove",
                               style: FStyle.getBTS(12, color: Colors.red)),
                         ))),
-                SizedBox(
+                const SizedBox(
                   width: 20,
                 ),
                 Expanded(
@@ -209,19 +209,19 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
 
   Widget stepPage3() {
     return Container(
-        margin: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
+        margin: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text("Removed", style: FStyle.getBTS(18)),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             Text("${widget.petName} has been removed from your cat list.?",
                 textAlign: TextAlign.center,
                 style: FStyle.getBTS(14, color: FColor.colorGray808080)),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             ButtonWidget(

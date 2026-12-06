@@ -68,7 +68,7 @@ class _RegisterPage extends State<RegisterPage> {
                       children: [
                         Obx(() =>
                             Text(ctrl.lang.value, style: FStyle.getHTS(14.sp))),
-                        Icon(Icons.keyboard_arrow_down,
+                        const Icon(Icons.keyboard_arrow_down,
                             size: 15, color: FColor.textHint)
                       ],
                     ),
@@ -147,7 +147,7 @@ class _RegisterPage extends State<RegisterPage> {
                               ),
                               focusedBorder: InputBorder.none,
                               enabledBorder: InputBorder.none,
-                              contentPadding: EdgeInsets.all(0),
+                              contentPadding: const EdgeInsets.all(0),
                               isCollapsed: true),
                           style: FStyle.getBTS(14.sp),
                           controller: logic.controller,
@@ -171,7 +171,7 @@ class _RegisterPage extends State<RegisterPage> {
                             16.sp,
                           ),
                           hintText: 'Email Account'.tr,
-                          contentPadding: EdgeInsets.all(0),
+                          contentPadding: const EdgeInsets.all(0),
                           isCollapsed: true),
                       style: FStyle.getBTS(14.sp),
                       controller: ctrl.controllerEmail,

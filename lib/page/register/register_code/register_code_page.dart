@@ -101,7 +101,7 @@ class _RegisterCodePage extends State<RegisterCodePage> {
                               16.sp,
                             ),
                             hintText: 'Confirmation code'.tr,
-                            contentPadding: EdgeInsets.all(0),
+                            contentPadding: const EdgeInsets.all(0),
                             isCollapsed: true),
                         style: FStyle.getBTS(14.sp),
                         onChanged: logic.input,

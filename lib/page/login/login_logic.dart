@@ -183,16 +183,16 @@ class LoginLogic extends GetxController {
 
   Widget LoadingFrameItem() {
     return Container(
-        margin: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
+        margin: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text("Login...", style: FStyle.getBTS(18)),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
-            SizedBox(
+            const SizedBox(
               height: 50,
               width: 50,
               child: CircularProgressIndicator(

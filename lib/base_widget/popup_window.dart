@@ -27,8 +27,8 @@ class PopupWindow {
       underStatusBar: false,
       underAppBar: true,
       offsetY: offsetY,
-      childSize: Size(0, 0),
-      duration: Duration(milliseconds: 200),
+      childSize: const Size(0, 0),
+      duration: const Duration(milliseconds: 200),
       onShowStart: (pop) => AppLog.d('showStart'),
       onShowFinish: (pop) => AppLog.d('showFinish'),
       onDismissStart: (pop) => AppLog.d('dismissStart'),
@@ -59,9 +59,9 @@ class PopupWindow {
       return ButtonWidget(
         color: FColor.colorBlack4D4D4D,
         radius: 20,
-        margin: EdgeInsets.only(left: 36, right: 36, bottom: 8),
+        margin: const EdgeInsets.only(left: 36, right: 36, bottom: 8),
         title: error,
-        style: FStyle.getBTS(18, color: Color(0xFFF3693E)),
+        style: FStyle.getBTS(18, color: const Color(0xFFF3693E)),
       );
     }, clickOutDismiss: true, clickBackDismiss: true, offsetY: -70);
   }

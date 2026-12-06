@@ -10,7 +10,7 @@ import 'package:followcat/core/app_log.dart';
 class CatInfo extends StatefulWidget {
   final Function? getBitmapImage;
   final CollarInfo? info;
-  CatInfo({Key? key, this.getBitmapImage, this.info}) : super(key: key);
+  const CatInfo({Key? key, this.getBitmapImage, this.info}) : super(key: key);
 
   @override
   _CatInfoState createState() => _CatInfoState();
@@ -53,7 +53,7 @@ class _CatInfoState extends State<CatInfo> {
           children: [
             Container(
               decoration: BoxDecoration(
-                  border: Border.all(color: Color(0xaaCCCCFF), width: 30),
+                  border: Border.all(color: const Color(0xaaCCCCFF), width: 30),
                   borderRadius: BorderRadius.circular(100)),
               child: Container(
                 decoration: BoxDecoration(

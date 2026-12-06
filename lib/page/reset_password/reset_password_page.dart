@@ -24,7 +24,7 @@ class _ResetPasswordPage extends State<ResetPasswordPage> {
       init: ResetPasswordLogic(),
       builder: (ctrl) => Scaffold(
         backgroundColor: FColor.white,
-        appBar: FAppBar(
+        appBar: const FAppBar(
           title: 'Password',
         ),
         body: SingleChildScrollView(
@@ -32,7 +32,7 @@ class _ResetPasswordPage extends State<ResetPasswordPage> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     height: 40,
                   ),
                   Visibility(
@@ -61,7 +61,8 @@ class _ResetPasswordPage extends State<ResetPasswordPage> {
                               border: InputBorder.none,
                               focusedBorder: InputBorder.none,
                               enabledBorder: InputBorder.none,
-                              contentPadding: EdgeInsets.only(left: 15, top: 3),
+                              contentPadding:
+                                  const EdgeInsets.only(left: 15, top: 3),
                               hintText: 'Old Password'.tr,
                               hintStyle: FStyle.getHTS(
                                 14.sp,
@@ -109,7 +110,8 @@ class _ResetPasswordPage extends State<ResetPasswordPage> {
                             border: InputBorder.none,
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
-                            contentPadding: EdgeInsets.only(left: 15, top: 3),
+                            contentPadding:
+                                const EdgeInsets.only(left: 15, top: 3),
                             hintText: 'New Password'.tr,
                             hintStyle: FStyle.getHTS(
                               14.sp,
@@ -122,7 +124,8 @@ class _ResetPasswordPage extends State<ResetPasswordPage> {
                                 ctrl.update();
                               },
                               child: Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: 10),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 10),
                                   child: SizedBox(
                                     width: 20,
                                     height: 20,
@@ -153,7 +156,8 @@ class _ResetPasswordPage extends State<ResetPasswordPage> {
                             border: InputBorder.none,
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
-                            contentPadding: EdgeInsets.only(left: 15, top: 3),
+                            contentPadding:
+                                const EdgeInsets.only(left: 15, top: 3),
                             hintText: 'Again New Password'.tr,
                             hintStyle: FStyle.getHTS(
                               14.sp,
@@ -166,7 +170,7 @@ class _ResetPasswordPage extends State<ResetPasswordPage> {
                                 ctrl.update();
                               },
                               child: Padding(
-                                  padding: EdgeInsets.symmetric(
+                                  padding: const EdgeInsets.symmetric(
                                     horizontal: 10,
                                   ),
                                   child: SizedBox(

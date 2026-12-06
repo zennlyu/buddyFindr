@@ -73,13 +73,14 @@ class _RoundCheckBoxState extends State<RoundCheckBox> {
   @override
   void initState() {
     isChecked = widget.isChecked ?? false;
-    animationDuration = widget.animationDuration ?? Duration(milliseconds: 500);
+    animationDuration =
+        widget.animationDuration ?? const Duration(milliseconds: 500);
     size = widget.size ?? 40.0;
     checkedColor = widget.checkedColor ?? Colors.green;
     uncheckedColor = widget.uncheckedColor!;
     borderColor = widget.borderColor ?? Colors.grey;
     checkedWidget =
-        widget.checkedWidget ?? Icon(Icons.check, color: FColor.white);
+        widget.checkedWidget ?? const Icon(Icons.check, color: FColor.white);
     uncheckedWidget = widget.uncheckedWidget ?? const SizedBox.shrink();
     super.initState();
   }
@@ -93,7 +94,7 @@ class _RoundCheckBoxState extends State<RoundCheckBox> {
     }
     if (animationDuration != widget.animationDuration) {
       animationDuration =
-          widget.animationDuration ?? Duration(milliseconds: 500);
+          widget.animationDuration ?? const Duration(milliseconds: 500);
     }
     if (size != widget.size) {
       size = widget.size ?? 40.0;
@@ -106,7 +107,7 @@ class _RoundCheckBoxState extends State<RoundCheckBox> {
     }
     if (checkedWidget != widget.checkedWidget) {
       checkedWidget =
-          widget.checkedWidget ?? Icon(Icons.check, color: FColor.white);
+          widget.checkedWidget ?? const Icon(Icons.check, color: FColor.white);
     }
     if (uncheckedWidget != widget.uncheckedWidget) {
       uncheckedWidget = widget.uncheckedWidget ?? const SizedBox.shrink();

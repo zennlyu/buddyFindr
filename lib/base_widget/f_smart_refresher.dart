@@ -32,20 +32,20 @@ class _FSmartRefresherState extends State<FSmartRefresher> {
         builder: (BuildContext context, LoadStatus? mode) {
           Widget body;
           if (mode == LoadStatus.idle) {
-            body = Text("上拉加载更多");
+            body = const Text("上拉加载更多");
           } else if (mode == LoadStatus.loading) {
             body = Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               Container(
                   width: 25,
                   height: 25,
-                  child: CircularProgressIndicator(strokeWidth: 3)),
-              SizedBox(width: 5),
-              Text('正在加载...')
+                  child: const CircularProgressIndicator(strokeWidth: 3)),
+              const SizedBox(width: 5),
+              const Text('正在加载...')
             ]);
           } else if (mode == LoadStatus.canLoading) {
             body = Container();
           } else {
-            body = Text("没有更多数据了...");
+            body = const Text("没有更多数据了...");
           }
           return Container(
             height: 50.0,
@@ -57,13 +57,13 @@ class _FSmartRefresherState extends State<FSmartRefresher> {
         builder: (BuildContext context, mode) {
           Widget body;
           if (mode == RefreshStatus.idle) {
-            body = Text("下拉刷新");
+            body = const Text("下拉刷新");
           } else if (mode == RefreshStatus.refreshing) {
-            body = Text('刷新中...');
+            body = const Text('刷新中...');
           } else if (mode == RefreshStatus.completed) {
-            body = Text("刷新成功");
+            body = const Text("刷新成功");
           } else {
-            body = Text("刷新中...");
+            body = const Text("刷新中...");
           }
           return Container(
               height: 50.0,
@@ -73,8 +73,8 @@ class _FSmartRefresherState extends State<FSmartRefresher> {
                 Container(
                     width: 25,
                     height: 25,
-                    child: CircularProgressIndicator(strokeWidth: 3)),
-                SizedBox(width: 5),
+                    child: const CircularProgressIndicator(strokeWidth: 3)),
+                const SizedBox(width: 5),
                 body
               ]));
         },

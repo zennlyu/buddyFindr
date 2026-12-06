@@ -41,8 +41,8 @@ class _OtherCatDetailPageState extends State<OtherCatDetailPage> {
                       ctrl.follow();
                     },
                     icon: ctrl.isFollow.value
-                        ? FSvgImage('assets/icons/favorite.svg')
-                        : FSvgImage('assets/icons/favorite_border.svg'))
+                        ? const FSvgImage('assets/icons/favorite.svg')
+                        : const FSvgImage('assets/icons/favorite_border.svg'))
               ]),
               body: SingleChildScrollView(
                 child: Obx(() => Column(
@@ -67,7 +67,7 @@ class _OtherCatDetailPageState extends State<OtherCatDetailPage> {
                                 arguments: ctrl.userId.value);
                           },
                           child: Container(
-                            padding: EdgeInsets.only(top: 10, bottom: 30),
+                            padding: const EdgeInsets.only(top: 10, bottom: 30),
                             alignment: Alignment.center,
                             child: Text(ctrl.userId.value,
                                 style: FStyle.getHTS(12.sp,
@@ -95,7 +95,7 @@ class _OtherCatDetailPageState extends State<OtherCatDetailPage> {
                                   ctrl.petInfo.value.name!,
                                   updateFollow: ctrl.updateFollow);
                             },
-                            icon: Icon(Icons.message_sharp))
+                            icon: const Icon(Icons.message_sharp))
                       ],
                     )),
               ),
@@ -109,7 +109,7 @@ class _OtherCatDetailPageState extends State<OtherCatDetailPage> {
           children: [
             Container(
               alignment: Alignment.centerLeft,
-              padding: EdgeInsets.only(left: 13),
+              padding: const EdgeInsets.only(left: 13),
               width: 85.w,
               child: Text(title,
                   style: TextStyle(fontSize: 16.sp, color: FColor.textHint)),

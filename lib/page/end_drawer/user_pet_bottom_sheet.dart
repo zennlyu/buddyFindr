@@ -13,7 +13,7 @@ class UserPetBottomSheet extends StatefulWidget {
   final Function? selFunction;
   final Function? addFunction;
 
-  UserPetBottomSheet(
+  const UserPetBottomSheet(
     this.petId,
     this.selFunction,
     this.addFunction, {
@@ -25,7 +25,7 @@ class UserPetBottomSheet extends StatefulWidget {
     return showModalBottomSheet(
         context: context,
         isScrollControlled: true,
-        shape: RoundedRectangleBorder(
+        shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.only(
                 topRight: Radius.circular(20), topLeft: Radius.circular(20))),
         builder: (context) {
@@ -49,7 +49,7 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
             color: FColor.colorGrayD9D9D9,
             borderRadius: BorderRadius.circular(2),
           ),
-          margin: EdgeInsets.only(top: 10, bottom: 30),
+          margin: const EdgeInsets.only(top: 10, bottom: 30),
           width: 40,
           height: 4,
         ),
@@ -95,7 +95,7 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
           children: [
             Container(
               height: 70,
-              padding: EdgeInsets.only(left: 15, right: 15),
+              padding: const EdgeInsets.only(left: 15, right: 15),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -106,7 +106,7 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
                     url: petInfo.avt,
                     radius: 100,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     width: 30,
                   ),
                   Expanded(
@@ -114,7 +114,7 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
                       child: Row(
                     children: [
                       Text(petInfo.name!, style: FStyle.getPTS(12)),
-                      SizedBox(
+                      const SizedBox(
                         width: 3,
                       ),
                       Visibility(
@@ -136,14 +136,14 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
                         width: 24,
                         height: 24,
                       )),
-                  SizedBox(width: 10),
+                  const SizedBox(width: 10),
                 ],
               ),
             ),
             Container(
               color: FColor.colorGrayE6E6E6,
               height: 1,
-              margin: EdgeInsets.only(left: 15, right: 15),
+              margin: const EdgeInsets.only(left: 15, right: 15),
             )
           ],
         ));
@@ -164,7 +164,7 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
           children: [
             Container(
               height: 70,
-              padding: EdgeInsets.only(left: 15, right: 15),
+              padding: const EdgeInsets.only(left: 15, right: 15),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -175,26 +175,26 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
                       color: Colors.grey.withValues(alpha: 0.5),
                       borderRadius: BorderRadius.circular(25),
                     ),
-                    child: Icon(
+                    child: const Icon(
                       CupertinoIcons.plus,
                       color: FColor.black,
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     width: 30,
                   ),
                   Expanded(
                     // height: 50,
                     child: Text("Add pet", style: FStyle.getPTS(12)),
                   ),
-                  SizedBox(width: 10),
+                  const SizedBox(width: 10),
                 ],
               ),
             ),
             Container(
               color: FColor.colorGrayE6E6E6,
               height: 1,
-              margin: EdgeInsets.only(left: 15, right: 15),
+              margin: const EdgeInsets.only(left: 15, right: 15),
             )
           ],
         ));

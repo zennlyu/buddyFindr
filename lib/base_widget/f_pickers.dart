@@ -19,7 +19,7 @@ class FPickers {
             cancelButton: Container(
               alignment: Alignment.center,
               padding: const EdgeInsets.only(left: 22, right: 12),
-              child: Icon(
+              child: const Icon(
                 Icons.close,
                 color: FColor.textHint,
               ),
@@ -27,7 +27,7 @@ class FPickers {
             commitButton: Container(
               alignment: Alignment.center,
               padding: const EdgeInsets.only(left: 12, right: 22),
-              child: Icon(
+              child: const Icon(
                 Icons.check,
                 color: FColor.textHint,
               ),
@@ -66,7 +66,7 @@ class FPickers {
             cancelButton: Container(
               alignment: Alignment.center,
               padding: const EdgeInsets.only(left: 22, right: 12),
-              child: Icon(
+              child: const Icon(
                 Icons.close,
                 color: FColor.textHint,
               ),
@@ -74,7 +74,7 @@ class FPickers {
             commitButton: Container(
               alignment: Alignment.center,
               padding: const EdgeInsets.only(left: 12, right: 22),
-              child: Icon(
+              child: const Icon(
                 Icons.check,
                 color: FColor.textHint,
               ),
@@ -83,11 +83,11 @@ class FPickers {
       if (position == 0) {
         StorageManager.sharedPreferences
             .setString(FStorageKey.language, 'en_US');
-        Get.updateLocale(Locale('en', 'US'));
+        Get.updateLocale(const Locale('en', 'US'));
       } else {
         StorageManager.sharedPreferences
             .setString(FStorageKey.language, 'zh_CN');
-        Get.updateLocale(Locale('zh', 'CN'));
+        Get.updateLocale(const Locale('zh', 'CN'));
       }
     });
   }
@@ -100,7 +100,7 @@ class FPickers {
             cancelButton: Container(
               alignment: Alignment.center,
               padding: const EdgeInsets.only(left: 22, right: 12),
-              child: Icon(
+              child: const Icon(
                 Icons.close,
                 color: FColor.textHint,
               ),
@@ -108,7 +108,7 @@ class FPickers {
             commitButton: Container(
               alignment: Alignment.center,
               padding: const EdgeInsets.only(left: 12, right: 22),
-              child: Icon(
+              child: const Icon(
                 Icons.check,
                 color: FColor.textHint,
               ),

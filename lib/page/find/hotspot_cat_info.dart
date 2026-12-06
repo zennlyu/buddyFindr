@@ -10,7 +10,8 @@ import 'package:followcat/core/app_log.dart';
 class HotspotCatInfo extends StatefulWidget {
   final Function? getBitmapImage;
   final CollarInfo? info;
-  HotspotCatInfo({Key? key, this.getBitmapImage, this.info}) : super(key: key);
+  const HotspotCatInfo({Key? key, this.getBitmapImage, this.info})
+      : super(key: key);
 
   @override
   _HotspotCatInfoState createState() => _HotspotCatInfoState();

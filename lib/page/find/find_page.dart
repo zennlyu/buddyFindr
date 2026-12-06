@@ -16,7 +16,7 @@ import 'package:followcat/data/pet_store.dart';
 class FindPage extends StatefulWidget {
   // final Function changeSet;
   final Function openEndDrawer;
-  FindPage(this.openEndDrawer);
+  const FindPage(this.openEndDrawer);
   //   // this.changeSet,
   //   this.openEndDrawer
   // );
@@ -33,7 +33,7 @@ class _FindPage extends State<FindPage> {
 
   @override
   void initState() {
-    AppLog.d(Endpoint.loopback(port: Port(8082)));
+    AppLog.d(Endpoint.loopback(port: const Port(8082)));
     logic.getBatteryPercentage(PetStore().defaultCollarInfo).then((percent) {
       percent = logic.percent;
       super.initState();
@@ -164,7 +164,7 @@ class _FindPage extends State<FindPage> {
                           child: Container(
                             alignment: Alignment.center,
                             width: MediaQuery.of(context).size.width,
-                            child: Column(
+                            child: const Column(
                               mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -263,7 +263,7 @@ class _FindPage extends State<FindPage> {
                                     ? _typeHotSpotVoiceItem(ctrl, context)
                                     : _typeVoiceItem(
                                         FindType.voice, ctrl, 'voice', context),
-                                SizedBox(
+                                const SizedBox(
                                   height: 20,
                                 ),
                                 FindType.values == FindType.hotspot ||
@@ -272,7 +272,7 @@ class _FindPage extends State<FindPage> {
                                         FindType.camera, ctrl, 'photo', context)
                                     : _typePhotoItem(FindType.camera, ctrl,
                                         'photo', context),
-                                SizedBox(
+                                const SizedBox(
                                   height: 20,
                                 ),
                                 FindType.values == FindType.hotspot ||
@@ -281,7 +281,7 @@ class _FindPage extends State<FindPage> {
                                         ctrl, 'camera', context)
                                     : _typeCameraItem(FindType.camera, ctrl,
                                         'camera', context),
-                                Expanded(child: SizedBox()),
+                                const Expanded(child: SizedBox()),
                                 FindType.values == FindType.hotspot ||
                                         ctrl.areWeInOfflineMode == true
                                     ? _typeHotSpotFocusingItem(
@@ -358,14 +358,14 @@ class _FindPage extends State<FindPage> {
   Widget _typeHotSpotFocusingItem(
       FindType type, FindLogic ctrl, String svg, BuildContext context) {
     return GestureDetector(
-      child: FSvgImage('assets/icons/focusing_green.svg'),
+      child: const FSvgImage('assets/icons/focusing_green.svg'),
       onTap: () {},
     );
   }
 
   Widget _typeHotSpotVoiceItem(FindLogic ctrl, BuildContext context) {
     return GestureDetector(
-      child: FSvgImage(
+      child: const FSvgImage(
         'assets/icons/voice_green.svg',
       ),
       onTap: () {
@@ -378,7 +378,7 @@ class _FindPage extends State<FindPage> {
   Widget _typeHotSpotPhotoItem(
       FindType type, FindLogic ctrl, String svg, BuildContext context) {
     return GestureDetector(
-      child: FSvgImage('assets/icons/photo_green.svg'),
+      child: const FSvgImage('assets/icons/photo_green.svg'),
       onTap: () {
         ctrl.caller = 3;
       },
@@ -388,7 +388,7 @@ class _FindPage extends State<FindPage> {
   Widget _typeHotSpotCameraItem(
       FindType type, FindLogic ctrl, String svg, BuildContext context) {
     return GestureDetector(
-      child: FSvgImage('assets/icons/camera_green.svg'),
+      child: const FSvgImage('assets/icons/camera_green.svg'),
       onTap: () {
         AppLog.d("ctrl.caller = 2;");
         ctrl.caller = 2;

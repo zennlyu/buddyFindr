@@ -17,7 +17,7 @@ class GeneralPage extends StatelessWidget {
         init: GeneralLogic(),
         builder: (ctrl) => Scaffold(
             backgroundColor: FColor.white,
-            appBar: FAppBar(title: 'General'),
+            appBar: const FAppBar(title: 'General'),
             body: Obx(
               () => SingleChildScrollView(
                   child: Column(
@@ -72,11 +72,11 @@ class GeneralPage extends StatelessWidget {
                       style:
                           FStyle.getBTS(16.sp, color: FColor.colorGray808080)),
                   SizedBox(width: 10.w),
-                  Icon(Icons.keyboard_arrow_right,
+                  const Icon(Icons.keyboard_arrow_right,
                       size: 20, color: FColor.textHint),
                 ],
               ),
-              BottomLine(),
+              const BottomLine(),
             ],
           )),
     );

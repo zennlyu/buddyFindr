@@ -70,10 +70,10 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                         child: ListView(
                           children: [
                             (ctrl.lostPetInfo.value.photos).length == 0
-                                ? SizedBox()
+                                ? const SizedBox()
                                 : buildSwiperItem(
                                     ctrl.lostPetInfo.value.photos),
-                            SizedBox(
+                            const SizedBox(
                               height: 5,
                             ),
                             _lostContentItem(ctrl),
@@ -85,8 +85,8 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
 
   Widget _lostContentItem(ctrl) {
     return Container(
-      margin: EdgeInsets.fromLTRB(20, 10, 20, 35),
-      padding: EdgeInsets.only(left: 15, right: 15, top: 15, bottom: 30),
+      margin: const EdgeInsets.fromLTRB(20, 10, 20, 35),
+      padding: const EdgeInsets.only(left: 15, right: 15, top: 15, bottom: 30),
       decoration: BoxDecoration(
           color: FColor.white,
           borderRadius: BorderRadius.circular(20),
@@ -99,7 +99,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
       child: Column(
         children: [
           _topItem(ctrl),
-          SizedBox(
+          const SizedBox(
             height: 20,
           ),
           Row(
@@ -116,7 +116,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                   decoration: BoxDecoration(
                       color: FColor.colorBlueE9EEFF,
                       borderRadius: BorderRadius.circular(30)),
-                  child: FSvgImage(
+                  child: const FSvgImage(
                     'assets/icons_v2.1/mail.svg',
                     width: 13,
                     height: 13,
@@ -140,7 +140,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                   decoration: BoxDecoration(
                       color: FColor.colorBlue6C8AF4,
                       borderRadius: BorderRadius.circular(30)),
-                  child: FSvgImage(
+                  child: const FSvgImage(
                     'assets/icons_v2.1/phone.svg',
                     width: 13,
                     height: 13,
@@ -151,7 +151,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
               ),
             ],
           ),
-          SizedBox(
+          const SizedBox(
             height: 15,
           ),
           Row(
@@ -165,13 +165,13 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
               // GestureDetector(
               //   child: Image.asset('assets/icons_v2.1/articleEdit.png',),
               //   onTap: () {},)
-              SizedBox()
+              const SizedBox()
             ],
           ),
           Container(
             width: double.infinity,
-            margin: EdgeInsets.only(top: 10, bottom: 10),
-            padding: EdgeInsets.only(left: 5, right: 5),
+            margin: const EdgeInsets.only(top: 10, bottom: 10),
+            padding: const EdgeInsets.only(left: 5, right: 5),
             child: Text(
               "${ctrl.lostPetInfo.value.info ?? ""}",
               style: FStyle.getHTS(14, color: FColor.colorBlack4D4D4D),
@@ -239,7 +239,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                       color: FColor.borderBg,
                       alignment: Alignment.center,
                       child: ctrl.lostPetInfo.value.avt == null
-                          ? SizedBox(
+                          ? const SizedBox(
                               width: 100,
                               height: 100,
                             )
@@ -253,7 +253,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                 ),
               ],
             ),
-            SizedBox(
+            const SizedBox(
               width: 10,
             ),
             Container(
@@ -268,12 +268,12 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                     style: FStyle.getHTS(18,
                         color: FColor.black, fontWeight: FontWeight.bold),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 5,
                   ),
                   Row(
                     children: [
-                      FSvgImage(
+                      const FSvgImage(
                         'assets/icons_v2.1/colcok.svg',
                         width: 13,
                         height: 12,
@@ -286,18 +286,18 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                           style: FStyle.getHTS(12)),
                     ],
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 5,
                   ),
                   Row(
                     children: [
-                      FSvgImage(
+                      const FSvgImage(
                         'assets/icons_v2.1/location_d.svg',
                         width: 13,
                         height: 12,
                       ),
                       Container(
-                          constraints: BoxConstraints(
+                          constraints: const BoxConstraints(
                             maxWidth: 100,
                           ),
                           child: Text(
@@ -307,7 +307,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                               style: FStyle.getHTS(12))),
                     ],
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 5,
                   ),
                   Text(
@@ -319,7 +319,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                 ],
               ),
             ),
-            Expanded(child: SizedBox()),
+            const Expanded(child: SizedBox()),
           ],
         ),
         // Positioned(
@@ -349,11 +349,11 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
 
   // 分页指示器
   buildSwiperPagination() {
-    return SwiperPagination(
+    return const SwiperPagination(
       //指示器显示的位置
       alignment: Alignment.bottomCenter, // 位置 Alignment.bottomCenter 底部中间
       // 距离调整
-      margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+      margin: EdgeInsets.fromLTRB(0, 0, 0, 5),
       // 指示器构建
       builder: DotSwiperPaginationBuilder(
           // 点之间的间隔
@@ -412,7 +412,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
 
   Widget _emailItem(name, email) {
     return Container(
-        margin: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
+        margin: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -445,7 +445,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
 
   Widget _callItem(name, phone) {
     return Container(
-        margin: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
+        margin: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,

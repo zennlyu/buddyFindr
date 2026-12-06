@@ -28,7 +28,7 @@ class _LoginPage extends State<LoginPage> {
   void initState() {
     recognizerHelp.onTap = () {
       Navigator.of(context).push(CupertinoPageRoute(builder: (context) {
-        return WebPage(
+        return const WebPage(
           initialUrl:
               'http://www.bgwxc.com/module/article/article.php?tid=5&aid=2',
           title: '用户协议',
@@ -181,7 +181,7 @@ class _LoginPage extends State<LoginPage> {
                         alignment: Alignment.centerLeft,
                         margin: EdgeInsets.only(left: 20.w, top: 60.h),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 45,
                       ),
                       Row(
@@ -195,8 +195,8 @@ class _LoginPage extends State<LoginPage> {
                             ),
                           ),
                           Container(
-                            padding: EdgeInsets.all(4),
-                            margin: EdgeInsets.only(right: 20),
+                            padding: const EdgeInsets.all(4),
+                            margin: const EdgeInsets.only(right: 20),
                             decoration: BoxDecoration(
                               color: FColor.colorGrayF2F2F2,
                               borderRadius: BorderRadius.circular(16),
@@ -216,8 +216,8 @@ class _LoginPage extends State<LoginPage> {
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                     child: Padding(
-                                      padding:
-                                          EdgeInsets.fromLTRB(12, 4, 12, 4),
+                                      padding: const EdgeInsets.fromLTRB(
+                                          12, 4, 12, 4),
                                       child: Text(
                                         "Email",
                                         style: FStyle.getHTS(12,
@@ -227,7 +227,7 @@ class _LoginPage extends State<LoginPage> {
                                       ),
                                     )),
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 width: 4,
                               ),
                               GestureDetector(
@@ -244,8 +244,8 @@ class _LoginPage extends State<LoginPage> {
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                     child: Padding(
-                                      padding:
-                                          EdgeInsets.fromLTRB(12, 4, 12, 4),
+                                      padding: const EdgeInsets.fromLTRB(
+                                          12, 4, 12, 4),
                                       child: Text(
                                         "Password",
                                         style: FStyle.getHTS(12,
@@ -259,7 +259,7 @@ class _LoginPage extends State<LoginPage> {
                           )
                         ],
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 32,
                       ),
                       BorderWidget(
@@ -277,7 +277,8 @@ class _LoginPage extends State<LoginPage> {
                                   border: InputBorder.none,
                                   focusedBorder: InputBorder.none,
                                   enabledBorder: InputBorder.none,
-                                  contentPadding: EdgeInsets.only(left: 10),
+                                  contentPadding:
+                                      const EdgeInsets.only(left: 10),
                                   hintText: 'Email/ Username',
                                   hintStyle: FStyle.getHTS(
                                     14.sp,
@@ -321,7 +322,7 @@ class _LoginPage extends State<LoginPage> {
                                 focusedBorder: InputBorder.none,
                                 enabledBorder: InputBorder.none,
                                 contentPadding:
-                                    EdgeInsets.only(left: 10, bottom: 13),
+                                    const EdgeInsets.only(left: 10, bottom: 13),
                                 hintText:
                                     ctrl.isPwdLogin.value ? "Password" : 'Code',
                                 hintStyle: FStyle.getHTS(14.sp),
@@ -336,8 +337,8 @@ class _LoginPage extends State<LoginPage> {
                                       ctrl.sendCode();
                                     },
                                     child: Container(
-                                      padding:
-                                          EdgeInsets.only(left: 20, right: 10),
+                                      padding: const EdgeInsets.only(
+                                          left: 20, right: 10),
                                       width: 70,
                                       alignment: Alignment.center,
                                       child: Text(ctrl.sendText.value,
@@ -354,7 +355,8 @@ class _LoginPage extends State<LoginPage> {
                                       ctrl.update();
                                     },
                                     child: Container(
-                                        margin: EdgeInsets.only(right: 10),
+                                        margin:
+                                            const EdgeInsets.only(right: 10),
                                         child: SizedBox(
                                           width: 20,
                                           height: 20,
@@ -387,11 +389,11 @@ class _LoginPage extends State<LoginPage> {
                           GestureDetector(
                             onTap: ctrl.clickAgree,
                             child: Padding(
-                              padding: EdgeInsets.only(right: 6.5),
+                              padding: const EdgeInsets.only(right: 6.5),
                               child: ctrl.agree.value
-                                  ? Icon(Icons.check_box,
+                                  ? const Icon(Icons.check_box,
                                       size: 16, color: FColor.textHint)
-                                  : Icon(Icons.check_box_outline_blank,
+                                  : const Icon(Icons.check_box_outline_blank,
                                       size: 16, color: FColor.textHint),
                             ),
                           ),
@@ -418,7 +420,7 @@ class _LoginPage extends State<LoginPage> {
                           ),
                         ],
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 10,
                       ),
                       Center(

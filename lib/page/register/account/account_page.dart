@@ -40,10 +40,10 @@ class AccountPage extends StatelessWidget {
                                   16.sp,
                                 ),
                                 hintText: 'ID'.tr,
-                                prefixIcon: Padding(
+                                prefixIcon: const Padding(
                                     padding:
                                         EdgeInsets.symmetric(horizontal: 10)),
-                                suffixIcon: Padding(
+                                suffixIcon: const Padding(
                                     padding:
                                         EdgeInsets.symmetric(horizontal: 10))),
                             style: FStyle.getBTS(14.sp),
@@ -63,7 +63,7 @@ class AccountPage extends StatelessWidget {
                                 16.sp,
                               ),
                               hintText: 'Password'.tr,
-                              prefixIcon: Padding(
+                              prefixIcon: const Padding(
                                   padding:
                                       EdgeInsets.symmetric(horizontal: 10)),
                               suffixIcon: GestureDetector(
@@ -71,7 +71,8 @@ class AccountPage extends StatelessWidget {
                                   ctrl.clickEye();
                                 },
                                 child: Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: 10),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 10),
                                   child: SizedBox(
                                     width: 20,
                                     height: 20,

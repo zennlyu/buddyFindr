@@ -33,19 +33,19 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
                   child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     height: 10,
                   ),
                   Row(
                     children: [
-                      SizedBox(
+                      const SizedBox(
                         width: 80,
                       ),
                       GestureDetector(
                         onTap: () {},
                         child: Container(
-                          padding: EdgeInsets.fromLTRB(15, 5, 15, 5),
-                          decoration: BoxDecoration(
+                          padding: const EdgeInsets.fromLTRB(15, 5, 15, 5),
+                          decoration: const BoxDecoration(
                               color: FColor.colorBlueE9ECFF,
                               borderRadius: BorderRadius.only(
                                 topRight: Radius.circular(15),
@@ -61,11 +61,12 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
                     ],
                   ),
                   Container(
-                    margin: EdgeInsets.only(left: 34, right: 34),
+                    margin: const EdgeInsets.only(left: 34, right: 34),
                     child: _contentItem(ctrl),
                   ),
                   Container(
-                    margin: EdgeInsets.only(left: 34, right: 34, bottom: 20),
+                    margin:
+                        const EdgeInsets.only(left: 34, right: 34, bottom: 20),
                     child: _infoCardItem(ctrl),
                   ),
                   (ctrl.petPhotos).length == 0
@@ -115,7 +116,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
                           )
                         ],
                       ))),
-                  SizedBox(
+                  const SizedBox(
                     height: 15,
                   ),
                 ],
@@ -127,35 +128,35 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(
+        const SizedBox(
           height: 20,
         ),
         Text(
           ctrl.petInfo.value.name ?? "",
           style: FStyle.getBTS(16),
         ),
-        SizedBox(
+        const SizedBox(
           height: 5,
         ),
         Text(
           "${FUtil.getAgeByBri(DateTime.parse(ctrl.petInfo.value.birthday ?? "2022-10-10"))} years old, ${ctrl.petInfo.value.weight}Lb",
           style: FStyle.getHTS(12),
         ),
-        SizedBox(
+        const SizedBox(
           height: 5,
         ),
         Text(
           "${ctrl.petInfo.value.breed}, ${PetLabels.gender(ctrl.petInfo.value)}",
           style: FStyle.getHTS(12),
         ),
-        SizedBox(
+        const SizedBox(
           height: 5,
         ),
         Text(
           ctrl.selectedPetInfoAddress.value,
           style: FStyle.getHTS(12),
         ),
-        SizedBox(
+        const SizedBox(
           height: 20,
         ),
         Row(
@@ -188,7 +189,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
                 decoration: BoxDecoration(
                     color: FColor.colorBlue6C8AF4,
                     borderRadius: BorderRadius.circular(30)),
-                child: SizedBox(
+                child: const SizedBox(
                     height: 15,
                     child: FSvgImage(
                       'assets/icons_v2.1/map_ichat.svg',
@@ -209,7 +210,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
     return Row(
       children: [
         Container(
-            margin: EdgeInsets.only(right: 10),
+            margin: const EdgeInsets.only(right: 10),
             alignment: Alignment.centerRight,
             height: 70,
             width: 70,
@@ -222,7 +223,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
                 height: 70,
               ),
             )),
-        Expanded(child: SizedBox()),
+        const Expanded(child: SizedBox()),
         Column(
           children: [
             Text(
@@ -235,7 +236,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
             )
           ],
         ),
-        SizedBox(
+        const SizedBox(
           width: 20,
         ),
         Column(
@@ -256,11 +257,11 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
 
   // 分页指示器
   buildSwiperPagination() {
-    return SwiperPagination(
+    return const SwiperPagination(
       //指示器显示的位置
       alignment: Alignment.bottomCenter, // 位置 Alignment.bottomCenter 底部中间
       // 距离调整
-      margin: const EdgeInsets.fromLTRB(0, 0, 0, 5),
+      margin: EdgeInsets.fromLTRB(0, 0, 0, 5),
 
       // 指示器构建
       builder: DotSwiperPaginationBuilder(
@@ -280,7 +281,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
   //banner 图
   Widget buildSwiperItem(MyDetailPreviewPageLogic ctrl) {
     return Container(
-      margin: EdgeInsets.only(top: 10, bottom: 10),
+      margin: const EdgeInsets.only(top: 10, bottom: 10),
       height: MediaQuery.of(context).size.width,
       child: Swiper(
         // 横向

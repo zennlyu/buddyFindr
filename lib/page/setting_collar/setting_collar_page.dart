@@ -18,19 +18,19 @@ class SettingCollarPage extends StatelessWidget {
         init: SettingCollarLogic(),
         builder: (ctrl) => Scaffold(
             backgroundColor: FColor.white,
-            appBar: FAppBar(
+            appBar: const FAppBar(
               title: 'Device Information',
             ),
             body: Column(
               children: [
-                SizedBox(
+                const SizedBox(
                   height: 40,
                 ),
                 Container(
                   padding:
                       EdgeInsets.only(left: 20.w, right: 20.w, bottom: 8.w),
                   alignment: Alignment.centerLeft,
-                  child: BottomLine(),
+                  child: const BottomLine(),
                 ),
                 // InkWell(
                 //   onTap: FRoute.push(FRoute.deviceRename),
@@ -46,7 +46,7 @@ class SettingCollarPage extends StatelessWidget {
                 }),
                 _item('FollowCare+'.tr, 'Expires: 2022/4/8'.tr, () {}),
                 // _item('Reset'.tr, ''.tr, () {}),
-                Expanded(child: SizedBox()),
+                const Expanded(child: SizedBox()),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -80,19 +80,19 @@ class SettingCollarPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
-                margin: EdgeInsets.all(10),
+                margin: const EdgeInsets.all(10),
                 child: Row(
                   children: [
                     Expanded(child: Text(title, style: FStyle.getBTS(16.sp))),
                     // Text(value,style: FStyle.getBTS(16.sp,color: FColor.colorGray808080)),
                     SizedBox(width: 10.w),
                     Text(title1, style: FStyle.getHTS(15.sp)),
-                    Icon(Icons.keyboard_arrow_right,
+                    const Icon(Icons.keyboard_arrow_right,
                         size: 20, color: FColor.textHint),
                   ],
                 ),
               ),
-              BottomLine()
+              const BottomLine()
             ],
           )),
     );
@@ -111,7 +111,7 @@ class SettingCollarPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
-                margin: EdgeInsets.all(10),
+                margin: const EdgeInsets.all(10),
                 child: Row(
                   children: [
                     Expanded(child: Text(title, style: FStyle.getBTS(16.sp))),
@@ -121,7 +121,7 @@ class SettingCollarPage extends StatelessWidget {
                   ],
                 ),
               ),
-              BottomLine()
+              const BottomLine()
             ],
           )),
     );

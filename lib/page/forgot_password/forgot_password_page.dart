@@ -40,7 +40,7 @@ class _ForgotPasswordPage extends State<ForgotPasswordPage> {
                           border: InputBorder.none,
                           focusedBorder: InputBorder.none,
                           enabledBorder: InputBorder.none,
-                          contentPadding: EdgeInsets.only(left: 15),
+                          contentPadding: const EdgeInsets.only(left: 15),
                           hintText: 'Email'.tr,
                           hintStyle: FStyle.getHTS(
                             14.sp,
@@ -63,7 +63,8 @@ class _ForgotPasswordPage extends State<ForgotPasswordPage> {
                             border: InputBorder.none,
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
-                            contentPadding: EdgeInsets.only(left: 15, top: 5),
+                            contentPadding:
+                                const EdgeInsets.only(left: 15, top: 5),
                             hintText: 'New Password'.tr,
                             hintStyle: FStyle.getHTS(
                               14.sp,
@@ -73,7 +74,8 @@ class _ForgotPasswordPage extends State<ForgotPasswordPage> {
                                 ctrl.clickEye();
                               },
                               child: Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 10),
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 10),
                                 child: SizedBox(
                                   width: 20,
                                   height: 20,
@@ -105,7 +107,7 @@ class _ForgotPasswordPage extends State<ForgotPasswordPage> {
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
                             contentPadding:
-                                EdgeInsets.only(left: 15, bottom: 13),
+                                const EdgeInsets.only(left: 15, bottom: 13),
                             hintText: 'Verification code'.tr,
                             hintStyle: FStyle.getHTS(
                               14.sp,
@@ -122,7 +124,7 @@ class _ForgotPasswordPage extends State<ForgotPasswordPage> {
                             ctrl.sendCode();
                           },
                           child: Container(
-                            padding: EdgeInsets.only(left: 20, right: 10),
+                            padding: const EdgeInsets.only(left: 20, right: 10),
                             width: 80,
                             // alignment: Alignment.center,
                             child: Text(ctrl.sendText.value,

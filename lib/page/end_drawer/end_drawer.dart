@@ -33,7 +33,8 @@ class _EndDrawerPage extends State<EndDrawerPage> {
               width: 250.w,
               child: Scaffold(
                 body: Container(
-                    padding: EdgeInsets.only(top: 50, left: 27, right: 17),
+                    padding:
+                        const EdgeInsets.only(top: 50, left: 27, right: 17),
                     width: Get.width / 3 * 2,
                     alignment: Alignment.centerRight,
                     child: Column(
@@ -55,7 +56,7 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                             children: [
                               Container(
                                 padding: EdgeInsets.only(top: 3.w, bottom: 3.w),
-                                margin: EdgeInsets.only(right: 3),
+                                margin: const EdgeInsets.only(right: 3),
                                 child: Text(
                                   ctrl.name.value,
                                   style: FStyle.getBTS(16.sp),
@@ -63,7 +64,7 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                                 alignment: Alignment.centerRight,
                               ),
 
-                              FSvgImage(
+                              const FSvgImage(
                                 'assets/icons_v2.1/jiantou.svg',
                                 width: 10,
                                 height: 6,
@@ -73,7 +74,7 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                             ],
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 5,
                         ),
                         GestureDetector(
@@ -90,7 +91,7 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                             radius: 40,
                           ),
                         ),
-                        Expanded(child: SizedBox()),
+                        const Expanded(child: SizedBox()),
                         _otherItem(context, 'General'.tr, () {
                           FRoute.push(FRoute.general);
                         }),
@@ -104,13 +105,13 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                           // FRoute.push(FRoute.help);
                           Navigator.of(context)
                               .push(CupertinoPageRoute(builder: (context) {
-                            return WebPage(
+                            return const WebPage(
                               initialUrl: 'http://www.followcat.us',
                               title: 'shopping',
                             );
                           }));
                         }),
-                        SizedBox(
+                        const SizedBox(
                           height: 30,
                         ),
                         Row(
@@ -120,7 +121,7 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                                 LogoutBottomSheet.openModalBottomSheet(
                                     context: context);
                               },
-                              child: Icon(
+                              child: const Icon(
                                 Icons.logout,
                                 color: FColor.textHint,
                                 size: 20,
@@ -128,7 +129,7 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                             ),
                           ],
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 40,
                         ),
                       ],
@@ -150,7 +151,8 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                     child: Text(title, style: FStyle.getBTS(16.sp)),
                     alignment: Alignment.centerRight)),
             SizedBox(width: 15.w),
-            Icon(Icons.keyboard_arrow_right, size: 20, color: FColor.textHint)
+            const Icon(Icons.keyboard_arrow_right,
+                size: 20, color: FColor.textHint)
           ],
         ),
       ),

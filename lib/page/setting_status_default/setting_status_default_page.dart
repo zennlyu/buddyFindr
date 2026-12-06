@@ -18,7 +18,7 @@ EventBus eventBusCollarIndex = new EventBus();
 //自己的猫，可以编辑
 class SettingStatusDefaultPage extends StatefulWidget {
   final Function openEndDrawer;
-  SettingStatusDefaultPage(this.openEndDrawer);
+  const SettingStatusDefaultPage(this.openEndDrawer);
   @override
   State<SettingStatusDefaultPage> createState() =>
       _SettingStatusDefaultPageState();
@@ -267,7 +267,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                               radius: 100),
                                         ),
                                       ),
-                                      SizedBox(
+                                      const SizedBox(
                                         width: 20,
                                       ),
                                       Stack(
@@ -304,12 +304,12 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                               ])),
                       SizedBox(height: 70.w),
                       Container(
-                        padding: EdgeInsets.only(left: 12, right: 12),
+                        padding: const EdgeInsets.only(left: 12, right: 12),
                         child: Row(
                           children: [
                             Container(
-                                margin: EdgeInsets.only(left: 35),
-                                padding: EdgeInsets.all(8),
+                                margin: const EdgeInsets.only(left: 35),
+                                padding: const EdgeInsets.all(8),
                                 width: 150,
                                 height: 150,
                                 decoration: BoxDecoration(
@@ -333,12 +333,12 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                     });
                                   },
                                   child: Container(
-                                    padding: EdgeInsets.all(10),
+                                    padding: const EdgeInsets.all(10),
                                     child: Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceEvenly,
                                       children: [
-                                        FSvgImage(
+                                        const FSvgImage(
                                             'assets/icons/setting_link_single.svg',
                                             width: 60),
                                         Text(
@@ -353,7 +353,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                           ],
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 30,
                       ),
                     ],
@@ -405,7 +405,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                                   radius: 100),
                                             ),
                                           ),
-                                          SizedBox(
+                                          const SizedBox(
                                             width: 20,
                                           ),
                                           Stack(
@@ -442,12 +442,12 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                   ])),
                           SizedBox(height: 70.w),
                           Container(
-                            padding: EdgeInsets.only(left: 12, right: 12),
+                            padding: const EdgeInsets.only(left: 12, right: 12),
                             child: Row(
                               children: [
                                 Container(
-                                    margin: EdgeInsets.only(left: 35),
-                                    padding: EdgeInsets.all(8),
+                                    margin: const EdgeInsets.only(left: 35),
+                                    padding: const EdgeInsets.all(8),
                                     width: 150,
                                     height: 150,
                                     decoration: BoxDecoration(
@@ -473,12 +473,12 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                         });
                                       },
                                       child: Container(
-                                        padding: EdgeInsets.all(10),
+                                        padding: const EdgeInsets.all(10),
                                         child: Column(
                                           mainAxisAlignment:
                                               MainAxisAlignment.spaceEvenly,
                                           children: [
-                                            FSvgImage(
+                                            const FSvgImage(
                                                 'assets/icons/setting_link_single.svg',
                                                 width: 60),
                                             Text(
@@ -493,7 +493,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                               ],
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 30,
                           ),
                         ],
@@ -546,7 +546,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                                       radius: 100),
                                                 ),
                                               ),
-                                              SizedBox(
+                                              const SizedBox(
                                                 width: 20,
                                               ),
                                               Stack(
@@ -584,13 +584,14 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                       ])),
                               SizedBox(height: 70.w),
                               Container(
-                                padding: EdgeInsets.only(left: 12, right: 12),
+                                padding:
+                                    const EdgeInsets.only(left: 12, right: 12),
                                 child: Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceEvenly,
                                   children: [
                                     Container(
-                                      padding: EdgeInsets.all(8),
+                                      padding: const EdgeInsets.all(8),
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
@@ -620,7 +621,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                               ),
                                             ],
                                           ),
-                                          SizedBox(
+                                          const SizedBox(
                                             height: 1,
                                           ),
                                           GestureDetector(
@@ -631,9 +632,9 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                                     arguments: PetStore()
                                                         .defaultCollarInfo);
                                               },
-                                              child: FImage(
+                                              child: const FImage(
                                                   "assets/icons/product_demo.png")),
-                                          SizedBox(
+                                          const SizedBox(
                                             height: 1,
                                           ),
                                           Center(
@@ -646,7 +647,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                       ),
                                     ),
                                     Container(
-                                        padding: EdgeInsets.all(8),
+                                        padding: const EdgeInsets.all(8),
                                         width: 150,
                                         height: 150,
                                         decoration: BoxDecoration(
@@ -668,12 +669,12 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                                     .defaultCollarInfo);
                                           },
                                           child: Container(
-                                            padding: EdgeInsets.all(10),
+                                            padding: const EdgeInsets.all(10),
                                             child: Column(
                                               mainAxisAlignment:
                                                   MainAxisAlignment.spaceEvenly,
                                               children: [
-                                                FSvgImage(
+                                                const FSvgImage(
                                                     'assets/icons/device_offline.svg',
                                                     width: 60),
                                                 Text(
@@ -693,7 +694,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                   ],
                                 ),
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 height: 30,
                               ),
                             ],
@@ -745,7 +746,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                                       radius: 100),
                                                 ),
                                               ),
-                                              SizedBox(
+                                              const SizedBox(
                                                 width: 20,
                                               ),
                                               Stack(
@@ -792,13 +793,14 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                       ])),
                               SizedBox(height: 120.w),
                               Container(
-                                padding: EdgeInsets.only(left: 12, right: 12),
+                                padding:
+                                    const EdgeInsets.only(left: 12, right: 12),
                                 child: Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceEvenly,
                                   children: [
                                     Container(
-                                      padding: EdgeInsets.all(8),
+                                      padding: const EdgeInsets.all(8),
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
@@ -828,7 +830,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                               ),
                                             ],
                                           ),
-                                          SizedBox(
+                                          const SizedBox(
                                             height: 1,
                                           ),
                                           GestureDetector(
@@ -839,9 +841,9 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                                     arguments: PetStore()
                                                         .defaultCollarInfo);
                                               },
-                                              child: FImage(
+                                              child: const FImage(
                                                   "assets/icons/product_demo.png")),
-                                          SizedBox(
+                                          const SizedBox(
                                             height: 1,
                                           ),
                                           Center(
@@ -854,7 +856,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                       ),
                                     ),
                                     Container(
-                                      padding: EdgeInsets.all(8),
+                                      padding: const EdgeInsets.all(8),
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
@@ -884,7 +886,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                               ),
                                             ],
                                           ),
-                                          SizedBox(
+                                          const SizedBox(
                                             height: 1,
                                           ),
                                           GestureDetector(
@@ -895,31 +897,31 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                                         .defaultCollarInfo);
                                               },
                                               child: strength == 1
-                                                  ? FSvgImage(
+                                                  ? const FSvgImage(
                                                       'assets/icons/wifi_high.svg',
                                                       width: 100)
                                                   : strength == 2
-                                                      ? FSvgImage(
+                                                      ? const FSvgImage(
                                                           'assets/icons/setting_wifi.svg',
                                                           width: 100)
                                                       : strength == 3
-                                                          ? FSvgImage(
+                                                          ? const FSvgImage(
                                                               'assets/icons/wifi_low.svg',
                                                               width: 100)
                                                           : strength == 4
-                                                              ? FSvgImage(
+                                                              ? const FSvgImage(
                                                                   'assets/icons/cellular_high.svg',
                                                                   width: 100)
                                                               : strength == 5
-                                                                  ? FSvgImage(
+                                                                  ? const FSvgImage(
                                                                       'assets/icons/cellular_middle.svg',
                                                                       width:
                                                                           100)
-                                                                  : FSvgImage(
+                                                                  : const FSvgImage(
                                                                       'assets/icons/cellular_low.svg',
                                                                       width:
                                                                           100)),
-                                          SizedBox(
+                                          const SizedBox(
                                             height: 2,
                                           ),
                                           PetStore()
@@ -951,19 +953,21 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                 ),
                               ),
                               Container(
-                                padding: EdgeInsets.only(left: 12, right: 12),
+                                padding:
+                                    const EdgeInsets.only(left: 12, right: 12),
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 height: 30,
                               ),
                               Container(
-                                padding: EdgeInsets.only(left: 12, right: 12),
+                                padding:
+                                    const EdgeInsets.only(left: 12, right: 12),
                                 child: Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceEvenly,
                                   children: [
                                     Container(
-                                      padding: EdgeInsets.all(8),
+                                      padding: const EdgeInsets.all(8),
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
@@ -993,7 +997,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                               ),
                                             ],
                                           ),
-                                          SizedBox(
+                                          const SizedBox(
                                             height: 10.5,
                                           ),
                                           GestureDetector(
@@ -1005,7 +1009,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                                         .defaultCollarInfo
                                                         .mode ==
                                                     0
-                                                ? FImage(
+                                                ? const FImage(
                                                     "assets/icons/watch_light1.png",
                                                     width: 100,
                                                   )
@@ -1013,11 +1017,11 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                                             .defaultCollarInfo
                                                             .mode ==
                                                         1
-                                                    ? FImage(
+                                                    ? const FImage(
                                                         "assets/icons/watch_middle.png",
                                                         width: 100,
                                                       )
-                                                    : FImage(
+                                                    : const FImage(
                                                         "assets/icons/watch_high.png",
                                                         width: 100,
                                                       ),
@@ -1026,7 +1030,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                       ),
                                     ),
                                     Container(
-                                      padding: EdgeInsets.all(8),
+                                      padding: const EdgeInsets.all(8),
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
@@ -1056,7 +1060,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                               ),
                                             ],
                                           ),
-                                          SizedBox(
+                                          const SizedBox(
                                             height: 12,
                                           ),
                                           GestureDetector(
@@ -1065,10 +1069,10 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                                 FRoute.push(
                                                     FRoute.settingCellular);
                                               },
-                                              child: FSvgImage(
+                                              child: const FSvgImage(
                                                   'assets/icons/percenter.svg',
                                                   width: 130)),
-                                          SizedBox(
+                                          const SizedBox(
                                             height: 10,
                                           ),
                                         ],
@@ -1077,7 +1081,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                   ],
                                 ),
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 height: 60,
                               ),
                             ],

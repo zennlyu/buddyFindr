@@ -11,7 +11,8 @@ class VoiceCatInfo extends StatefulWidget {
   final Function? getBitmapImage;
   final CollarInfo? info;
 
-  VoiceCatInfo({Key? key, this.getBitmapImage, this.info}) : super(key: key);
+  const VoiceCatInfo({Key? key, this.getBitmapImage, this.info})
+      : super(key: key);
 
   @override
   _VoiceCatInfoState createState() => _VoiceCatInfoState();
@@ -52,24 +53,24 @@ class _VoiceCatInfoState extends State<VoiceCatInfo> {
                 decoration: BoxDecoration(
                     border: Border.all(color: Colors.blueAccent, width: 2),
                     borderRadius: BorderRadius.circular(1000)),
-                margin: EdgeInsets.all(10),
+                margin: const EdgeInsets.all(10),
                 child: Container(
                     decoration: BoxDecoration(
                         border: Border.all(color: Colors.blueAccent, width: 3),
                         borderRadius: BorderRadius.circular(1000)),
-                    margin: EdgeInsets.all(10),
+                    margin: const EdgeInsets.all(10),
                     child: Container(
                       decoration: BoxDecoration(
                           border:
                               Border.all(color: Colors.blueAccent, width: 4),
                           borderRadius: BorderRadius.circular(1000)),
-                      margin: EdgeInsets.all(10),
+                      margin: const EdgeInsets.all(10),
                       child: Container(
                         decoration: BoxDecoration(
                             border:
                                 Border.all(color: Colors.blueAccent, width: 1),
                             borderRadius: BorderRadius.circular(1000)),
-                        margin: EdgeInsets.all(10),
+                        margin: const EdgeInsets.all(10),
                         child: image,
                       ),
                     )))

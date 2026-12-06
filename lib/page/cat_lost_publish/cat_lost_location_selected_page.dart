@@ -107,7 +107,7 @@ class _LocationSelectedPageState extends State<LocationSelectedPage> {
             child: ButtonWidget(
               color: FColor.colorBlue6C8AF4,
               radius: 20,
-              margin: EdgeInsets.only(left: 36, right: 36, bottom: 8),
+              margin: const EdgeInsets.only(left: 36, right: 36, bottom: 8),
               title: 'Set Location',
               onTap: () {
                 AppLog.d(

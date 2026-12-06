@@ -104,24 +104,24 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
   Widget build(BuildContext context) {
     return Obx(() => Scaffold(
         backgroundColor: FColor.white,
-        appBar: FAppBar(
+        appBar: const FAppBar(
           title: "Publish Lost",
         ),
         body: Column(
           children: [
             Expanded(
               child: ListView(
-                padding: EdgeInsets.only(left: 25.0, right: 25.0),
+                padding: const EdgeInsets.only(left: 25.0, right: 25.0),
                 children: [
                   ...contactsItem(),
                   ...lostedpetsItem(),
                   ...lostDescItem(),
                   ...lostDateItem(),
                   ...rewardsItem(),
-                  SizedBox(height: 40),
+                  const SizedBox(height: 40),
                   ButtonWidget(
                     title: 'Save'.tr,
-                    margin: EdgeInsets.symmetric(vertical: 23),
+                    margin: const EdgeInsets.symmetric(vertical: 23),
                     // color: FColor.colorBlue4D5DFA,
                     radius: 30,
                     color: FColor.colorBlue6C8AF4,
@@ -130,7 +130,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                       // FRoute.push(FRoute.catLostMain);
                     },
                   ),
-                  SizedBox(height: 80),
+                  const SizedBox(height: 80),
                 ],
               ),
             )
@@ -140,11 +140,11 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
 
   List<Widget> contactsItem() {
     return [
-      SizedBox(
+      const SizedBox(
         height: 30,
       ),
       Container(
-          margin: EdgeInsets.only(bottom: 10),
+          margin: const EdgeInsets.only(bottom: 10),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -173,23 +173,23 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
 
   List<Widget> lostDescItem() {
     return [
-      SizedBox(
+      const SizedBox(
         height: 40,
       ),
       Container(
-        margin: EdgeInsets.only(bottom: 10),
+        margin: const EdgeInsets.only(bottom: 10),
         child: Text("Lost Description", style: FStyle.getBTS(18)),
       ),
       _inputItem("Title", petTitleInputController),
-      SizedBox(
+      const SizedBox(
         height: 7,
       ),
       Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            padding: EdgeInsets.only(top: 15),
-            constraints: BoxConstraints(
+            padding: const EdgeInsets.only(top: 15),
+            constraints: const BoxConstraints(
               minWidth: 75,
             ),
             child: Text("Describe",
@@ -203,7 +203,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                       borderRadius: BorderRadius.circular(20),
                       color: FColor.borderBg),
                   child: Container(
-                    padding: EdgeInsets.only(
+                    padding: const EdgeInsets.only(
                         top: 15, bottom: 15, right: 10, left: 10),
                     // color: Colors.red,
                     // constraints: BoxConstraints(
@@ -218,7 +218,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                           focusedBorder: InputBorder.none,
                           enabledBorder: InputBorder.none,
                           hintStyle: FStyle.getHTS(14, color: Colors.grey),
-                          contentPadding: EdgeInsets.only(left: 0),
+                          contentPadding: const EdgeInsets.only(left: 0),
                         ),
                         maxLength: 100,
                         maxLines: 10,
@@ -234,12 +234,12 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
   List<Widget> lostDateItem() {
     return [
       Container(
-        margin: EdgeInsets.only(bottom: 10, top: 40),
+        margin: const EdgeInsets.only(bottom: 10, top: 40),
         child: Text("Lost Date/ Place", style: FStyle.getBTS(18)),
       ),
       _inputItem("Date of\nLost", petLostDateController),
       _inputItem("Place of\nLost", petLostPlaceController),
-      SizedBox(
+      const SizedBox(
         height: 40,
       )
     ];
@@ -277,7 +277,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                     child: Container(
                       width: 80,
                       height: 26,
-                      margin: EdgeInsets.only(right: 5),
+                      margin: const EdgeInsets.only(right: 5),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: logic.reward.value > 0
@@ -327,7 +327,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
 
   List<Widget> lostedpetsItem() {
     return [
-      SizedBox(
+      const SizedBox(
         height: 30,
       ),
       Row(
@@ -359,13 +359,13 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
               ))
         ],
       ),
-      SizedBox(
+      const SizedBox(
         height: 20,
       ),
       Row(
         children: [
           Container(
-            constraints: BoxConstraints(
+            constraints: const BoxConstraints(
               minWidth: 75,
             ),
             child: Text('Profile',
@@ -397,7 +397,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                       color: FColor.borderBg,
                       alignment: Alignment.center,
                       child: logic.avt.value.isEmpty
-                          ? SizedBox(
+                          ? const SizedBox(
                               width: 100,
                               height: 100,
                             )
@@ -424,17 +424,17 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
           )),
         ],
       ),
-      SizedBox(
+      const SizedBox(
         height: 10,
       ),
       _inputItem("Name", nameInputController),
-      SizedBox(
+      const SizedBox(
         height: 15,
       ),
       Row(
         children: [
           Container(
-            constraints: BoxConstraints(
+            constraints: const BoxConstraints(
               minWidth: 75,
             ),
             child: Text('Photos',
@@ -445,7 +445,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
             child: GridView.builder(
                 shrinkWrap: true,
                 itemCount: images.length + 1 > 4 ? 4 : images.length + 1,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 4,
                     // mainAxisSpacing: 10,
                     crossAxisSpacing: 10),
@@ -494,15 +494,15 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                       });
                     },
                     child: Container(
-                      padding: EdgeInsets.only(top: 5),
+                      padding: const EdgeInsets.only(top: 5),
                       width: 20,
                       height: 20,
                       decoration: BoxDecoration(
                           color: FColor.black.withValues(alpha: 0.5),
-                          borderRadius: BorderRadius.only(
+                          borderRadius: const BorderRadius.only(
                             topRight: Radius.circular(15),
                           )),
-                      child: Icon(
+                      child: const Icon(
                         CupertinoIcons.clear_thick,
                         color: FColor.white,
                         size: 10,
@@ -516,12 +516,12 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
 
   Widget _inputItem(String t, TextEditingController editingController) {
     return Container(
-        padding: EdgeInsets.symmetric(vertical: 7),
+        padding: const EdgeInsets.symmetric(vertical: 7),
         alignment: Alignment.center,
         child: Row(
           children: [
             Container(
-              constraints: BoxConstraints(
+              constraints: const BoxConstraints(
                 minWidth: 75,
               ),
               child: Text(t,
@@ -547,17 +547,17 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                                       enabledBorder: InputBorder.none,
                                       hintStyle:
                                           FStyle.getHTS(14, color: Colors.grey),
-                                      contentPadding:
-                                          EdgeInsets.only(left: 15, top: 7),
+                                      contentPadding: const EdgeInsets.only(
+                                          left: 15, top: 7),
                                       suffixIcon: GestureDetector(
                                         onTap: () {
                                           editingController.text = "";
                                         },
                                         behavior: HitTestBehavior.opaque,
                                         child: Container(
-                                            padding: EdgeInsets.symmetric(
+                                            padding: const EdgeInsets.symmetric(
                                                 vertical: 10),
-                                            child: FSvgImage(
+                                            child: const FSvgImage(
                                               'assets/icons_v2.1/info_shut.svg',
                                               width: 13,
                                               height: 15,
@@ -569,7 +569,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                                     controller: editingController,
                                     style: FStyle.getPTS(15))
                                 : Container(
-                                    padding: EdgeInsets.only(left: 15),
+                                    padding: const EdgeInsets.only(left: 15),
                                     child: Text(
                                       editingController == petLostDateController
                                           ? logic.lostDate.value
@@ -603,14 +603,14 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                                   mainAxisSize: MainAxisSize.min,
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
-                                    FSvgImage(
+                                    const FSvgImage(
                                       'assets/icons_v2.1/jiantou.svg',
                                       width: 10,
                                       height: 6,
                                     ),
                                     Container(
-                                      padding:
-                                          EdgeInsets.only(left: 5, right: 15),
+                                      padding: const EdgeInsets.only(
+                                          left: 5, right: 15),
                                       child: Text(
                                         '+${logic.selectZone.value.zone.toString()}',
                                         textAlign: TextAlign.right,
@@ -619,7 +619,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                                     ),
                                   ],
                                 ))
-                            : SizedBox(),
+                            : const SizedBox(),
                         t == "Date of\nLost"
                             ? GestureDetector(
                                 onTap: () {
@@ -630,13 +630,13 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                                 },
                                 child: Container(
                                   width: 40,
-                                  child: FSvgImage(
+                                  child: const FSvgImage(
                                     'assets/icons_v2.1/calendar.svg',
                                     width: 13,
                                     height: 15,
                                   ),
                                 ))
-                            : SizedBox(),
+                            : const SizedBox(),
                         t == "Place of\nLost"
                             ? GestureDetector(
                                 onTap: () {
@@ -653,16 +653,16 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                                   // });
                                 },
                                 child: Container(
-                                  padding: EdgeInsets.only(right: 5),
+                                  padding: const EdgeInsets.only(right: 5),
                                   width: 40,
-                                  child: FSvgImage(
+                                  child: const FSvgImage(
                                     'assets/icons_v2.1/location_lost.svg',
                                     width: 13,
                                     height: 15,
                                   ),
                                 ),
                               )
-                            : SizedBox()
+                            : const SizedBox()
                       ],
                     )))
           ],
@@ -671,7 +671,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
 
   Widget inputReward(value, Function f) {
     return Container(
-        margin: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
+        margin: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -681,7 +681,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                 style: FStyle.getBTS(14, color: FColor.colorGray808080)),
             Container(
                 height: 40,
-                margin: EdgeInsets.only(top: 10),
+                margin: const EdgeInsets.only(top: 10),
                 child: BorderWidget(
                     margin: EdgeInsets.only(left: 20.w, right: 20.w),
                     decoration: BoxDecoration(
@@ -703,12 +703,13 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                         border: InputBorder.none,
                         focusedBorder: InputBorder.none,
                         enabledBorder: InputBorder.none,
-                        contentPadding: EdgeInsets.only(bottom: 10, left: 15),
+                        contentPadding:
+                            const EdgeInsets.only(bottom: 10, left: 15),
                         hintStyle: FStyle.getHTS(14.sp),
                         hintText: 'Please Enter',
                       ),
                     ))),
-            SizedBox(
+            const SizedBox(
               height: 15,
             ),
             SizedBox(

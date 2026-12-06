@@ -10,7 +10,7 @@ class Language extends Translations {
       List<String> code = language.split('_');
       return Locale(code[0], code[1]);
     } else {
-      return Locale('zh', 'CN');
+      return const Locale('zh', 'CN');
     }
   }
 

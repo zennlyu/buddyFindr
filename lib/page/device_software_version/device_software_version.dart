@@ -20,7 +20,7 @@ class _DeviceSoftwareVersionPageState extends State<DeviceSoftwareVersionPage> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(Duration(milliseconds: 1500), () {
+    Future.delayed(const Duration(milliseconds: 1500), () {
       setState(() {
         visible = true;
       });
@@ -32,7 +32,7 @@ class _DeviceSoftwareVersionPageState extends State<DeviceSoftwareVersionPage> {
     return GetBuilder(
         init: DeviceSoftwareVersionLogic(),
         builder: (ctrl) => Scaffold(
-            appBar: FAppBar(
+            appBar: const FAppBar(
               title: 'Name',
             ),
             backgroundColor: FColor.white,
@@ -46,7 +46,7 @@ class _DeviceSoftwareVersionPageState extends State<DeviceSoftwareVersionPage> {
                       Container(
                         width: MediaQuery.of(context).size.width / 2,
                         height: MediaQuery.of(context).size.height / 7,
-                        child: BallCirclePulseLoading(
+                        child: const BallCirclePulseLoading(
                           ballStyle: BallStyle(
                             size: 10,
                             color: FColor.colorBlue108,
@@ -69,7 +69,7 @@ class _DeviceSoftwareVersionPageState extends State<DeviceSoftwareVersionPage> {
                         "V.${item.version}",
                         style: FStyle.getBTS(32),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 20,
                       ),
                       Container(
