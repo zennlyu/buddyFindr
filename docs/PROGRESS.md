@@ -287,3 +287,13 @@
 | root `eb55a2e` | 登录锁定策略从硬编码改为 `LOGIN_MAX_ATTEMPTS` / `LOGIN_WINDOW`（默认 10/15m），经 `auth.LoginPolicy` 注入；`.env.example` 记录 | 17 包全绿 |
 
 **Round 13 结束基线**：后端 17 包全绿；App 0 errors / 190 warnings / 1,970 infos；page→network 仅剩 2 个配对页（`pair_wifi*`）。
+
+---
+
+## Round 14 — 2026-12-06 · 拆分 BaseData 上帝对象
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `187a1fe` | `BaseData` 同时承担品种字典、跨页 UI 状态、持久化与 eventBus。现拆为 `data/breed_catalog.dart`（`BreedInfo` + breedId 查询，纯数据）与 `data/app_ui_state.dart`（tab/refresh/unread，行为不变）；31 处引用迁移，`base_data.dart` 删除。顺带清理 15 个未用 import | analyze 0 errors；warnings 190→177；arch/ui/api_path OK |
+
+**Round 14 结束基线**：App 217 文件、0 errors / 177 warnings / 1,970 infos；arch 0；ui_rules 598/359/0；api_path OK。
