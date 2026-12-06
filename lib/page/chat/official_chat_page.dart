@@ -3,11 +3,9 @@ import 'package:followcat/common/f_color.dart';
 import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../base_widget/f_appbar.dart';
-import 'chat_page_logic.dart';
 
 class OfficialChatPage extends StatefulWidget {
   const OfficialChatPage({super.key});
@@ -17,7 +15,6 @@ class OfficialChatPage extends StatefulWidget {
 }
 
 class _OfficialChatPageState extends State<OfficialChatPage> {
-  final logic = Get.put(ChatPageLogic());
   late String text;
   late TextEditingController controller;
   List<String> chatList = [

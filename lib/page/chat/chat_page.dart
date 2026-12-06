@@ -20,7 +20,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../base_widget/border_widget.dart';
 import '../../base_widget/f_appbar.dart';
 import 'package:followcat/core/event_bus.dart';
-import 'chat_page_logic.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/app_ui_state.dart';
 import 'package:followcat/data/session_store.dart';
@@ -34,7 +33,11 @@ class ChatPage extends StatefulWidget {
 }
 
 class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
-  final logic = Get.put(ChatPageLogic());
+  late String friendPetId;
+  late String friendUserId;
+  late String friendPetAvt;
+  late String friendPetName;
+  late ChatUser sendUser;
   late String text;
   late TextEditingController controller;
   List<UserPet> petList = <UserPet>[];
@@ -52,6 +55,14 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
 
   @override
   void initState() {
+    final args = Get.arguments;
+    if (args != null) {
+      friendPetId = args["friendPetId"];
+      friendUserId = args["friendUserId"];
+      friendPetAvt = args["friendPetAvt"];
+      friendPetName = args["friendPetName"];
+      sendUser = args["sendUser"];
+    }
     scrollController = ScrollController();
     _focusNode = FocusNode();
     // 监听输入框焦点变化
@@ -59,11 +70,10 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
     // 创建一个界面变化的观察者
     WidgetsBinding.instance.addObserver(this);
     WebSocketManager().printStatus();
-    AppLog.d(
-        'chat user id = ${logic.friendUserId} pet id = ${logic.friendPetId}');
+    AppLog.d('chat user id = $friendUserId pet id = $friendPetId');
     controller = TextEditingController();
     var chatHistory = StorageManager.sharedPreferences.getStringList(
-        "${FStorageKey.chatMessageListHistory}${PetStore().defaultPetInfo.petId ?? ''}${logic.friendUserId}${logic.friendPetId}");
+        "${FStorageKey.chatMessageListHistory}${PetStore().defaultPetInfo.petId ?? ''}$friendUserId$friendPetId");
     if (chatHistory != null) {
       chatList = chatHistory.map((e) {
         return ChatInfo.fromJson(json.decode(e));
@@ -118,15 +128,15 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
       "cmd": WebSocketManager.getDialog,
       "sender": {
         'userid': '${SessionStore().userToken.userid}',
-        'pet_id': '${logic.sendUser.petId ?? PetStore().defaultPetInfo.petId}',
-        'name': '${logic.sendUser.name ?? PetStore().defaultPetInfo.name}',
-        'avt': '${logic.sendUser.avt ?? PetStore().defaultPetInfo.avt}',
+        'pet_id': '${sendUser.petId ?? PetStore().defaultPetInfo.petId}',
+        'name': '${sendUser.name ?? PetStore().defaultPetInfo.name}',
+        'avt': '${sendUser.avt ?? PetStore().defaultPetInfo.avt}',
       }, //int64
       "recipient": {
-        'userid': logic.friendUserId,
-        'pet_id': logic.friendPetId,
-        'name': logic.friendPetName,
-        'avt': logic.friendPetAvt,
+        'userid': friendUserId,
+        'pet_id': friendPetId,
+        'name': friendPetName,
+        'avt': friendPetAvt,
       }, //int64
     };
     WebSocketManager().send(data);
@@ -185,7 +195,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
   Future<void> saveChatList() async {
     //缓存聊天记录
     await StorageManager.sharedPreferences.setStringList(
-        "${FStorageKey.chatMessageListHistory}${PetStore().defaultPetInfo.petId ?? ''}${logic.friendUserId}${logic.friendPetId}",
+        "${FStorageKey.chatMessageListHistory}${PetStore().defaultPetInfo.petId ?? ''}$friendUserId$friendPetId",
         chatList.map((e) {
           return json.encode(e.toJson());
         }).toList());
@@ -204,7 +214,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: FAppBar(
-        title: logic.friendPetName,
+        title: friendPetName,
         // actions: [
         //   Center(
         //     child: GestureDetector(
@@ -297,14 +307,14 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
     chatInfo = ChatInfo(
         sender: ChatUser(
             userid: SessionStore().userToken.userid,
-            petId: logic.sendUser.petId ?? PetStore().defaultPetInfo.petId,
-            name: logic.sendUser.name ?? PetStore().defaultPetInfo.name,
-            avt: logic.sendUser.avt ?? PetStore().defaultPetInfo.avt),
+            petId: sendUser.petId ?? PetStore().defaultPetInfo.petId,
+            name: sendUser.name ?? PetStore().defaultPetInfo.name,
+            avt: sendUser.avt ?? PetStore().defaultPetInfo.avt),
         recipient: ChatUser(
-          userid: logic.friendUserId,
-          petId: logic.friendPetId,
-          name: logic.friendPetName,
-          avt: logic.friendPetAvt,
+          userid: friendUserId,
+          petId: friendPetId,
+          name: friendPetName,
+          avt: friendPetAvt,
         ),
         msg: Msg(text: text),
         msgType: 'text');
@@ -312,15 +322,15 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
       "cmd": WebSocketManager.sendMsg,
       "sender": {
         'userid': SessionStore().userToken.userid,
-        'pet_id': logic.sendUser.petId ?? PetStore().defaultPetInfo.petId,
+        'pet_id': sendUser.petId ?? PetStore().defaultPetInfo.petId,
         // 'name':'${PetStore().defaultPetInfo.name}',
         // 'avt':'${PetStore().defaultPetInfo.avt}',
       }, //int64
       "recipient": {
-        'userid': logic.friendUserId,
-        'pet_id': logic.friendPetId,
-        // 'name':logic.friendPetName,
-        // 'avt':logic.friendPetAvt,
+        'userid': friendUserId,
+        'pet_id': friendPetId,
+        // 'name':friendPetName,
+        // 'avt':friendPetAvt,
       }, //int64
       "msg_type": "text", //消息类型，text，image
       "msg": {'text': text} //格式如下
@@ -337,8 +347,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              FImage('',
-                  url: logic.friendPetAvt, width: 50, height: 50, radius: 100),
+              FImage('', url: friendPetAvt, width: 50, height: 50, radius: 100),
               Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -401,7 +410,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
               ],
             ),
             FImage('',
-                url: logic.sendUser.avt ?? PetStore().defaultPetInfo.avt,
+                url: sendUser.avt ?? PetStore().defaultPetInfo.avt,
                 width: 50,
                 height: 50,
                 radius: 100)
