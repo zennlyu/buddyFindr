@@ -307,3 +307,15 @@
 | `1e04860` | UserData 的关注列表/收藏丢失 id 集及两个拉取方法移到 `data/social_store.dart`（`followingPetIds` / `savedLostPetIds` / `refresh(petId)`，保留原 fire-and-forget 行为）；外部 10 处引用迁移，删除 3 个失效 import | analyze 0 errors；warnings 177；arch/ui/api_path OK |
 
 **Round 15 结束基线**：App 218 文件、0 errors / 177 warnings / 1,970 infos；UserData 已剥离 social 段，剩余 session/pet/collar/position。
+
+---
+
+## Round 16 — 2026-12-06 · UserData 续拆：LocationService
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `9714365` | `currentPosition` / `serviceEnabled` / `getCurrentPosition` / 权限流程原样迁移到 `data/location_service.dart`；5 个页面 31 处引用迁移；UserData 移除 geolocator/DemoConfig 依赖与一处无副作用的未 await 调用 | analyze 0 errors；warnings 177；arch/ui/api_path OK |
+
+说明：迁移**刻意保留** APP-LOC-01 疑似反转逻辑，待产品确认后再修；本次只是把位置状态从 session god object 中隔离。
+
+**Round 16 结束基线**：App 219 文件、0 errors / 177 warnings / 1,969 infos；UserData 剩余 session/pet/collar 三段。

@@ -24,7 +24,7 @@
 | SEC-05 | done | 公共写接口缺少尝试限流 | `pkg/httpserver`、`internal/app` | **完成证据**：60/min/IP+path（可配置），429 RATE_LIMITED；代理头仅在 TRUST_PROXY=true 时信任；Redis 故障 fail-open |
 | API-03 | blocked | App-only 路径/缺失能力 | `followcat/lib/network/service/f_service.dart` | 已修复：上传（uuid + 信封）、`/v1/pics/{userid}`。**仍待决策**：`/v1/check_phone`、`/v1/vcode/{delete_pet,delete_user,update_email,update_user_account}`、`/v1/pet/{id}/gps`、`/v1/lost/{id}/is_lost` —— 补后端或删功能（`DELETE /v1/pic/{id}` 已补齐） |
 | APP-01 | blocked | 决定 Flutter 状态管理终局：shim → 单一 `AppState` + go_router | `provider`/`go_router` 已声明但零引用 | 见 [ADR-0004](adr/0004-app-state-and-routing.md)；建议先做 AppState 再删 registry |
-| APP-LOC-01 | blocked | 位置权限逻辑疑似反转：`_handlePermission` 在定位服务**开启**时返回 false（登录直接中止），`loginAfter` 在开启时弹出「请打开定位」 | `lib/data/user_data.dart` | 需产品确认「登录是否必须定位」后修正并补测试 |
+| APP-LOC-01 | blocked | 位置权限逻辑疑似反转：`_handlePermission` 在定位服务**开启**时返回 false（登录直接中止），`loginAfter` 在开启时弹出「请打开定位」 | `lib/data/location_service.dart` | 需产品确认「登录是否必须定位」后修正并补测试 |
 | APP-02 | blocked | 删除重复页面（114 对相似页面 / 22 簇） | `my_details` 两套、`setting_status_default*` 三套、`pair`≡`pairFirst` | 产品确认 canonical 页面后删除未路由副本 |
 | WEB-01 | blocked | `followcat_web` 处置 | 9/18 端点后端已不存在；签名写死 `'666'`；2023 年后无提交 | 建议归档只读（ADR-0005），不现代化 |
 
@@ -56,7 +56,7 @@
 | APP-08 | doing | 设计系统收敛：裸色值/字号/间距迁到 token；统一 dialog/loading | `f_color.dart` 等 | **已完成**：ui_rules 棘轮；FTips 成为唯一 toast（fluttertoast 已删）。**待做**：dialog/loading 去重与 token 迁移 |
 | APP-09 | doing | i18n：CJK 硬编码 + 用户可见拼写错误 | `lib/` | **已完成**：CI 棘轮禁止新增（642 处基线）。**待做**：逐文件迁入 language.dart 并修正拼写 |
 | APP-10 | done | 修复 3 处泄漏的 `eventBus` 订阅（home_page 每次 build 重复订阅） | `home_page.dart:50-59` | 导航往返测试监听器数量不增长 |
-| APP-11 | doing | 拆分上帝对象 `UserData` → `SessionStore/PetStore/CollarStore/AppEventBus` | 447 引用 | **已完成**：`BaseData` 拆为 `BreedCatalog` + `AppUiState`；UserData 的 social 段拆为 `SocialStore`。**待做**：session/pet/collar/position 四段 |
+| APP-11 | doing | 拆分上帝对象 `UserData` → `SessionStore/PetStore/CollarStore/AppEventBus` | 447 引用 | **已完成**：`BaseData` 拆为 `BreedCatalog` + `AppUiState`；UserData 的 social/position 段拆为 `SocialStore`/`LocationService`。**待做**：session/pet/collar 三段 |
 | APP-12 | done | 架构规则脚本 `tool/arch_check.dart`（禁止 base_widget→network、model→data、main.dart 反向依赖） | — | 接入 app CI  **完成证据**：`tool/arch_check.dart` 棘轮（12 条已知违规），已接入 App CI。 |
 
 ## P1 — 仓库/基础设施
@@ -136,3 +136,4 @@
 | DONE-50 | 登录锁定策略配置化（LOGIN_MAX_ATTEMPTS / LOGIN_WINDOW） | root `eb55a2e` |
 | DONE-51 | BaseData 拆为 BreedCatalog + AppUiState；删除 31 处旧引用与 15 个未用 import | followcat `187a1fe` |
 | DONE-52 | UserData 的 social 段拆为 SocialStore（关注/收藏 id 集与刷新） | followcat `1e04860` |
+| DONE-53 | UserData 的 position 段拆为 LocationService（31 处引用迁移，行为保持不变） | followcat `9714365` |
