@@ -266,3 +266,13 @@
 | 同上 | OpenAPI 为 10 个公共写操作补 429；`.env.example` 记录两个新变量 | contract lint OK |
 
 **Round 11 结束基线**：后端 17 包全绿；83 ops / 119 schemas；App 0 errors / 190 warnings / arch 0 / prints 0。
+
+---
+
+## Round 12 — 2026-12-06 · 账号级登录锁定（SEC-06）
+
+| 提交（root） | 内容 | 验证 |
+|---|---|---|
+| `6ccf64f` | `loginPassword` 增加按账号（规范化 user）计数：**10 次 / 15 分钟**，超限返回 429 `ACCOUNT_LOCKED` 且不再调用密码校验；登录成功清零；limiter 故障 fail-open。`ratelimit.TokenBucket` 增加 `Reset` | 新增 3 个 handler 单测（锁定/成功清零/失败保留）；17 包全绿 |
+
+**Round 12 结束基线**：后端 17 包全绿；83 ops / 119 schemas；App 0 errors / 190 warnings / arch 0 / prints 0。
