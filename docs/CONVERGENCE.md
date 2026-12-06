@@ -9,18 +9,19 @@
 |---|---|
 | 仓库拓扑 | **monorepo**：根仓库包含 Go 后端、OpenAPI、`followcat/` Flutter App、归档 Java 与只读 Web 快照 |
 | 治理分支 | `refactor/architecture-governance`（根与 followcat 各一个隔离 worktree） |
-| 后端 | Go 1.22，18 个测试包全绿；`gofmt`/`go vet` 零问题 |
+| 后端 | Go 1.25（CI 跟随 go.mod），19 个测试包全绿；`gofmt`/`go vet`/deadcode 零问题 |
 | 契约 | OpenAPI 72 paths / 80 ops / 73 schemas；路由↔契约双向 parity；`contract_lint.py` 通过 |
-| App | 193 个 Dart 文件；**0 errors / 0 warnings / 0 infos**；format/arch/reachable/route/ui/api_path 全部 CI 强制 |
-| 设计 ratchet | 硬编码 CJK 0、裸色值 104、`print()` 0；基线只允许下降 |
+| App | 193 个 Dart 文件；**0 errors / 0 warnings / 0 infos**；14 个测试全绿；format/arch/reachable/route/ui/api_path 全部 CI 强制 |
+| 设计 ratchet | 硬编码 CJK 0、裸色值 102、`print()` 0；基线只允许下降 |
 | GetX shim | **已删除**（0 importer；CI 断言 `lib/compat/getx_shim.dart` 不存在） |
-| 路由 | 46 条，全部有调用方且与 GetPage 一一对应 |
+| 路由 | 46 条，全部有调用方且与 FRouteDef 一一对应 |
 
 ## 2. 已建立的防回归门禁
 
 根仓库 CI：
 
 - `gofmt -l`、`go vet ./...`、`go test ./...`（含契约 parity、上传鉴权、限流、受保护路由 401）；
+- `scripts/deadcode_check.sh`（仅允许 test harness 适配器）；
 - `scripts/contract_lint.py`（OpenAPI 3、唯一 operationId、引用完整、200 信封）。
 
 `followcat` CI：
@@ -32,6 +33,7 @@
 - `tool/route_check.dart`（无重复/死路由、路由表一致）
 - `tool/ui_rules.dart`（CJK/裸色值/print 基线只减不增）
 - `tool/api_path_check.dart`（`/v1` 路径唯一来源 + 每个 ApiPaths 成员有调用方）
+- `test ! -e lib/compat/getx_shim.dart`（禁止兼容层回归）
 
 ## 3. 已完成的治理（摘要）
 
