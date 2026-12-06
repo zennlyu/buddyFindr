@@ -1125,3 +1125,13 @@
 - shim 102 不变；analyze 0；全部门禁绿。
 
 **APP-01 仍 active**：剩余 find/place/friends/pair/cat-lost/album-photo。
+
+---
+
+## Round 90 — 2026-12-06 · APP-01 album-photo 切片
+
+- `AlbumPhotoTakingPage` 自持 `AlbumPhotoTakingLogic` 与 `AlbumLogic`；
+- 两者 `start()`/`close()`，单个 `AnimatedBuilder` 监听 `Listenable.merge`；
+- Get.put 24→22；shim 102；analyze 0；全部门禁绿。
+
+**APP-01 仍 active**：剩余 find/place/friends/pair/cat-lost。
