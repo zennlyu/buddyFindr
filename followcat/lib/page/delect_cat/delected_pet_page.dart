@@ -1,7 +1,6 @@
 import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/base_widget/code_confirm_form.dart';
 
 import '../../util/f_route.dart';
@@ -42,19 +41,21 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() => Container(
-        margin: const EdgeInsets.symmetric(horizontal: 38),
-        width: double.infinity,
-        decoration: BoxDecoration(
-          color: FColor.white,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        height: 180,
-        child: PageView(
-          controller: logic.pageController,
-          physics: const NeverScrollableScrollPhysics(),
-          children: [stepPage1(), stepPage2(), stepPage3()],
-        )));
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Container(
+            margin: const EdgeInsets.symmetric(horizontal: 38),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: FColor.white,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            height: 180,
+            child: PageView(
+              controller: logic.pageController,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [stepPage1(), stepPage2(), stepPage3()],
+            )));
   }
 
   Widget stepPage1() {
