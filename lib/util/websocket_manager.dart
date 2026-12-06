@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:followcat/base_widget/tip_dialog/tip_dialog.dart';
-import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/chat_info.dart';
 import 'package:followcat/model/collar_info.dart';
@@ -14,6 +13,7 @@ import 'package:followcat/core/app_log.dart';
 import 'package:followcat/core/event_bus.dart';
 import '../model/pet_info.dart';
 import 'event_bus_action.dart';
+import 'package:followcat/data/app_ui_state.dart';
 
 enum StatusEnum { connect, connecting, close, closing }
 
@@ -127,7 +127,7 @@ class WebSocketManager {
       case pushMsg:
         if (data['list'] != null) {
           List<ChatInfo> list = ChatInfo.listFromJson(data['list']);
-          BaseData().setHaveCatChat(true);
+          AppUiState().setHaveCatChat(true);
           eventBus.fire(GetMsgEvent(chatList: list));
         }
         break;

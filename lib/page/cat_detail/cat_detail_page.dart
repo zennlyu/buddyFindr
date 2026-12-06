@@ -9,7 +9,6 @@ import 'package:followcat/base_widget/f_pickers.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/util/f_util.dart';
 
-import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/compat/getx_shim.dart';

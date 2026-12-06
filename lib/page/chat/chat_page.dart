@@ -7,7 +7,6 @@ import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/common/storage_manager.dart';
-import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/chat_info.dart';
 import 'package:followcat/model/user_pet.dart';
@@ -24,6 +23,7 @@ import '../../base_widget/f_appbar.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'chat_page_logic.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/app_ui_state.dart';
 
 class ChatPage extends StatefulWidget {
   @override
@@ -152,7 +152,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
     });
     //监听他人发送的数据
     getMsgEventSubscription = eventBus.on<GetMsgEvent>().listen((event) async {
-      BaseData().setHaveCatChat(false);
+      AppUiState().setHaveCatChat(false);
       if (FUtil.isNotEmptyList(event.chatList!)) {
         addDataFromEventList(event.chatList!);
         saveChatList();

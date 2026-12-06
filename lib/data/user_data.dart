@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/base_widget/tip_dialog/tip_dialog.dart';
 import 'package:followcat/common/storage_manager.dart';
-import 'package:followcat/data/base_data.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/model/conf_info.dart';
 import 'package:followcat/model/pet_info.dart';
@@ -26,6 +25,7 @@ import 'package:geolocator/geolocator.dart';
 import '../model/lost_pet_gps_info.dart';
 import '../model/user_pet.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/app_ui_state.dart';
 
 //全局数据 使用方式 UserData().
 class UserData {
@@ -224,7 +224,7 @@ class UserData {
         json.encode(petInfo.toJson()));
 
     eventBus.fire(UpdateDefaultPetEvent());
-    BaseData().needRefresh();
+    AppUiState().needRefresh();
 
     getFollowList(petInfo.petId);
     getUserLostSaveList();

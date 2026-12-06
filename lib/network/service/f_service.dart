@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:followcat/core/util/fc_sign.dart';
 import 'package:followcat/data/user_data.dart';
@@ -10,7 +9,6 @@ import 'package:followcat/compat/getx_shim.dart' as Get;
 
 import 'api_paths.dart';
 import 'f_service_client.dart';
-import 'f_service_config.dart';
 
 abstract class FService {
   static final Dio _dio = FServiceClient().dio;

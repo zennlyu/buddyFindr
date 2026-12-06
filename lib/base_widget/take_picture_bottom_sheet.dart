@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';

@@ -1,4 +1,3 @@
-import 'package:followcat/data/base_data.dart';
 import 'package:followcat/model/official_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
@@ -11,6 +10,7 @@ import 'package:followcat/core/event_bus.dart';
 import '../../model/chat_info.dart';
 import '../../model/collar_info.dart';
 import 'package:followcat/core/subscriptions.dart';
+import 'package:followcat/data/app_ui_state.dart';
 
 class MessageLogic extends GetxController with SubscriptionTracker {
   @override
@@ -73,8 +73,8 @@ class MessageLogic extends GetxController with SubscriptionTracker {
   }
 
   setType(MessageType type) {
-    if (BaseData().haveCatChat) {
-      BaseData().setHaveCatChat(false);
+    if (AppUiState().haveCatChat) {
+      AppUiState().setHaveCatChat(false);
     }
     if (type == currentType.value) return;
     currentType.value = type;

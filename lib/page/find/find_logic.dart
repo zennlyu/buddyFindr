@@ -8,7 +8,6 @@ import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/base_widget/image_draw.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/common/storage_manager.dart';
-import 'package:followcat/data/base_data.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/pic_info.dart';
@@ -28,6 +27,7 @@ import '../../model/gps_info.dart';
 import 'cat_info.dart';
 import 'hotspot_cat_info.dart';
 import 'voice_cat_info.dart';
+import 'package:followcat/data/app_ui_state.dart';
 
 class FindLogic extends GetxController {
   //地图相关
@@ -88,9 +88,9 @@ class FindLogic extends GetxController {
     eventBus.on<RefreshTabEvent>().listen((event) async {
       if (event.tab == 0) {
         isAgree.value = false;
-        if (BaseData().findRefresh) {
+        if (AppUiState().findRefresh) {
           AppLog.d('--------开始刷新RefreshFindEvent------------');
-          BaseData().findRefresh = false;
+          AppUiState().findRefresh = false;
           initData();
           update();
         }

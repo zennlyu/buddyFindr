@@ -1,5 +1,4 @@
 import 'package:followcat/base_widget/f_tips.dart';
-import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/util/weight_options.dart';
 import 'package:followcat/model/pet_info.dart';
@@ -12,6 +11,7 @@ import 'package:followcat/util/f_util.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/breed_catalog.dart';
 
 class CatInfoLogic extends GetxController {
   var name = ''.obs;
@@ -107,8 +107,7 @@ class CatInfoLogic extends GetxController {
         birthday: birthday.value,
         gender: postGender,
         avt: url.value,
-        breed_id:
-            BaseData().getPetBreedId(petType != PetType.cat, breeds.value),
+        breed_id: BreedCatalog().breedId(petType != PetType.cat, breeds.value),
         family: petType == PetType.cat ? 1 : 2);
     await FComposer.compose(
         FService.addPets(petInfo.toUpdateJson()),
@@ -142,8 +141,8 @@ class CatInfoLogic extends GetxController {
     if (Get.arguments != null)
       petType = Get.arguments['petType'] ?? PetType.cat;
     breedList.value = petType == PetType.cat
-        ? (BaseData().breedInfo.cat ?? <String>[])
-        : (BaseData().breedInfo.dog ?? <String>[]);
+        ? (BreedCatalog().info.cat ?? <String>[])
+        : (BreedCatalog().info.dog ?? <String>[]);
 
     weightList.value = WeightOptions.forPet(isDog: petType != PetType.cat);
     update();

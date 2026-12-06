@@ -5,7 +5,6 @@ import 'package:followcat/page/chat/chat_bottom_sheet.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/f_smart_refresher.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/chat_info.dart';
 import 'package:followcat/model/official_info.dart';
@@ -26,6 +25,7 @@ import 'package:followcat/core/event_bus.dart';
 import '../web_page.dart';
 import 'message_logic.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/app_ui_state.dart';
 // import 'package:lifecycle/lifecycle.dart';
 
 class MessagePage extends StatefulWidget {
@@ -138,7 +138,7 @@ class _MessagePage extends State<MessagePage> {
     });
 
     getMsgEventSubscription = eventBus.on<GetMsgEvent>().listen((event) async {
-      BaseData().setHaveCatChat(false);
+      AppUiState().setHaveCatChat(false);
       if (FUtil.isNotEmptyList(event.chatList!)) {
         addChatList(event.chatList!);
       }
@@ -536,7 +536,7 @@ class _MessagePage extends State<MessagePage> {
                                   ? FStyle.getBTS(14.sp)
                                   : FStyle.getHTS(14.sp)),
                           Expanded(
-                              child: !BaseData().haveCatChat
+                              child: !AppUiState().haveCatChat
                                   ? SizedBox()
                                   : Row(
                                       children: [

@@ -4,7 +4,6 @@ import 'package:followcat/base_widget/border_widget.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/chat_info.dart';
 import 'package:followcat/model/user_pet.dart';
@@ -22,6 +21,7 @@ import 'package:followcat/core/event_bus.dart';
 import '../../util/f_route.dart';
 import '../../base_widget/bubble/bubble.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/app_ui_state.dart';
 
 class ChatBottomSheet extends StatefulWidget {
   final String friendPetId;
@@ -127,7 +127,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
     });
     //监听他人发送的数据
     getMsgEventSubscription = eventBus.on<GetMsgEvent>().listen((event) async {
-      BaseData().setHaveCatChat(false);
+      AppUiState().setHaveCatChat(false);
       if (FUtil.isNotEmptyList(event.chatList!)) {
         chatList.addAll(event.chatList!);
         setState(() {});

@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/base_data.dart';
 import 'package:followcat/page/end_drawer/end_drawer.dart';
 import 'package:followcat/page/find/find_page.dart';
 import 'package:followcat/page/home/home_logic.dart';
@@ -16,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/event_bus.dart';
+import 'package:followcat/data/app_ui_state.dart';
 
 class HomePage extends StatefulWidget {
   @override
@@ -135,7 +135,7 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
                                           color: ctrl.tabIndex.value == 1
                                               ? FColor.primeColor
                                               : FColor.textHint),
-                                      if (BaseData().haveCatChat)
+                                      if (AppUiState().haveCatChat)
                                         Positioned(
                                             right: 10,
                                             top: 10,

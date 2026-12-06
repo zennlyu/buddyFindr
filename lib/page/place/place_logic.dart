@@ -171,9 +171,9 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     getBatteryPercentage(UserData().defaultCollarInfo);
     // manager = _initClusterManager();
     //   if(event.tab == 2) {
-    //     if (BaseData().placeRefresh) {
+    //     if (AppUiState().placeRefresh) {
     //       AppLog.d('--------开始刷新RefreshPlaceEvent------------');
-    //       BaseData().placeRefresh = false;
+    //       AppUiState().placeRefresh = false;
     //       // 初始进入时候就开始绘制 markers
     //       // await getData();
     //       // update();

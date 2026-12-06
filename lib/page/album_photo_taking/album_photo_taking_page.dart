@@ -1,7 +1,4 @@
-import 'dart:math';
-
 import 'package:flutter/cupertino.dart';
-import 'package:followcat/base_widget/f_appbar.dart';
 
 import 'package:flutter/material.dart';
 import 'package:followcat/base_widget/f_image.dart';
@@ -14,16 +11,10 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'album_photo_taking_logic.dart';
 import 'take_photo_button.dart';
-import 'package:followcat/core/util/capture_modes.dart';
 import 'package:flutter/services.dart';
 import 'dart:async';
 
-import 'package:followcat/data/user_data.dart';
-import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/model/pic_info.dart';
-import 'package:followcat/network/composer/f_composer.dart';
-import 'package:followcat/network/composer/f_request_callback.dart';
-import 'package:followcat/network/service/f_service.dart';
 
 import 'package:photo_view/photo_view.dart';
 

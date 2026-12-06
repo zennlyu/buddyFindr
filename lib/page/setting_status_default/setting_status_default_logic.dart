@@ -1,5 +1,4 @@
 import 'package:followcat/base_widget/f_tips.dart';
-import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/model/pet_info.dart';
@@ -16,6 +15,7 @@ import 'package:followcat/model/pic_info.dart';
 import 'package:flutter/material.dart' hide Image;
 import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/breed_catalog.dart';
 
 class SettingStatusDefaultLogic extends GetxController {
   var picInfo = PicInfo().obs; //抓拍图片
@@ -145,7 +145,7 @@ class SettingStatusDefaultLogic extends GetxController {
         birthday: birthday.value,
         gender: genderList.indexOf(gender.value) + 1,
         avt: url.value,
-        breed_id: BaseData().getPetBreedId(petInfo.isDog, breeds.value),
+        breed_id: BreedCatalog().breedId(petInfo.isDog, breeds.value),
         cert: petInfo.cert,
         status: status.value);
     if (status.value != petInfo.status) {

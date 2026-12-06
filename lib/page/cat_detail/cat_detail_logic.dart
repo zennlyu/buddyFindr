@@ -1,5 +1,4 @@
 import 'package:followcat/base_widget/f_tips.dart';
-import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/util/weight_options.dart';
 import 'package:followcat/model/pet_info.dart';
@@ -14,6 +13,7 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/breed_catalog.dart';
 
 class CatDetailLogic extends GetxController {
   var name = ''.obs;
@@ -154,7 +154,7 @@ class CatDetailLogic extends GetxController {
         birthday: birthday.value,
         gender: postGender,
         avt: url.value,
-        breed_id: BaseData().getPetBreedId(petInfo.isDog, breeds.value),
+        breed_id: BreedCatalog().breedId(petInfo.isDog, breeds.value),
         cert: petInfo.cert,
         photos: photos,
         status: status.value);
@@ -221,8 +221,8 @@ class CatDetailLogic extends GetxController {
         offset: FUtil.isEmptyString(weight.value) ? 0 : weight.value.length));
     url.value = petInfo.avt!;
     breedList.value = petInfo.isDog
-        ? (BaseData().breedInfo.dog ?? <String>[])
-        : (BaseData().breedInfo.cat ?? <String>[]);
+        ? (BreedCatalog().info.dog ?? <String>[])
+        : (BreedCatalog().info.cat ?? <String>[]);
 
     update();
     super.onInit();

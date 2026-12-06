@@ -1,6 +1,5 @@
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/storage_manager.dart';
-import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
@@ -10,6 +9,7 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/app_ui_state.dart';
 
 class HomeLogic extends GetxController {
   var tabIndex = 0.obs;
@@ -28,7 +28,7 @@ class HomeLogic extends GetxController {
     }
     tabIndex.value = v;
 
-    BaseData().setHomeTabIndex(v);
+    AppUiState().setHomeTabIndex(v);
   }
 
   uploadPetLocation() async {

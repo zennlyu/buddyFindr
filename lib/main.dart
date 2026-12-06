@@ -8,13 +8,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/config/demo_config.dart';
 import 'package:followcat/base_widget/f_tips.dart';
-import 'package:followcat/core/event_bus.dart';
 import 'package:oktoast/oktoast.dart';
 
 import 'common/language.dart';
 import 'common/storage_manager.dart';
 import 'common/theme.dart';
-import 'data/base_data.dart';
+import 'data/breed_catalog.dart';
 import 'data/user_data.dart';
 import 'model/breed_info.dart';
 import 'network/composer/f_composer.dart';
@@ -24,6 +23,7 @@ import 'util/firebase_util.dart';
 import 'util/websocket_manager.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/breed_catalog.dart';
 
 main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -49,13 +49,13 @@ main() async {
     await firebaseUtil.init();
   }
 
-  BaseData().breedInfo = await FComposer.compose(FService.breeds(),
+  BreedCatalog().info = await FComposer.compose(FService.breeds(),
           FRequestCallback(parse: (data) {
         return BreedInfo.fromJson(data);
       })) ??
       BreedInfo(cat: [], dog: [], catModels: [], dogModels: []);
 
-  AppLog.d(BaseData().breedInfo);
+  AppLog.d(BreedCatalog().info);
 
   FService.fcmToken();
 
