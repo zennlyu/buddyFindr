@@ -29,9 +29,7 @@ var knownSpecOnly = map[string]string{
 }
 
 // knownCodeOnly lists live routes missing from the contract.
-var knownCodeOnly = map[string]string{
-	"DELETE /v1/collar/{}": "API-02 (undocumented unbind endpoint)",
-}
+var knownCodeOnly = map[string]string{}
 
 var pathParam = regexp.MustCompile(`\{[^}]+\}`)
 
@@ -51,6 +49,9 @@ func specOperations(t *testing.T) map[string]bool {
 	}
 	ops := map[string]bool{}
 	for path, item := range doc.Paths {
+		if !strings.HasPrefix(path, "/v1/") && path != "/healthz" && path != "/readyz" {
+			continue // /uploads/* is a static-file mount, not an API operation
+		}
 		for method := range item {
 			switch strings.ToUpper(method) {
 			case "GET", "POST", "PUT", "DELETE", "PATCH":
@@ -70,7 +71,8 @@ func TestRouteContractParity(t *testing.T) {
 
 	code := map[string]bool{}
 	if err := chi.Walk(h.Router, func(method, route string, _ http.Handler, _ ...func(http.Handler) http.Handler) error {
-		if strings.HasPrefix(route, "/v1/") && method != http.MethodOptions && method != http.MethodHead {
+		isProbed := route == "/healthz" || route == "/readyz"
+		if (strings.HasPrefix(route, "/v1/") || isProbed) && method != http.MethodOptions && method != http.MethodHead {
 			code[method+" "+normalizeRoute(route)] = true
 		}
 		return nil

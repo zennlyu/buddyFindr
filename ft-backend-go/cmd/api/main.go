@@ -31,6 +31,7 @@ import (
 	"github.com/FurTrax/ft-backend-go/internal/upload"
 	"github.com/FurTrax/ft-backend-go/internal/user"
 	"github.com/FurTrax/ft-backend-go/internal/zone"
+	"github.com/FurTrax/ft-backend-go/pkg/httpserver"
 	"github.com/FurTrax/ft-backend-go/pkg/observability"
 	"github.com/FurTrax/ft-backend-go/pkg/postgres"
 	"github.com/FurTrax/ft-backend-go/pkg/ratelimit"
@@ -147,6 +148,10 @@ func main() {
 		CORSOrigins:  cfg.CORSOrigins(),
 		AuthVerifier: authVerifierAdapter{svc: authSvc},
 		UploadDir:    cfg.UploadDir,
+		HealthChecks: map[string]httpserver.CheckFunc{
+			"postgres": func(ctx context.Context) error { return pool.Ping(ctx) },
+			"redis":    func(ctx context.Context) error { return rdb.Ping(ctx).Err() },
+		},
 		PublicWrites: []app.Mounter{authHandler, smsHandler},
 		PublicReads:  []app.Mounter{zoneHandler, breedHandler, avatarHandler, snHandler},
 		Authenticated: []app.Mounter{

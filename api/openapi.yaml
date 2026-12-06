@@ -2003,6 +2003,42 @@ paths:
         schema:
           type: string
         description: Bearer access_token, e.g. 'Bearer eyJ...'
+    delete:
+      tags:
+      - 设备/项圈
+      summary: 解绑项圈（需验证码）
+      operationId: delete_collarCid
+      parameters:
+      - name: vcode
+        in: query
+        required: true
+        schema:
+          type: string
+        description: 发送到用户邮箱/手机的验证码
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+      responses:
+        '200':
+          description: 解绑成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
   /v1/collars/{userid}:
     parameters:
     - $ref: '#/components/parameters/UserIdPath'
@@ -2830,6 +2866,40 @@ paths:
         schema:
           type: string
         description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /healthz:
+    get:
+      tags:
+      - 运维
+      summary: 存活探针（不访问依赖）
+      operationId: healthz
+      security: []
+      responses:
+        '200':
+          description: 进程存活
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+  /readyz:
+    get:
+      tags:
+      - 运维
+      summary: 就绪探针（Postgres/Redis）
+      operationId: readyz
+      security: []
+      responses:
+        '200':
+          description: 依赖均可用
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+        '503':
+          description: 至少一个依赖不可用
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
 components:
   securitySchemes:
     bearerAuth:

@@ -34,6 +34,9 @@ type Deps struct {
 	PublicReads []Mounter
 	// Authenticated are mounted with FC-Sign + Bearer auth.
 	Authenticated []Mounter
+
+	// HealthChecks are dependency probes for /readyz (postgres, redis).
+	HealthChecks map[string]httpserver.CheckFunc
 }
 
 // NewRouter builds the one canonical HTTP route topology.
@@ -66,10 +69,9 @@ func NewRouter(d Deps) chi.Router {
 		}
 	})
 
-	// Liveness probe (readiness probes are tracked in TASK_POOL BE-08).
-	r.Get("/healthz", func(w http.ResponseWriter, r *http.Request) {
-		httpserver.RespondOK(w, map[string]string{"status": "ok"})
-	})
+	health := httpserver.Health{Checks: d.HealthChecks}
+	r.Get("/healthz", health.Liveness)
+	r.Get("/readyz", health.Readiness)
 
 	// Uploaded files are served from UPLOAD_DIR at /uploads/*.
 	r.Handle("/uploads/*", http.StripPrefix("/uploads/", http.FileServer(http.Dir(d.UploadDir))))
