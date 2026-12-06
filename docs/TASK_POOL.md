@@ -8,7 +8,7 @@
 
 | ID | 状态 | 事项 | 证据 | 下一步 |
 |---|---|---|---|---|
-| SEC-01 | doing | 轮换 FC-Sign HMAC secret（Java 时代泄漏）并清理 3 个仓库历史 | `followcat/references/API.md`、`webAPI.md`；`followcat_web/src/config/axios.js`；`docs/history/PROJECT_REVIEW_2026-07.md` | **决策：立即轮换**。工作树已 REDACTED；runbook 见 `docs/SECRET_ROTATION.md`；历史重写需仓库管理员执行 |
+| SEC-01 | doing | 轮换 FC-Sign HMAC secret（Java 时代泄漏）并清理 3 个仓库历史 | `followcat/references/API.md`、`webAPI.md`；`followcat_web/src/config/axios.js`；`docs/history/PROJECT_REVIEW_2026-07.md` | **决策：立即轮换**。代码侧 `SIGN_SECRET_PREVIOUS` 双密钥窗口已实现（root `28b8bfd`）；runbook 见 `docs/SECRET_ROTATION.md`；实际密钥轮换与历史重写需仓库管理员执行 |
 | SEC-03 | doing | `/uploads/*` 访问策略 | `pkg/httpserver/static.go` | **已完成**：禁止目录列举 + nosniff；仍为 public-by-URL（随机 UUID 路径）。**待做**：签名 URL / 私有桶（SEC-04） |
 | SEC-02 | blocked | 轮换 web 端 Mapbox / AMap / FingerprintJS / Google / WeChat 凭据 | `followcat_web` 的 `lostInfo.vue`、`index.html`、`main.js`、`login.vue` | 用户轮换；退役 web 应用后一并失效（ADR-0005） |
 | REPO-01 | doing | 决定 App/Web 与 umbrella 仓库的关系 | 两目录为独立 git repo，未被上层跟踪；上层 CI 无法构建 App | **决策：方案 2（subtree）**。ADR-0001 已 accepted；先清 App 二进制，再 `git subtree add`；Web 按 WEB-01 归档 |

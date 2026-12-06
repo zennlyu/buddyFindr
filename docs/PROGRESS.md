@@ -758,3 +758,17 @@
 - 未依赖决策的高价值治理已收敛；剩余工作全部阻塞于
   `APP-01 / APP-02 / APP-I18N-01 / APP-LOC-01 / SEC-01 / REPO-01 /
   API-01 / API-03 / WEB-01 / SEC-04`。
+
+---
+
+## Round 58 — 2026-12-06 · 决策批准 + APP-LOC-01 + 密钥轮换窗口
+
+项目所有者批准全部产品/架构建议，任务池从 blocked 切换为 doing。
+
+| 提交 | 内容 | 验证 |
+|---|---|---|
+| followcat `33a5e1c` | **APP-LOC-01**：登录不再被定位阻断；`ensurePermission` 反转修复；定位关闭仅非阻断提示；`currentPosition` 可空化 + 安全 `latitude/longitude` getter，26 处调用迁移 | analyze 0 diagnostics；arch/reachable/route/ui 全绿 |
+| root `a6cb77d` | 记录全部决策；ADR-0001/0004/0005 转为 accepted；新增 `docs/SECRET_ROTATION.md` | 文档 |
+| root `28b8bfd` | **SEC-01（代码侧）**：`SignMiddlewareWithPrevious` 支持 `SIGN_SECRET_PREVIOUS` 轮换窗口；配置/env/测试补齐 | 后端 18 包全绿；新增窗口开关测试 |
+
+**Round 58 结束基线**：App 199 文件、0/0/0；后端 18 包全绿；其余门禁全绿。

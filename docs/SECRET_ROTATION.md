@@ -42,5 +42,5 @@ FC-Sign = `hex(hmac_md5(SIGN_SECRET, rawBody))`，用于所有公共/已认证�
 ## 4. 当前代码状态
 
 - 工作树中的明文已替换为 `REDACTED`；
-- `SignMiddleware` 目前只接受单密钥；双密钥窗口代码在 SEC-01 执行批次中补充；
+- `SignMiddlewareWithPrevious` 已实现双密钥窗口，由 `SIGN_SECRET_PREVIOUS` 启用/关闭；
 - 本 runbook 不包含任何真实密钥。
