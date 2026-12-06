@@ -1300,3 +1300,13 @@
 - shim 79→75；Obx 24→22；analyze 0。
 
 **APP-01 仍 active**：剩余 22 个 Obx。
+
+---
+
+## Round 106 — 2026-12-06 · APP-01 delete-pet 去 Rx
+
+- `DelectedPetLogic` 改 `AppController` + `ValueNotifier`；
+- 页面 `Obx` → `AnimatedBuilder`，去 shim；
+- shim 75→73；Obx 22→21；analyze 0。
+
+**APP-01 仍 active**：剩余 21 个 Obx。
