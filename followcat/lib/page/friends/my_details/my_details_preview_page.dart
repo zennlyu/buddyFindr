@@ -6,7 +6,7 @@ import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/util/f_util.dart';
-import 'package:followcat/compat/getx_shim.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../base_widget/f_image.dart';
 import 'my_details_preview_logic.dart';
@@ -41,8 +41,9 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
         builder: (context, _) => Scaffold(
             appBar: FAppBar(title: logic.petInfo.value.name),
             backgroundColor: FColor.white,
-            body: Obx(
-              () => SingleChildScrollView(
+            body: AnimatedBuilder(
+              animation: logic,
+              builder: (context, _) => SingleChildScrollView(
                   child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -82,7 +83,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
                         const EdgeInsets.only(left: 34, right: 34, bottom: 20),
                     child: _infoCardItem(logic),
                   ),
-                  (logic.petPhotos).isEmpty
+                  (logic.petPhotos.value).isEmpty
                       ? Padding(
                           padding: EdgeInsets.fromLTRB(20, 0, 20, 390.0.h),
                           child: Row(
@@ -301,10 +302,10 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
         scrollDirection: Axis.horizontal,
         // 布局构建
         itemBuilder: (BuildContext context, int index) {
-          return getPhotosUrl(logic.petPhotos[index]);
+          return getPhotosUrl(logic.petPhotos.value[index]);
         },
         //条目个数
-        itemCount: logic.petPhotos.length,
+        itemCount: logic.petPhotos.value.length,
         // 自动翻页
         autoplay: true,
         // 分页指示

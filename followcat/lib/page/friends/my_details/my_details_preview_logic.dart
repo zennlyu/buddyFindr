@@ -1,7 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:followcat/model/gps_info.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/data/app_controller.dart';
+import 'package:followcat/util/nav.dart';
 
 import 'package:followcat/page/chat/chat_bottom_sheet.dart';
 import '../../../base_widget/f_tips.dart';
@@ -10,13 +11,26 @@ import '../../../network/composer/f_composer.dart';
 import '../../../network/composer/f_request_callback.dart';
 import '../../../network/service/f_service.dart';
 
-class MyDetailPreviewPageLogic extends GetxController {
-  var petInfo = PetInfo().obs;
-  var petPhotos = [].obs;
-  var isFollow = false.obs;
-  var friendPetId = ''.obs;
-  var userId = ''.obs;
-  var selectedPetInfoAddress = ''.obs;
+class MyDetailPreviewPageLogic extends AppController {
+  final ValueNotifier<PetInfo> petInfo = ValueNotifier<PetInfo>(PetInfo());
+  final ValueNotifier<List<dynamic>> petPhotos =
+      ValueNotifier<List<dynamic>>(<dynamic>[]);
+  final ValueNotifier<bool> isFollow = ValueNotifier<bool>(false);
+  final ValueNotifier<String> friendPetId = ValueNotifier<String>('');
+  final ValueNotifier<String> userId = ValueNotifier<String>('');
+  final ValueNotifier<String> selectedPetInfoAddress =
+      ValueNotifier<String>('');
+
+  @override
+  void dispose() {
+    petInfo.dispose();
+    petPhotos.dispose();
+    isFollow.dispose();
+    friendPetId.dispose();
+    userId.dispose();
+    selectedPetInfoAddress.dispose();
+    super.dispose();
+  }
 
   @override
   void onInit() async {
@@ -48,11 +62,12 @@ class MyDetailPreviewPageLogic extends GetxController {
 
   initData() async {
     FLoading.show();
-    friendPetId.value = Get.arguments['petId'];
-    userId.value = Get.arguments['userId'];
-    isFollow.value = Get.arguments['follow'] == 1;
+    final args = Nav.arguments;
+    friendPetId.value = args is Map ? (args['petId'] ?? '') : '';
+    userId.value = args is Map ? (args['userId'] ?? '') : '';
+    isFollow.value = args is Map && args['follow'] == 1;
 
-    petPhotos.value = Get.arguments['photos'] ?? [];
+    petPhotos.value = args is Map ? (args['photos'] ?? []) : [];
 
     petInfo.value =
         await FComposer.compose<PetInfo>(FService.petInfo(friendPetId.value),
