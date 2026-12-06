@@ -21,6 +21,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/core/event_bus.dart';
 import '../../util/f_route.dart';
 import '../../base_widget/bubble/bubble.dart';
+import 'package:followcat/core/app_log.dart';
 
 class ChatBottomSheet extends StatefulWidget {
   final String friendPetId;
@@ -79,7 +80,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
   void initState() {
     scrollController = ScrollController();
     WebSocketManager().printStatus();
-    print('聊天用户id = ${widget.friendUserId} 猫id = ${widget.friendPetId}');
+    AppLog.d('聊天用户id = ${widget.friendUserId} 猫id = ${widget.friendPetId}');
     controller = TextEditingController();
     _getMsg();
     _listenChatInfo();
@@ -253,7 +254,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
                     ),
                     GestureDetector(
                       onTap: () {
-                        print('发送');
+                        AppLog.d('发送');
                         chatInfo = ChatInfo(
                             sender: ChatUser(
                                 userid: UserData().userToken.userid,

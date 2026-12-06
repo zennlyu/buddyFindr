@@ -4,6 +4,7 @@ import 'package:followcat/base_widget/f_tips.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:logger/logger.dart';
+import 'package:followcat/core/app_log.dart';
 
 class FacebookUtil {
   static Future<Null> signInWithFacebook(Function onResult) async {
@@ -15,7 +16,7 @@ class FacebookUtil {
       case LoginStatus.success:
         final AccessToken? accessToken = result.accessToken;
         final token = accessToken?.token ?? '';
-        print('Facebook login success: userId = ${accessToken?.userId}');
+        AppLog.d('Facebook login success: userId = ${accessToken?.userId}');
         FLoading.show();
         final graphResponse = await Dio().get(
             'https://graph.facebook.com/v2.12/me?fields=name,first_name,last_name,picture,email&access_token=$token');
@@ -25,13 +26,13 @@ class FacebookUtil {
         Logger().i(profile);
         break;
       case LoginStatus.cancelled:
-        print('Facebook: cancelled');
+        AppLog.d('Facebook: cancelled');
         break;
       case LoginStatus.failed:
-        print('Facebook: ${result.message}');
+        AppLog.d('Facebook: ${result.message}');
         break;
       case LoginStatus.operationInProgress:
-        print('Facebook: operation in progress');
+        AppLog.d('Facebook: operation in progress');
         break;
     }
   }

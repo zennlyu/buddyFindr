@@ -11,6 +11,7 @@ import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/core/app_log.dart';
 
 class CatInfoLogic extends GetxController {
   var name = ''.obs;
@@ -34,7 +35,7 @@ class CatInfoLogic extends GetxController {
   String petType = PetType.cat;
 
   inputEvent(InfoType type, value) {
-    print('type = $type, value = $value');
+    AppLog.d('type = $type, value = $value');
     switch (type) {
       case InfoType.name:
         name.value = value;

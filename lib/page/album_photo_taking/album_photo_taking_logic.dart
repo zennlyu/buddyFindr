@@ -13,6 +13,7 @@ import '../../base_widget/f_tips.dart';
 import 'package:followcat/core/event_bus.dart';
 import '../../util/event_bus_action.dart';
 import '../../util/f_util.dart';
+import 'package:followcat/core/app_log.dart';
 
 class AlbumPhotoTakingLogic extends GetxController {
   var picInfo = PicInfo().obs; //抓拍图片
@@ -63,7 +64,7 @@ class AlbumPhotoTakingLogic extends GetxController {
             Get.appUpdate();
           } else {
             times += 1;
-            print(
+            AppLog.d(
                 '拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value.path!) ? '获取不到照片' : '获取到照片'}');
             if (FUtil.isEmptyString(picInfo.value.path!)) {
               if (times < 2) FTips.toast('Photo taking failed'.tr);
@@ -95,7 +96,7 @@ class AlbumPhotoTakingLogic extends GetxController {
         [];
     update();
     eventBus.on<UpdateAlbumPics>().listen((event) async {
-      print("UpdateAlbumPics!");
+      AppLog.d("UpdateAlbumPics!");
       picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
               FRequestCallback(parse: (data) {
             if (data != null && data['list'] != null)
@@ -106,7 +107,7 @@ class AlbumPhotoTakingLogic extends GetxController {
       update();
     });
     eventBus.on<SwitchPetChatEvent>().listen((event) async {
-      print("UpdateAlbumPics!");
+      AppLog.d("UpdateAlbumPics!");
       picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
               FRequestCallback(parse: (data) {
             if (data != null && data['list'] != null)

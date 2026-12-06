@@ -15,6 +15,7 @@ import 'dart:async';
 import 'package:followcat/model/pic_info.dart';
 import 'package:flutter/material.dart' hide Image;
 import 'package:followcat/core/event_bus.dart';
+import 'package:followcat/core/app_log.dart';
 
 class SettingStatusDefaultLogic extends GetxController {
   var picInfo = PicInfo().obs; //抓拍图片
@@ -48,7 +49,7 @@ class SettingStatusDefaultLogic extends GetxController {
     percent = await FComposer.compose(FService.particularCollar(item.cid),
         FRequestCallback(
       parse: (data) {
-        // print("电池的电量是: " + data['battery'].toString());
+        // AppLog.d("电池的电量是: " + data['battery'].toString());
         return data['battery'];
       },
     ));
@@ -71,7 +72,7 @@ class SettingStatusDefaultLogic extends GetxController {
   }
 
   inputEvent(DetailType type, value) {
-    print('type = $type, value = $value');
+    AppLog.d('type = $type, value = $value');
     switch (type) {
       case DetailType.name:
         name.value = value;
@@ -110,7 +111,7 @@ class SettingStatusDefaultLogic extends GetxController {
   }
 
   ok() async {
-    print('ok');
+    AppLog.d('ok');
     if (FUtil.isEmptyString(name.value)) {
       FTips.toast('${'Please Enter'.tr} ${'Name'.tr}');
       return;
@@ -212,7 +213,7 @@ class SettingStatusDefaultLogic extends GetxController {
                         })) ??
                 PicInfo();
           } else {
-            print(
+            AppLog.d(
                 '拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value.path!) ? '获取不到照片' : '获取到照片'}');
             if (FUtil.isEmptyString(picInfo.value.path!)) {
               FTips.toast('Photo taking failed'.tr);
@@ -234,7 +235,7 @@ class SettingStatusDefaultLogic extends GetxController {
       Get.appUpdate();
     });
     eventBus.on<UpdateFrequencyEvent>().listen((event) async {
-      print("UpdateFrequencyEvent called");
+      AppLog.d("UpdateFrequencyEvent called");
       update();
     });
     getBatteryPercentage(UserData().defaultCollarInfo).then(
@@ -242,7 +243,7 @@ class SettingStatusDefaultLogic extends GetxController {
     );
     eventBus.on<UpdateBatteryPercent>().listen((event) async {
       percent = event.battery;
-      print("Place Page: ${percent}");
+      AppLog.d("Place Page: ${percent}");
       Get.appUpdate();
     });
     eventBus.on<UpdateCollarListEvent>().listen((event) async {

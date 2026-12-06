@@ -9,6 +9,7 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:photo_view/photo_view.dart';
 import 'album_logic.dart';
+import 'package:followcat/core/app_log.dart';
 
 class AlbumPage extends StatefulWidget {
   const AlbumPage({Key? key}) : super(key: key);
@@ -111,7 +112,7 @@ class _AlbumPageState extends State<AlbumPage> {
                               color: Colors.white,
                             ),
                             onPressed: () async {
-                              print('sss');
+                              AppLog.d('sss');
                               await MediaSaver.saveImageToGallery(FUtil.getUrl(
                                   ctrl.picList.reversed
                                           .toList()[ctrl.index.value]

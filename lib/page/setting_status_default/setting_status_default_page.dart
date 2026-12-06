@@ -11,6 +11,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'setting_status_default_logic.dart';
+import 'package:followcat/core/app_log.dart';
 
 EventBus eventBusCollarIndex = new EventBus();
 
@@ -36,10 +37,10 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
   initState() {
     eventBus.fire(UpdateCollarListEvent());
     eventBus.fire(UpdateCollarEvent());
-    print("默认猫是：${UserData().defaultPetInfo.petId}");
-    print(
+    AppLog.d("默认猫是：${UserData().defaultPetInfo.petId}");
+    AppLog.d(
         "默认猫没有绑定项圈: ${UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)}");
-    print("未绑定项圈的数量: ${UserData().notCollarPetInfoList.length}");
+    AppLog.d("未绑定项圈的数量: ${UserData().notCollarPetInfoList.length}");
     eventBus.on<SwitchPetChatEvent>().listen((event) async {
       if (UserData().collarList.length != 0) {
         if (UserData()
@@ -121,7 +122,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
     if (UserData().collarList.length != 0) {
       if (UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) {
         strength = 0;
-        print(
+        AppLog.d(
             " if (UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) $strength");
       } else {
         if (UserData().defaultCollarInfo.online == true) {
@@ -193,14 +194,14 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
       super.initState();
     });
     // eventBus.on<UpdateFrequencyEvent>().listen((event) async {
-    //   print("UpdateFrequencyEvent called");
+    //   AppLog.d("UpdateFrequencyEvent called");
     //   FTips.toast("UpdateFrequencyEvent called");
     //   logic.update();
     // });
     eventBus.on<UpdateBatteryPercent>().listen((event) async {
       setState(() {
         logic.percent = event.battery;
-        print("Place Page: ${logic.percent}");
+        AppLog.d("Place Page: ${logic.percent}");
       });
       Get.appUpdate();
     });

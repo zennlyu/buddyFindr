@@ -19,6 +19,7 @@ import '../../network/composer/f_request_callback.dart';
 
 import '../../util/f_util.dart';
 import 'find_logic.dart';
+import 'package:followcat/core/app_log.dart';
 
 class FindPage extends StatefulWidget {
   // final Function changeSet;
@@ -43,7 +44,7 @@ class _FindPage extends State<FindPage> {
 
   @override
   void initState() {
-    print(Endpoint.loopback(port: Port(8082)));
+    AppLog.d(Endpoint.loopback(port: Port(8082)));
     logic.getBatteryPercentage(UserData().defaultCollarInfo).then((percent) {
       percent = logic.percent;
       super.initState();
@@ -387,7 +388,7 @@ class _FindPage extends State<FindPage> {
         'assets/icons/voice_green.svg',
       ),
       onTap: () {
-        print("ctrl.caller = 1;");
+        AppLog.d("ctrl.caller = 1;");
         ctrl.caller = 1;
       },
     );
@@ -408,7 +409,7 @@ class _FindPage extends State<FindPage> {
     return GestureDetector(
       child: FSvgImage('assets/icons/camera_green.svg'),
       onTap: () {
-        print("ctrl.caller = 2;");
+        AppLog.d("ctrl.caller = 2;");
         ctrl.caller = 2;
       },
     );
@@ -445,7 +446,7 @@ class _FindPage extends State<FindPage> {
                         })) ??
                 PicInfo();
           } else {
-            print(
+            AppLog.d(
                 '拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value.path!) ? '获取不到照片' : '获取到照片'}');
             if (FUtil.isEmptyString(picInfo.value.path!)) {
               FTips.toast('Photo taking failed'.tr);

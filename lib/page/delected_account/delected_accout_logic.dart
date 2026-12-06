@@ -6,6 +6,7 @@ import 'package:followcat/compat/getx_shim.dart';
 import '../../network/composer/f_composer.dart';
 import '../../network/composer/f_request_callback.dart';
 import '../../network/service/f_service.dart';
+import 'package:followcat/core/app_log.dart';
 
 class DelectedAccountLogic extends GetxController {
   var pageController = PageController();
@@ -49,7 +50,7 @@ class DelectedAccountLogic extends GetxController {
             FService.delectUserSendCode(),
             FRequestCallback(onSuccess: (data) {
               sendText.value = '$codeLength ${'Second'.tr}';
-              print('sendText = ${sendText.value}');
+              AppLog.d('sendText = ${sendText.value}');
               timer.cancel();
               timer = Timer.periodic(Duration(seconds: 1), (timer) {
                 if (codeLength == 0) {
@@ -62,7 +63,7 @@ class DelectedAccountLogic extends GetxController {
                   codeLength = codeLength - 1;
                   sendText.value = '$codeLength ${'Second'.tr}';
                 }
-                print('sendText = ${sendText.value}');
+                AppLog.d('sendText = ${sendText.value}');
               });
             }, parse: (data) {
               return data;

@@ -10,6 +10,7 @@ import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 
 import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/core/app_log.dart';
 
 class BindEmailLogic extends GetxController {
   var code = ''.obs;
@@ -68,7 +69,7 @@ class BindEmailLogic extends GetxController {
             FService.emailLoginSendCode(email.value),
             FRequestCallback(onSuccess: (data) {
               sendText.value = '$codeLength ${'Second'.tr}';
-              print('sendText = ${sendText.value}');
+              AppLog.d('sendText = ${sendText.value}');
               timer.cancel();
               timer = Timer.periodic(Duration(seconds: 1), (timer) {
                 if (codeLength == 0) {
@@ -81,7 +82,7 @@ class BindEmailLogic extends GetxController {
                   codeLength = codeLength - 1;
                   sendText.value = '$codeLength ${'Second'.tr}';
                 }
-                print('sendText = ${sendText.value}');
+                AppLog.d('sendText = ${sendText.value}');
               });
             }, parse: (data) {
               return data;

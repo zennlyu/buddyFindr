@@ -25,6 +25,7 @@ import '../../common/storage_manager.dart';
 import 'package:followcat/core/event_bus.dart';
 import '../web_page.dart';
 import 'message_logic.dart';
+import 'package:followcat/core/app_log.dart';
 // import 'package:lifecycle/lifecycle.dart';
 
 class MessagePage extends StatefulWidget {
@@ -72,7 +73,7 @@ class _MessagePage extends State<MessagePage> {
     eventBus.on<UpdateBatteryPercent>().listen((event) async {
       // setState(() {
       //   logic.percent = event.battery;
-      //   print("Message Page: ${logic.percent}");
+      //   AppLog.d("Message Page: ${logic.percent}");
       // });
       Get.appUpdate();
     });
@@ -88,14 +89,14 @@ class _MessagePage extends State<MessagePage> {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    print('state = $state');
+    AppLog.d('state = $state');
   }
 
   _initChatList() {
     chatList.clear();
     var chatHistory = StorageManager.sharedPreferences.getStringList(
         FStorageKey.chatListHistory + "${UserData().defaultPetInfo.petId}");
-    // print("本地缓存 chatHistory =========>${chatHistory.length}");
+    // AppLog.d("本地缓存 chatHistory =========>${chatHistory.length}");
     if (chatHistory != null) {
       chatList = chatHistory.map((e) {
         return ChatInfo.fromJson(json.decode(e));
@@ -124,7 +125,7 @@ class _MessagePage extends State<MessagePage> {
           addDataFromEventList(event.chatList!);
         }
         chatList = event.chatList!;
-        print('event.chatList?.length = ${event.chatList?.length}');
+        AppLog.d('event.chatList?.length = ${event.chatList?.length}');
         if ((event.chatList?.length ?? 0) < 20) {
           refreshController.loadNoData();
         }
@@ -180,7 +181,7 @@ class _MessagePage extends State<MessagePage> {
         }
       }
       if (isHas) {
-        print("缓存新数据====>${infoJ.latestMsg}");
+        AppLog.d("缓存新数据====>${infoJ.latestMsg}");
         chatList.add(infoJ);
       }
     }
@@ -315,7 +316,7 @@ class _MessagePage extends State<MessagePage> {
       onTap: () {
         FRoute.push(FRoute.officialChatPage, arguments: {});
         // item.unreadFlag = false;
-        print('userId = ${UserData().userInfo.userid}');
+        AppLog.d('userId = ${UserData().userInfo.userid}');
         //
         // if (item.sender.userid == UserData().userInfo.userid) {
         //   ChatBottomSheet.show(context, chatUser.petId, chatUser.userid,
@@ -414,7 +415,7 @@ class _MessagePage extends State<MessagePage> {
     return GestureDetector(
       onTap: () {
         item.unreadFlag = false;
-        print('userId = ${UserData().userInfo.userid}');
+        AppLog.d('userId = ${UserData().userInfo.userid}');
         if (item.sender?.userid == UserData().userInfo.userid) {
           ChatBottomSheet.show(context, chatUser.petId, chatUser.userid,
               chatUser.avt!, chatUser.name!,

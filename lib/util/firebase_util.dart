@@ -4,6 +4,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/config/demo_config.dart';
 import 'package:followcat/core/event_bus.dart';
+import 'package:followcat/core/app_log.dart';
 
 class FirebaseUtil extends GetxService {
   static final FirebaseUtil _instance = FirebaseUtil._();
@@ -44,10 +45,10 @@ class FirebaseUtil extends GetxService {
     );
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
-      print("onMessage: ${message.data}");
-      print("onMessage: ${message.sentTime}");
+      AppLog.d("onMessage: ${message.data}");
+      AppLog.d("onMessage: ${message.sentTime}");
 
-      print("onMessage: ${message.notification?.title}");
+      AppLog.d("onMessage: ${message.notification?.title}");
       if (message.notification != null) {
         var notification = message.notification;
         showLocalNotification(
@@ -85,7 +86,7 @@ class FirebaseUtil extends GetxService {
   }
 
   Future<void> onSelectNotification(String payload) async {
-    print('notification payload: $payload');
+    AppLog.d('notification payload: $payload');
     //Get.offAllNamed('/dashboard');
   }
 

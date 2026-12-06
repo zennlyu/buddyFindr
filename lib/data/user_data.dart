@@ -25,6 +25,7 @@ import 'package:geolocator/geolocator.dart';
 
 import '../model/lost_pet_gps_info.dart';
 import '../model/user_pet.dart';
+import 'package:followcat/core/app_log.dart';
 
 //全局数据 使用方式 UserData().
 class UserData {
@@ -79,7 +80,7 @@ class UserData {
   loginSuccess(UserToken token) async {
     userToken = token;
     if (FUtil.isEmptyString(userToken.accessToken!)) {
-      print('token缺失');
+      AppLog.d('token缺失');
       return;
     }
     bool handlePermission = await _handlePermission();
@@ -146,7 +147,7 @@ class UserData {
   }
 
   setConfInfo(ConfInfo v) {
-    print('confInfo = ${confInfo.toJson()}');
+    AppLog.d('confInfo = ${confInfo.toJson()}');
     confInfo = v;
   }
 
@@ -186,7 +187,7 @@ class UserData {
         FStorageKey.defaultCat + (userInfo.userid ?? ''),
         json.encode(defaultPetInfo.toJson()));
 
-    print('defaultPetInfo  = ${defaultPetInfo.toJson()}');
+    AppLog.d('defaultPetInfo  = ${defaultPetInfo.toJson()}');
     getFollowList(defaultPetInfo.petId);
     getUserLostSaveList();
   }
@@ -210,12 +211,12 @@ class UserData {
   //切换默认猫
   void setDefaultPetInfo(PetInfo petInfo) {
     WebSocketManager().send({});
-    print('petId = ${petInfo.petId} collarList = ${collarList.length}');
+    AppLog.d('petId = ${petInfo.petId} collarList = ${collarList.length}');
     CollarInfo collarInfo = collarList.firstWhere(
         (element) => element.petId == petInfo.petId,
         orElse: () => CollarInfo());
     defaultCollarInfo = collarInfo;
-    print('defaultCollarInfo = $defaultCollarInfo');
+    AppLog.d('defaultCollarInfo = $defaultCollarInfo');
     defaultPetInfo = petInfo;
     //存储默认猫
     StorageManager.sharedPreferences.setString(
@@ -238,7 +239,7 @@ class UserData {
         [];
 
     initDefaultPetInfo();
-    print('collarList = ${collarList.length}');
+    AppLog.d('collarList = ${collarList.length}');
   }
 
   updateCollars({CollarInfo? deleteC}) async {
@@ -262,7 +263,7 @@ class UserData {
     defaultPetInfo = petInfoList.firstWhere(
         (element) => element.petId == defaultPetInfo.petId,
         orElse: () => defaultPetInfo);
-    // print('petInfoList = ${petInfoList.length}');
+    // AppLog.d('petInfoList = ${petInfoList.length}');
   }
 
   getToken() async {
@@ -319,14 +320,14 @@ class UserData {
       timeLimit: const Duration(seconds: 4),
     );
     currentPosition = (await _geolocatorPlatform.getLastKnownPosition())!;
-    print(
+    AppLog.d(
         'currentPosition = ${currentPosition.latitude} ${currentPosition.longitude}');
     try {
       await _geolocatorPlatform
           .getCurrentPosition(locationSettings: androidSettings)
           .then((value) {
         currentPosition = value;
-        print('currentPosition2 = ${value.latitude} ${value.longitude}');
+        AppLog.d('currentPosition2 = ${value.latitude} ${value.longitude}');
       });
     } catch (e) {}
   }
@@ -340,7 +341,7 @@ class UserData {
     LocationPermission permission;
     serviceEnabled = await _geolocatorPlatform.isLocationServiceEnabled();
     if (serviceEnabled) {
-      print('Location services are disabled.');
+      AppLog.d('Location services are disabled.');
       return false;
     }
     permission = await _geolocatorPlatform.checkPermission();

@@ -15,6 +15,7 @@ import '../../base_widget/simple_confirm_dialog.dart';
 import '../../base_widget/toggle_bottom_sheet.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'setting_status_logic.dart';
+import 'package:followcat/core/app_log.dart';
 
 //自己的猫，可以编辑
 class SettingStatusPage extends StatelessWidget {
@@ -27,7 +28,7 @@ class SettingStatusPage extends StatelessWidget {
     percent = await FComposer.compose(FService.particularCollar(cid),
         FRequestCallback(
       parse: (data) {
-        print("电池的电量是: " + data['battery'].toString());
+        AppLog.d("电池的电量是: " + data['battery'].toString());
         return data['battery'];
       },
     ));
@@ -88,12 +89,12 @@ class SettingStatusPage extends StatelessWidget {
                                         onTap: () async {
                                           FRoute.push(FRoute.catDetail,
                                               arguments: ctrl.petId);
-                                          print(
+                                          AppLog.d(
                                               '终于在 status 页面传进来 cId 了呜呜呜呜呜呜 +' +
                                                   ctrl.cId);
                                         },
                                         onLongPress: () {
-                                          print('onLongPress 长按事件');
+                                          AppLog.d('onLongPress 长按事件');
                                           FRoute.push(FRoute.album);
                                         },
                                         child: FImage('',
@@ -142,7 +143,7 @@ class SettingStatusPage extends StatelessWidget {
                                           GestureDetector(
                                             behavior: HitTestBehavior.opaque,
                                             onTap: () async {
-                                              print("获取到了" + ctrl.cId);
+                                              AppLog.d("获取到了" + ctrl.cId);
                                               FRoute.push(FRoute.settingCollar);
                                               // CollarBottomSheet.show(context, item);
                                             },

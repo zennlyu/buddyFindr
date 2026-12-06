@@ -13,6 +13,7 @@ import '../../../network/composer/f_composer.dart';
 import '../../../network/composer/f_request_callback.dart';
 import '../../../network/service/f_service.dart';
 import '../../../util/event_bus_action.dart';
+import 'package:followcat/core/app_log.dart';
 
 class MyDetailPageLogic extends GetxController {
   var petInfo = PetInfo().obs;
@@ -44,7 +45,7 @@ class MyDetailPageLogic extends GetxController {
         }
         update();
       } else {
-        print("No images selected");
+        AppLog.d("No images selected");
       }
       ;
     }

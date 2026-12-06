@@ -5,6 +5,7 @@ import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:followcat/core/app_log.dart';
 
 class CatInfo extends StatefulWidget {
   final Function? getBitmapImage;
@@ -36,7 +37,7 @@ class _CatInfoState extends State<CatInfo> {
         markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
     var image = await boundary!.toImage(pixelRatio: 2.0);
     ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
-    print('byteData = ${byteData?.lengthInBytes}');
+    AppLog.d('byteData = ${byteData?.lengthInBytes}');
     return byteData!.buffer.asUint8List();
   }
 

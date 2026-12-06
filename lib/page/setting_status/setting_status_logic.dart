@@ -13,6 +13,7 @@ import 'package:followcat/util/f_util.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/event_bus.dart';
+import 'package:followcat/core/app_log.dart';
 
 class SettingStatusLogic extends GetxController {
   var name = ''.obs;
@@ -36,7 +37,7 @@ class SettingStatusLogic extends GetxController {
   List<String> genderList = ['Male', 'Female', 'Spay'];
 
   inputEvent(DetailType type, value) {
-    print('type = $type, value = $value');
+    AppLog.d('type = $type, value = $value');
     switch (type) {
       case DetailType.name:
         name.value = value;
@@ -75,7 +76,7 @@ class SettingStatusLogic extends GetxController {
   }
 
   ok() async {
-    print('ok');
+    AppLog.d('ok');
     if (FUtil.isEmptyString(name.value)) {
       FTips.toast('${'Please Enter'.tr} ${'Name'.tr}');
       return;
@@ -149,7 +150,7 @@ class SettingStatusLogic extends GetxController {
 
   @override
   void onInit() async {
-    print('我 tmd 终于获得了$cId');
+    AppLog.d('我 tmd 终于获得了$cId');
     weightCompany.value = UserData().confInfo.weightCompany;
     petInfo = await FComposer.compose<PetInfo>(FService.petInfo(petId),
             FRequestCallback(parse: (data) {
@@ -157,7 +158,7 @@ class SettingStatusLogic extends GetxController {
         })) ??
         PetInfo();
 
-    print('petInfo = ${petInfo.toJson()}');
+    AppLog.d('petInfo = ${petInfo.toJson()}');
     weightList.value = WeightOptions.forPet(isDog: petInfo.isDog);
     name.value = petInfo.name ?? '';
     controller.text = petInfo.name ?? '';

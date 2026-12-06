@@ -14,6 +14,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../base_widget/f_appbar.dart';
 import 'pair_first_logic.dart';
+import 'package:followcat/core/app_log.dart';
 
 class PairFirstPage extends StatefulWidget {
   @override
@@ -53,17 +54,17 @@ class _PairFirstPage extends State<PairFirstPage> {
     };
     BlufiPlugin.instance.onMessageReceived(
         successCallback: (String? data) {
-          print("success data: $data");
+          AppLog.d("success data: $data");
           Map<String, dynamic> mapData = json.decode(data ?? '');
           BlufiResultInfo info = BlufiResultInfo.fromJson(mapData);
           pairInfo = info.key;
           pairInfo = data;
-          print("pariInfo = $pairInfo");
+          AppLog.d("pariInfo = $pairInfo");
           switch (info.key) {
             case BlufiKey.scanResult:
               if (initScan) {
                 initScan = false;
-                print("initscan：$initScan");
+                AppLog.d("initscan：$initScan");
               } else {
                 haveBlufi = true; //能进来说明蓝牙开启，并且能扫到项圈
                 Map<String, dynamic> peripheral = mapData['value'];
@@ -71,7 +72,7 @@ class _PairFirstPage extends State<PairFirstPage> {
                 String name = peripheral['name'];
                 scanResult[address] = name;
                 //扫码得到结果，停止扫码
-                print('Blufi 扫描成功：name = $name');
+                AppLog.d('Blufi 扫描成功：name = $name');
                 BlufiPlugin.instance.stopScan();
               }
               break;
@@ -84,7 +85,7 @@ class _PairFirstPage extends State<PairFirstPage> {
                 Future.delayed(Duration(seconds: 8), () {
                   if (haveBlufi) {
                     _fail(message: 'start_blufi_tip'.tr);
-                    print('请确保打开手机蓝牙和项圈准备好');
+                    AppLog.d('请确保打开手机蓝牙和项圈准备好');
                   }
                 });
                 initStop = false;
@@ -92,18 +93,18 @@ class _PairFirstPage extends State<PairFirstPage> {
                 //停止扫码后，开始链接
                 if (info.value?.toString() == '1') {
                   currentKey = BlufiKey.scanResult; //当前进行到停止扫码；
-                  print('Blufi 停止扫码成功 = ${scanResult.keys.first}');
+                  AppLog.d('Blufi 停止扫码成功 = ${scanResult.keys.first}');
                   BlufiPlugin.instance.connectPeripheral(
                       peripheralAddress: scanResult.keys.first);
                 } else {
-                  print('Blufi 停止扫码失败');
+                  AppLog.d('Blufi 停止扫码失败');
                   _fail();
                 }
               }
               break;
             case BlufiKey.peripheralConnect:
               if (info.value.toString() == '1') {
-                // print('Blufi 链接成功');
+                // AppLog.d('Blufi 链接成功');
                 Future.delayed(Duration(seconds: 3), () {
                   currentKey = BlufiKey.peripheralConnect; // 当前进行到链接成功；
                   // 链接成功后 发送激活数据
@@ -115,7 +116,7 @@ class _PairFirstPage extends State<PairFirstPage> {
               break;
             case BlufiKey.postCustomData: // 发送激活后，硬件返回，解析返回结果
               if (info.value.toString() == '1') {
-                print('Blufi 发送自定义数据成功');
+                AppLog.d('Blufi 发送自定义数据成功');
               } else {
                 _fail(message: 'Blufi 发送自定义数据失败');
               }
@@ -125,10 +126,10 @@ class _PairFirstPage extends State<PairFirstPage> {
                 String v = info.value.toString();
                 String r = v.substring(6, 8);
                 deviceId = v.substring(8, v.length);
-                // print('解析返回接口： $r');
+                // AppLog.d('解析返回接口： $r');
                 if (r == '00') {
                   currentKey = BlufiKey.receiveDeviceCustomData;
-                  print("if (r == '00') deviceId = $deviceId");
+                  AppLog.d("if (r == '00') deviceId = $deviceId");
                   // logic.bindCollar(deviceId);
                 } else if (r == '01') {
                   _fail(message: 'blufi_fail_again'.tr);
@@ -146,7 +147,7 @@ class _PairFirstPage extends State<PairFirstPage> {
   //发送激活命令
   _sendData() {
     String command = 'FC000100';
-    print('Blufi 开始发送自定义');
+    AppLog.d('Blufi 开始发送自定义');
     BlufiPlugin.instance.postCustomData(command);
   }
 
@@ -198,7 +199,7 @@ class _PairFirstPage extends State<PairFirstPage> {
               title: 'Link',
               color: FColor.colorBlue6C8AF4,
               onTap: () async {
-                print("sd");
+                AppLog.d("sd");
                 Get.appUpdate();
                 FLoading.show();
                 switch (currentKey) {

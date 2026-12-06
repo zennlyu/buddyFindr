@@ -8,6 +8,7 @@ import 'package:kumi_popup_window/kumi_popup_window.dart';
 import '../../base_widget/border_widget.dart';
 import '../../data/user_data.dart';
 import 'delected_accout_logic.dart';
+import 'package:followcat/core/app_log.dart';
 
 class DelectedAccountBottomSheet {
   static void show(BuildContext context) {
@@ -27,22 +28,22 @@ class DelectedAccountBottomSheet {
       childSize: Size(0, 0),
       duration: Duration(milliseconds: 200),
       onShowStart: (pop) {
-        print("showStart");
+        AppLog.d("showStart");
       },
       onShowFinish: (pop) {
-        print("showFinish");
+        AppLog.d("showFinish");
       },
       onDismissStart: (pop) {
-        print("dismissStart");
+        AppLog.d("dismissStart");
       },
       onDismissFinish: (pop) {
-        print("dismissFinish");
+        AppLog.d("dismissFinish");
       },
       onClickOut: (pop) {
-        print("onClickOut");
+        AppLog.d("onClickOut");
       },
       onClickBack: (pop) {
-        print("onClickBack");
+        AppLog.d("onClickBack");
       },
       childFun: (pop) {
         return DelectedAccountPage();

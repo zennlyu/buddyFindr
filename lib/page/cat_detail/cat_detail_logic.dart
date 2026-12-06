@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:followcat/core/event_bus.dart';
+import 'package:followcat/core/app_log.dart';
 
 class CatDetailLogic extends GetxController {
   var name = ''.obs;
@@ -48,7 +49,7 @@ class CatDetailLogic extends GetxController {
   }
 
   inputEvent(DetailType type, value) {
-    print('type = $type, value = $value');
+    AppLog.d('type = $type, value = $value');
     switch (type) {
       case DetailType.name:
         name.value = value;
@@ -84,7 +85,7 @@ class CatDetailLogic extends GetxController {
       }
       update();
     } else {
-      print("No images selected");
+      AppLog.d("No images selected");
     }
   }
 
@@ -101,7 +102,7 @@ class CatDetailLogic extends GetxController {
   }
 
   ok() async {
-    print('ok');
+    AppLog.d('ok');
     if (FUtil.isEmptyString(name.value)) {
       FTips.toast('${'Please Enter'.tr} ${'Name'.tr}');
       return;
@@ -188,7 +189,7 @@ class CatDetailLogic extends GetxController {
         })) ??
         PetInfo();
 
-    print('petInfo = ${petInfo.toJson()}');
+    AppLog.d('petInfo = ${petInfo.toJson()}');
     weightList.value = WeightOptions.forPet(isDog: petInfo.isDog);
     name.value = petInfo.name!;
     controller.text = petInfo.name!;

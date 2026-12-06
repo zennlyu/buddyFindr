@@ -7,13 +7,14 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../delected_account/delected_accout_page.dart';
 import 'account_security_logic.dart';
+import 'package:followcat/core/app_log.dart';
 
 class AccountSecurityPage extends StatelessWidget {
   final logic = Get.put(AccountSecurityLogic());
 
   @override
   Widget build(BuildContext context) {
-    print(UserData().userInfo.toJson());
+    AppLog.d(UserData().userInfo.toJson());
     return GetBuilder<AccountSecurityLogic>(
         init: AccountSecurityLogic(),
         builder: (ctrl) => Scaffold(
@@ -28,7 +29,7 @@ class AccountSecurityPage extends StatelessWidget {
                       "type": "Account ID",
                       "text": UserData().userInfo.user
                     }, result: (value) {
-                      print(value);
+                      AppLog.d(value);
                       logic.update();
                     });
                   }),
@@ -40,7 +41,7 @@ class AccountSecurityPage extends StatelessWidget {
                       "type": "My name",
                       "text": UserData().userInfo.name
                     }, result: (value) {
-                      print(value);
+                      AppLog.d(value);
                       logic.update();
                     });
                   }),
@@ -49,7 +50,7 @@ class AccountSecurityPage extends StatelessWidget {
                       "type": "Phone",
                       "text": UserData().userInfo.phone
                     }, result: (value) {
-                      print(value);
+                      AppLog.d(value);
                       logic.update();
                     });
                   }),
@@ -58,7 +59,7 @@ class AccountSecurityPage extends StatelessWidget {
                       "type": "Email",
                       "text": UserData().userInfo.email
                     }, result: (value) {
-                      print(value);
+                      AppLog.d(value);
                       logic.update();
                     });
                   }),

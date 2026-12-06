@@ -13,6 +13,7 @@ import 'package:network_info_plus/network_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'change_wifi_logic.dart';
+import 'package:followcat/core/app_log.dart';
 
 class ChangeWifiPage extends StatefulWidget {
   @override
@@ -37,7 +38,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
 
   Future<void> _updateConnectionStatus(ConnectivityResult result) async {
     if (result == ConnectivityResult.wifi) {
-      print('is wifi');
+      AppLog.d('is wifi');
       _initNetworkInfo();
     }
   }
@@ -52,7 +53,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
 
   Future<bool> requestWifiInfoPermisson() async {
     // ignore: avoid_print
-    print('Checking Android permissions');
+    AppLog.d('Checking Android permissions');
     PermissionStatus status = await Permission.location.status;
     // Blocked?
     if (status.isDenied || status.isRestricted) {
@@ -60,16 +61,16 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
       if (await Permission.location.request().isGranted) {
         // Either the permission was already granted before or the user just granted it.
         // ignore: avoid_print
-        print('Location permission granted');
+        AppLog.d('Location permission granted');
         return true;
       } else {
         // ignore: avoid_print
-        print('Location permission not granted');
+        AppLog.d('Location permission not granted');
         return false;
       }
     } else {
       // ignore: avoid_print
-      print('Permission already granted (previous? execution)');
+      AppLog.d('Permission already granted (previous? execution)');
       return true;
     }
   }

@@ -8,6 +8,7 @@ import '../../network/composer/f_composer.dart';
 import '../../network/composer/f_request_callback.dart';
 import '../../network/service/f_service.dart';
 import '../../util/facebook_util.dart';
+import 'package:followcat/core/app_log.dart';
 
 class LoginWelcomeLogic extends GetxController {
   GoogleSignIn _googleSignIn = GoogleSignIn(
@@ -30,7 +31,7 @@ class LoginWelcomeLogic extends GetxController {
       );
       final User user = (await _auth.signInWithCredential(credential)).user!;
       String pid = await DeviceId.platformUid;
-      print('pid  =$pid');
+      AppLog.d('pid  =$pid');
       otherLogin({
         "third_access_token": googleAuth.idToken, //第三方登录access_token
         "channel": 2, //登录渠道，1：FB；2：GOOGLE
@@ -38,7 +39,7 @@ class LoginWelcomeLogic extends GetxController {
         "pid": pid //手机唯一标识
       });
     } catch (e) {
-      print('lzh $e');
+      AppLog.d('lzh $e');
     }
   }
 

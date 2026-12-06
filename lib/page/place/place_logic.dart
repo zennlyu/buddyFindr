@@ -142,7 +142,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     percent = await FComposer.compose(FService.particularCollar(item.cid),
         FRequestCallback(
       parse: (data) {
-        // print("电池的电量是: " + data['battery'].toString());
+        // AppLog.d("电池的电量是: " + data['battery'].toString());
         return data['battery'];
       },
     ));
@@ -172,7 +172,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     // manager = _initClusterManager();
     //   if(event.tab == 2) {
     //     if (BaseData().placeRefresh) {
-    //       print('--------开始刷新RefreshPlaceEvent------------');
+    //       AppLog.d('--------开始刷新RefreshPlaceEvent------------');
     //       BaseData().placeRefresh = false;
     //       // 初始进入时候就开始绘制 markers
     //       // await getData();

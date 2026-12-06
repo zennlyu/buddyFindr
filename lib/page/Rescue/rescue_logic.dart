@@ -9,6 +9,7 @@ import '../../network/service/f_service.dart';
 import '../../util/event_bus_action.dart';
 import '../../util/f_util.dart';
 import 'package:followcat/core/subscriptions.dart';
+import 'package:followcat/core/app_log.dart';
 
 class RescueLogic extends GetxController with SubscriptionTracker {
   @override
@@ -71,8 +72,8 @@ class RescueLogic extends GetxController with SubscriptionTracker {
           // peGpsInfo.is_lost = status == 0? 1:0;
           getMineList();
           eventBus.fire(UploadLostListMapPetEvent());
-          print("2222222222222222222");
-          print(data);
+          AppLog.d("2222222222222222222");
+          AppLog.d(data);
           // update();
           // Get.back(
         }, parse: (data) {
@@ -86,7 +87,7 @@ class RescueLogic extends GetxController with SubscriptionTracker {
         FRequestCallback(onSuccess: (data) async {
           getMineList();
           // FTips.toast("Delete the success");success
-          print(data);
+          AppLog.d(data);
         }, parse: (data) {
           return data;
         }));

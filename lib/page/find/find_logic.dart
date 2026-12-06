@@ -9,6 +9,7 @@ import 'package:followcat/base_widget/image_draw.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/common/storage_manager.dart';
 import 'package:followcat/data/base_data.dart';
+import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/pic_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
@@ -79,7 +80,7 @@ class FindLogic extends GetxController {
     );
     super.onInit();
     eventBus.on<UpdateBatteryPercent>().listen((event) async {
-      print("eventBus.on<UpdateBatteryPercent>() + ${event.battery}");
+      AppLog.d("eventBus.on<UpdateBatteryPercent>() + ${event.battery}");
       percent = event.battery;
       update();
     });
@@ -88,7 +89,7 @@ class FindLogic extends GetxController {
       if (event.tab == 0) {
         isAgree.value = false;
         if (BaseData().findRefresh) {
-          print('--------开始刷新RefreshFindEvent------------');
+          AppLog.d('--------开始刷新RefreshFindEvent------------');
           BaseData().findRefresh = false;
           initData();
           update();
@@ -118,23 +119,23 @@ class FindLogic extends GetxController {
           Datagram dg = _bindSocket.receive()!;
           var decoder = Utf8Decoder();
           String msg = decoder.convert(dg.data); // 将UTF8数据解码
-          print(
+          AppLog.d(
               '收到来自${dg.address.toString()}:${dg.port}的数据：${dg.data.length}字节数据 内容:$msg');
         }
         break;
       case RawSocketEvent.write:
         {
-          print('RawSocketEvent.write');
+          AppLog.d('RawSocketEvent.write');
         }
         break;
       case RawSocketEvent.readClosed:
         {
-          print('RawSocketEvent.readClosed');
+          AppLog.d('RawSocketEvent.readClosed');
         }
         break;
       case RawSocketEvent.closed:
         {
-          print('RawSocketEvent.closed');
+          AppLog.d('RawSocketEvent.closed');
         }
         break;
     }
@@ -163,7 +164,7 @@ class FindLogic extends GetxController {
       List<int> data = utf8.encode('TEST');
       udpSocket.send(data, InternetAddress.anyIPv4, portIListenOn);
       // udpSocket.send(data, InternetAddress.anyIPv4, portIListenOn);
-      print("send ${udpSocket.address} ${udpSocket.port}");
+      AppLog.d("send ${udpSocket.address} ${udpSocket.port}");
     });
   }
 
@@ -180,7 +181,7 @@ class FindLogic extends GetxController {
     } else {
       _netType = "未联接";
     }
-    print(_netType);
+    AppLog.d(_netType);
   }
 
   void getDistance() {
@@ -229,10 +230,10 @@ class FindLogic extends GetxController {
     isAgree.value = true;
     initData();
     update();
-    print('oldMode = ${UserData().defaultCollarInfo.mode}');
+    AppLog.d('oldMode = ${UserData().defaultCollarInfo.mode}');
     StorageManager.sharedPreferences
         .setInt(FStorageKey.oldMode, UserData().defaultCollarInfo.mode ?? 0);
-    print('clickAgree2');
+    AppLog.d('clickAgree2');
     setMode();
   }
 
@@ -361,7 +362,7 @@ class FindLogic extends GetxController {
           key: Key('${UserData().defaultCollarInfo.petId}'),
           info: UserData().defaultCollarInfo,
           getBitmapImage: (img) {
-            print('CatInfo addMarker');
+            AppLog.d('CatInfo addMarker');
             LatLng latLng = LatLng(
               gpsInfo.gps?.la ?? 0.0,
               gpsInfo.gps?.lo ?? 0.0,
@@ -375,13 +376,13 @@ class FindLogic extends GetxController {
   }
 
   getVoiceInfoList() {
-    print('getInfoList');
+    AppLog.d('getInfoList');
     catInfo.value = [
       VoiceCatInfo(
           key: Key('${UserData().defaultCollarInfo.petId ?? ''}'),
           info: UserData().defaultCollarInfo,
           getBitmapImage: (img) {
-            print('CatInfo addMarker');
+            AppLog.d('CatInfo addMarker');
             LatLng latLng = LatLng(
               (UserData().defaultCollarInfo.la ?? 0.0).toDouble(),
               (UserData().defaultCollarInfo.lo ?? 0.0).toDouble(),
@@ -395,13 +396,13 @@ class FindLogic extends GetxController {
   }
 
   getHotspotInfoList() {
-    print('getInfoList');
+    AppLog.d('getInfoList');
     catInfo.value = [
       HotspotCatInfo(
           key: Key('${UserData().defaultCollarInfo.petId ?? ''}'),
           info: UserData().defaultCollarInfo,
           getBitmapImage: (img) {
-            print('CatInfo addMarker');
+            AppLog.d('CatInfo addMarker');
             LatLng latLng = LatLng(
               (UserData().defaultCollarInfo.la ?? 0.0).toDouble(),
               (UserData().defaultCollarInfo.lo ?? 0.0).toDouble(),
@@ -464,7 +465,7 @@ class FindLogic extends GetxController {
       UserData().currentPosition.latitude,
       UserData().currentPosition.longitude,
     ));
-    print('Number of points: ' + points.length.toString());
+    AppLog.d('Number of points: ' + points.length.toString());
     return points;
   }
 
@@ -476,7 +477,7 @@ class FindLogic extends GetxController {
 
   //绘制地址范围
   _updateLatLng() async {
-    print('_updateLatLng');
+    AppLog.d('_updateLatLng');
     final GoogleMapController mapCtrl = await gmapCtrl.future;
     num minLat = UserData().currentPosition.latitude;
     num minLng = UserData().currentPosition.longitude;
@@ -536,7 +537,7 @@ class FindLogic extends GetxController {
                         })) ??
                 PicInfo();
           } else {
-            print(
+            AppLog.d(
                 '拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value.path!) ? '获取不到照片' : '获取到照片'}');
             if (FUtil.isEmptyString(picInfo.value.path!)) {
               FTips.toast('Photo taking failed'.tr);
@@ -556,7 +557,7 @@ class FindLogic extends GetxController {
     percent = await FComposer.compose(FService.particularCollar(item.cid),
         FRequestCallback(
       parse: (data) {
-        // print("电池的电量是: " + data['battery'].toString());
+        // AppLog.d("电池的电量是: " + data['battery'].toString());
         return data['battery'];
       },
     ));

@@ -10,6 +10,7 @@ import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/network/service/f_service_config.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/config/demo_config.dart';
+import 'package:followcat/core/app_log.dart';
 import 'package:followcat/core/event_bus.dart';
 import '../model/pet_info.dart';
 import 'event_bus_action.dart';
@@ -54,7 +55,7 @@ class WebSocketManager {
     if (DemoConfig.enabled) return;
     isOut = false;
     if (isConnect == StatusEnum.close) {
-      print('聊天：开始链接');
+      AppLog.d('聊天：开始链接');
       isConnect = StatusEnum.connecting;
       socketStatusController.add(StatusEnum.connecting);
       final token = UserData().userToken.accessToken ?? '';
@@ -66,14 +67,14 @@ class WebSocketManager {
           headers: {'Authorization': 'Bearer $token'},
         );
       } catch (e) {
-        print('聊天：链接失败 $e');
+        AppLog.d('聊天：链接失败 $e');
       }
       isConnect = StatusEnum.connect;
       webSocket.stream.listen(_onReceive, onDone: () {
-        print('聊天：连接关闭时响应');
+        AppLog.d('聊天：连接关闭时响应');
         _onDone();
       }, onError: (error) {
-        print('聊天：发生错误');
+        AppLog.d('聊天：发生错误');
         _onDone();
       }, cancelOnError: true);
       // App-level handshake (server also auto-handshakes on connect and pushes
@@ -98,7 +99,7 @@ class WebSocketManager {
   }
 
   void _onReceive(rData) {
-    print("聊天：收到服务器数据:" + rData);
+    AppLog.d("聊天：收到服务器数据:" + rData);
     if (rData == null) {
       return;
     }
@@ -197,22 +198,22 @@ class WebSocketManager {
 
   send(data) async {
     if (isConnect != StatusEnum.connect) {
-      print('聊天：用户发送断开重连 $data');
+      AppLog.d('聊天：用户发送断开重连 $data');
       await _onDone();
     }
-    print('聊天：发送数据$data');
+    AppLog.d('聊天：发送数据$data');
     webSocket.sink.add(json.encode(data));
   }
 
   void printStatus() {
     if (isConnect == StatusEnum.connect) {
-      print("websocket 已连接");
+      AppLog.d("websocket 已连接");
     } else if (isConnect == StatusEnum.connecting) {
-      print("websocket 连接中");
+      AppLog.d("websocket 连接中");
     } else if (isConnect == StatusEnum.close) {
-      print("websocket 已关闭");
+      AppLog.d("websocket 已关闭");
     } else if (isConnect == StatusEnum.closing) {
-      print("websocket 关闭中");
+      AppLog.d("websocket 关闭中");
     }
   }
 
@@ -271,7 +272,7 @@ class CollarWebSocketManager {
     if (DemoConfig.enabled) return;
     isOut = false;
     if (isConnect == StatusEnum.close) {
-      print('硬件：开始链接');
+      AppLog.d('硬件：开始链接');
       isConnect = StatusEnum.connecting;
       socketStatusController.add(StatusEnum.connecting);
       final token = UserData().userToken.accessToken ?? '';
@@ -283,16 +284,16 @@ class CollarWebSocketManager {
           headers: {'Authorization': 'Bearer $token'},
         );
       } catch (e) {
-        print('硬件：链接失败 $e');
+        AppLog.d('硬件：链接失败 $e');
       }
 
       isConnect = StatusEnum.connect;
 
       webSocket.stream.listen(_onReceive, onDone: () {
-        print('硬件：连接关闭时响应');
+        AppLog.d('硬件：连接关闭时响应');
         _onDone();
       }, onError: (error) {
-        print('硬件：发生错误');
+        AppLog.d('硬件：发生错误');
         _onDone();
       }, cancelOnError: true);
       send({
@@ -304,7 +305,7 @@ class CollarWebSocketManager {
   }
 
   void _onReceive(rData) async {
-    print("硬件：收到服务器数据:" + rData);
+    AppLog.d("硬件：收到服务器数据:" + rData);
     if (rData == null) {
       return;
     }
@@ -334,7 +335,7 @@ class CollarWebSocketManager {
         if (cData['code'] == 0) {
           switch (cData['cmd']?.toString()) {
             case cmd1001:
-              print('设备注册 = $cData');
+              AppLog.d('设备注册 = $cData');
               c.online = true;
               eventBus.fire(UpdateCollarListEvent());
               Get.dialog(TipDialog(
@@ -343,7 +344,7 @@ class CollarWebSocketManager {
               ));
               break;
             case cmd1006:
-              print('设备注册 = $cData');
+              AppLog.d('设备注册 = $cData');
               if (cData['msg'] == 'online') {
                 c.online = true;
               } else {
@@ -356,7 +357,7 @@ class CollarWebSocketManager {
               ));
               break;
             case cmd1002:
-              print('电量 = $cData');
+              AppLog.d('电量 = $cData');
               if (cData['msg'] != null && int.tryParse(cData['msg']) != -1) {
                 c.battery = int.parse(cData['msg']);
                 eventBus.fire(UpdateCollarListEvent());
@@ -370,13 +371,13 @@ class CollarWebSocketManager {
                       (c.battery ?? 0) <= 10 &&
                       ((c.batteryTip ?? 0) > 10)) {
                     c.batteryTip = 10;
-                    print('batteryTip = ${c.batteryTip} ${c.battery}');
+                    AppLog.d('batteryTip = ${c.batteryTip} ${c.battery}');
                     Get.dialog(TipDialog(
                         '${c.name}(${cData['cid']}) \n${c.battery} ${'of battery remaining'.tr}'));
                   }
                   if ((c.battery ?? 0) <= 5 && ((c.batteryTip ?? 0) > 5)) {
                     c.batteryTip = 5;
-                    print('batteryTip = ${c.batteryTip} ${c.battery}');
+                    AppLog.d('batteryTip = ${c.batteryTip} ${c.battery}');
                     Get.dialog(TipDialog(
                         '${c.name}(${cData['cid']}) \n${c.battery} ${'of battery remaining'.tr}'));
                   }
@@ -386,7 +387,7 @@ class CollarWebSocketManager {
               }
               break;
             case cmd1004:
-              print('设备联网状态 = $cData');
+              AppLog.d('设备联网状态 = $cData');
               if (cData['msg'] != null && int.tryParse(cData['msg']) != -1) {
                 c.networkInfo?.type = int.parse(cData['msg']);
                 eventBus.fire(UpdateCollarListEvent());
@@ -402,7 +403,7 @@ class CollarWebSocketManager {
               eventBus.fire(UpdateCollarListEvent());
               break;
             case cmd1003:
-              print('异常 = $cData');
+              AppLog.d('异常 = $cData');
               Get.dialog(
                   TipDialog('${c.name}(${cData['cid']}) \n${cData['msg']}'));
               break;
@@ -434,19 +435,19 @@ class CollarWebSocketManager {
     if (isConnect != StatusEnum.connect) {
       await _onDone();
     }
-    print('硬件：发送数据$data');
+    AppLog.d('硬件：发送数据$data');
     webSocket.sink.add(json.encode(data));
   }
 
   void printStatus() {
     if (isConnect == StatusEnum.connect) {
-      print("websocket 已连接");
+      AppLog.d("websocket 已连接");
     } else if (isConnect == StatusEnum.connecting) {
-      print("websocket 连接中");
+      AppLog.d("websocket 连接中");
     } else if (isConnect == StatusEnum.close) {
-      print("websocket 已关闭");
+      AppLog.d("websocket 已关闭");
     } else if (isConnect == StatusEnum.closing) {
-      print("websocket 关闭中");
+      AppLog.d("websocket 关闭中");
     }
   }
 

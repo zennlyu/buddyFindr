@@ -7,6 +7,7 @@ import 'package:flutter/rendering.dart';
 import '../../common/f_color.dart';
 import '../../model/lost_pet_gps_info.dart';
 import '../../util/f_util.dart';
+import 'package:followcat/core/app_log.dart';
 
 class SeekHelpMarker extends StatefulWidget {
   final Function? getBitmapImage;
@@ -51,7 +52,7 @@ class _SeekHelpMarkerState extends State<SeekHelpMarker> {
         markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
     var image = await boundary!.toImage(pixelRatio: 2.8);
     ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
-    print('byteData = ${byteData?.lengthInBytes}');
+    AppLog.d('byteData = ${byteData?.lengthInBytes}');
     return byteData!.buffer.asUint8List();
   }
 

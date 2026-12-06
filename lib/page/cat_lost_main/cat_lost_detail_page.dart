@@ -14,6 +14,7 @@ import '../../data/user_data.dart';
 import '../../util/date_time_util.dart';
 import 'cat_lost_detail_logic.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:followcat/core/app_log.dart';
 
 class CatLostDetailPage extends StatefulWidget {
   const CatLostDetailPage({Key? key}) : super(key: key);
@@ -389,7 +390,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
         pagination: buildSwiperPagination(),
         //点击事件
         onTap: (index) {
-          print(" 点击 " + index.toString());
+          AppLog.d(" 点击 " + index.toString());
         },
         // 相邻子条目视窗比例
         viewportFraction: 1,

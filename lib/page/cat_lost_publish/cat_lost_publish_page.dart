@@ -29,6 +29,7 @@ import '../../model/Lost_pet_deatil_info.dart';
 import '../../util/event_bus_action.dart';
 import '../../util/f_util.dart';
 import 'cat_lost_publish_logic.dart';
+import 'package:followcat/core/app_log.dart';
 
 class CatLostPublishPage extends StatefulWidget {
   @override
@@ -103,7 +104,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
             images[index] = XFile(filePath);
           }
         } else {
-          print("No images selected");
+          AppLog.d("No images selected");
         }
       });
     }

@@ -7,6 +7,7 @@ import 'package:map_picker/map_picker.dart';
 import 'package:followcat/base_widget/button_widget.dart';
 import '../../common/f_color.dart';
 import '../../base_widget/border_widget.dart';
+import 'package:followcat/core/app_log.dart';
 
 class LocationSelectedPage extends StatefulWidget {
   const LocationSelectedPage({Key? key}) : super(key: key);
@@ -109,14 +110,14 @@ class _LocationSelectedPageState extends State<LocationSelectedPage> {
               margin: EdgeInsets.only(left: 36, right: 36, bottom: 8),
               title: 'Set Location',
               onTap: () {
-                print(
+                AppLog.d(
                     "Location ${cameraPosition.target.latitude} ${cameraPosition.target.longitude}");
                 Navigator.of(context).pop({
                   'lat': "${cameraPosition.target.latitude}",
                   'lon': "${cameraPosition.target.longitude}",
                   "address": "${textController.text}",
                 });
-                print("Address: ${textController.text}");
+                AppLog.d("Address: ${textController.text}");
               },
             ),
 

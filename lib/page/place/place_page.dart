@@ -20,6 +20,7 @@ import '../../util/f_route.dart';
 
 import '../delect_cat/set_pet_state/set_pet_page.dart';
 import 'place_logic.dart';
+import 'package:followcat/core/app_log.dart';
 
 class PlacePage extends StatefulWidget {
   final Function openEndDrawer;
@@ -54,7 +55,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
         .add(eventBus.on<UpdateBatteryPercent>().listen((event) async {
       // setState(() {
       //   logic.percent = event.battery;
-      //   print("Place Page: ${logic.percent}");
+      //   AppLog.d("Place Page: ${logic.percent}");
       // });
       Get.appUpdate();
     }));
@@ -123,8 +124,8 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                       MarkerId(cluster.items?.last.petId ?? ''));
                 }
               }
-              print('cluster---- $cluster');
-              cluster.items?.forEach((p) => print(p));
+              AppLog.d('cluster---- $cluster');
+              cluster.items?.forEach((p) => AppLog.d(p));
             },
             icon: icon);
       };

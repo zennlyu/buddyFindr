@@ -13,6 +13,7 @@ import 'package:followcat/compat/getx_shim.dart';
 
 import '../../common/f_color.dart';
 import '../../model/zone_info.dart';
+import 'package:followcat/core/app_log.dart';
 
 class LoginLogic extends GetxController {
   // var account = 'nml@followcat.us'.obs;
@@ -88,7 +89,7 @@ class LoginLogic extends GetxController {
             FService.emailLoginSendCode(account.value),
             FRequestCallback(onSuccess: (data) {
               sendText.value = '$codeLength ${'Second'.tr}';
-              print('sendText = ${sendText.value}');
+              AppLog.d('sendText = ${sendText.value}');
               timer.cancel();
               timer = Timer.periodic(Duration(seconds: 1), (timer) {
                 if (codeLength == 0) {
@@ -101,7 +102,7 @@ class LoginLogic extends GetxController {
                   codeLength = codeLength - 1;
                   sendText.value = '$codeLength ${'Second'.tr}';
                 }
-                print('sendText = ${sendText.value}');
+                AppLog.d('sendText = ${sendText.value}');
               });
             }, parse: (data) {
               return data;

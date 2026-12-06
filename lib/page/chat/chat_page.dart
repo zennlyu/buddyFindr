@@ -26,6 +26,7 @@ import '../../base_widget/border_widget.dart';
 import '../../base_widget/f_appbar.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'chat_page_logic.dart';
+import 'package:followcat/core/app_log.dart';
 
 class ChatPage extends StatefulWidget {
   @override
@@ -59,7 +60,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
     // 创建一个界面变化的观察者
     WidgetsBinding.instance.addObserver(this);
     WebSocketManager().printStatus();
-    print('聊天用户id = ${logic.friendUserId} 猫id = ${logic.friendPetId}');
+    AppLog.d('聊天用户id = ${logic.friendUserId} 猫id = ${logic.friendPetId}');
     controller = TextEditingController();
     var chatHistory = StorageManager.sharedPreferences.getStringList(
         FStorageKey.chatMessageListHistory +
@@ -179,7 +180,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
         }
       }
       if (isHas) {
-        print("缓存新数据====>${infoJ.latestMsg}");
+        AppLog.d("缓存新数据====>${infoJ.latestMsg}");
         chatList.add(infoJ);
       }
     }
@@ -344,7 +345,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
       FTips.toast('The text cannot be empty');
       return;
     }
-    print('发送');
+    AppLog.d('发送');
     chatInfo = ChatInfo(
         sender: ChatUser(
             userid: UserData().userToken.userid,
@@ -380,7 +381,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
   }
 
   Widget _item(ChatInfo item, bool nextMy) {
-    // print("============> ${item.isMy}, $nextMy");
+    // AppLog.d("============> ${item.isMy}, $nextMy");
     if (item.isMine(UserData().userToken.userid)) {
       //他人
       return Padding(

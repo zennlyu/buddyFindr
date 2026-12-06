@@ -8,6 +8,7 @@ import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/core/app_log.dart';
 
 class ForgotPasswordLogic extends GetxController {
   var account = ''.obs;
@@ -54,7 +55,7 @@ class ForgotPasswordLogic extends GetxController {
             FService.emailResetUserPwdSendCode(account.value),
             FRequestCallback(onSuccess: (data) {
               sendText.value = '$codeLength ${'Second'.tr}';
-              print('sendText = ${sendText.value}');
+              AppLog.d('sendText = ${sendText.value}');
               timer.cancel();
               timer = Timer.periodic(Duration(seconds: 1), (timer) {
                 if (codeLength == 0) {
@@ -67,7 +68,7 @@ class ForgotPasswordLogic extends GetxController {
                   codeLength = codeLength - 1;
                   sendText.value = '$codeLength ${'Second'.tr}';
                 }
-                print('sendText = ${sendText.value}');
+                AppLog.d('sendText = ${sendText.value}');
               });
             }, parse: (data) {
               return data;

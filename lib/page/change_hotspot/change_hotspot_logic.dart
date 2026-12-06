@@ -6,6 +6,7 @@ import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/core/app_log.dart';
 
 class ChangeHotspotLogic extends GetxController {
   var pswd_hotspot1 = ''.obs;
@@ -65,7 +66,7 @@ class ChangeHotspotLogic extends GetxController {
   }
 
   okHotspot() async {
-    print('w = ${hotspot.value} p = ${pswd_hotspot1.value}');
+    AppLog.d('w = ${hotspot.value} p = ${pswd_hotspot1.value}');
     if (FUtil.isEmptyString(hotspot.value) ||
         FUtil.isEmptyString(pswd_hotspot1.value)) {
       FTips.toast('Please enter the first WiFi and pswd_hotspot1'.tr);

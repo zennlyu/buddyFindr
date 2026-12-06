@@ -13,6 +13,7 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/core/subscriptions.dart';
+import 'package:followcat/core/app_log.dart';
 
 class AlbumLogic extends GetxController with SubscriptionTracker {
   @override
@@ -46,7 +47,7 @@ class AlbumLogic extends GetxController with SubscriptionTracker {
         [];
     update();
     bind(eventBus.on<UpdateAlbumPics>(), (event) async {
-      print("UpdateAlbumPics!");
+      AppLog.d("UpdateAlbumPics!");
       picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
               FRequestCallback(parse: (data) {
             if (data != null && data['list'] != null)
@@ -57,7 +58,7 @@ class AlbumLogic extends GetxController with SubscriptionTracker {
       update();
     });
     bind(eventBus.on<SwitchPetChatEvent>(), (event) async {
-      print("UpdateAlbumPics!");
+      AppLog.d("UpdateAlbumPics!");
       picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
               FRequestCallback(parse: (data) {
             if (data != null && data['list'] != null)
@@ -97,12 +98,12 @@ class AlbumLogic extends GetxController with SubscriptionTracker {
         duration: const Duration(milliseconds: 200), curve: Curves.linear);
     update();
 
-    print("当前选择${index.value} minInt $minInt");
+    AppLog.d("当前选择${index.value} minInt $minInt");
   }
 
   delete(v) async {
     PicInfo picInfo = picList.reversed.toList()[v];
-    print("点击删除$v ");
+    AppLog.d("点击删除$v ");
     picList.removeWhere((element) => element.picId == picInfo.picId);
     await FComposer.compose<List<PicInfo>>(
         FService.deletePic(picInfo.picId),

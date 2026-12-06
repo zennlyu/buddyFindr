@@ -23,6 +23,7 @@ import 'network/service/f_service.dart';
 import 'util/firebase_util.dart';
 import 'util/websocket_manager.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:followcat/core/app_log.dart';
 
 main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -54,7 +55,7 @@ main() async {
       })) ??
       BreedInfo(cat: [], dog: [], catModels: [], dogModels: []);
 
-  print(BaseData().breedInfo);
+  AppLog.d(BaseData().breedInfo);
 
   FService.fcmToken();
 

@@ -9,6 +9,7 @@ import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:followcat/core/event_bus.dart';
+import 'package:followcat/core/app_log.dart';
 
 class HomeLogic extends GetxController {
   var tabIndex = 0.obs;
@@ -22,7 +23,7 @@ class HomeLogic extends GetxController {
     if (v == tabIndex.value) return;
     if (tabIndex.value == 0 && v != 0) {
       oldMode = StorageManager.sharedPreferences.getInt(FStorageKey.oldMode)!;
-      print('oldMode = $oldMode');
+      AppLog.d('oldMode = $oldMode');
       setMode();
     }
     tabIndex.value = v;

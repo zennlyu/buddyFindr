@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:followcat/core/app_log.dart';
 
 class ImageDraw {
   //返回纯图片
@@ -32,7 +33,7 @@ class ImageDraw {
   //聚合状态
   static Future<BitmapDescriptor> getMarkerBitmap(int size,
       {String? text, Color? hexColor, String? subTitle}) async {
-    print("首页聚合猫");
+    AppLog.d("首页聚合猫");
     final ui.PictureRecorder pictureRecorder = ui.PictureRecorder();
     final Canvas canvas = Canvas(pictureRecorder);
     final Paint paint1 = Paint()..color = hexColor!;
@@ -367,7 +368,7 @@ class ImageDraw {
         markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary;
     var image = await boundary.toImage(pixelRatio: 2.0);
     ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
-    print('byteData = ${byteData!.lengthInBytes}');
+    AppLog.d('byteData = ${byteData!.lengthInBytes}');
     return byteData!.buffer.asUint8List();
   }
 

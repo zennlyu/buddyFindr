@@ -7,6 +7,7 @@ import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/core/event_bus.dart';
 import '../../util/event_bus_action.dart';
+import 'package:followcat/core/app_log.dart';
 
 class DashBoard extends StatefulWidget {
   final double width;
@@ -105,7 +106,7 @@ class _DashBoardState extends State<DashBoard> {
                             }
                           });
                           eventBus.fire(UpdateFrequencyEvent());
-                          print("eventBusUpdateFrequencyEvent started");
+                          AppLog.d("eventBusUpdateFrequencyEvent started");
                         },
                       ),
                       InkWell(
@@ -117,7 +118,7 @@ class _DashBoardState extends State<DashBoard> {
                             }
                             ctrl.setMode(ctrl.item, ctrl.item.mode!);
                             eventBus.fire(UpdateFrequencyEvent());
-                            print("eventBusUpdateFrequencyEvent started");
+                            AppLog.d("eventBusUpdateFrequencyEvent started");
                           });
                         },
                       ),

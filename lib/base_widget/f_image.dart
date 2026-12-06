@@ -95,7 +95,7 @@ Widget NetSvgImgView(String url,
     String svgPath = "assets/" + imageUrlArray.last;
     svgPath = svgPath.replaceAll(".svg", ".png");
 
-    // print("===========>"+svgPath);
+    // AppLog.d("===========>"+svgPath);
     var svg =
         Image.asset(svgPath, width: width, height: height, fit: BoxFit.cover);
 

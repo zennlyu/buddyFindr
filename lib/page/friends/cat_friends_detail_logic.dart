@@ -10,6 +10,7 @@ import '../../model/pet_info.dart';
 import '../../network/composer/f_composer.dart';
 import '../../network/composer/f_request_callback.dart';
 import '../../network/service/f_service.dart';
+import 'package:followcat/core/app_log.dart';
 
 class CatFriendsDetailLogic extends GetxController {
   var petInfo = PetInfo().obs;
@@ -21,7 +22,7 @@ class CatFriendsDetailLogic extends GetxController {
 
   @override
   void onInit() async {
-    print("====================================>创建详情页");
+    AppLog.d("====================================>创建详情页");
     initData();
     super.onInit();
   }

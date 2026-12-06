@@ -8,6 +8,7 @@ import '../../model/collar_info.dart';
 import '../../model/gps_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:followcat/core/app_log.dart';
 
 class MarkerInfo extends StatefulWidget {
   final Function? getBitmapImage;
@@ -59,7 +60,7 @@ class _MarkerInfoState extends State<MarkerInfo> {
         markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
     var image = await boundary!.toImage(pixelRatio: 2.8);
     ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
-    print('byteData = ${byteData?.lengthInBytes}');
+    AppLog.d('byteData = ${byteData?.lengthInBytes}');
     return byteData!.buffer.asUint8List();
   }
 
@@ -69,7 +70,7 @@ class _MarkerInfoState extends State<MarkerInfo> {
         (element) => element?.petId == widget.info?.pet?.petId,
         orElse: () => CollarInfo());
     bool isNotVisible = false; //不可见
-    print(
+    AppLog.d(
         'MarkerInfo ${widget.info?.pet?.petId == UserData().defaultPetInfo.petId} isNotVisible = $isNotVisible');
     return RepaintBoundary(
       key: markerKey,

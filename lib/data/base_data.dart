@@ -3,6 +3,7 @@ import 'package:followcat/common/storage_manager.dart';
 import 'package:followcat/model/breed_info.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/core/event_bus.dart';
+import 'package:followcat/core/app_log.dart';
 
 class BaseData {
   static final BaseData _instance = BaseData._();
@@ -99,7 +100,7 @@ class BaseData {
 
   setHomeTabIndex(int v) {
     homeTabIndex = v;
-    print('setHomeTabIndex = $v');
+    AppLog.d('setHomeTabIndex = $v');
     eventBus.fire(RefreshTabEvent(tab: v));
   }
 

@@ -10,6 +10,7 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../base_widget/f_image.dart';
 import 'my_details_preview_logic.dart';
+import 'package:followcat/core/app_log.dart';
 
 class MyDetailPreviewPage extends StatefulWidget {
   MyDetailPreviewPage({Key? key}) : super(key: key);
@@ -296,7 +297,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
         pagination: buildSwiperPagination(),
         //点击事件
         onTap: (index) {
-          print(" 点击 " + index.toString());
+          AppLog.d(" 点击 " + index.toString());
         },
         // 相邻子条目视窗比例
         viewportFraction: 1,

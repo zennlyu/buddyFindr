@@ -70,7 +70,7 @@ class DateTimeUtil {
       'Nov',
       'Dec'
     ];
-    // print('=====================>${month[date.month -1]}-${date.day}');
+    // AppLog.d('=====================>${month[date.month -1]}-${date.day}');
     return "${month[date.month - 1]}-${date.day}";
   }
 

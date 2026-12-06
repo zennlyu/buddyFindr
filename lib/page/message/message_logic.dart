@@ -30,7 +30,7 @@ class MessageLogic extends GetxController with SubscriptionTracker {
     percent = await FComposer.compose(FService.particularCollar(item.cid),
         FRequestCallback(
       parse: (data) {
-        // print("电池的电量是: " + data['battery'].toString());
+        // AppLog.d("电池的电量是: " + data['battery'].toString());
         return data['battery'];
       },
     ));

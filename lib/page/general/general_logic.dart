@@ -7,6 +7,7 @@ import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 
 import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/core/app_log.dart';
 
 class GeneralLogic extends GetxController {
   var message = false.obs;
@@ -66,9 +67,9 @@ class GeneralLogic extends GetxController {
 
   @override
   void onInit() {
-    print('UserData().confInfo = ${UserData().confInfo.toJson()}');
+    AppLog.d('UserData().confInfo = ${UserData().confInfo.toJson()}');
 
-    print(
+    AppLog.d(
         '${StorageManager.sharedPreferences.getString(FStorageKey.language)}');
     lang.value =
         StorageManager.sharedPreferences.getString(FStorageKey.language) ==

@@ -26,6 +26,7 @@ import 'package:permission_handler/permission_handler.dart';
 import '../../../base_widget/f_appbar.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'pair_wifi_logic.dart';
+import 'package:followcat/core/app_log.dart';
 
 class PairWifiPage extends StatefulWidget {
   @override
@@ -55,7 +56,7 @@ class _PairWifiPage extends State<PairWifiPage> {
       cid = Get.arguments['cid'];
       pet_id = Get.arguments['pet_id'];
       device_id = Get.arguments['device_id'];
-      print(
+      AppLog.d(
           "从 pairPage 传来的 $cid $pet_id $device_id ${UserData().userToken.userid}");
     }
     _connectivitySubscription =
@@ -64,7 +65,7 @@ class _PairWifiPage extends State<PairWifiPage> {
 
     BlufiPlugin.instance.onMessageReceived(
         successCallback: (String? data) async {
-          print("success data: $data");
+          AppLog.d("success data: $data");
           Map<String, dynamic> mapData = json.decode(data ?? '');
           BlufiResultInfo info = BlufiResultInfo.fromJson(mapData);
           switch (info.key) {
@@ -119,7 +120,7 @@ class _PairWifiPage extends State<PairWifiPage> {
 
   Future<bool> requestWifiInfoPermisson() async {
     // ignore: avoid_print
-    print('Checking Android permissions');
+    AppLog.d('Checking Android permissions');
     PermissionStatus status = await Permission.location.status;
     // Blocked?
     if (status.isDenied || status.isRestricted) {
@@ -127,16 +128,16 @@ class _PairWifiPage extends State<PairWifiPage> {
       if (await Permission.location.request().isGranted) {
         // Either the permission was already granted before or the user just granted it.
         // ignore: avoid_print
-        print('Location permission granted');
+        AppLog.d('Location permission granted');
         return true;
       } else {
         // ignore: avoid_print
-        print('Location permission not granted');
+        AppLog.d('Location permission not granted');
         return false;
       }
     } else {
       // ignore: avoid_print
-      print('Permission already granted (previous? execution)');
+      AppLog.d('Permission already granted (previous? execution)');
       return true;
     }
   }
@@ -162,7 +163,7 @@ class _PairWifiPage extends State<PairWifiPage> {
 
   Future<void> _updateConnectionStatus(ConnectivityResult result) async {
     if (result == ConnectivityResult.wifi) {
-      print('is wifi');
+      AppLog.d('is wifi');
       _initNetworkInfo();
     }
   }
@@ -178,7 +179,7 @@ class _PairWifiPage extends State<PairWifiPage> {
       var wifiSubmask = await info.getWifiSubmask(); // 255.255.255.0
       var wifiBroadcast = await info.getWifiBroadcast(); // 192.168.1.255
       var wifiGateway = await info.getWifiGatewayIP();
-      print('wifiName = $wifiName wifiBSSID = $wifiBSSID');
+      AppLog.d('wifiName = $wifiName wifiBSSID = $wifiBSSID');
       setState(() {});
     }
   }
@@ -365,7 +366,7 @@ class _PairWifiPage extends State<PairWifiPage> {
                                         pwd: logic.password.value)
                                   ], 1, cid),
                                   FRequestCallback(onSuccess: (data) async {
-                                    print(
+                                    AppLog.d(
                                         "设置 wifi 成功：${logic.wifi.value} + ${logic.password.value}");
                                   }, parse: (data) {
                                     return data;
@@ -378,7 +379,7 @@ class _PairWifiPage extends State<PairWifiPage> {
                                         pwd: logic.hotspotPassword.value)
                                   ], 2, cid),
                                   FRequestCallback(onSuccess: (data) async {
-                                    print(
+                                    AppLog.d(
                                         "设置热点成功：${logic.hotspot.value} + ${logic.hotspotPassword.value}");
                                   }, parse: (data) {
                                     return data;

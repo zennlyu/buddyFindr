@@ -16,6 +16,7 @@ import 'package:followcat/core/event_bus.dart';
 import '../../model/pet_info.dart';
 import 'setting_logic.dart';
 import 'package:followcat/page/setting_status_default/setting_status_default_logic.dart';
+import 'package:followcat/core/app_log.dart';
 
 class SettingPage extends StatefulWidget {
   final Function openEndDrawer;
@@ -174,7 +175,7 @@ class _SettingPage extends State<SettingPage> {
                         _showToast("${UserData().petInfoList[index].name}");
                         SettingStatusDefaultLogic().update();
                         FindLogic().update();
-                        // print("EventBus = " + '$index');
+                        // AppLog.d("EventBus = " + '$index');
                         Get.appUpdate();
                         Get.back();
                       },
@@ -209,7 +210,7 @@ class _SettingPage extends State<SettingPage> {
           .contains(UserData().petInfoList[index])) {
         int collarIndex = UserData().collarList.indexWhere(
             (item) => item.petId == UserData().petInfoList[index].petId);
-        print("collarIndex : $collarIndex");
+        AppLog.d("collarIndex : $collarIndex");
         CollarInfo item = UserData().collarList[collarIndex];
         // 已绑定,显示离线
         if (item.online != true) {
@@ -256,7 +257,7 @@ class _SettingPage extends State<SettingPage> {
                                     0,
                                 false));
                             _showToast("${UserData().petInfoList[index].name}");
-                            print("EventBus = " + '$index');
+                            AppLog.d("EventBus = " + '$index');
                             SettingStatusDefaultLogic().update();
                             FindLogic().update();
                             Get.appUpdate();
@@ -342,7 +343,7 @@ class _SettingPage extends State<SettingPage> {
                                         .battery ??
                                     0,
                                 false));
-                            print("EventBus = " +
+                            AppLog.d("EventBus = " +
                                 '$index' +
                                 " and " +
                                 "${UserData().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery}");
@@ -641,7 +642,7 @@ class _SettingPage extends State<SettingPage> {
   }
 
   Widget getToggle(int mode, Color? color) {
-    print('mode  = $mode');
+    AppLog.d('mode  = $mode');
     switch (mode) {
       case 0:
         return _img('toggle_on_black_b', color: color);

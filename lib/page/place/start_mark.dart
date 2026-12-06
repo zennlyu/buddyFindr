@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 
 import '../../base_widget/f_image.dart';
 import '../../common/f_color.dart';
+import 'package:followcat/core/app_log.dart';
 
 class StartMark extends StatefulWidget {
   final Function? getBitmapImage;
@@ -68,7 +69,7 @@ class _StartMarkState extends State<StartMark> {
         markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
     var image = await boundary!.toImage(pixelRatio: 2.8);
     ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
-    print('byteData = ${byteData?.lengthInBytes}');
+    AppLog.d('byteData = ${byteData?.lengthInBytes}');
     return byteData!.buffer.asUint8List();
   }
 

@@ -58,7 +58,7 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
         .on<UpdateCollarListEvent>()
         .listen((event) async => logic.update()));
     // eventBus.on<UpdateFrequencyEvent>().listen((event) async {
-    //   print("UpdateFrequencyEvent called");
+    //   AppLog.d("UpdateFrequencyEvent called");
     //   FTips.toast("UpdateFrequencyEvent called");
     //   logic.update();
     // });

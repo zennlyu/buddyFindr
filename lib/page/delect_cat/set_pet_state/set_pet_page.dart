@@ -5,6 +5,7 @@ import 'package:kumi_popup_window/kumi_popup_window.dart';
 import '../../../base_widget/border_widget.dart';
 import '../../../base_widget/button_widget.dart';
 import '../../../common/f_color.dart';
+import 'package:followcat/core/app_log.dart';
 
 class SetPetStateBottomSheet {
   static void show(BuildContext context, Function callBack) {
@@ -24,22 +25,22 @@ class SetPetStateBottomSheet {
       childSize: Size(0, 0),
       duration: Duration(milliseconds: 200),
       onShowStart: (pop) {
-        print("showStart");
+        AppLog.d("showStart");
       },
       onShowFinish: (pop) {
-        print("showFinish");
+        AppLog.d("showFinish");
       },
       onDismissStart: (pop) {
-        print("dismissStart");
+        AppLog.d("dismissStart");
       },
       onDismissFinish: (pop) {
-        print("dismissFinish");
+        AppLog.d("dismissFinish");
       },
       onClickOut: (pop) {
-        print("onClickOut");
+        AppLog.d("onClickOut");
       },
       onClickBack: (pop) {
-        print("onClickBack");
+        AppLog.d("onClickBack");
       },
       childFun: (pop) {
         return Container(

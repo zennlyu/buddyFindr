@@ -97,7 +97,7 @@ class _OfficialChatPageState extends State<OfficialChatPage> {
   }
 
   Widget _item(String, index) {
-    // print("============> ${item.isMy}, $nextMy");
+    // AppLog.d("============> ${item.isMy}, $nextMy");
     return Padding(
         padding: EdgeInsets.symmetric(vertical: 5),
         child: Row(

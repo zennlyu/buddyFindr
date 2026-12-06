@@ -9,6 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../base_widget/f_image.dart';
 import '../../util/f_route.dart';
 import 'cat_friends_detail_logic.dart';
+import 'package:followcat/core/app_log.dart';
 
 class CatFriendsDetailPage extends StatefulWidget {
   CatFriendsDetailPage({Key? key}) : super(key: key);
@@ -22,7 +23,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
   void dispose() {
     // TODO: implement dispose
     // Get.delete<CatFriendsDetailLogic>();
-    // print("====================================>删除详情页");
+    // AppLog.d("====================================>删除详情页");
     super.dispose();
   }
 
@@ -298,7 +299,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
         pagination: buildSwiperPagination(),
         //点击事件
         onTap: (index) {
-          print(" 点击 " + index.toString());
+          AppLog.d(" 点击 " + index.toString());
         },
         // 相邻子条目视窗比例
         viewportFraction: 1,
