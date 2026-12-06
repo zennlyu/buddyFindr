@@ -1534,3 +1534,18 @@ SEC-07 的代码侧准备完成；实际数据库回填仍需运维执行。
 - App 代码内 `Obx` **清零**；shim importers 41→40；analyze 0。
 
 注意：本机磁盘已满，克隆 Flutter SDK 已删除；本轮未能重跑 `flutter test`。
+
+---
+
+## Round 127 — 2026-12-06 · APP-01 完成：删除 GetX shim
+
+- `main` 改用 `FollowCatApp`（GoRouter + MaterialApp.router），`FRouteDef` 取代 `GetPage`；
+- `AppTranslations.updateLocale` 成为唯一 locale 切换入口；
+- `Nav.dialog` 接管 websocket 通知；
+- `FirebaseUtil` 不再继承 GetxService；
+- `place` 使用 `AppController` + `data/observable.dart`（Observable/ObservableList/ObservableMap）；
+- 删除 `lib/compat/getx_shim.dart`、`tool/shim_ratchet.dart`、Get facade 测试；
+- CI 改为断言 shim 不存在；
+- 验证：`flutter test` 9 个全绿、`flutter analyze --fatal-infos` 无问题、arch/reachable/route/ui/i18n/api/format 全绿。
+
+**APP-01 完成**。

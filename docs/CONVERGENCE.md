@@ -11,9 +11,9 @@
 | 治理分支 | `refactor/architecture-governance`（根与 followcat 各一个隔离 worktree） |
 | 后端 | Go 1.22，18 个测试包全绿；`gofmt`/`go vet` 零问题 |
 | 契约 | OpenAPI 72 paths / 80 ops / 73 schemas；路由↔契约双向 parity；`contract_lint.py` 通过 |
-| App | 192 个 Dart 文件；**0 errors / 0 warnings / 0 infos**；format/arch/reachable/route/shim/ui/api_path 全部 CI 强制 |
+| App | 193 个 Dart 文件；**0 errors / 0 warnings / 0 infos**；format/arch/reachable/route/ui/api_path 全部 CI 强制 |
 | 设计 ratchet | 硬编码 CJK 0、裸色值 104、`print()` 0；基线只允许下降 |
-| GetX shim | 40 个 importer（基线只减不增） |
+| GetX shim | **已删除**（0 importer；CI 断言 `lib/compat/getx_shim.dart` 不存在） |
 | 路由 | 46 条，全部有调用方且与 GetPage 一一对应 |
 
 ## 2. 已建立的防回归门禁
@@ -30,7 +30,6 @@
 - `tool/arch_check.dart`（分层边界）
 - `tool/reachable_check.dart`（所有 lib 文件从 main 可达）
 - `tool/route_check.dart`（无重复/死路由、路由表一致）
-- `tool/shim_ratchet.dart`（GetX 使用量只减不增）
 - `tool/ui_rules.dart`（CJK/裸色值/print 基线只减不增）
 - `tool/api_path_check.dart`（`/v1` 路径唯一来源 + 每个 ApiPaths 成员有调用方）
 
@@ -55,7 +54,7 @@
 
 | 任务 | 需要谁决定 | 阻塞原因 |
 |---|---|---|
-| `APP-01` | 架构负责人 | 迁移到 `AppState` + `go_router` 是重大架构变更；ADR-0004 仍为 proposed，且 shim 仍有 40 个 importer |
+| `APP-01` | 已完成 | `FollowCatApp` + `FRouteDef` + `AppState` 已落地，GetX shim 删除；ADR-0004 accepted/implemented |
 | `APP-02` | 产品 | 三个注销弹窗是否合并为同一交互、保留哪些文案/流程 |
 | `APP-I18N-01` | 产品/本地化 | 53 个 `.tr` key 缺中文翻译；剩余 163 处硬编码 CJK 是否全部抽取 |
 | `APP-LOC-01` | 产品 | 登录是否必须开启定位；当前 `ensurePermission` 疑似反转 |

@@ -1,6 +1,6 @@
 # ADR-0004 · App 状态管理与路由终局
 
-- 状态：**accepted**（2026-12-06 批准分 feature 迁移，执行中）
+- 状态：**accepted / implemented**（2026-12-06；shim 已删除）
 - 日期：2026-12-06
 
 ## 背景
@@ -36,6 +36,7 @@ App 使用自研 `compat/getx_shim.dart`，151 个文件导入；全局 registry
 ## 备选
 
 - 继续维护 shim：已被证明会累积隐式全局状态与泄漏监听器，不采用。
+- **已执行**：`GetMaterialApp` → `FollowCatApp`；`GetPage` → `FRouteDef`；shim 文件删除，CI 防止回归。
 - 迁移到 Riverpod：团队/代码库没有既有基础，收益不足以抵消迁移成本。
 
 ## 后果
