@@ -558,3 +558,13 @@
 | `3d86efb` | 页面字段 `pet_id/device_id`、`markers_*`、`wifi_*`、`pswd_hotspot*`、`UDPToP`、`LoadingFrameItem` 与模型字段 `cell_id/is_lost/breed_id` 改为 lowerCamelCase；`'pet_id'`、`'cell_id'`、`'breed_id'`、`'isLost'` 等 JSON/API key 保持不变 | 0 errors / 0 warnings；infos 128→**102** |
 
 **Round 38 结束基线**：App 204 文件、0 errors / 0 warnings / 102 infos；arch 0；reachable 204/204；shim 123/123；ui 462/114/0；后端 18 包全绿。
+
+---
+
+## Round 39 — 2026-12-06 · 修复 Rx 恒假比较
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `66f1021` | 21 处 `Rx<int>`/`Rx<String>`/`FindType.values` 与原始值比较恒为 false：`find_page` 的热点模式 UI、`pet_profile_picker` 头像选中高亮、`place_page` 地图模式分支、`place_logic` 选中标记分支现在读取 `.value`/`currentType.value`，恢复原本意图 | 0 errors / 0 warnings；infos 102→**81** |
+
+**Round 39 结束基线**：App 204 文件、0 errors / 0 warnings / 81 infos；arch 0；reachable 204/204；shim 123/123；ui 462/114/0；后端 18 包全绿。

@@ -170,3 +170,4 @@
 | DONE-81 | 新增 shim importer 棘轮（123 基线）并接入 CI | followcat `6ce23a5` |
 | DONE-82 | configapp 启动校验/默认值测试，后端测试包 17→18 | root `5b48da4` |
 | DONE-83 | 页面/模型 snake_case 标识符改为 lowerCamelCase（wire key 不变），infos 128→102 | followcat `3d86efb` |
+| DONE-84 | 修复 21 处 `Rx<T> == raw` 恒假比较（find 热点 UI/头像选中/地图模式），infos 102→81 | followcat `66f1021` |
