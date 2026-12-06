@@ -84,7 +84,14 @@ func main() {
 		cfg.AliyunSMSAccessKeyID, cfg.AliyunSMSAccessKeySecret,
 		cfg.AliyunSMSSignName, cfg.AliyunSMSTemplateCode,
 	)
-	emailSender := platform.NewStubEmailSender(logger)
+	isProd := cfg.AppEnv == "prod"
+	emailSender := platform.NewStubEmailSender(logger, !isProd)
+	if !isProd {
+		logger.Warn("email delivery is a stub: verification codes are written to logs")
+	}
+	if cfg.AliyunSMSAccessKeyID == "" || cfg.AliyunSMSAccessKeySecret == "" {
+		logger.Warn("SMS delivery is not configured: phone verification codes will fail")
+	}
 	smsLimits := sms.RateLimits{
 		PerTargetCooldown: 60 * time.Second,
 		PerTargetDaily:    10,
