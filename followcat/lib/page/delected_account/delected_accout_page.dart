@@ -1,7 +1,6 @@
 import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/base_widget/code_confirm_form.dart';
 
 import '../../data/auth_controller.dart';
@@ -22,7 +21,19 @@ class DelectedAccountPage extends StatefulWidget {
 }
 
 class _DelectedAccountPageState extends State<DelectedAccountPage> {
-  final logic = Get.put(DelectedAccountLogic());
+  final DelectedAccountLogic logic = DelectedAccountLogic();
+
+  @override
+  void initState() {
+    super.initState();
+    logic.start();
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

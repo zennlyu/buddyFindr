@@ -24,13 +24,20 @@ class DetachCollarPage extends StatefulWidget {
 }
 
 class _DetachCollarPageState extends State<DetachCollarPage> {
-  final logic = Get.put(DetachCollarLogic());
+  final DetachCollarLogic logic = DetachCollarLogic();
   late String collarId;
 
   @override
   void initState() {
+    logic.start();
     collarId = widget.cId;
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
   }
 
   @override

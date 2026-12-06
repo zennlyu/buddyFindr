@@ -26,7 +26,19 @@ class DelectedPetPage extends StatefulWidget {
 }
 
 class _DelectedPetPageState extends State<DelectedPetPage> {
-  final logic = Get.put(DelectedPetLogic());
+  final DelectedPetLogic logic = DelectedPetLogic();
+
+  @override
+  void initState() {
+    super.initState();
+    logic.start();
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
