@@ -17,13 +17,11 @@ import 'package:followcat/util/f_util.dart';
 import 'package:followcat/util/websocket_manager.dart';
 import 'package:followcat/core/util/device_id.dart';
 import 'package:followcat/compat/getx_shim.dart';
-import 'package:followcat/core/config/demo_config.dart';
 import 'package:followcat/core/event_bus.dart';
-
-import 'package:geolocator/geolocator.dart';
 
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/app_ui_state.dart';
+import 'package:followcat/data/location_service.dart';
 import 'package:followcat/data/social_store.dart';
 
 //全局数据 使用方式 UserData().
@@ -52,7 +50,6 @@ class UserData {
       [];
 
   static const int catNum = 6;
-  late Position currentPosition;
   ConfInfo confInfo = ConfInfo();
   bool serviceEnabled = true;
 
@@ -80,12 +77,12 @@ class UserData {
       AppLog.d('token缺失');
       return;
     }
-    bool handlePermission = await _handlePermission();
+    bool handlePermission = await LocationService().ensurePermission();
     if (handlePermission == false) {
       return;
     }
     FLoading.show();
-    await getCurrentPosition();
+    await LocationService().getCurrentPosition();
     //存储token数据
     StorageManager.sharedPreferences
         .setString(FStorageKey.accessToken, json.encode(token.toJson()));
@@ -110,7 +107,6 @@ class UserData {
     await WebSocketManager().connect();
     await CollarWebSocketManager().connect();
 
-    _geolocatorPlatform.isLocationServiceEnabled();
     FLoading.dismiss();
   }
 
@@ -122,7 +118,7 @@ class UserData {
   //登陆成功后 加跳转逻辑
   loginAfter(UserToken token) async {
     await loginSuccess(token);
-    if (serviceEnabled) {
+    if (LocationService().serviceEnabled) {
       Get.dialog(TipDialog('Please turn on the mobile location service'.tr));
     } else {
       if (FUtil.isEmptyString(UserData().userInfo.email ?? '')) {
@@ -284,55 +280,6 @@ class UserData {
         FRoute.push(FRoute.login);
       }
     }
-  }
-
-  final GeolocatorPlatform _geolocatorPlatform = GeolocatorPlatform.instance;
-
-  Future<void> getCurrentPosition() async {
-    final androidSettings = AndroidSettings(
-      accuracy: LocationAccuracy.low,
-      distanceFilter: 100,
-      forceLocationManager: true,
-      timeLimit: const Duration(seconds: 4),
-    );
-    currentPosition = (await _geolocatorPlatform.getLastKnownPosition())!;
-    AppLog.d(
-        'currentPosition = ${currentPosition.latitude} ${currentPosition.longitude}');
-    try {
-      await _geolocatorPlatform
-          .getCurrentPosition(locationSettings: androidSettings)
-          .then((value) {
-        currentPosition = value;
-        AppLog.d('currentPosition2 = ${value.latitude} ${value.longitude}');
-      });
-    } catch (e) {}
-  }
-
-  Future<bool> _handlePermission() async {
-    if (DemoConfig.enabled) {
-      // Demo mode: pretend location is granted so login can proceed.
-      serviceEnabled = false;
-      return true;
-    }
-    LocationPermission permission;
-    serviceEnabled = await _geolocatorPlatform.isLocationServiceEnabled();
-    if (serviceEnabled) {
-      AppLog.d('Location services are disabled.');
-      return false;
-    }
-    permission = await _geolocatorPlatform.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await _geolocatorPlatform.requestPermission();
-      if (permission == LocationPermission.denied) {
-        return false;
-      }
-    }
-
-    if (permission == LocationPermission.deniedForever) {
-      return false;
-    }
-
-    return true;
   }
 
   factory UserData() {

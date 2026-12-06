@@ -10,6 +10,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/app_ui_state.dart';
+import 'package:followcat/data/location_service.dart';
 
 class HomeLogic extends GetxController {
   var tabIndex = 0.obs;
@@ -32,12 +33,12 @@ class HomeLogic extends GetxController {
   }
 
   uploadPetLocation() async {
-    await UserData().getCurrentPosition();
+    await LocationService().getCurrentPosition();
     await FComposer.compose(
         FService.uploadPetNoCollarLocation(
             UserData().defaultPetInfo.petId,
-            UserData().currentPosition.longitude,
-            UserData().currentPosition.latitude),
+            LocationService().currentPosition.longitude,
+            LocationService().currentPosition.latitude),
         FRequestCallback(
             onSuccess: (data) async {},
             parse: (data) {

@@ -1,6 +1,5 @@
 import 'package:followcat/compat/getx_shim.dart';
 
-import '../../data/user_data.dart';
 import 'package:followcat/core/event_bus.dart';
 import '../../model/lost_pet_gps_info.dart';
 import '../../network/composer/f_composer.dart';
@@ -11,6 +10,7 @@ import '../../util/f_util.dart';
 import 'package:followcat/core/subscriptions.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/social_store.dart';
+import 'package:followcat/data/location_service.dart';
 
 class RescueLogic extends GetxController with SubscriptionTracker {
   @override
@@ -61,8 +61,11 @@ class RescueLogic extends GetxController with SubscriptionTracker {
   }
 
   getDistance(num la, num lo) {
-    return FUtil.getDistanceUnit(la, lo, UserData().currentPosition.latitude,
-        UserData().currentPosition.longitude);
+    return FUtil.getDistanceUnit(
+        la,
+        lo,
+        LocationService().currentPosition.latitude,
+        LocationService().currentPosition.longitude);
   }
 
   changeItemStatus(String petId, int status) async {

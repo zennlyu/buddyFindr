@@ -15,6 +15,7 @@ import '../../util/date_time_util.dart';
 import 'cat_lost_detail_logic.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/location_service.dart';
 
 class CatLostDetailPage extends StatefulWidget {
   const CatLostDetailPage({Key? key}) : super(key: key);
@@ -339,8 +340,11 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
   }
 
   String getDistance(num la, num lo) {
-    return FUtil.getDistanceUnit(la, lo, UserData().currentPosition.latitude,
-        UserData().currentPosition.longitude);
+    return FUtil.getDistanceUnit(
+        la,
+        lo,
+        LocationService().currentPosition.latitude,
+        LocationService().currentPosition.longitude);
   }
 
   // 分页指示器

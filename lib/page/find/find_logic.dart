@@ -28,14 +28,15 @@ import 'cat_info.dart';
 import 'hotspot_cat_info.dart';
 import 'voice_cat_info.dart';
 import 'package:followcat/data/app_ui_state.dart';
+import 'package:followcat/data/location_service.dart';
 
 class FindLogic extends GetxController {
   //地图相关
   Completer<GoogleMapController> gmapCtrl = Completer();
   Map<MarkerId, Marker> markers = <MarkerId, Marker>{}.obs;
   CameraPosition mapCenter = CameraPosition(
-    target: LatLng(UserData().currentPosition.latitude,
-        UserData().currentPosition.longitude),
+    target: LatLng(LocationService().currentPosition.latitude,
+        LocationService().currentPosition.longitude),
     // target: LatLng(22.766878,113.926744),
     zoom: 13,
   );
@@ -188,12 +189,12 @@ class FindLogic extends GetxController {
     distance.value = FUtil.getDistance(
         UserData().defaultCollarInfo.la ?? 0.0,
         UserData().defaultCollarInfo.lo ?? 0.0,
-        UserData().currentPosition.latitude,
-        UserData().currentPosition.longitude);
+        LocationService().currentPosition.latitude,
+        LocationService().currentPosition.longitude);
   }
 
   void initData() async {
-    await UserData().getCurrentPosition();
+    await LocationService().getCurrentPosition();
     polylines.clear();
     markers.clear();
     catInfo.clear();
@@ -215,7 +216,7 @@ class FindLogic extends GetxController {
       if (currentType.value == FindType.focusing ||
           currentType.value == FindType.voice) {
         //重新获取位置
-        await UserData().getCurrentPosition();
+        await LocationService().getCurrentPosition();
         //计算距离
         getDistance();
         //重新绘制
@@ -433,8 +434,8 @@ class FindLogic extends GetxController {
 
   void addUser() async {
     LatLng latLng = LatLng(
-      UserData().currentPosition.latitude,
-      UserData().currentPosition.longitude,
+      LocationService().currentPosition.latitude,
+      LocationService().currentPosition.longitude,
     );
     var bd = await rootBundle.load("assets/icons/my_location.png");
 
@@ -462,8 +463,8 @@ class FindLogic extends GetxController {
       (UserData().defaultCollarInfo.lo ?? 0.0).toDouble(),
     ));
     points.add(LatLng(
-      UserData().currentPosition.latitude,
-      UserData().currentPosition.longitude,
+      LocationService().currentPosition.latitude,
+      LocationService().currentPosition.longitude,
     ));
     AppLog.d('Number of points: ' + points.length.toString());
     return points;
@@ -479,10 +480,10 @@ class FindLogic extends GetxController {
   _updateLatLng() async {
     AppLog.d('_updateLatLng');
     final GoogleMapController mapCtrl = await gmapCtrl.future;
-    num minLat = UserData().currentPosition.latitude;
-    num minLng = UserData().currentPosition.longitude;
-    num maxLat = UserData().currentPosition.latitude;
-    num maxLng = UserData().currentPosition.longitude;
+    num minLat = LocationService().currentPosition.latitude;
+    num minLng = LocationService().currentPosition.longitude;
+    num maxLat = LocationService().currentPosition.latitude;
+    num maxLng = LocationService().currentPosition.longitude;
     final collarLo = UserData().defaultCollarInfo.lo;
     final collarLa = UserData().defaultCollarInfo.la;
     if (collarLo != null && minLng > collarLo) {

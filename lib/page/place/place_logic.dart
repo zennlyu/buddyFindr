@@ -35,6 +35,7 @@ import 'seek_help_marker.dart';
 import '../../model/lost_pet_gps_info.dart';
 import 'package:followcat/core/subscriptions.dart';
 import 'package:followcat/data/social_store.dart';
+import 'package:followcat/data/location_service.dart';
 
 class PlaceLogic extends GetxController with SubscriptionTracker {
   //地图相关
@@ -478,8 +479,8 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
       final GoogleMapController mapCtrl = await gMapCtrl.future;
       mapCtrl.animateCamera(
         CameraUpdate.newCameraPosition(CameraPosition(
-          target: LatLng(UserData().currentPosition.latitude,
-              UserData().currentPosition.longitude),
+          target: LatLng(LocationService().currentPosition.latitude,
+              LocationService().currentPosition.longitude),
           zoom: 12,
         )),
       );
@@ -547,8 +548,8 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     FLoading.show();
 
     double lo, la;
-    lo = UserData().currentPosition.longitude;
-    la = UserData().currentPosition.latitude;
+    lo = LocationService().currentPosition.longitude;
+    la = LocationService().currentPosition.latitude;
 
     allHelpGpsInfo.value = await FComposer.compose<List<LostPetGpsInfo>>(
             FService.getNeighborLost(lo.toString(), la.toString()),
@@ -573,7 +574,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   }
 
   clickFocusing() async {
-    await UserData().getCurrentPosition();
+    await LocationService().getCurrentPosition();
 
     if (focusing.value) {
       return;
@@ -591,8 +592,8 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     } else {
       FTips.toast("The device is offline.");
       mapCtrl.animateCamera(CameraUpdate.newCameraPosition(CameraPosition(
-          target: LatLng(UserData().currentPosition.latitude,
-              UserData().currentPosition.longitude),
+          target: LatLng(LocationService().currentPosition.latitude,
+              LocationService().currentPosition.longitude),
           zoom: 20)));
     }
 
@@ -940,8 +941,11 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   }
 
   String getDistance(num la, num lo) {
-    return FUtil.getDistanceUnit(la, lo, UserData().currentPosition.latitude,
-        UserData().currentPosition.longitude);
+    return FUtil.getDistanceUnit(
+        la,
+        lo,
+        LocationService().currentPosition.latitude,
+        LocationService().currentPosition.longitude);
   }
 
   changeState(String stas) async {
