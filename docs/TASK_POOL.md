@@ -24,7 +24,7 @@
 | SEC-06 | done | 按账号的登录失败锁定 | `internal/auth`、`pkg/ratelimit` | **完成证据**：10 次/15 分钟/账号，超限 429 ACCOUNT_LOCKED，成功登录清零；3 个 handler 单测 |
 | SEC-05 | done | 公共写接口缺少尝试限流 | `pkg/httpserver`、`internal/app` | **完成证据**：60/min/IP+path（可配置），429 RATE_LIMITED；代理头仅在 TRUST_PROXY=true 时信任；Redis 故障 fail-open |
 | API-03 | done | App-only 路径/缺失能力 | `followcat/lib/network/service/f_service.dart` | **完成证据**：vcode 发码 5 条、`check_phone`、宠物删除 vcode、`PUT /v1/lost/{id}/is_lost` 已实现；无后端支持的 `pet/{id}/gps` 调用与 path 删除；`TODO(API-03)` 清零 |
-| APP-01 | doing | Flutter 状态管理终局：shim → 单一 `AppState` + go_router | `provider`/`go_router` 已声明但零引用 | **已批准 ADR-0004**：按 login→home→pet→device→chat 分批迁移。**已做**：4 个空 controller 删除；新增 `AppState`，17 处 `Get.appUpdate` 迁移，shim 不再暴露 appUpdate；shim importers 117→113。**下一步**：页面级迁移（context.go + AppState）。**已完成 login/home/device/pet 切片**：login 自持 controller + `context.push`；home 改 `ChangeNotifier`；device/tip-dialog 删除空 controller；CatInfoPage/SettingStatusDefaultPage 自持 controller；chat 参数控制器删除；页面级迁移完成：App 内 **Get.put / GetBuilder / Get.delete = 0**；新增 `AppController`，login 已迁移；剩余 18 个 Obx；shim importers 113→65 |
+| APP-01 | doing | Flutter 状态管理终局：shim → 单一 `AppState` + go_router | `provider`/`go_router` 已声明但零引用 | **已批准 ADR-0004**：按 login→home→pet→device→chat 分批迁移。**已做**：4 个空 controller 删除；新增 `AppState`，17 处 `Get.appUpdate` 迁移，shim 不再暴露 appUpdate；shim importers 117→113。**下一步**：页面级迁移（context.go + AppState）。**已完成 login/home/device/pet 切片**：login 自持 controller + `context.push`；home 改 `ChangeNotifier`；device/tip-dialog 删除空 controller；CatInfoPage/SettingStatusDefaultPage 自持 controller；chat 参数控制器删除；页面级迁移完成：App 内 **Get.put / GetBuilder / Get.delete = 0**；新增 `AppController`，cat-info 已迁移；剩余 17 个 Obx；shim importers 113→63 |
 | APP-PET-01 | done | `defaultCollarInfo` 的「无默认项圈」表示 | `lib/data/pet_store.dart` | **完成证据**：解绑时使用空 `CollarInfo()` 哨兵替代 `null!`；home 改用 `collarList.isEmpty` 判断，无 `null!`/null 比较残留 |
 | APP-FLUTTER-01 | done | Flutter deprecated API 迁移 | `lib/page/place`、`lib/page/find`、`lib/page/home` | **完成证据**：5 处 `setMapStyle` 改为 `GoogleMap.style`，`WillPopScope` 改为 `PopScope`；analyze 无 deprecated 使用 |
 | APP-DROPDOWN-01 | done | `dropdown_search` 的 `null!` 清除语义 | `lib/base_widget/dropdown_search` | **完成证据**：该组件从 main 不可达（无任何外部 import），3 个文件整体删除 |
@@ -240,3 +240,4 @@
 | DONE-149 | AlbumLogic 去 Rx/shim | followcat `2a3aad9` |
 | DONE-150 | AccountEdit 去 Rx/shim | followcat `3a64545` |
 | DONE-151 | LoginLogic 去 Rx/shim | followcat `dde6c27` |
+| DONE-152 | CatInfoLogic 去 Rx/shim | followcat `07a2cc5` |
