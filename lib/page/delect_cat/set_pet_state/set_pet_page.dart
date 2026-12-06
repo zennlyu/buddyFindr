@@ -1,59 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:kumi_popup_window/kumi_popup_window.dart';
 
 import '../../../base_widget/border_widget.dart';
 import '../../../base_widget/button_widget.dart';
 import '../../../common/f_color.dart';
-import 'package:followcat/core/app_log.dart';
+import '../../../base_widget/popup_window.dart';
 
 class SetPetStateBottomSheet {
   static void show(BuildContext context, Function callBack) {
-    showPopupWindow(
-      context,
-      gravity: KumiPopupGravity.center,
-      bgColor: Colors.grey.withValues(alpha: 0.5),
-      clickOutDismiss: false,
-      clickBackDismiss: false,
-      customAnimation: false,
-      customPop: false,
-      customPage: false,
-      underStatusBar: false,
-      underAppBar: true,
-      // offsetX: 0,
-      // offsetY: 0,
-      childSize: Size(0, 0),
-      duration: Duration(milliseconds: 200),
-      onShowStart: (pop) {
-        AppLog.d("showStart");
-      },
-      onShowFinish: (pop) {
-        AppLog.d("showFinish");
-      },
-      onDismissStart: (pop) {
-        AppLog.d("dismissStart");
-      },
-      onDismissFinish: (pop) {
-        AppLog.d("dismissFinish");
-      },
-      onClickOut: (pop) {
-        AppLog.d("onClickOut");
-      },
-      onClickBack: (pop) {
-        AppLog.d("onClickBack");
-      },
-      childFun: (pop) {
-        return Container(
-            margin: const EdgeInsets.symmetric(horizontal: 38),
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            height: 180,
-            child: SetPetState(callBack));
-      },
-    );
+    PopupWindow.showSheet(
+        context,
+        (pop) => Container(
+              margin: const EdgeInsets.symmetric(horizontal: 38),
+              width: double.infinity,
+              decoration: BoxDecoration(
+                  color: Colors.white, borderRadius: BorderRadius.circular(20)),
+              height: 180,
+              child: SetPetState(callBack),
+            ));
   }
 }
 

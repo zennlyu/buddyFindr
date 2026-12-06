@@ -3,52 +3,15 @@ import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/compat/getx_shim.dart';
-import 'package:kumi_popup_window/kumi_popup_window.dart';
 
 import '../../base_widget/border_widget.dart';
 import '../../data/auth_controller.dart';
 import 'setting_pop_up_logic.dart';
-import 'package:followcat/core/app_log.dart';
+import '../../base_widget/popup_window.dart';
 
 class DetachCollarBottomSheet {
   static void show(BuildContext context, String cId) {
-    showPopupWindow(
-      context,
-      gravity: KumiPopupGravity.center,
-      bgColor: Colors.grey.withValues(alpha: 0.5),
-      clickOutDismiss: false,
-      clickBackDismiss: false,
-      customAnimation: false,
-      customPop: false,
-      customPage: false,
-      underStatusBar: false,
-      underAppBar: true,
-      // offsetX: 0,
-      // offsetY: 0,
-      childSize: Size(0, 0),
-      duration: Duration(milliseconds: 200),
-      onShowStart: (pop) {
-        AppLog.d("showStart");
-      },
-      onShowFinish: (pop) {
-        AppLog.d("showFinish");
-      },
-      onDismissStart: (pop) {
-        AppLog.d("dismissStart");
-      },
-      onDismissFinish: (pop) {
-        AppLog.d("dismissFinish");
-      },
-      onClickOut: (pop) {
-        AppLog.d("onClickOut");
-      },
-      onClickBack: (pop) {
-        AppLog.d("onClickBack");
-      },
-      childFun: (pop) {
-        return DetachCollarPage(cId);
-      },
-    );
+    PopupWindow.showSheet(context, (pop) => DetachCollarPage(cId));
   }
 }
 

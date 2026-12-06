@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
