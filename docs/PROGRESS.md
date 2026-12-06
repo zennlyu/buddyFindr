@@ -891,3 +891,15 @@
 - App 文件 199→196；shim importers 117→113；analyze 0；全部门禁绿。
 
 **APP-01 仍 active**：下一步 login 状态切片（AppState + 路由）。
+
+---
+
+## Round 69 — 2026-12-06 · APP-01 切片 1：AppState 根刷新
+
+- 新增 `data/app_state.dart`（ChangeNotifier 单例）；
+- `main.dart` 用 **一个** `AnimatedBuilder(animation: AppState())` 包住 `GetMaterialApp`；
+- 17 处 `Get.appUpdate()` 改为 `AppState().notifyAppChanged()`；
+- shim 删除 `appUpdate` API；`updateLocale` 仍保留；
+- App 文件 197；shim importers 113；analyze 0。
+
+**APP-01 仍 active**：下一片是 go_router 路由表 + login 页面。
