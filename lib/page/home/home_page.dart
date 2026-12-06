@@ -28,11 +28,14 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
 
   final logic = Get.put(HomeLogic());
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  late StreamSubscription getNewEventSubscription;
+  final List<StreamSubscription<dynamic>> _subscriptions = [];
 
   @override
   void dispose() {
-    getNewEventSubscription.cancel();
+    for (final subscription in _subscriptions) {
+      subscription.cancel();
+    }
+    tabController.dispose();
     super.dispose();
   }
 
@@ -43,19 +46,17 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
     /*   tabController.addListener(() {
       logic.changeTabIndex(tabController.index);
     });*/
-    getNewEventSubscription =
-        eventBus.on<NewMessageEvent>().listen((event) async {
-      logic.update();
-    });
-    eventBus.on<SwitchPetChatEvent>().listen((event) async {
-      logic.update();
-    });
-    eventBus.on<UpdateBatteryPercent>().listen((event) async {
-      logic.update();
-    });
-    eventBus.on<UpdateCollarListEvent>().listen((event) async {
-      logic.update();
-    });
+    _subscriptions.add(
+        eventBus.on<NewMessageEvent>().listen((event) async => logic.update()));
+    _subscriptions.add(eventBus
+        .on<SwitchPetChatEvent>()
+        .listen((event) async => logic.update()));
+    _subscriptions.add(eventBus
+        .on<UpdateBatteryPercent>()
+        .listen((event) async => logic.update()));
+    _subscriptions.add(eventBus
+        .on<UpdateCollarListEvent>()
+        .listen((event) async => logic.update()));
     // eventBus.on<UpdateFrequencyEvent>().listen((event) async {
     //   print("UpdateFrequencyEvent called");
     //   FTips.toast("UpdateFrequencyEvent called");

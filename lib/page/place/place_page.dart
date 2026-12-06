@@ -30,6 +30,8 @@ class PlacePage extends StatefulWidget {
 }
 
 class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
+  final List<StreamSubscription<dynamic>> _subscriptions = [];
+
   @override
   bool get wantKeepAlive => true; //关键代码：重写get wantKeepAlive并设置为true
   final logic = Get.put(PlaceLogic());
@@ -47,13 +49,14 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
     //   logic.manager = _initClusterManager();
     // });
     super.initState();
-    eventBus.on<UpdateBatteryPercent>().listen((event) async {
+    _subscriptions
+        .add(eventBus.on<UpdateBatteryPercent>().listen((event) async {
       // setState(() {
       //   logic.percent = event.battery;
       //   print("Place Page: ${logic.percent}");
       // });
       Get.appUpdate();
-    });
+    }));
   }
 
   void chatInit() {}
@@ -63,6 +66,9 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
 
   @override
   void dispose() {
+    for (final subscription in _subscriptions) {
+      subscription.cancel();
+    }
     Get.delete<PlaceLogic>();
     super.dispose();
   }

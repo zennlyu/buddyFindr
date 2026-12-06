@@ -12,8 +12,15 @@ import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:followcat/core/event_bus.dart';
+import 'package:followcat/core/subscriptions.dart';
 
-class AlbumLogic extends GetxController {
+class AlbumLogic extends GetxController with SubscriptionTracker {
+  @override
+  void onClose() {
+    cancelAll();
+    super.onClose();
+  }
+
   var picList = <PicInfo>[].obs;
   var picListReverse = <PicInfo>[].obs;
   var index = 0.obs;
@@ -27,7 +34,7 @@ class AlbumLogic extends GetxController {
   void onInit() async {
     super.onInit();
 
-    eventBus.on<SwitchPetChatEvent>().listen((event) async {
+    bind(eventBus.on<SwitchPetChatEvent>(), (event) async {
       update();
     });
     picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
@@ -38,7 +45,7 @@ class AlbumLogic extends GetxController {
         })) ??
         [];
     update();
-    eventBus.on<UpdateAlbumPics>().listen((event) async {
+    bind(eventBus.on<UpdateAlbumPics>(), (event) async {
       print("UpdateAlbumPics!");
       picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
               FRequestCallback(parse: (data) {
@@ -49,7 +56,7 @@ class AlbumLogic extends GetxController {
           [];
       update();
     });
-    eventBus.on<SwitchPetChatEvent>().listen((event) async {
+    bind(eventBus.on<SwitchPetChatEvent>(), (event) async {
       print("UpdateAlbumPics!");
       picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
               FRequestCallback(parse: (data) {

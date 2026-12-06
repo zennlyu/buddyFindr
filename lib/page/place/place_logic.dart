@@ -32,8 +32,9 @@ import 'package:google_maps_flutter/google_maps_flutter.dart'
 import 'marker_info.dart';
 import 'seek_help_marker.dart';
 import '../../model/lost_pet_gps_info.dart';
+import 'package:followcat/core/subscriptions.dart';
 
-class PlaceLogic extends GetxController {
+class PlaceLogic extends GetxController with SubscriptionTracker {
   //地图相关
   // var pinPillPosition = (-300.0).obs;
   var catInfo = <Widget>[].obs;
@@ -152,19 +153,19 @@ class PlaceLogic extends GetxController {
   @override
   onInit() async {
     super.onInit();
-    eventBus.on<SwitchPetChatEvent>().listen((event) async {
+    bind(eventBus.on<SwitchPetChatEvent>(), (event) async {
       openMapModeTapIndex(0);
       update();
       // getInfoList();
       // updateChatMark();
     });
-    eventBus.on<UpdatePetInfoEvent>().listen((event) async {
+    bind(eventBus.on<UpdatePetInfoEvent>(), (event) async {
       update();
     });
-    eventBus.on<UploadLostMapPetEvent>().listen((event) async {
+    bind(eventBus.on<UploadLostMapPetEvent>(), (event) async {
       openFindMode();
     });
-    eventBus.on<UpdateBatteryPercent>().listen((event) async {
+    bind(eventBus.on<UpdateBatteryPercent>(), (event) async {
       percent = event.battery;
       update();
     });
@@ -998,9 +999,12 @@ class PlaceLogic extends GetxController {
   }
 
   @override
-  onClose() async {
-    final GoogleMapController mapCtrl = await gMapCtrl.future;
-    mapCtrl.dispose();
+  void onClose() {
+    cancelAll();
+    gMapCtrl.future
+        .then((controller) => controller.dispose())
+        .catchError((_) {});
+    super.onClose();
   }
 }
 

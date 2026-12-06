@@ -8,23 +8,30 @@ import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/event_bus.dart';
+import 'package:followcat/core/subscriptions.dart';
 
-class SettingLogic extends GetxController {
+class SettingLogic extends GetxController with SubscriptionTracker {
+  @override
+  void onClose() {
+    cancelAll();
+    super.onClose();
+  }
+
   @override
   void onInit() {
-    eventBus.on<UpdateDefaultPetEvent>().listen((event) async {
+    bind(eventBus.on<UpdateDefaultPetEvent>(), (event) async {
       update();
     });
-    eventBus.on<UpdateCollarEvent>().listen((event) async {
+    bind(eventBus.on<UpdateCollarEvent>(), (event) async {
       update();
     });
-    eventBus.on<UpdatePetInfoEvent>().listen((event) async {
+    bind(eventBus.on<UpdatePetInfoEvent>(), (event) async {
       update();
     });
-    eventBus.on<UpdateCollarListEvent>().listen((event) async {
+    bind(eventBus.on<UpdateCollarListEvent>(), (event) async {
       update();
     });
-    eventBus.on<UpdateBatteryPercent>().listen((event) async {
+    bind(eventBus.on<UpdateBatteryPercent>(), (event) async {
       update();
     });
     super.onInit();

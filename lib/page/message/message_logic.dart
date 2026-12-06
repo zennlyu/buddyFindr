@@ -10,8 +10,15 @@ import '../../data/user_data.dart';
 import 'package:followcat/core/event_bus.dart';
 import '../../model/chat_info.dart';
 import '../../model/collar_info.dart';
+import 'package:followcat/core/subscriptions.dart';
 
-class MessageLogic extends GetxController {
+class MessageLogic extends GetxController with SubscriptionTracker {
+  @override
+  void onClose() {
+    cancelAll();
+    super.onClose();
+  }
+
   var currentType = MessageType.official.obs;
   var oList = <OfficialInfo>[].obs;
   var chatList = <ChatInfo>[].obs;
@@ -31,13 +38,13 @@ class MessageLogic extends GetxController {
 
   @override
   void onInit() {
-    eventBus.on<UpdateDefaultPetEvent>().listen((event) async {
+    bind(eventBus.on<UpdateDefaultPetEvent>(), (event) async {
       update();
     });
-    eventBus.on<UpdatePetInfoEvent>().listen((event) async {
+    bind(eventBus.on<UpdatePetInfoEvent>(), (event) async {
       update();
     });
-    eventBus.on<UpdateBatteryPercent>().listen((event) async {
+    bind(eventBus.on<UpdateBatteryPercent>(), (event) async {
       percent = event.battery;
       update();
     });

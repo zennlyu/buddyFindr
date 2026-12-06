@@ -8,8 +8,15 @@ import '../../network/composer/f_request_callback.dart';
 import '../../network/service/f_service.dart';
 import '../../util/event_bus_action.dart';
 import '../../util/f_util.dart';
+import 'package:followcat/core/subscriptions.dart';
 
-class RescueLogic extends GetxController {
+class RescueLogic extends GetxController with SubscriptionTracker {
+  @override
+  void onClose() {
+    cancelAll();
+    super.onClose();
+  }
+
   var currentType = RescueType.Mine.obs;
 
   setType(RescueType type) {
@@ -26,7 +33,7 @@ class RescueLogic extends GetxController {
   void onInit() async {
     await getMineList();
     await getSaveList();
-    eventBus.on<UploadLostListMapPetEvent>().listen((event) async {
+    bind(eventBus.on<UploadLostListMapPetEvent>(), (event) async {
       await getMineList();
       await getSaveList();
     });
