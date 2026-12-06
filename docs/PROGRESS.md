@@ -1468,3 +1468,13 @@
 - shim 45→43；Obx 4→3；analyze 0。
 
 **APP-01 仍 active**：仅剩 find/place 两个页面带 Obx。
+
+---
+
+## Round 122 — 2026-12-06 · APP-01 find 去 Rx
+
+- `FindLogic` 改 `AppController`，markers/polylines/type/distance/catInfo 改 `ValueNotifier`；
+- 页面 Obx → AnimatedBuilder，去 shim；
+- shim 43→41；Obx 3→2；analyze 0。
+
+**APP-01 仍 active**：仅剩 `place` 一个业务页面带 Obx。
