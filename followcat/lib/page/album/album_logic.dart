@@ -8,23 +8,23 @@ import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/event_bus_action.dart';
 
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/data/app_controller.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/core/subscriptions.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/pet_store.dart';
 
-class AlbumLogic extends GetxController with SubscriptionTracker {
+class AlbumLogic extends AppController with SubscriptionTracker {
   @override
   void onClose() {
     cancelAll();
     super.onClose();
   }
 
-  var picList = <PicInfo>[].obs;
-  var picListReverse = <PicInfo>[].obs;
-  var index = 0.obs;
+  final ValueNotifier<List<PicInfo>> picList =
+      ValueNotifier<List<PicInfo>>(<PicInfo>[]);
+  final ValueNotifier<int> index = ValueNotifier<int>(0);
   PageController pageController = PageController();
   PhotoViewController controller = PhotoViewController();
   CollarInfo item = PetStore().collarList.firstWhere(
@@ -96,7 +96,7 @@ class AlbumLogic extends GetxController with SubscriptionTracker {
   }
 
   select(v) {
-    int minInt = min(v, picList.length - 1);
+    int minInt = min(v, picList.value.length - 1);
     index.value = minInt;
     pageController.animateToPage(minInt,
         duration: const Duration(milliseconds: 200), curve: Curves.linear);
@@ -106,9 +106,9 @@ class AlbumLogic extends GetxController with SubscriptionTracker {
   }
 
   delete(v) async {
-    PicInfo picInfo = picList.reversed.toList()[v];
+    PicInfo picInfo = picList.value.reversed.toList()[v];
     AppLog.d('delete $v');
-    picList.removeWhere((element) => element.picId == picInfo.picId);
+    picList.value.removeWhere((element) => element.picId == picInfo.picId);
     await FComposer.compose<List<PicInfo>>(
         FService.deletePic(picInfo.picId),
         FRequestCallback(
@@ -121,6 +121,8 @@ class AlbumLogic extends GetxController with SubscriptionTracker {
 
   @override
   void dispose() {
+    picList.dispose();
+    index.dispose();
     // controller.dispose();
     // pageController.dispose();
     super.dispose();

@@ -206,7 +206,8 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                 children: [
                   logic.anotherTimer == true
                       ? Expanded(
-                          child: FUtil.lengthOfList(albumLogic.picList) > 1
+                          child: FUtil.lengthOfList(albumLogic.picList.value) >
+                                  1
                               ? PhotoView(
                                   // backgroundDecoration: BoxDecoration(color: FColor.white),
                                   imageProvider: NetworkImage(

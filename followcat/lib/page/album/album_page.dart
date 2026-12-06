@@ -6,7 +6,6 @@ import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:photo_view/photo_view.dart';
 import 'album_logic.dart';
@@ -60,103 +59,111 @@ class _AlbumPageState extends State<AlbumPage> {
                   )
                 ],
               ),
-              body: Obx(() => Column(
-                    children: [
-                      Expanded(
-                          child: PageView(
-                        controller: logic.pageController,
-                        // physics: NeverScrollableScrollPhysics(),
+              body: AnimatedBuilder(
+                  animation: logic,
+                  builder: (context, _) => Column(
                         children: [
-                          ...List.generate(
-                            FUtil.lengthOfList(logic.picList),
-                            (index) => PhotoView(
-                              backgroundDecoration:
-                                  const BoxDecoration(color: FColor.black),
-                              imageProvider: NetworkImage(FUtil.getUrl(
-                                  logic.picList.reversed.toList()[index].path ??
-                                      '')),
-                              enableRotation: false,
-                              maxScale: PhotoViewComputedScale.covered * 0.8,
-                              minScale: PhotoViewComputedScale.contained * 0.8,
-                              controller: logic.controller,
-                            ),
-                          )
-                        ],
-                      )),
-                      Container(
-                        height: 59.w,
-                        margin: EdgeInsets.only(top: 32.w),
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Row(
+                          Expanded(
+                              child: PageView(
+                            controller: logic.pageController,
+                            // physics: NeverScrollableScrollPhysics(),
                             children: [
                               ...List.generate(
-                                  FUtil.lengthOfList(logic.picList),
-                                  (index) => GestureDetector(
-                                        behavior: HitTestBehavior.opaque,
-                                        onTap: () => logic.select(index),
-                                        child: Container(
-                                            margin:
-                                                const EdgeInsets.only(right: 1),
-                                            child: FImage(
-                                              '',
-                                              url: FUtil.getUrl(logic
-                                                      .picList.reversed
-                                                      .toList()[index]
-                                                      .path ??
-                                                  ''),
-                                              width: 50.w,
-                                              height: 40.w,
-                                            )),
-                                      ))
+                                FUtil.lengthOfList(logic.picList.value),
+                                (index) => PhotoView(
+                                  backgroundDecoration:
+                                      const BoxDecoration(color: FColor.black),
+                                  imageProvider: NetworkImage(FUtil.getUrl(logic
+                                          .picList.value.reversed
+                                          .toList()[index]
+                                          .path ??
+                                      '')),
+                                  enableRotation: false,
+                                  maxScale:
+                                      PhotoViewComputedScale.covered * 0.8,
+                                  minScale:
+                                      PhotoViewComputedScale.contained * 0.8,
+                                  controller: logic.controller,
+                                ),
+                              )
+                            ],
+                          )),
+                          Container(
+                            height: 59.w,
+                            margin: EdgeInsets.only(top: 32.w),
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Row(
+                                children: [
+                                  ...List.generate(
+                                      FUtil.lengthOfList(logic.picList.value),
+                                      (index) => GestureDetector(
+                                            behavior: HitTestBehavior.opaque,
+                                            onTap: () => logic.select(index),
+                                            child: Container(
+                                                margin: const EdgeInsets.only(
+                                                    right: 1),
+                                                child: FImage(
+                                                  '',
+                                                  url: FUtil.getUrl(logic
+                                                          .picList
+                                                          .value
+                                                          .reversed
+                                                          .toList()[index]
+                                                          .path ??
+                                                      ''),
+                                                  width: 50.w,
+                                                  height: 40.w,
+                                                )),
+                                          ))
+                                ],
+                              ),
+                            ),
+                          ),
+                          Row(
+                            children: [
+                              Expanded(
+                                  child: IconButton(
+                                icon: const FSvgImage(
+                                  'assets/icons/download.svg',
+                                  color: FColor.white,
+                                ),
+                                onPressed: () async {
+                                  AppLog.d('sss');
+                                  await MediaSaver.saveImageToGallery(
+                                      FUtil.getUrl(logic.picList.value.reversed
+                                              .toList()[logic.index.value]
+                                              .path ??
+                                          ''));
+                                },
+                              )),
+                              Expanded(
+                                  child: IconButton(
+                                icon: const FSvgImage(
+                                  'assets/icons/sync.svg',
+                                  color: FColor.white,
+                                ),
+                                onPressed: () {
+                                  logic.controller.rotation =
+                                      logic.controller.rotation + 1.57;
+                                },
+                              )),
+                              Expanded(
+                                  child: IconButton(
+                                icon: const Icon(
+                                  Icons.delete,
+                                  color: FColor.white,
+                                ),
+                                onPressed: () {
+                                  logic.delete(logic.index.value);
+                                  // logic.select(logic.index.value + 1);
+                                },
+                              )),
                             ],
                           ),
-                        ),
-                      ),
-                      Row(
-                        children: [
-                          Expanded(
-                              child: IconButton(
-                            icon: const FSvgImage(
-                              'assets/icons/download.svg',
-                              color: FColor.white,
-                            ),
-                            onPressed: () async {
-                              AppLog.d('sss');
-                              await MediaSaver.saveImageToGallery(FUtil.getUrl(
-                                  logic.picList.reversed
-                                          .toList()[logic.index.value]
-                                          .path ??
-                                      ''));
-                            },
-                          )),
-                          Expanded(
-                              child: IconButton(
-                            icon: const FSvgImage(
-                              'assets/icons/sync.svg',
-                              color: FColor.white,
-                            ),
-                            onPressed: () {
-                              logic.controller.rotation =
-                                  logic.controller.rotation + 1.57;
-                            },
-                          )),
-                          Expanded(
-                              child: IconButton(
-                            icon: const Icon(
-                              Icons.delete,
-                              color: FColor.white,
-                            ),
-                            onPressed: () {
-                              logic.delete(logic.index.value);
-                              // logic.select(logic.index.value + 1);
-                            },
-                          )),
+                          SizedBox(height: 30.w)
                         ],
-                      ),
-                      SizedBox(height: 30.w)
-                    ],
-                  )),
+                      )),
             ));
   }
 }
