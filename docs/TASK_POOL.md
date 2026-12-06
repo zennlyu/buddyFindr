@@ -20,7 +20,8 @@
 | API-01 | blocked | `tag/*`、`tags`、`email/login`、`email/vcode`、`vcode/detach` 契约有、Go 未实现（10 个 operation） | `api/openapi.yaml` vs `ft-backend-go/internal/` | 若无吊牌业务承诺：从 OpenAPI 删除；否则补实现（先写 ADR） |
 | API-02 | done | 线上存在但未记录的路由 | `device/handler.go`、`cmd/api/main.go` | **完成证据**：OpenAPI 已补 `DELETE /v1/collar/{cid}`、`/healthz`、`/readyz`；`/uploads/*` 是静态文件挂载，单列为 SEC-03 |
 | SEC-04 | todo | 上传文件签名 URL 或私有存储桶（替代 public-by-URL） | `/uploads/*` | 未授权请求无法读取任意上传文件 |
-| SEC-05 | todo | 登录/注册/验证码端点缺少按 IP/账号的尝试限流（仅 SMS 发送有限流） | `internal/auth`、`internal/app` | 暴力破解有明确上限并返回 429 |
+| SEC-06 | todo | 按账号的登录失败锁定/指数退避（当前限流是 IP+路径，不针对单一账号） | `internal/auth` | 同一账号连续失败有上限/延迟 |
+| SEC-05 | done | 公共写接口缺少尝试限流 | `pkg/httpserver`、`internal/app` | **完成证据**：60/min/IP+path（可配置），429 RATE_LIMITED；代理头仅在 TRUST_PROXY=true 时信任；Redis 故障 fail-open |
 | API-03 | blocked | App-only 路径/缺失能力 | `followcat/lib/network/service/f_service.dart` | 已修复：上传（uuid + 信封）、`/v1/pics/{userid}`。**仍待决策**：`/v1/check_phone`、`/v1/vcode/{delete_pet,delete_user,update_email,update_user_account}`、`/v1/pet/{id}/gps`、`/v1/lost/{id}/is_lost` —— 补后端或删功能（`DELETE /v1/pic/{id}` 已补齐） |
 | APP-01 | blocked | 决定 Flutter 状态管理终局：shim → 单一 `AppState` + go_router | `provider`/`go_router` 已声明但零引用 | 见 [ADR-0004](adr/0004-app-state-and-routing.md)；建议先做 AppState 再删 registry |
 | APP-02 | blocked | 删除重复页面（114 对相似页面 / 22 簇） | `my_details` 两套、`setting_status_default*` 三套、`pair`≡`pairFirst` | 产品确认 canonical 页面后删除未路由副本 |
@@ -128,3 +129,4 @@
 | DONE-44 | 契约中 12 处 Java 时代过时说明重写为当前行为；删除孤立 Pagination schema | root `a6d58ac` |
 | DONE-45 | 快照删除接口恢复 + GetPic 所有权校验；集成测试覆盖 | root `530ae90` |
 | DONE-46 | 删除 3 个页面内的死网络代码（setting_status/find/chat），page→network 文件 7→3 | followcat `52718fb` |
+| DONE-47 | 公共写接口按 IP+路径限流；客户端 IP 解析统一并修复 SMS 代理头无条件信任 | root `716edd9` |

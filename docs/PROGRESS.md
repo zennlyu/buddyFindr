@@ -255,3 +255,14 @@
 | `52718fb` | 删除三处页面级死代码：`setting_status_page.getBatteryPercentage`（从未调用，电量写死 85%）、`find_page.snapshot`（复制自 logic 且首行 `return`，连带清理 pic/timer 字段与未用 widget）、`chat_page.init/follow/isFollow`（仅注释引用）。page→network 文件 7→3 | analyze 0 errors，warnings 196→190 |
 
 **Round 10 结束基线**：App 216 文件、0 errors / 190 warnings / 1,969 infos；arch 0；ui_rules 598/359/0；api_path OK；后端 17 包全绿（未改动）。
+
+---
+
+## Round 11 — 2026-12-06 · 公共写接口限流（SEC-05）
+
+| 提交（root） | 内容 | 验证 |
+|---|---|---|
+| `716edd9` | 新增 `httpserver.RateLimitMiddleware` + `ClientIP`：公共写接口（登录/注册/第三方/刷新/check_*/验证码发送）按 **IP+路径 60 次/分钟** 限流（`AUTH_RATE_LIMIT_PER_MINUTE`，0 关闭），超限 429 RATE_LIMITED；限流先于 body 签名执行；Redis 故障 fail-open。`TRUST_PROXY` 控制是否信任 XFF/X-Real-IP；SMS 处理器改用同一实现（原先无条件信任 XFF，可绕过 per-IP 限制） | 新增限流/ClientIP 单测；17 包全绿 |
+| 同上 | OpenAPI 为 10 个公共写操作补 429；`.env.example` 记录两个新变量 | contract lint OK |
+
+**Round 11 结束基线**：后端 17 包全绿；83 ops / 119 schemas；App 0 errors / 190 warnings / arch 0 / prints 0。
