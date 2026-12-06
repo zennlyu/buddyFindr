@@ -1004,3 +1004,14 @@
 - 页面不再 import shim；shim importers 106→105；Get.put 42→41；analyze 0。
 
 **APP-01 仍 active**：下一步 `change_wifi`，然后剩余页面。
+
+---
+
+## Round 79 — 2026-12-06 · APP-01 device change-wifi 切片
+
+- `ChangeWifiPage` 自持 `ChangeWifiLogic`，`start()`/`close()`；
+- `GetBuilder` 改 `AnimatedBuilder`，`ctrl.`→`logic.`；
+- Obx 保留（Rx 字段尚未迁移）；
+- Get.put 41→40；shim 105 不变；analyze 0。
+
+**APP-01 仍 active**：剩余页面（setting、register 等）。
