@@ -1,6 +1,7 @@
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/data/app_controller.dart';
 import 'package:followcat/core/event_bus.dart';
 import '../../network/composer/f_composer.dart';
 import '../../network/composer/f_request_callback.dart';
@@ -8,12 +9,12 @@ import '../../network/service/f_service.dart';
 import 'package:followcat/data/pet_store.dart';
 import 'package:followcat/util/countdown.dart';
 
-class DetachCollarLogic extends GetxController {
+class DetachCollarLogic extends AppController {
   var pageController = PageController();
   final sendText = ValueNotifier<String>('Send'.tr);
   bool canSendCode = true;
   var textController = TextEditingController();
-  var code = ''.obs;
+  final ValueNotifier<String> code = ValueNotifier<String>('');
 
   popPage(BuildContext context) {
     Navigator.pop(context);
@@ -90,6 +91,7 @@ class DetachCollarLogic extends GetxController {
   void dispose() {
     _countdown.cancel();
     sendText.dispose();
+    code.dispose();
     super.dispose();
   }
 }

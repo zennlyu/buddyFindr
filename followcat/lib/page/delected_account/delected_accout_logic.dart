@@ -1,17 +1,18 @@
 import 'package:flutter/cupertino.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/data/app_controller.dart';
 
 import '../../network/composer/f_composer.dart';
 import '../../network/composer/f_request_callback.dart';
 import '../../network/service/f_service.dart';
 import 'package:followcat/util/countdown.dart';
 
-class DelectedAccountLogic extends GetxController {
+class DelectedAccountLogic extends AppController {
   var pageController = PageController();
   var textController = TextEditingController();
   final sendText = ValueNotifier<String>('Send'.tr);
   bool canSendCode = true;
-  var code = ''.obs;
+  final ValueNotifier<String> code = ValueNotifier<String>('');
 
   popPage(BuildContext context) {
     Navigator.pop(context);
@@ -68,6 +69,7 @@ class DelectedAccountLogic extends GetxController {
   void dispose() {
     _countdown.cancel();
     sendText.dispose();
+    code.dispose();
     super.dispose();
   }
 }
