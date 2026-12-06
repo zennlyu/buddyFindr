@@ -1145,3 +1145,14 @@
 - Get.put 22→21；shim 102→101；analyze 0。
 
 **APP-01 仍 active**：剩余 find/place/friends/pair。
+
+---
+
+## Round 92 — 2026-12-06 · APP-01 pair 切片
+
+- `PairPage` 直接读取路由参数，删除 `PairLogic`（argument holder）；
+- `PairWifiPage`、`PairWifiFirstPage` 自持 controller，`start()`/`close()`；
+- GetBuilder → AnimatedBuilder；
+- App 文件 192→191；shim 101→100；Get.put 21→17；analyze 0。
+
+**APP-01 仍 active**：剩余 find/place/friends。
