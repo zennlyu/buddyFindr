@@ -1278,3 +1278,14 @@
 - shim 83→81；Obx 26→25；analyze 0。
 
 **APP-01 仍 active**：剩余 25 个 Obx。
+
+---
+
+## Round 104 — 2026-12-06 · APP-01 cat-friends 去 Rx
+
+- `CatFriendsLogic` 改 `AppController`，Rx 列表/类型改 `ValueNotifier`；
+- `Get.arguments` → `Nav.arguments`；
+- 页面 `Obx` → `AnimatedBuilder`，去 shim；
+- shim 81→79；Obx 25→24；analyze 0。
+
+**APP-01 仍 active**：剩余 24 个 Obx。
