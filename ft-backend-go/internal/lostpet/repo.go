@@ -76,6 +76,20 @@ func (r *pgRepo) Delete(ctx context.Context, userID, petID int64) error {
 	return nil
 }
 
+// SetStatus updates the lost record's status, scoped to its owner.
+func (r *pgRepo) SetStatus(ctx context.Context, userID, petID int64, status string) error {
+	tag, err := r.pool.Exec(ctx,
+		`UPDATE lost_pets SET status = $3 WHERE user_id = $1 AND pet_id = $2`,
+		userID, petID, status)
+	if err != nil {
+		return fmt.Errorf("set lost pet status: %w", err)
+	}
+	if tag.RowsAffected() == 0 {
+		return ErrNotFound
+	}
+	return nil
+}
+
 func (r *pgRepo) ListByUser(ctx context.Context, userID int64) ([]*LostPet, error) {
 	rows, err := r.pool.Query(ctx,
 		`SELECT id, pet_id, owner, zone, phone, email, avt, name, photos, title, info,

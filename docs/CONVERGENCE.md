@@ -10,7 +10,7 @@
 | 仓库拓扑 | 三个独立 Git 仓库：根（Go/OpenAPI/docs）、`followcat/`（Flutter）、`followcat_web/`（Vue 旧站） |
 | 治理分支 | `refactor/architecture-governance`（根与 followcat 各一个隔离 worktree） |
 | 后端 | Go 1.22，18 个测试包全绿；`gofmt`/`go vet` 零问题 |
-| 契约 | OpenAPI 71 paths / 79 ops / 73 schemas；路由↔契约双向 parity；`contract_lint.py` 通过 |
+| 契约 | OpenAPI 72 paths / 80 ops / 73 schemas；路由↔契约双向 parity；`contract_lint.py` 通过 |
 | App | 199 个 Dart 文件；**0 errors / 0 warnings / 0 infos**；format/arch/reachable/route/shim/ui/api_path 全部 CI 强制 |
 | 设计 ratchet | 硬编码 CJK 213、裸色值 107、`print()` 0；基线只允许下降 |
 | GetX shim | 118 个 importer（基线只减不增） |

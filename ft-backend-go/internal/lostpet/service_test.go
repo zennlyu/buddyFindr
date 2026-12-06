@@ -50,6 +50,15 @@ func (r *fakeRepo) Delete(_ context.Context, userID, petID int64) error {
 	delete(r.records, petID)
 	return nil
 }
+func (r *fakeRepo) SetStatus(_ context.Context, userID, petID int64, status string) error {
+	lp, ok := r.records[petID]
+	if !ok || lp.UserID != userID {
+		return ErrNotFound
+	}
+	lp.Status = status
+	return nil
+}
+
 func (r *fakeRepo) ListByUser(_ context.Context, userID int64) ([]*LostPet, error) {
 	var out []*LostPet
 	for _, lp := range r.records {

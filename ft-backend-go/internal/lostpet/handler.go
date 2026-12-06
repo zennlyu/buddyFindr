@@ -28,6 +28,7 @@ func NewHandler(svc Service, logger *slog.Logger) *Handler {
 func (h *Handler) Mount(r chi.Router) {
 	r.Post("/v1/lost", h.publish)
 	r.Get("/v1/lost/{pet_id}", h.get)
+	r.Put("/v1/lost/{pet_id}/is_lost", h.setLostStatus)
 	r.Delete("/v1/lost/{pet_id}", h.delete)
 	r.Get("/v1/lost_pets", h.listByUser)
 	r.Get("/v1/neighbours/lost_pets", h.listNearby)
@@ -73,6 +74,31 @@ func (h *Handler) get(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	httpserver.RespondOK(w, lp)
+}
+
+func (h *Handler) setLostStatus(w http.ResponseWriter, r *http.Request) {
+	uid := httpserver.UserIDFromRequest(r)
+	petID, err := httpserver.PathID(r, "pet_id")
+	if err != nil {
+		httpserver.RespondError(w, r, h.logger, httpserver.ErrBadRequest)
+		return
+	}
+	var req struct {
+		IsLost int `json:"is_lost" validate:"oneof=0 1"`
+	}
+	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
+		httpserver.RespondError(w, r, h.logger, err)
+		return
+	}
+	status := StatusLost
+	if req.IsLost == 0 {
+		status = StatusReturned
+	}
+	if err := h.svc.SetStatus(r.Context(), uid, petID, status); err != nil {
+		httpserver.RespondError(w, r, h.logger, err)
+		return
+	}
+	httpserver.RespondOK(w, map[string]bool{"ok": true})
 }
 
 func (h *Handler) delete(w http.ResponseWriter, r *http.Request) {

@@ -54,3 +54,27 @@ func TestCheckPhone(t *testing.T) {
 		t.Fatalf("expected ok=true; body=%s", b)
 	}
 }
+
+func TestSetLostStatus_TogglesOwnerRecord(t *testing.T) {
+	h := New(t)
+	defer h.Close()
+	u := h.AuthRepo.SeedUser("toggle@example.com", "", "")
+	h.LostPetRepo.SeedLost(7001, u.ID, 0, 0)
+
+	resp, b := h.DoSigned(t, http.MethodPut, "/v1/lost/7001/is_lost",
+		map[string]int{"is_lost": 0}, u.ID)
+	var data struct {
+		OK bool `json:"ok"`
+	}
+	h.MustOK(t, resp, b, &data)
+	if h.LostPetRepo.byPetID[7001].Status != "RETURNED" {
+		t.Fatalf("status = %q, want RETURNED", h.LostPetRepo.byPetID[7001].Status)
+	}
+
+	resp, b = h.DoSigned(t, http.MethodPut, "/v1/lost/7001/is_lost",
+		map[string]int{"is_lost": 1}, u.ID)
+	h.MustOK(t, resp, b, &data)
+	if h.LostPetRepo.byPetID[7001].Status != "LOST" {
+		t.Fatalf("status = %q, want LOST", h.LostPetRepo.byPetID[7001].Status)
+	}
+}

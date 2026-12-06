@@ -82,6 +82,8 @@ type Repository interface {
 	// ListCollections returns the collected lost-pet records for a user,
 	// each annotated with the distance (km) from the viewer's location.
 	ListCollections(ctx context.Context, userID int64, lo, la float64, limit, offset int) ([]*LostPet, error)
+	// SetStatus marks the owner's lost record as LOST/RETURNED.
+	SetStatus(ctx context.Context, userID, petID int64, status string) error
 }
 
 // Service is the lost-pet business-logic interface.
@@ -97,6 +99,8 @@ type Service interface {
 	Collect(ctx context.Context, userID, petID int64) error
 	Uncollect(ctx context.Context, userID, petID int64) error
 	ListCollections(ctx context.Context, userID int64, lo, la float64, limit, offset int) ([]*LostPet, error)
+	// SetStatus marks the owner's lost record as LOST/RETURNED.
+	SetStatus(ctx context.Context, userID, petID int64, status string) error
 }
 
 // service implements Service.
@@ -133,6 +137,13 @@ func (s *service) Get(ctx context.Context, petID int64) (*LostPet, error) {
 
 func (s *service) Delete(ctx context.Context, userID, petID int64) error {
 	return s.repo.Delete(ctx, userID, petID)
+}
+
+func (s *service) SetStatus(ctx context.Context, userID, petID int64, status string) error {
+	if status != StatusLost && status != StatusReturned {
+		return ErrInvalidStatus
+	}
+	return s.repo.SetStatus(ctx, userID, petID, status)
 }
 
 func (s *service) ListByUser(ctx context.Context, userID int64) ([]*LostPet, error) {

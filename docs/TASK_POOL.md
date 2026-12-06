@@ -22,7 +22,7 @@
 | SEC-04 | doing | 上传文件签名 URL 或私有存储桶（替代 public-by-URL） | `/uploads/*` | **决策：短期签名 URL**（`exp` + HMAC，本地磁盘）；旧无签名 URL 返回 403；私桶作为后续演进 |
 | SEC-06 | done | 按账号的登录失败锁定 | `internal/auth`、`pkg/ratelimit` | **完成证据**：10 次/15 分钟/账号，超限 429 ACCOUNT_LOCKED，成功登录清零；3 个 handler 单测 |
 | SEC-05 | done | 公共写接口缺少尝试限流 | `pkg/httpserver`、`internal/app` | **完成证据**：60/min/IP+path（可配置），429 RATE_LIMITED；代理头仅在 TRUST_PROXY=true 时信任；Redis 故障 fail-open |
-| API-03 | doing | App-only 路径/缺失能力 | `followcat/lib/network/service/f_service.dart` | **决策：逐条映射到现有 Go 路由；无法映射的 App 调用与路径删除**。**已完成**：vcode 发码接口 + 设备解绑接线；`check_phone` 已实现并测试；宠物删除改为 `DELETE /v1/pets/{id}?vcode=` 且后端校验验证码。**剩余**：`pet/{id}/gps`（无项圈位置）、`lost/{id}/is_lost`（丢失开关） |
+| API-03 | done | App-only 路径/缺失能力 | `followcat/lib/network/service/f_service.dart` | **完成证据**：vcode 发码 5 条、`check_phone`、宠物删除 vcode、`PUT /v1/lost/{id}/is_lost` 已实现；无后端支持的 `pet/{id}/gps` 调用与 path 删除；`TODO(API-03)` 清零 |
 | APP-01 | doing | Flutter 状态管理终局：shim → 单一 `AppState` + go_router | `provider`/`go_router` 已声明但零引用 | **已批准 ADR-0004**：按 login→home→pet→device→chat 分批迁移；每批删除对应 shim 用法 |
 | APP-PET-01 | done | `defaultCollarInfo` 的「无默认项圈」表示 | `lib/data/pet_store.dart` | **完成证据**：解绑时使用空 `CollarInfo()` 哨兵替代 `null!`；home 改用 `collarList.isEmpty` 判断，无 `null!`/null 比较残留 |
 | APP-FLUTTER-01 | done | Flutter deprecated API 迁移 | `lib/page/place`、`lib/page/find`、`lib/page/home` | **完成证据**：5 处 `setMapStyle` 改为 `GoogleMap.style`，`WillPopScope` 改为 `PopScope`；analyze 无 deprecated 使用 |
@@ -192,4 +192,5 @@
 | DONE-102 | 移除对动态值调用 `.tr`（collar cid/version） | followcat `cbc73c7` |
 | DONE-103 | 新增 DecodeJSON / SignMiddleware fuzz 目标（种子随 go test 执行） | root `e3b04b6` |
 | DONE-104 | 静态文件服务禁止目录穿越（`../`、`%2e%2e`）回归测试 | root `1b05334` |
-| DONE-105 | 删除 tag/email 契约与 46 个孤立 schema；spec-only allowlist 清零 | root（本轮） |
+| DONE-105 | 删除 tag/email 契约与 46 个孤立 schema；spec-only allowlist 清零 | root `8f1d606` |
+| DONE-106 | API-03：vcode/check_phone/宠物删除验证码/丢失开关落地；删除无后端 GPS 上传 | root + followcat |

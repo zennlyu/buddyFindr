@@ -3259,6 +3259,63 @@ paths:
         '500':
           $ref: '#/components/responses/InternalError'
       security: []
+  /v1/lost/{pet_id}/is_lost:
+    put:
+      tags:
+      - 寻找
+      summary: 更新丢失/找回状态
+      description: 仅记录所有者可操作。is_lost=1 标记为 LOST，0 标记为 RETURNED。
+      operationId: put_lostPetIdIsLost
+      parameters:
+      - $ref: '#/components/parameters/PetIdPath'
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - is_lost
+              properties:
+                is_lost:
+                  type: integer
+                  enum:
+                  - 0
+                  - 1
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
 components:
   securitySchemes:
     bearerAuth:

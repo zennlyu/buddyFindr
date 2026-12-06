@@ -811,3 +811,15 @@
 - 测试：check_phone 可用/占用；宠物删除缺码/成功；全部 18 包全绿。
 
 **剩余 API-03**：`pet/{id}/gps`（无项圈位置上传）、`lost/{id}/is_lost`（丢失开关）。
+
+---
+
+## Round 62 — 2026-12-06 · API-03 收敛
+
+- `POST /v1/check_phone`：手机号可用/占用（公开写，测试覆盖两种结果）。
+- `DELETE /v1/pets/{pet_id}?vcode=`：后端校验验证码，生产接线 `pet.NewServiceWithVCode`；App 路径从 `/v1/pet/{id}` 修正为 `/v1/pets/{id}`。
+- `PUT /v1/lost/{pet_id}/is_lost`：owner 可切换 LOST/RETURNED，App 现有开关直接映射；集成测试覆盖双向切换。
+- 删除无后端支持的 `pet/{id}/gps` 调用、FService 方法、ApiPaths builder。
+- App 的 `TODO(API-03)` 标记清零；契约 **72 paths / 80 ops / 73 schemas**，parity + lint 通过。
+
+**API-03 完成**。剩余大项：SEC-04、APP-01、APP-02、APP-I18N-01、REPO-01/WEB-01。

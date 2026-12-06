@@ -464,6 +464,17 @@ func (r *MemLostPetRepo) Delete(_ context.Context, userID, petID int64) error {
 	return nil
 }
 
+func (r *MemLostPetRepo) SetStatus(_ context.Context, userID, petID int64, status string) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	lp, ok := r.byPetID[petID]
+	if !ok || lp.UserID != userID {
+		return lostpet.ErrNotFound
+	}
+	lp.Status = status
+	return nil
+}
+
 func (r *MemLostPetRepo) ListByUser(_ context.Context, userID int64) ([]*lostpet.LostPet, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
