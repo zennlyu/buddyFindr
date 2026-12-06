@@ -28,7 +28,6 @@ class CatLostDetailLogic extends GetxController {
 
   @override
   void onInit() {
-    // TODO: implement onInit
     String petId = Get.arguments['petId'];
     getData(petId);
     super.onInit();

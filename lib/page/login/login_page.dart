@@ -63,7 +63,6 @@ class _LoginPage extends State<LoginPage> {
 
   @override
   void dispose() {
-    // TODO: implement dispose
     Get.delete<LoginLogic>();
     super.dispose();
   }

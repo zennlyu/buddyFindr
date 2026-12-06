@@ -20,14 +20,6 @@ class CatFriendsDetailPage extends StatefulWidget {
 
 class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
   @override
-  void dispose() {
-    // TODO: implement dispose
-    // Get.delete<CatFriendsDetailLogic>();
-    // AppLog.d("====================================>删除详情页");
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return GetBuilder<CatFriendsDetailLogic>(
         tag: "${DateTime.now().millisecondsSinceEpoch}CatFriendsDetailLogic",

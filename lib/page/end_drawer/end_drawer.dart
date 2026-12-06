@@ -22,12 +22,6 @@ class _EndDrawerPage extends State<EndDrawerPage> {
   // final logic = Get.put(EndDrawerLogic());
 
   @override
-  void dispose() {
-    // TODO: implement dispose
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return GetBuilder<EndDrawerLogic>(
         init: EndDrawerLogic(),

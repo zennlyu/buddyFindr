@@ -31,7 +31,6 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
   @override
   void initState() {
     collarId = widget.cId;
-    // TODO: implement initState
     super.initState();
   }
 

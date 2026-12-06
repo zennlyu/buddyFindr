@@ -20,20 +20,11 @@ class CatFriendsPage extends StatefulWidget {
 class _CatFriendsPageState extends State<CatFriendsPage> {
   @override
   void initState() {
-    // TODO: implement initState
     //
     // Get.put(CatFriendsLogic()).petId = petId;
     // Get.put(CatFriendsLogic()).getFollowerList();
     // Get.put(CatFriendsLogic()).getFollowList();
     super.initState();
-  }
-
-  @override
-  void dispose() {
-    // TODO: implement dispose
-    // Get.put(CatFriendsLogic()).de
-    // Get.delete<CatFriendsLogic>();
-    super.dispose();
   }
 
   @override

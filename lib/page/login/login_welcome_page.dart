@@ -24,7 +24,6 @@ class _LoginWelcomePageState extends State<LoginWelcomePage> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
 
     recognizerLogin.onTap = () {

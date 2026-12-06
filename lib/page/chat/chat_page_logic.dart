@@ -11,7 +11,6 @@ class ChatPageLogic extends GetxController {
 
   @override
   void onInit() {
-    // TODO: implement onInit
     if (Get.arguments != null) {
       friendPetId = Get.arguments["friendPetId"];
       friendUserId = Get.arguments["friendUserId"];

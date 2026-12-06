@@ -24,12 +24,6 @@ class Bubble extends StatefulWidget {
 
 class _BubbleState extends State<Bubble> {
   @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
     if (FUtil.isEmptyString(widget.text)) {
       return Container(
