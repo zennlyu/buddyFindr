@@ -95,23 +95,23 @@ type Service interface {
 	// GetProfile returns the full profile if requesterID == targetID,
 	// otherwise a redacted public profile (问题7: 隐藏 email/phone/birthday).
 	GetProfile(ctx context.Context, requesterID, targetID int64) (*UserProfile, error)
-	UpdateProfile(ctx context.Context, userID int64, params UpdateProfileParams) (*UserProfile, error)
+	UpdateProfile(ctx context.Context, requesterID, targetID int64, params UpdateProfileParams) (*UserProfile, error)
 	// UpdatePassword verifies the old password (bcrypt compare) before
 	// storing a freshly-hashed new password.
-	UpdatePassword(ctx context.Context, userID int64, oldPwd, newPwd string) error
+	UpdatePassword(ctx context.Context, requesterID, targetID int64, oldPwd, newPwd string) error
 	// UpdateFCMToken upserts the device's FCM token (PUT /v1/fcm_token).
 	UpdateFCMToken(ctx context.Context, userID int64, params FCMTokenParams) error
 	// DeleteAccount verifies the vcode against the user's email/phone before
 	// deleting the account and all owned resources (cascade).
-	DeleteAccount(ctx context.Context, userID int64, vcode string) error
+	DeleteAccount(ctx context.Context, requesterID, targetID int64, vcode string) error
 	// ContactTarget returns the email (preferred) or phone used for one-time
 	// codes, or "" when the account has neither.
 	ContactTarget(ctx context.Context, userID int64) (string, error)
 	// UpdateWifi overwrites the user's collars' wifi list (PUT /v1/user/{userid}/wifi).
 	// 修复问题1: handler 校验 userid == ctx.userID; service caps at 3 entries.
-	UpdateWifi(ctx context.Context, userID int64, params UpdateWifiParams) error
+	UpdateWifi(ctx context.Context, requesterID, targetID int64, params UpdateWifiParams) error
 	// UpdateHotspot overwrites the user's collars' hotspot list (PUT /v1/user/{userid}/hotspot).
-	UpdateHotspot(ctx context.Context, userID int64, params UpdateHotspotParams) error
+	UpdateHotspot(ctx context.Context, requesterID, targetID int64, params UpdateHotspotParams) error
 }
 
 // service implements Service.
@@ -162,15 +162,23 @@ func (s *service) GetProfile(ctx context.Context, requesterID, targetID int64) (
 	return prof, nil
 }
 
-func (s *service) UpdateProfile(ctx context.Context, userID int64, params UpdateProfileParams) (*UserProfile, error) {
-	return s.repo.UpdateProfile(ctx, userID, params)
+func (s *service) UpdateProfile(ctx context.Context, requesterID, targetID int64,
+	params UpdateProfileParams) (*UserProfile, error) {
+	if requesterID != targetID {
+		return nil, httpserver.ErrForbidden
+	}
+	return s.repo.UpdateProfile(ctx, targetID, params)
 }
 
 // UpdatePassword verifies the old password against the stored bcrypt hash
 // before storing the new (also bcrypt-hashed) password.
 // 修复问题: 使用 bcrypt.CompareHashAndPassword 校验旧密码。
-func (s *service) UpdatePassword(ctx context.Context, userID int64, oldPwd, newPwd string) error {
-	stored, err := s.repo.GetPasswordHash(ctx, userID)
+func (s *service) UpdatePassword(ctx context.Context, requesterID, targetID int64,
+	oldPwd, newPwd string) error {
+	if requesterID != targetID {
+		return httpserver.ErrForbidden
+	}
+	stored, err := s.repo.GetPasswordHash(ctx, targetID)
 	if err != nil {
 		return err
 	}
@@ -186,7 +194,7 @@ func (s *service) UpdatePassword(ctx context.Context, userID int64, oldPwd, newP
 	if err != nil {
 		return err
 	}
-	return s.repo.UpdatePassword(ctx, userID, hashed)
+	return s.repo.UpdatePassword(ctx, targetID, hashed)
 }
 
 // DeleteAccount verifies the vcode against the user's email/phone before
@@ -208,14 +216,17 @@ func (s *service) ContactTarget(ctx context.Context, userID int64) (string, erro
 	return "", nil
 }
 
-func (s *service) DeleteAccount(ctx context.Context, userID int64, vcode string) error {
+func (s *service) DeleteAccount(ctx context.Context, requesterID, targetID int64, vcode string) error {
+	if requesterID != targetID {
+		return httpserver.ErrForbidden
+	}
 	if vcode == "" {
 		return ErrInvalidVCode
 	}
 	// When a VCodeChecker is wired, verify the code against the user's
 	// email/phone target before deletion. Otherwise reject (defensive).
 	if s.vcode != nil {
-		prof, err := s.repo.GetByID(ctx, userID)
+		prof, err := s.repo.GetByID(ctx, targetID)
 		if err != nil {
 			return err
 		}
@@ -234,7 +245,7 @@ func (s *service) DeleteAccount(ctx context.Context, userID int64, vcode string)
 		// without verification. Tests inject a VCodeChecker.
 		return ErrInvalidVCode
 	}
-	return s.repo.Delete(ctx, userID)
+	return s.repo.Delete(ctx, targetID)
 }
 
 // UpdateFCMToken upserts the FCM token for the authenticated user's device.
@@ -244,19 +255,25 @@ func (s *service) UpdateFCMToken(ctx context.Context, userID int64, params FCMTo
 
 // UpdateWifi overwrites the user's collars' wifi list (max 3 entries).
 // 修复问题: 最多 3 个，每次执行覆盖；cid 非空表示该 cid 已配网，不同步。
-func (s *service) UpdateWifi(ctx context.Context, userID int64, params UpdateWifiParams) error {
+func (s *service) UpdateWifi(ctx context.Context, requesterID, targetID int64, params UpdateWifiParams) error {
+	if requesterID != targetID {
+		return httpserver.ErrForbidden
+	}
 	if len(params.Wifis) > 3 {
 		return ErrTooManyEntries
 	}
-	return s.repo.UpdateWifi(ctx, userID, params)
+	return s.repo.UpdateWifi(ctx, targetID, params)
 }
 
 // UpdateHotspot overwrites the user's collars' hotspot list (max 3 entries).
-func (s *service) UpdateHotspot(ctx context.Context, userID int64, params UpdateHotspotParams) error {
+func (s *service) UpdateHotspot(ctx context.Context, requesterID, targetID int64, params UpdateHotspotParams) error {
+	if requesterID != targetID {
+		return httpserver.ErrForbidden
+	}
 	if len(params.Hotspots) > 3 {
 		return ErrTooManyEntries
 	}
-	return s.repo.UpdateHotspot(ctx, userID, params)
+	return s.repo.UpdateHotspot(ctx, targetID, params)
 }
 
 // Errors.

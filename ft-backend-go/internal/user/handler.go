@@ -136,10 +136,6 @@ func (h *Handler) updateProfile(w http.ResponseWriter, r *http.Request) {
 	}
 	// 修复问题7: 仅本人可改自己的资料。
 	reqID := httpserver.UserIDFromRequest(r)
-	if reqID != targetID {
-		httpserver.RespondError(w, r, h.logger, httpserver.ErrForbidden)
-		return
-	}
 
 	var req updateProfileReq
 	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
@@ -147,7 +143,7 @@ func (h *Handler) updateProfile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	params := UpdateProfileParams(req)
-	prof, err := h.svc.UpdateProfile(r.Context(), targetID, params)
+	prof, err := h.svc.UpdateProfile(r.Context(), reqID, targetID, params)
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
@@ -162,16 +158,12 @@ func (h *Handler) updatePassword(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	reqID := httpserver.UserIDFromRequest(r)
-	if reqID != targetID {
-		httpserver.RespondError(w, r, h.logger, httpserver.ErrForbidden)
-		return
-	}
 	var req updatePasswordReq
 	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
-	if err := h.svc.UpdatePassword(r.Context(), targetID, req.OldPwd, req.NewPwd); err != nil {
+	if err := h.svc.UpdatePassword(r.Context(), reqID, targetID, req.OldPwd, req.NewPwd); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
@@ -204,12 +196,8 @@ func (h *Handler) deleteAccount(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	reqID := httpserver.UserIDFromRequest(r)
-	if reqID != targetID {
-		httpserver.RespondError(w, r, h.logger, httpserver.ErrForbidden)
-		return
-	}
 	vcode := r.URL.Query().Get("vcode")
-	if err := h.svc.DeleteAccount(r.Context(), targetID, vcode); err != nil {
+	if err := h.svc.DeleteAccount(r.Context(), reqID, targetID, vcode); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
@@ -225,17 +213,13 @@ func (h *Handler) updateWifi(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	reqID := httpserver.UserIDFromRequest(r)
-	if reqID != targetID {
-		httpserver.RespondError(w, r, h.logger, httpserver.ErrForbidden)
-		return
-	}
 	var req updateWifiReq
 	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	params := UpdateWifiParams{Wifis: req.Wifis, CID: req.CID}
-	if err := h.svc.UpdateWifi(r.Context(), targetID, params); err != nil {
+	if err := h.svc.UpdateWifi(r.Context(), reqID, targetID, params); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
@@ -251,17 +235,13 @@ func (h *Handler) updateHotspot(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	reqID := httpserver.UserIDFromRequest(r)
-	if reqID != targetID {
-		httpserver.RespondError(w, r, h.logger, httpserver.ErrForbidden)
-		return
-	}
 	var req updateHotspotReq
 	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	params := UpdateHotspotParams{Hotspots: req.Hotspots}
-	if err := h.svc.UpdateHotspot(r.Context(), targetID, params); err != nil {
+	if err := h.svc.UpdateHotspot(r.Context(), reqID, targetID, params); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}

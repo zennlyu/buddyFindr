@@ -2,7 +2,9 @@ package user
 
 import (
 	"context"
+
 	"errors"
+	"github.com/FurTrax/ft-backend-go/pkg/httpserver"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -114,13 +116,13 @@ func TestUpdatePassword_VerifiesOldThenHashesNew(t *testing.T) {
 	repo.hashes[uid] = oldHash
 
 	// Wrong old password → rejected, no update.
-	err = svc.UpdatePassword(context.Background(), uid, "wrong-old", "new-pwd-456")
+	err = svc.UpdatePassword(context.Background(), uid, uid, "wrong-old", "new-pwd-456")
 	require.Error(t, err)
 	assert.ErrorIs(t, err, ErrInvalidCredentials)
 	assert.Empty(t, repo.pwdCalls[uid], "no update on wrong old password")
 
 	// Correct old password → new hash stored.
-	require.NoError(t, svc.UpdatePassword(context.Background(), uid, "old-pwd-123", "new-pwd-456"))
+	require.NoError(t, svc.UpdatePassword(context.Background(), uid, uid, "old-pwd-123", "new-pwd-456"))
 	stored := repo.pwdCalls[uid]
 	require.NotEmpty(t, stored)
 	assert.NotEqual(t, "new-pwd-456", stored, "stored value must be a hash, not plaintext")
@@ -136,7 +138,7 @@ func TestUpdatePassword_NoPasswordSet(t *testing.T) {
 	repo.byID[uid] = &UserProfile{ID: uid, HasPwd: false}
 	// repo.hashes[uid] intentionally absent → GetPasswordHash returns nil.
 
-	err := svc.UpdatePassword(context.Background(), uid, "anything", "new-pwd")
+	err := svc.UpdatePassword(context.Background(), uid, uid, "anything", "new-pwd")
 	require.Error(t, err)
 	assert.ErrorIs(t, err, ErrNoPassword)
 }
@@ -194,7 +196,7 @@ func TestUpdateWifi_RejectsMoreThanThree(t *testing.T) {
 			{Name: "d", SSID: "d", Pwd: "d"},
 		},
 	}
-	err := svc.UpdateWifi(context.Background(), uid, params)
+	err := svc.UpdateWifi(context.Background(), uid, uid, params)
 	assert.ErrorIs(t, err, ErrTooManyEntries)
 	assert.Empty(t, repo.wifi[uid], "repo must not be called on validation failure")
 }
@@ -211,7 +213,7 @@ func TestUpdateWifi_AllowsThree(t *testing.T) {
 		},
 		CID: "collar-1",
 	}
-	require.NoError(t, svc.UpdateWifi(context.Background(), uid, params))
+	require.NoError(t, svc.UpdateWifi(context.Background(), uid, uid, params))
 	assert.Equal(t, params, repo.wifi[uid])
 }
 
@@ -227,7 +229,7 @@ func TestUpdateHotspot_RejectsMoreThanThree(t *testing.T) {
 			{Name: "d", SSID: "d", Pwd: "d"},
 		},
 	}
-	err := svc.UpdateHotspot(context.Background(), uid, params)
+	err := svc.UpdateHotspot(context.Background(), uid, uid, params)
 	assert.ErrorIs(t, err, ErrTooManyEntries)
 	assert.Empty(t, repo.hotspot[uid])
 }
@@ -239,7 +241,7 @@ func TestDeleteAccount_RejectsEmptyVCode(t *testing.T) {
 	const uid int64 = 14
 	repo.byID[uid] = &UserProfile{ID: uid, Email: "u@example.com"}
 
-	err := svc.DeleteAccount(context.Background(), uid, "")
+	err := svc.DeleteAccount(context.Background(), uid, uid, "")
 	assert.ErrorIs(t, err, ErrInvalidVCode)
 	assert.False(t, repo.deleted[uid], "user must not be deleted on empty vcode")
 }
@@ -251,7 +253,7 @@ func TestDeleteAccount_RejectsWrongVCode(t *testing.T) {
 	const uid int64 = 15
 	repo.byID[uid] = &UserProfile{ID: uid, Email: "u@example.com"}
 
-	err := svc.DeleteAccount(context.Background(), uid, "000000")
+	err := svc.DeleteAccount(context.Background(), uid, uid, "000000")
 	assert.ErrorIs(t, err, ErrInvalidVCode)
 	assert.False(t, repo.deleted[uid])
 }
@@ -264,7 +266,7 @@ func TestDeleteAccount_DeletesOnValidVCode(t *testing.T) {
 	const uid int64 = 16
 	repo.byID[uid] = &UserProfile{ID: uid, Email: "u@example.com"}
 
-	require.NoError(t, svc.DeleteAccount(context.Background(), uid, "123456"))
+	require.NoError(t, svc.DeleteAccount(context.Background(), uid, uid, "123456"))
 	assert.True(t, repo.deleted[uid])
 }
 
@@ -275,7 +277,7 @@ func TestDeleteAccount_NoVCodeCheckerWired(t *testing.T) {
 	const uid int64 = 17
 	repo.byID[uid] = &UserProfile{ID: uid, Email: "u@example.com"}
 
-	err := svc.DeleteAccount(context.Background(), uid, "any")
+	err := svc.DeleteAccount(context.Background(), uid, uid, "any")
 	assert.ErrorIs(t, err, ErrInvalidVCode)
 	assert.False(t, repo.deleted[uid])
 }
@@ -288,6 +290,30 @@ func TestDeleteAccount_FallsBackToPhone(t *testing.T) {
 	const uid int64 = 18
 	repo.byID[uid] = &UserProfile{ID: uid, Phone: "+8613500000000"}
 
-	require.NoError(t, svc.DeleteAccount(context.Background(), uid, "654321"))
+	require.NoError(t, svc.DeleteAccount(context.Background(), uid, uid, "654321"))
 	assert.True(t, repo.deleted[uid])
+}
+
+func TestUpdateProfile_ServiceRejectsOtherUser(t *testing.T) {
+	svc, _ := newTestService(t)
+	_, err := svc.UpdateProfile(context.Background(), 1, 2, UpdateProfileParams{})
+	assert.ErrorIs(t, err, httpserver.ErrForbidden)
+}
+
+func TestDeleteAccount_ServiceRejectsOtherUser(t *testing.T) {
+	svc, _ := newTestService(t)
+	err := svc.DeleteAccount(context.Background(), 1, 2, "123456")
+	assert.ErrorIs(t, err, httpserver.ErrForbidden)
+}
+
+func TestUpdateWifi_ServiceRejectsOtherUser(t *testing.T) {
+	svc, _ := newTestService(t)
+	err := svc.UpdateWifi(context.Background(), 1, 2, UpdateWifiParams{})
+	assert.ErrorIs(t, err, httpserver.ErrForbidden)
+}
+
+func TestUpdatePassword_ServiceRejectsOtherUser(t *testing.T) {
+	svc, _ := newTestService(t)
+	err := svc.UpdatePassword(context.Background(), 1, 2, "old", "new")
+	assert.ErrorIs(t, err, httpserver.ErrForbidden)
 }
