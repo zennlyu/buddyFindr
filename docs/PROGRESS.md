@@ -373,3 +373,14 @@
 | `dcd845c` | 对 `FUtil` 做 Deletion Test：删除 17 个无调用方的 helper（手机号/IP/邮箱校验、打印机地址、密码策略、错误消息提取、列表格式化、键盘隐藏等）及私有正则/import；文件 290→172 行 | analyze 0 errors；warnings 161→157 |
 
 **Round 21 结束基线**：App 223 文件、0 errors / **157 warnings** / 1,937 infos；arch 0；ui 584/343/0；api_path OK。
+
+---
+
+## Round 22 — 2026-12-06 · 日期工具清理 + 契约 deprecated 标记
+
+| 范围 | 内容 | 验证 |
+|---|---|---|
+| followcat | 删除 `DateTimeUtil` 的 5 个零调用方法（`getFormatNowTime`/`transforDateFormat`/`isYesterday`/`isToday`/`isOverToday`）与 `TimeUtil.needShowTime` | analyze 0 errors；warnings 157→156 |
+| root `af38f0f` | OpenAPI 将 11 条无 Go 实现的 tag/email/vcode 操作标记 `deprecated: true`，并注明 API-01 待决策，避免被当作可用能力 | contract lint OK；路由 parity 通过 |
+
+**Round 22 结束基线**：App 223 文件、0 errors / **156 warnings** / 1,933 infos；arch 0；ui 584/343/0；后端 17 包全绿。

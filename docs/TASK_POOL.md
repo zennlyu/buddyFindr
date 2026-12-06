@@ -143,3 +143,5 @@
 | DONE-57 | 两个配对页网络调用下沉；page→network 文件 3→0；统一 CollarPairingService/PairingActions | followcat `f370fdf` |
 | DONE-58 | 删除 11 个零引用私有 widget/helper；裸色值 359→343、warnings 172→161 | followcat `eab4554` |
 | DONE-59 | FUtil 删除 17 个零调用 helper（290→172 行） | followcat `dcd845c` |
+| DONE-60 | 删除 DateTimeUtil/FTime 的 6 个零调用 helper | followcat（本轮） |
+| DONE-61 | OpenAPI 将 11 条无实现的 tag/email/vcode 操作标记 deprecated + 说明 | root `af38f0f` |
