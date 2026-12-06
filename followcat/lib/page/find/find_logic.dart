@@ -16,7 +16,8 @@ import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:flutter/material.dart' hide Image;
 import 'package:flutter/services.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/data/app_controller.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:followcat/core/event_bus.dart';
@@ -30,22 +31,26 @@ import 'package:followcat/data/location_service.dart';
 import 'package:followcat/data/pet_store.dart';
 import 'package:followcat/core/subscriptions.dart';
 
-class FindLogic extends GetxController with SubscriptionTracker {
+class FindLogic extends AppController with SubscriptionTracker {
   //地图相关
   Completer<GoogleMapController> gmapCtrl = Completer();
-  Map<MarkerId, Marker> markers = <MarkerId, Marker>{}.obs;
+  final ValueNotifier<Map<MarkerId, Marker>> markers =
+      ValueNotifier<Map<MarkerId, Marker>>(<MarkerId, Marker>{});
   CameraPosition mapCenter = CameraPosition(
     target: LatLng(LocationService().latitude, LocationService().longitude),
     // target: LatLng(22.766878,113.926744),
     zoom: 13,
   );
-  Map<PolylineId, Polyline> polylines = <PolylineId, Polyline>{}.obs;
+  final ValueNotifier<Map<PolylineId, Polyline>> polylines =
+      ValueNotifier<Map<PolylineId, Polyline>>(<PolylineId, Polyline>{});
 
   String userMapId = 'UserFindLogicId';
-  var isAgree = false.obs;
-  var currentType = FindType.finish.obs;
-  var distance = 0.0.obs;
-  var catInfo = <Widget>[].obs;
+  final ValueNotifier<bool> isAgree = ValueNotifier<bool>(false);
+  final ValueNotifier<FindType> currentType =
+      ValueNotifier<FindType>(FindType.finish);
+  final ValueNotifier<double> distance = ValueNotifier<double>(0.0);
+  final ValueNotifier<List<Widget>> catInfo =
+      ValueNotifier<List<Widget>>(<Widget>[]);
   int? percent;
 
   // 离线找猫需求变量组
@@ -177,9 +182,9 @@ class FindLogic extends GetxController with SubscriptionTracker {
 
   void initData() async {
     await LocationService().getCurrentPosition();
-    polylines.clear();
-    markers.clear();
-    catInfo.clear();
+    polylines.value.clear();
+    markers.value.clear();
+    catInfo.value.clear();
     currentType.value = FindType.finish;
     update();
     //不延迟的话执行绘制可能会出错
@@ -288,18 +293,18 @@ class FindLogic extends GetxController with SubscriptionTracker {
         }
         currentType.value = type;
         await getHotspotInfoList();
-        markers.remove(MarkerId(userMapId));
+        markers.value.remove(MarkerId(userMapId));
         // FTips.toast("Make sure to turn on the hotspot".tr);
         break;
     }
     if (currentType.value != FindType.hotspot &&
-        !markers.containsKey(MarkerId(userMapId))) {
+        !markers.value.containsKey(MarkerId(userMapId))) {
       // addUser();
     }
   }
 
   addPolyline() async {
-    polylines.clear();
+    polylines.value.clear();
     final PolylineId polylineId = PolylineId('polyline_id_$userMapId');
     final Polyline polyline = Polyline(
       polylineId: polylineId,
@@ -309,7 +314,7 @@ class FindLogic extends GetxController with SubscriptionTracker {
       width: 10,
       points: _createPoints(),
     );
-    polylines[polylineId] = polyline;
+    polylines.value[polylineId] = polyline;
     await Future.delayed(const Duration(milliseconds: 500), () {});
     // await getInfoList();
     update();
@@ -417,7 +422,7 @@ class FindLogic extends GetxController with SubscriptionTracker {
       anchor: const Offset(0.5, 0.5),
       icon: icon,
     );
-    markers[markerId] = marker;
+    markers.value[markerId] = marker;
     update();
   }
 
