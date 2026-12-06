@@ -15,6 +15,14 @@ App 使用自研 `compat/getx_shim.dart`，151 个文件导入；全局 registry
 
 **执行进展**：`tool/shim_ratchet.dart` 已把 shim importer 数锁在 123，只允许下降；`tool/reachable_check.dart` 禁止不可达文件。
 
+## 实施记录（2026-12-06）
+
+- 路由已切到 `go_router`：`GetMaterialApp` 内部构建单一 `GoRouter`，`MaterialApp.router` 渲染；
+  `Nav` 的命名路由 API 委托给 GoRouter，页面调用方暂不变。
+- 根状态采用 `AppState extends ChangeNotifier` + 根部 `AnimatedBuilder`；
+  未引入 provider（单根 notifier 用 Flutter 原生即可，避免多一层依赖）。
+- 后续按 feature 把页面从 `Get.toNamed`/`Obx` 迁移到 `context.go` + `AppState`。
+
 ## 决策（建议）
 
 1. **保留 shim 作为只读过渡层**，禁止新增 shim API 或新的 `Get.put`。

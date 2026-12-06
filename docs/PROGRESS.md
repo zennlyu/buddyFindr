@@ -903,3 +903,15 @@
 - App 文件 197；shim importers 113；analyze 0。
 
 **APP-01 仍 active**：下一片是 go_router 路由表 + login 页面。
+
+---
+
+## Round 70 — 2026-12-06 · APP-01 切片 2：go_router
+
+- `GetMaterialApp` 内部构建单一 `GoRouter`（46 条 `GoRoute`），渲染 `MaterialApp.router`；
+- `Nav.toNamed/offNamed/offAllNamed/offAndToNamed/back/arguments` 全部委托 GoRouter；
+- 页面代码不变，迁移风险收敛在 shim 一层；
+- 新增 `test/route_table_test.dart`：46 条路由唯一且均为绝对路径；
+- `getx_shim` importers 仍为 113；analyze 0；全部结构门禁通过。
+
+**注意**：路由引擎切换未在真机运行验证；合并前需 CI `flutter test` + 设备冒烟。
