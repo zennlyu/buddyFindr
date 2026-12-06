@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
 import '../../base_widget/f_appbar.dart';
 import '../../base_widget/f_image.dart';
 import '../../base_widget/simple_confirm_dialog.dart';
@@ -41,86 +40,91 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
               title: "Friends",
             ),
             backgroundColor: FColor.white,
-            body: Obx(() => Column(
-                  children: [
-                    Container(
-                        width: 170,
-                        height: 30,
-                        margin: const EdgeInsets.only(bottom: 10),
-                        decoration: BoxDecoration(
-                          color: FColor.colorGrayF2F2F2,
-                          borderRadius: BorderRadius.circular(34),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            InkWell(
-                              onTap: () {
-                                logic.setType(FollowType.following);
-                              },
-                              child: Container(
-                                width: 80,
-                                height: 26,
-                                margin: const EdgeInsets.only(right: 5),
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: logic.currentType.value ==
-                                          FollowType.following
-                                      ? FColor.colorBlue6C8AF4
-                                      : FColor.colorGrayF2F2F2,
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                child: Text(
-                                  " ${logic.followingList.length} Following",
-                                  style: FStyle.getHTS(12,
+            body: AnimatedBuilder(
+                animation: logic,
+                builder: (context, _) => Column(
+                      children: [
+                        Container(
+                            width: 170,
+                            height: 30,
+                            margin: const EdgeInsets.only(bottom: 10),
+                            decoration: BoxDecoration(
+                              color: FColor.colorGrayF2F2F2,
+                              borderRadius: BorderRadius.circular(34),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    logic.setType(FollowType.following);
+                                  },
+                                  child: Container(
+                                    width: 80,
+                                    height: 26,
+                                    margin: const EdgeInsets.only(right: 5),
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
                                       color: logic.currentType.value ==
                                               FollowType.following
-                                          ? FColor.white
-                                          : FColor.colorGrayB2B2B2),
+                                          ? FColor.colorBlue6C8AF4
+                                          : FColor.colorGrayF2F2F2,
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                    child: Text(
+                                      " ${logic.followingList.value.length} Following",
+                                      style: FStyle.getHTS(12,
+                                          color: logic.currentType.value ==
+                                                  FollowType.following
+                                              ? FColor.white
+                                              : FColor.colorGrayB2B2B2),
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ),
-                            InkWell(
-                              onTap: () {
-                                logic.setType(FollowType.follower);
-                              },
-                              child: Container(
-                                width: 80,
-                                height: 26,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                    color: logic.currentType.value ==
-                                            FollowType.follower
-                                        ? FColor.colorBlue6C8AF4
-                                        : FColor.colorGrayF2F2F2,
-                                    borderRadius: BorderRadius.circular(16)),
-                                child: Text(
-                                  "${logic.followerList.length} Follower ",
-                                  style: FStyle.getHTS(12,
-                                      color: logic.currentType.value ==
-                                              FollowType.follower
-                                          ? FColor.white
-                                          : FColor.colorGrayB2B2B2),
+                                InkWell(
+                                  onTap: () {
+                                    logic.setType(FollowType.follower);
+                                  },
+                                  child: Container(
+                                    width: 80,
+                                    height: 26,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                        color: logic.currentType.value ==
+                                                FollowType.follower
+                                            ? FColor.colorBlue6C8AF4
+                                            : FColor.colorGrayF2F2F2,
+                                        borderRadius:
+                                            BorderRadius.circular(16)),
+                                    child: Text(
+                                      "${logic.followerList.value.length} Follower ",
+                                      style: FStyle.getHTS(12,
+                                          color: logic.currentType.value ==
+                                                  FollowType.follower
+                                              ? FColor.white
+                                              : FColor.colorGrayB2B2B2),
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ),
-                          ],
-                        )),
-                    Expanded(
-                        child: MediaQuery.removePadding(
-                            removeTop: true,
-                            context: context,
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.only(top: 10, bottom: 10),
-                              child: ListView.builder(
-                                  itemCount: FUtil.lengthOfList(logic.petList),
-                                  itemBuilder: (context, index) =>
-                                      _followItem(logic.petList[index], logic)),
-                            ))),
-                    // SizedBox(height: 10,),
-                  ],
-                ))));
+                              ],
+                            )),
+                        Expanded(
+                            child: MediaQuery.removePadding(
+                                removeTop: true,
+                                context: context,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      top: 10, bottom: 10),
+                                  child: ListView.builder(
+                                      itemCount:
+                                          FUtil.lengthOfList(logic.petList),
+                                      itemBuilder: (context, index) =>
+                                          _followItem(
+                                              logic.petList[index], logic)),
+                                ))),
+                        // SizedBox(height: 10,),
+                      ],
+                    ))));
   }
 
   Widget _followItem(UserPet item, CatFriendsLogic ctrl) {
