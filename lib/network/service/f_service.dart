@@ -155,16 +155,6 @@ abstract class FService {
         data: {'pid': pid, 'userid': UserData().userInfo.userid});
   }
 
-  //邮箱登录发送验证码（无需access_token）
-  static Future<Response> email(email) async {
-    if (FUtil.isValidEmail(email)) {
-      FTips.toast('EMail error');
-      return null!;
-    }
-    String pid = await DeviceId.platformUid;
-    return post('/v1/vcode/login', data: {'pid': pid, 'email': email});
-  }
-
   //用户设置更新ID（无需access_token）
   static Future<Response> updateUserAccountSendCode() async {
     String pid = await DeviceId.platformUid;
@@ -392,23 +382,6 @@ abstract class FService {
     return put('/v1/fcm_token', data: {'pid': pid, 'fcm_token': fcmToken});
   }
 
-  //设置wifi
-  static Future<Response> setWifi(name, pwd, {cid}) async {
-    Map<String, dynamic> param = {
-      'wifi': {'ssid': name, 'pwd': pwd}
-    };
-    if (cid != null) {
-      param['cid'] = cid;
-    }
-    return put('/v1/user/${UserData().userToken.userid}/wifi', data: param);
-  }
-
-  //设置热点
-  static Future<Response> setHotspot(hotspots) async {
-    return put('/v1/user/${UserData().userToken.userid}/hotspot',
-        data: {'hotspots': hotspots});
-  }
-
   //设备管理
   //绑定设备
   static Future<Response> collar(data) async {
@@ -439,11 +412,6 @@ abstract class FService {
   static Future<Response> setCollarHotspot(hotspots, type, cid) async {
     return put('/v1/collar/$cid/hotspot',
         data: {'hotspots': hotspots, 'type': type});
-  }
-
-  //控制项圈连接热点
-  static Future<Response> hotspot(cid) async {
-    return put('/v1/collar/$cid/hotspot');
   }
 
   //更新项圈当前电量
@@ -501,16 +469,6 @@ abstract class FService {
     // return get('/v1/pics/${UserData().userInfo.userid}');
   }
 
-  //7获取用户猫图库
-  static Future<Response> getCatPics() async {
-    return get('/v1/pics/${UserData().defaultPetInfo.petId}');
-  }
-
-  //8获取用户设备步数
-  static Future<Response> getSteps() async {
-    return Response(requestOptions: RequestOptions(path: ''), statusCode: 200);
-  }
-
   // 删除图片
   static Future<Response> deletePic(pic_id) async {
     return delete("/v1/pic/$pic_id");
@@ -539,19 +497,9 @@ abstract class FService {
     return get('/v1/following/$petId');
   }
 
-  //3、关注列表
-  static Future<Response> followListCount(String? petId) async {
-    return get('/v1/following/$petId');
-  }
-
   //4、注销账号
   static Future<Response> accountCancellation(String? code) async {
     return delete('/v1/user/${UserData().userInfo.userid}?vcode=$code');
-  }
-
-  //4、粉丝列表
-  static Future<Response> followerListCount(String? petId) async {
-    return get('/v1/follower/$petId');
   }
 
   //4、粉丝列表
@@ -560,19 +508,6 @@ abstract class FService {
       petId = UserData().defaultPetInfo.petId!;
     }
     return get('/v1/follower/$petId');
-  }
-
-  //5、拉黑
-  static Future<Response> blocked(friendPetId) async {
-    return put('/v1/pet/blocked', data: {
-      'pet_id': UserData().defaultPetInfo.petId,
-      'friend_pet_id': friendPetId
-    });
-  }
-
-  //6、拉黑列表
-  static Future<Response> blockedList() async {
-    return get('/v1/blocked/${UserData().defaultPetInfo.petId}');
   }
 
   //B). 聊天（使用websocket实现）
@@ -589,11 +524,6 @@ abstract class FService {
   // 获取丢失信息
   static Future<Response> getLost(data) async {
     return get('/v1/lost/$data');
-  }
-
-  // 删除丢失信息
-  static Future<Response> deleteLost() async {
-    return delete('/v1/lost/${UserData().defaultPetInfo.petId}');
   }
 
   // 获取用户丢失宠物列表
