@@ -28,7 +28,7 @@ class FSvgImage extends StatelessWidget {
         alignment: Alignment.center,
         child: ClipRRect(
             borderRadius: BorderRadius.circular(radius), //弧度
-            child: FUtil.isNotEmptyString(url!)
+            child: url != null && FUtil.isNotEmptyString(url!)
                 ? NetWorkImgView(url!,
                     width: width,
                     height: height,
