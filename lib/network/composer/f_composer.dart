@@ -5,82 +5,70 @@ import 'package:fluttertoast/fluttertoast.dart';
 
 import 'f_request_callback.dart';
 
+/// Single entry point for JSON requests: unwraps the backend
+/// `StandardResponse` envelope and returns the parsed `data` payload, or null
+/// on any failure. Failures never throw to the caller.
 abstract class FComposer {
-  /// Unwraps the Go backend `StandardResponse` envelope ({code, message, data})
-  /// and dispatches to the callback. On success, [FRequestCallback.parse]
-  /// receives the inner `data` payload. On failure (HTTP error or business
-  /// code != 0) the server's `message` is surfaced via [FRequestCallback.onFailedCode].
+  static const String defaultNetworkErrorToast = '网络连接失败，请检查网络后重试';
+
   static Future<T?> compose<T>(
       Future requestFuture, FRequestCallback<T> callback) async {
-    Response? response;
     try {
-      response = await requestFuture;
+      final response = await requestFuture;
+      return _handleResponse(response, callback);
     } on DioException catch (e) {
       _handleDioError(e, callback);
       return null;
-    } catch (e) {
-      print('error = $e');
-      callback.onFailedCode?.call(-1, callback.networkErrorToast);
+    } catch (_) {
+      _showError(callback, defaultNetworkErrorToast);
+      callback.onComplete?.call(false);
       return null;
     }
+  }
 
-    if (response == null) {
-      callback.onFailedCode?.call(-1, callback.networkErrorToast);
-      return null;
-    }
+  static T? _handleResponse<T>(
+      Response response, FRequestCallback<T> callback) {
+    final envelope = response.data;
+    final isEnvelope = envelope is Map && envelope['code'] is int;
+    final successful =
+        response.statusCode == 200 && (!isEnvelope || envelope['code'] == 0);
 
-    if (callback.isSuccessful(response)) {
-      final envelope = response.data;
-      final dynamic payload = (envelope is Map && envelope.containsKey('data'))
-          ? envelope['data']
-          : envelope;
-      T t;
-      try {
-        t = callback.parse(payload);
-      } catch (e) {
-        print('parse error = $e');
-        callback.onComplete?.call(false);
-        return null;
-      }
-      callback.onComplete?.call(true);
-      callback.onSuccess?.call(t);
-      return t;
-    } else {
-      int code = response.statusCode ?? -1;
-      String message = callback.networkErrorToast;
-      final envelope = response.data;
-      if (envelope is Map) {
-        if (envelope['code'] is int) code = envelope['code'] as int;
-        if (envelope['message'] is String)
-          message = envelope['message'] as String;
-      }
-      if (callback.showNetworkErrorToast) {
-        FTips.toast(message,
-            gravity: callback.centerToast
-                ? ToastGravity.CENTER
-                : ToastGravity.BOTTOM);
-      }
-      callback.onFailedCode?.call(code, message);
+    if (!successful) {
+      final String message = isEnvelope && envelope['message'] is String
+          ? envelope['message'] as String
+          : defaultNetworkErrorToast;
+      _showError(callback, message);
       callback.onComplete?.call(false);
       FLoading.dismiss();
+      return null;
+    }
+
+    final payload = isEnvelope && envelope.containsKey('data')
+        ? envelope['data']
+        : envelope;
+    try {
+      final parsed = callback.parse(payload);
+      callback.onComplete?.call(true);
+      callback.onSuccess?.call(parsed);
+      return parsed;
+    } catch (_) {
+      callback.onComplete?.call(false);
       return null;
     }
   }
 
   static void _handleDioError(DioException e, FRequestCallback callback) {
-    print('error = $e');
-    int code = e.response?.statusCode ?? -1;
-    String message = callback.networkErrorToast;
     final data = e.response?.data;
-    if (data is Map) {
-      if (data['code'] is int) code = data['code'] as int;
-      if (data['message'] is String) message = data['message'] as String;
-    }
+    final String message = data is Map && data['message'] is String
+        ? data['message'] as String
+        : defaultNetworkErrorToast;
+    _showError(callback, message);
+    callback.onComplete?.call(false);
+  }
+
+  static void _showError(FRequestCallback callback, String message) {
     if (callback.showNetworkErrorToast) {
-      FTips.toast(message,
-          gravity:
-              callback.centerToast ? ToastGravity.CENTER : ToastGravity.BOTTOM);
+      FTips.toast(message, gravity: ToastGravity.BOTTOM);
     }
-    callback.onFailedCode?.call(code, message);
   }
 }
