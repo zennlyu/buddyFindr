@@ -170,7 +170,7 @@ func New(t *testing.T) *Harness {
 		RateLimiter:   stubLimiter{},
 		AuthRateLimit: 1000,
 		PublicWrites: []app.Mounter{
-			auth.NewHandler(h.AuthSvc, logger),
+			auth.NewHandler(h.AuthSvc, logger, stubLimiter{}),
 			sms.NewHandler(h.SmsSvc, logger, false),
 		},
 		PublicReads: []app.Mounter{

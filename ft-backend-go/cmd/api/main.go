@@ -130,7 +130,7 @@ func main() {
 	notifySvc := notify.NewService(notify.NewRepository(pool), notify.NewFCMClientAdapter(cfg.FCMServiceAccountFile), notifyHub)
 
 	// 8) Build handlers.
-	authHandler := auth.NewHandler(authSvc, logger)
+	authHandler := auth.NewHandler(authSvc, logger, limiter)
 	userHandler := user.NewHandler(userSvc, logger)
 	petHandler := pet.NewHandler(petSvc, logger)
 	lostpetHandler := lostpet.NewHandler(lostpetSvc, logger)

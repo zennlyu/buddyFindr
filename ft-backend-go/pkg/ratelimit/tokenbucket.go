@@ -47,6 +47,14 @@ func (tb *TokenBucket) Allow(ctx context.Context, key string, limit int, window 
 	return incr.Val() <= int64(limit), nil
 }
 
+// Reset clears the counter for key (used after a successful login).
+func (tb *TokenBucket) Reset(ctx context.Context, key string) error {
+	if tb == nil || tb.rdb == nil {
+		return nil
+	}
+	return tb.rdb.Del(ctx, "rl:"+key).Err()
+}
+
 // SMSRateLimits bundles the throttling rules for verification codes.
 // 修复问题6: 同号 60s/1 次、日 10 次、同 IP 日 100 次。
 type SMSRateLimits struct {

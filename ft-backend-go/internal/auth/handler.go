@@ -1,8 +1,11 @@
 package auth
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
+	"strings"
+	"time"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-playground/validator/v10"
@@ -14,17 +17,32 @@ import (
 // Handler wires auth HTTP endpoints onto a chi router.
 // 修复问题8: DTOs carry validator tags; handlers validate before calling service.
 type Handler struct {
-	svc    Service
-	v      *validator.Validate
-	logger *slog.Logger
+	svc      Service
+	v        *validator.Validate
+	logger   *slog.Logger
+	attempts AttemptLimiter
 }
 
-// NewHandler constructs the auth handler.
-func NewHandler(svc Service, logger *slog.Logger) *Handler {
+// AttemptLimiter tracks password-login attempts per account. Implemented by
+// pkg/ratelimit.TokenBucket.
+type AttemptLimiter interface {
+	Allow(ctx context.Context, key string, limit int, window time.Duration) (bool, error)
+	Reset(ctx context.Context, key string) error
+}
+
+// Password-login lockout policy (per account).
+const (
+	loginAttemptLimit  = 10
+	loginAttemptWindow = 15 * time.Minute
+)
+
+// NewHandler constructs the auth handler. attempts may be nil (lockout off).
+func NewHandler(svc Service, logger *slog.Logger, attempts AttemptLimiter) *Handler {
 	return &Handler{
-		svc:    svc,
-		v:      validator.New(),
-		logger: logger,
+		svc:      svc,
+		v:        validator.New(),
+		logger:   logger,
+		attempts: attempts,
 	}
 }
 
@@ -173,10 +191,25 @@ func (h *Handler) loginPassword(w http.ResponseWriter, r *http.Request) {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
+	key := "login:" + strings.ToLower(strings.TrimSpace(req.User))
+	if h.attempts != nil {
+		allowed, err := h.attempts.Allow(r.Context(), key, loginAttemptLimit, loginAttemptWindow)
+		if err != nil {
+			h.logger.Warn("login attempt limiter error", slog.Any("err", err))
+		} else if !allowed {
+			httpserver.RespondError(w, r, h.logger, httpserver.NewAppError(
+				http.StatusTooManyRequests, "ACCOUNT_LOCKED",
+				"too many failed login attempts; try again later", nil))
+			return
+		}
+	}
 	pair, err := h.svc.LoginWithPassword(r.Context(), req.User, req.Pwd)
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrUnauthorized)
 		return
+	}
+	if h.attempts != nil {
+		_ = h.attempts.Reset(r.Context(), key)
 	}
 	httpserver.RespondOK(w, pair)
 }

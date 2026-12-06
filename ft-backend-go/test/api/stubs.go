@@ -1308,3 +1308,5 @@ type stubLimiter struct{}
 func (stubLimiter) Allow(_ context.Context, _ string, _ int, _ time.Duration) (bool, error) {
 	return true, nil
 }
+
+func (stubLimiter) Reset(_ context.Context, _ string) error { return nil }
