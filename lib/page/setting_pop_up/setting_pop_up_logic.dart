@@ -4,8 +4,7 @@ import 'package:followcat/data/user_data.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:followcat/compat/getx_shim.dart';
-
-import '../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 import '../../network/composer/f_composer.dart';
 import '../../network/composer/f_request_callback.dart';
 import '../../network/service/f_service.dart';

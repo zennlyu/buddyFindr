@@ -11,7 +11,7 @@ import '../../base_widget/f_tips.dart';
 import '../../base_widget/simple_confirm_dialog.dart';
 import '../../common/f_color.dart';
 import '../../data/user_data.dart';
-import '../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 import '../../model/animal_type.dart';
 import '../../model/collar_info.dart';
 import '../../model/gps_info.dart';

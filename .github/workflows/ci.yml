@@ -36,6 +36,9 @@ jobs:
       - name: Resolve dependencies
         run: flutter pub get
 
+      - name: Architecture boundaries
+        run: dart run tool/arch_check.dart
+
       - name: Analyze (errors fatal, warnings/infos informational)
         run: flutter analyze --no-fatal-warnings --no-fatal-infos
 

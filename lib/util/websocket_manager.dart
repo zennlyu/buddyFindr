@@ -10,7 +10,7 @@ import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/network/service/f_service_config.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/config/demo_config.dart';
-import '../main.dart';
+import 'package:followcat/core/event_bus.dart';
 import '../model/pet_info.dart';
 import 'event_bus_action.dart';
 

@@ -11,8 +11,7 @@ import 'package:followcat/util/event_bus_action.dart';
 
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:photo_view/photo_view.dart';
-
-import '../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 
 class AlbumLogic extends GetxController {
   var picList = <PicInfo>[].obs;

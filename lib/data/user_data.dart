@@ -19,7 +19,7 @@ import 'package:followcat/util/websocket_manager.dart';
 import 'package:followcat/core/util/device_id.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/config/demo_config.dart';
-import '../main.dart';
+import 'package:followcat/core/event_bus.dart';
 
 import 'package:geolocator/geolocator.dart';
 

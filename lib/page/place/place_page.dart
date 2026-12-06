@@ -6,7 +6,7 @@ import '../../base_widget/f_image.dart';
 import '../../base_widget/image_draw.dart';
 import '../../common/f_color.dart';
 import '../../data/user_data.dart';
-import '../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 import '../../util/date_time_util.dart';
 import '../../util/event_bus_action.dart';
 import '../../util/f_util.dart';

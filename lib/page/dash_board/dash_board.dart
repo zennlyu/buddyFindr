@@ -5,8 +5,7 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/common/f_color.dart';
-
-import '../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 import '../../util/event_bus_action.dart';
 
 class DashBoard extends StatefulWidget {

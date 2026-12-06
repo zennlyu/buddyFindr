@@ -3,8 +3,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/config/demo_config.dart';
-
-import '../main.dart';
+import 'package:followcat/core/event_bus.dart';
 
 class FirebaseUtil extends GetxService {
   static final FirebaseUtil _instance = FirebaseUtil._();

@@ -8,8 +8,7 @@ import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-
-import '../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 
 class HomeLogic extends GetxController {
   var tabIndex = 0.obs;

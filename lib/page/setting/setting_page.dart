@@ -13,7 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:percent_indicator/percent_indicator.dart';
-import '../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 import '../../model/pet_info.dart';
 import 'setting_logic.dart';
 import 'package:followcat/page/setting_status_default/setting_status_default_logic.dart';

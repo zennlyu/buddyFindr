@@ -22,7 +22,7 @@ import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 import '../../common/storage_manager.dart';
-import '../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 import '../web_page.dart';
 import 'message_logic.dart';
 // import 'package:lifecycle/lifecycle.dart';

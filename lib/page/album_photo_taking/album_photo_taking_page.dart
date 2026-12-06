@@ -12,7 +12,7 @@ import 'package:followcat/page/album/album_logic.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/compat/getx_shim.dart';
-import '../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 import 'album_photo_taking_logic.dart';
 import 'take_photo_button.dart';
 import 'package:followcat/core/util/capture_modes.dart';

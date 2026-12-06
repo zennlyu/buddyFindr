@@ -25,7 +25,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../../../base_widget/f_appbar.dart';
 import '../../../base_widget/f_image.dart';
-import '../../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 import 'pair_wifi_first_logic.dart';
 
 class PairWifiFirstPage extends StatefulWidget {

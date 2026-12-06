@@ -10,7 +10,7 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:photo_view/photo_view.dart';
 
 import '../../base_widget/f_tips.dart';
-import '../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 import '../../util/event_bus_action.dart';
 import '../../util/f_util.dart';
 

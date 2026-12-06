@@ -2,9 +2,7 @@
 import 'package:followcat/common/storage_manager.dart';
 import 'package:followcat/model/breed_info.dart';
 import 'package:followcat/util/event_bus_action.dart';
-
-
-import '../main.dart';
+import 'package:followcat/core/event_bus.dart';
 
 class BaseData {
   static final BaseData _instance = BaseData._();

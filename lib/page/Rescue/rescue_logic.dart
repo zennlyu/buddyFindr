@@ -1,7 +1,7 @@
 import 'package:followcat/compat/getx_shim.dart';
 
 import '../../data/user_data.dart';
-import '../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 import '../../model/lost_pet_gps_info.dart';
 import '../../network/composer/f_composer.dart';
 import '../../network/composer/f_request_callback.dart';

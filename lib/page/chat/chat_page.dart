@@ -24,7 +24,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../base_widget/border_widget.dart';
 import '../../base_widget/f_appbar.dart';
-import '../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 import 'chat_page_logic.dart';
 
 class ChatPage extends StatefulWidget {

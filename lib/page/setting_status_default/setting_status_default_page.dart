@@ -3,7 +3,7 @@ import 'package:event_bus/event_bus.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/data/user_data.dart';
-import 'package:followcat/main.dart';
+import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_route.dart';

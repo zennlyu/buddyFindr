@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:common_utils/common_utils.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
-import 'package:followcat/main.dart';
+import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';

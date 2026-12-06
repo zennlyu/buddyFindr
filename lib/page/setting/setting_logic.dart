@@ -7,8 +7,7 @@ import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/compat/getx_shim.dart';
-
-import '../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 
 class SettingLogic extends GetxController {
   @override

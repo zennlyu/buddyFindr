@@ -22,8 +22,7 @@ import 'package:flutter/services.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:network_info_plus/network_info_plus.dart';
-
-import '../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 import '../../model/collar_info.dart';
 import '../../model/gps_info.dart';
 import 'cat_info.dart';

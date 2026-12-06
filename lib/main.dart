@@ -7,7 +7,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/config/demo_config.dart';
-import 'package:event_bus/event_bus.dart';
+import 'package:followcat/core/event_bus.dart';
 import 'package:oktoast/oktoast.dart';
 
 import 'common/language.dart';
@@ -22,8 +22,6 @@ import 'network/service/f_service.dart';
 import 'util/firebase_util.dart';
 import 'util/websocket_manager.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-
-EventBus eventBus = EventBus();
 
 main() async {
   WidgetsFlutterBinding.ensureInitialized();

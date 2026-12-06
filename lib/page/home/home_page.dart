@@ -15,8 +15,7 @@ import 'package:followcat/util/firebase_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:followcat/compat/getx_shim.dart';
-
-import '../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 
 class HomePage extends StatefulWidget {
   @override

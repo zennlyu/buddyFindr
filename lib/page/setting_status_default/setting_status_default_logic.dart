@@ -14,8 +14,7 @@ import 'dart:async';
 
 import 'package:followcat/model/pic_info.dart';
 import 'package:flutter/material.dart' hide Image;
-
-import '../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 
 
 class SettingStatusDefaultLogic extends GetxController {

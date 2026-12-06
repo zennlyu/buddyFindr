@@ -6,7 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../../base_widget/f_tips.dart';
 import '../../../base_widget/take_picture_bottom_sheet.dart';
 import '../../../data/user_data.dart';
-import '../../../main.dart';
+import 'package:followcat/core/event_bus.dart';
 import '../../../model/pet_info.dart';
 import '../../../model/user_pet.dart';
 import '../../../network/composer/f_composer.dart';
