@@ -972,3 +972,14 @@
 - 页面不再有 GetX 注册表依赖；analyze 0；全部门禁绿。
 
 **APP-01 仍 active**：下一步 pet 列表/`setting_status_default`。
+
+---
+
+## Round 76 — 2026-12-06 · APP-01 pet 列表切片
+
+- `SettingStatusDefaultPage` 自持 `SettingStatusDefaultLogic`；
+- `initState` 调 `start()`，`dispose` 调 `close()`；
+- `GetBuilder` 改 `AnimatedBuilder`，`ctrl.update()` 改 `logic.update()`；
+- 页面不再 import shim；Get.put 45→44，shim importers 109→108；analyze 0。
+
+**APP-01 仍 active**：下一步 chat/device 其余页面。
