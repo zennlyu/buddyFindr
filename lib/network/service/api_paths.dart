@@ -47,8 +47,6 @@ class ApiPaths {
   // ---- user ----
   static String user(Object? userid) => '/v1/user/$userid';
   static String userPassword(Object? userid) => '/v1/user/$userid/pwd';
-  static String userWifi(Object? userid) => '/v1/user/$userid/wifi';
-  static String userHotspot(Object? userid) => '/v1/user/$userid/hotspot';
   static String userDelete(Object? userid, Object? vcode) =>
       '/v1/user/$userid?vcode=$vcode';
   static String conf(Object? userid) => '/v1/conf/$userid';
@@ -109,6 +107,5 @@ class ApiPaths {
 
   // ---- upload / push ----
   static String uploadLostPet(Object? uuid) => '/v1/upload/lostpet/$uuid';
-  static String uploadAvatar(Object? uuid) => '/v1/upload/avt/$uuid';
   static String pushMessages(Object? pid) => '/v1/push_msg/$pid';
 }
