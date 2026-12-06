@@ -353,3 +353,13 @@
 **结果**：`lib/page/**/*_page.dart` 中不再有任何 FComposer/FService import（7 → 0）。网络调用只存在于 logic/service/data 层。
 
 **Round 19 结束基线**：App 223 文件、0 errors / 172 warnings / 1,968 infos；arch 0；ui 584/359/0；api_path OK。
+
+---
+
+## Round 20 — 2026-12-06 · 清理零引用私有 widget/helper
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `eab4554` | 删除 analyzer 标记为 unreferenced 的 11 个私有声明（`_showPhotoingToast`、`_DashBoardPainter`、`_photoItem/_photoChildItem`、`_type/_oItem` 等）及随之失效的 import | analyze 0 errors；warnings 172→161；裸色值 359→343 |
+
+**Round 20 结束基线**：App 223 文件、0 errors / **161 warnings** / 1,941 infos；arch 0；ui 584/343/0；api_path OK。

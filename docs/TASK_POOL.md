@@ -141,3 +141,4 @@
 | DONE-55 | UserData 的 pet/collar 段拆为 PetStore（~257 处引用） | followcat `90b5093` |
 | DONE-56 | UserData 缩为 153 行后更名 AuthController（15 处引用） | followcat `38482e2` |
 | DONE-57 | 两个配对页网络调用下沉；page→network 文件 3→0；统一 CollarPairingService/PairingActions | followcat `f370fdf` |
+| DONE-58 | 删除 11 个零引用私有 widget/helper；裸色值 359→343、warnings 172→161 | followcat `eab4554` |
