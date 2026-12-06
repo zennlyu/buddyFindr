@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import '../../base_widget/border_widget.dart';
 import '../../base_widget/button_widget.dart';
 import '../../base_widget/f_appbar.dart';
@@ -35,55 +35,60 @@ class _AccountEditPageState extends State<AccountEditPage> {
   Widget build(BuildContext context) {
     return AnimatedBuilder(
         animation: logic,
-        builder: (context, _) => Obx(() => Scaffold(
-            backgroundColor: FColor.white,
-            appBar: FAppBar(
-              title: logic.navTitle.value,
-              // actions: [
-              //   GestureDetector(
-              //       onTap: () {
-              //         logic.saveEvent(context);
-              //       },
-              //       child: Container(
-              //         alignment: Alignment.center,
-              //         padding: EdgeInsets.only(right: 15, left: 15),
-              //         height: 45,
-              //         child: Text(
-              //           "Save",
-              //           style: FStyle.getPTS(14),
-              //         ),
-              //       )),
-              // ],
-            ),
-            body:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              _inputItem(logic, context),
-              (logic.navTitle.value == 'Account ID' ||
-                      logic.navTitle.value == 'Email')
-                  ? _sendCodeItem(logic, context)
-                  : const SizedBox(),
-              logic.slogan.value.isNotEmpty
-                  ? Padding(
-                      padding: EdgeInsets.only(left: 30.w, top: 12),
-                      child: Text(
-                        logic.slogan.value,
-                        style: FStyle.getHTS(12, color: FColor.colorGray808080),
-                      ))
-                  : const SizedBox(),
-              const Expanded(child: SizedBox()),
-              ButtonWidget(
-                color: FColor.colorBlue6C8AF4,
-                radius: 20,
-                margin: const EdgeInsets.only(left: 36, right: 36, bottom: 8),
-                title: 'Set',
-                onTap: () {
-                  logic.saveEvent(context);
-                },
-              ),
-              const SizedBox(
-                height: 100,
-              )
-            ]))));
+        builder: (context, _) => AnimatedBuilder(
+            animation: logic,
+            builder: (context, _) => Scaffold(
+                backgroundColor: FColor.white,
+                appBar: FAppBar(
+                  title: logic.navTitle.value,
+                  // actions: [
+                  //   GestureDetector(
+                  //       onTap: () {
+                  //         logic.saveEvent(context);
+                  //       },
+                  //       child: Container(
+                  //         alignment: Alignment.center,
+                  //         padding: EdgeInsets.only(right: 15, left: 15),
+                  //         height: 45,
+                  //         child: Text(
+                  //           "Save",
+                  //           style: FStyle.getPTS(14),
+                  //         ),
+                  //       )),
+                  // ],
+                ),
+                body: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _inputItem(logic, context),
+                      (logic.navTitle.value == 'Account ID' ||
+                              logic.navTitle.value == 'Email')
+                          ? _sendCodeItem(logic, context)
+                          : const SizedBox(),
+                      logic.slogan.value.isNotEmpty
+                          ? Padding(
+                              padding: EdgeInsets.only(left: 30.w, top: 12),
+                              child: Text(
+                                logic.slogan.value,
+                                style: FStyle.getHTS(12,
+                                    color: FColor.colorGray808080),
+                              ))
+                          : const SizedBox(),
+                      const Expanded(child: SizedBox()),
+                      ButtonWidget(
+                        color: FColor.colorBlue6C8AF4,
+                        radius: 20,
+                        margin: const EdgeInsets.only(
+                            left: 36, right: 36, bottom: 8),
+                        title: 'Set',
+                        onTap: () {
+                          logic.saveEvent(context);
+                        },
+                      ),
+                      const SizedBox(
+                        height: 100,
+                      )
+                    ]))));
   }
 
   _sendCodeItem(AccountEditPageLogic ctrl, BuildContext context) {
@@ -174,11 +179,11 @@ class _AccountEditPageState extends State<AccountEditPage> {
                         onTap: () {
                           FPickers.show(
                               context,
-                              logic.zoneList
+                              logic.zoneList.value
                                   .map((element) => element.toString())
                                   .toList(),
                               logic.selectZone.value.zone!, (s) {
-                            logic.changeZone(logic.zoneList.firstWhere(
+                            logic.changeZone(logic.zoneList.value.firstWhere(
                                 (element) => element.toString() == s));
                           });
                         },

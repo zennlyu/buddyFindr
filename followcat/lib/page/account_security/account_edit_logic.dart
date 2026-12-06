@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/data/app_controller.dart';
+import 'package:followcat/util/nav.dart';
 
 import '../../base_widget/f_tips.dart';
 import '../../model/user_info.dart';
@@ -13,17 +15,32 @@ import '../../util/f_util.dart';
 import 'package:followcat/data/session_store.dart';
 import 'package:followcat/util/countdown.dart';
 
-class AccountEditPageLogic extends GetxController {
-  var navTitle = "".obs;
-  var text = "".obs;
-  var slogan = "".obs;
-  var hintText = "".obs;
-  var selectZone = ZoneInfo().obs;
-  var zoneList = <ZoneInfo>[].obs;
-  var phoneType = false.obs;
+class AccountEditPageLogic extends AppController {
+  final ValueNotifier<String> navTitle = ValueNotifier<String>('');
+  final ValueNotifier<String> text = ValueNotifier<String>('');
+  final ValueNotifier<String> slogan = ValueNotifier<String>('');
+  final ValueNotifier<String> hintText = ValueNotifier<String>('');
+  final ValueNotifier<ZoneInfo> selectZone =
+      ValueNotifier<ZoneInfo>(ZoneInfo());
+  final ValueNotifier<List<ZoneInfo>> zoneList =
+      ValueNotifier<List<ZoneInfo>>(<ZoneInfo>[]);
+  final ValueNotifier<bool> phoneType = ValueNotifier<bool>(false);
+  @override
+  void dispose() {
+    navTitle.dispose();
+    text.dispose();
+    slogan.dispose();
+    hintText.dispose();
+    selectZone.dispose();
+    zoneList.dispose();
+    phoneType.dispose();
+    sendText.dispose();
+    super.dispose();
+  }
+
   TextEditingController controller = TextEditingController();
   TextEditingController codeController = TextEditingController();
-  var sendText = 'Send'.tr.obs;
+  final ValueNotifier<String> sendText = ValueNotifier<String>('Send'.tr);
   bool canSendCode = true;
 
   late final Countdown _countdown = Countdown(
@@ -37,8 +54,9 @@ class AccountEditPageLogic extends GetxController {
 
   @override
   Future<void> onInit() async {
-    navTitle.value = Get.arguments['type'];
-    controller.text = Get.arguments['text'];
+    final args = Nav.arguments;
+    navTitle.value = args is Map ? (args['type'] ?? '') : '';
+    controller.text = args is Map ? (args['text'] ?? '') : '';
 
     if (navTitle.value == "Account ID") {
       slogan.value = "A verification code will be sent to this number";
@@ -60,7 +78,9 @@ class AccountEditPageLogic extends GetxController {
             return ZoneInfo.listFromJson(data['list']);
           })) ??
           <ZoneInfo>[];
-      if (FUtil.isNotEmptyList(zoneList)) selectZone.value = zoneList[0];
+      if (FUtil.isNotEmptyList(zoneList.value)) {
+        selectZone.value = zoneList.value[0];
+      }
     }
     super.onInit();
   }
