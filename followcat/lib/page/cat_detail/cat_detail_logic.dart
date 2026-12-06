@@ -8,7 +8,9 @@ import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/data/app_controller.dart';
+import 'package:followcat/util/nav.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/core/app_log.dart';
@@ -16,26 +18,46 @@ import 'package:followcat/data/breed_catalog.dart';
 import 'package:followcat/data/session_store.dart';
 import 'package:followcat/data/pet_store.dart';
 
-class CatDetailLogic extends GetxController {
-  var name = ''.obs;
-  var birthday = ''.obs;
-  var gender = 1.obs;
-  var breeds = ''.obs;
-  var weight = ''.obs;
-  var status = ''.obs;
-  var weightCompany = ''.obs;
-  var url = ''.obs;
-  var spayed = false.obs;
-  var petPhotos = [].obs;
+class CatDetailLogic extends AppController {
+  final ValueNotifier<String> name = ValueNotifier<String>('');
+  final ValueNotifier<String> birthday = ValueNotifier<String>('');
+  final ValueNotifier<int> gender = ValueNotifier<int>(1);
+  final ValueNotifier<String> breeds = ValueNotifier<String>('');
+  final ValueNotifier<String> weight = ValueNotifier<String>('');
+  final ValueNotifier<String> status = ValueNotifier<String>('');
+  final ValueNotifier<String> weightCompany = ValueNotifier<String>('');
+  final ValueNotifier<String> url = ValueNotifier<String>('');
+  final ValueNotifier<bool> spayed = ValueNotifier<bool>(false);
+  final ValueNotifier<List<dynamic>> petPhotos =
+      ValueNotifier<List<dynamic>>(<dynamic>[]);
+
+  @override
+  void dispose() {
+    name.dispose();
+    birthday.dispose();
+    gender.dispose();
+    breeds.dispose();
+    weight.dispose();
+    status.dispose();
+    weightCompany.dispose();
+    url.dispose();
+    spayed.dispose();
+    petPhotos.dispose();
+    breedList.dispose();
+    weightList.dispose();
+    super.dispose();
+  }
 
   TextEditingController controller = TextEditingController();
   TextEditingController statusController = TextEditingController();
 
   TextEditingController weightController = TextEditingController();
-  var breedList = <String>[].obs;
-  var weightList = <String>[].obs;
+  final ValueNotifier<List<String>> breedList =
+      ValueNotifier<List<String>>(<String>[]);
+  final ValueNotifier<List<String>> weightList =
+      ValueNotifier<List<String>>(<String>[]);
 
-  var petId = Get.arguments;
+  String petId = '';
   PetInfo petInfo = PetInfo();
   List<String> genderList = ['Male', 'Female', 'Spay'];
   final multiPicker = ImagePicker();
@@ -79,10 +101,10 @@ class CatDetailLogic extends GetxController {
   Future getMultiImages(int index) async {
     final List<XFile> selectedImages = await multiPicker.pickMultiImage();
     if (selectedImages.isNotEmpty) {
-      if (index == petPhotos.length || petPhotos.isEmpty) {
-        petPhotos.add(selectedImages.last);
+      if (index == petPhotos.value.length || petPhotos.value.isEmpty) {
+        petPhotos.value.add(selectedImages.last);
       } else {
-        petPhotos[index] = selectedImages.last;
+        petPhotos.value[index] = selectedImages.last;
       }
       update();
     } else {
@@ -131,7 +153,7 @@ class CatDetailLogic extends GetxController {
     }
     FLoading.show();
 
-    var photos = petPhotos;
+    var photos = petPhotos.value;
     var index = [];
     if (photos.isNotEmpty) {
       for (var file in photos) {
@@ -173,7 +195,7 @@ class CatDetailLogic extends GetxController {
           await PetStore().loadPets();
           eventBus.fire(UpdatePetInfoEvent());
           // PetStore().setDefaultPetInfo(PetStore().defaultPetInfo);
-          Get.back(result: status.value);
+          Nav.back(status.value);
         }, parse: (data) {
           return data;
         }, onComplete: (s) {

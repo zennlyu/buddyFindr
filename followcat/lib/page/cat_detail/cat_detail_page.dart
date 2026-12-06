@@ -10,7 +10,7 @@ import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../util/f_route.dart';
@@ -49,105 +49,111 @@ class _CatDetailPageState extends State<CatDetailPage> {
                 title: "Cat Information",
               ),
               body: SingleChildScrollView(
-                child: Obx(() => Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(height: 25.h),
-                        Row(children: [
-                          Container(
-                            alignment: Alignment.centerLeft,
-                            padding: EdgeInsets.only(left: 34.w),
-                            margin: EdgeInsets.only(bottom: 18.w),
-                            width: 100.w,
-                            height: 40,
-                            child: Text("Profile".tr,
-                                style: FStyle.getHTS(14,
-                                    fontWeight: FontWeight.w700,
-                                    color: FColor.colorGrayB2B2B2)),
-                          ),
-                          SizedBox(
-                              width: MediaQuery.of(context).size.width - 100.w,
-                              child: Center(
-                                child: GestureDetector(
-                                    behavior: HitTestBehavior.opaque,
-                                    onTap: () async {
-                                      FRoute.push(FRoute.petProfilePickerPage,
-                                          arguments: {
-                                            "family": logic.petInfo.family
-                                          }, result: (v) {
-                                        if (v != null) {
-                                          logic.inputEvent(DetailType.url, v);
-                                        }
-                                      });
-                                    },
-                                    child: Stack(
-                                      children: [
-                                        ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(200),
-                                          child: Container(
-                                              width: 100,
-                                              height: 100,
-                                              color: FColor.borderBg,
-                                              alignment: Alignment.center,
-                                              child: logic.url.value.isEmpty
-                                                  ? const SizedBox(
-                                                      width: 100,
-                                                      height: 100,
-                                                    )
-                                                  : FImage(
-                                                      '',
-                                                      url: logic.url.value,
-                                                      width: 100,
-                                                      height: 100,
-                                                      fit: BoxFit.fitWidth,
-                                                    )),
-                                        ),
-                                        Positioned(
-                                            right: 5,
-                                            bottom: 0,
-                                            child: Image.asset(
-                                              "assets/icons_v2.1/cat_info_edit.png",
-                                              width: 24,
-                                              fit: BoxFit.fitWidth,
-                                            ))
-                                      ],
-                                    )),
-                              ))
-                        ]),
-                        SizedBox(
-                          height: 20.w,
-                        ),
-                        _inputItem(DetailType.name, logic, context),
-                        _inputItem(DetailType.gender, logic, context),
-                        _inputItem(DetailType.breeds, logic, context),
-                        _inputItem(DetailType.birthday, logic, context),
-                        _inputItem(DetailType.weight, logic, context),
-                        // _photoItem(ctrl),
-                        SizedBox(height: 44.w),
-                        ButtonWidget(
-                          title: 'OK'.tr,
-                          color: FColor.colorBlue4D5DFA,
-                          radius: 30,
-                          onTap: () {
-                            FocusScope.of(context).requestFocus(FocusNode());
-                            logic.ok();
-                          },
-                        ),
-                        SizedBox(height: 100.h),
-                        TextButton(
-                          onPressed: () {
-                            DelectedPetBottomSheet.show(context,
-                                logic.name.value, logic.petInfo.petId!);
-                          },
-                          child: Text("       Remove pet",
-                              style: FStyle.getBTS(12,
-                                  color: FColor.colorBlue4D5DFA)),
-                        ),
-                        // SizedBox(height: 10),
-                      ],
-                    )),
+                child: AnimatedBuilder(
+                    animation: logic,
+                    builder: (context, _) => Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(height: 25.h),
+                            Row(children: [
+                              Container(
+                                alignment: Alignment.centerLeft,
+                                padding: EdgeInsets.only(left: 34.w),
+                                margin: EdgeInsets.only(bottom: 18.w),
+                                width: 100.w,
+                                height: 40,
+                                child: Text("Profile".tr,
+                                    style: FStyle.getHTS(14,
+                                        fontWeight: FontWeight.w700,
+                                        color: FColor.colorGrayB2B2B2)),
+                              ),
+                              SizedBox(
+                                  width:
+                                      MediaQuery.of(context).size.width - 100.w,
+                                  child: Center(
+                                    child: GestureDetector(
+                                        behavior: HitTestBehavior.opaque,
+                                        onTap: () async {
+                                          FRoute.push(
+                                              FRoute.petProfilePickerPage,
+                                              arguments: {
+                                                "family": logic.petInfo.family
+                                              }, result: (v) {
+                                            if (v != null) {
+                                              logic.inputEvent(
+                                                  DetailType.url, v);
+                                            }
+                                          });
+                                        },
+                                        child: Stack(
+                                          children: [
+                                            ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(200),
+                                              child: Container(
+                                                  width: 100,
+                                                  height: 100,
+                                                  color: FColor.borderBg,
+                                                  alignment: Alignment.center,
+                                                  child: logic.url.value.isEmpty
+                                                      ? const SizedBox(
+                                                          width: 100,
+                                                          height: 100,
+                                                        )
+                                                      : FImage(
+                                                          '',
+                                                          url: logic.url.value,
+                                                          width: 100,
+                                                          height: 100,
+                                                          fit: BoxFit.fitWidth,
+                                                        )),
+                                            ),
+                                            Positioned(
+                                                right: 5,
+                                                bottom: 0,
+                                                child: Image.asset(
+                                                  "assets/icons_v2.1/cat_info_edit.png",
+                                                  width: 24,
+                                                  fit: BoxFit.fitWidth,
+                                                ))
+                                          ],
+                                        )),
+                                  ))
+                            ]),
+                            SizedBox(
+                              height: 20.w,
+                            ),
+                            _inputItem(DetailType.name, logic, context),
+                            _inputItem(DetailType.gender, logic, context),
+                            _inputItem(DetailType.breeds, logic, context),
+                            _inputItem(DetailType.birthday, logic, context),
+                            _inputItem(DetailType.weight, logic, context),
+                            // _photoItem(ctrl),
+                            SizedBox(height: 44.w),
+                            ButtonWidget(
+                              title: 'OK'.tr,
+                              color: FColor.colorBlue4D5DFA,
+                              radius: 30,
+                              onTap: () {
+                                FocusScope.of(context)
+                                    .requestFocus(FocusNode());
+                                logic.ok();
+                              },
+                            ),
+                            SizedBox(height: 100.h),
+                            TextButton(
+                              onPressed: () {
+                                DelectedPetBottomSheet.show(context,
+                                    logic.name.value, logic.petInfo.petId!);
+                              },
+                              child: Text("       Remove pet",
+                                  style: FStyle.getBTS(12,
+                                      color: FColor.colorBlue4D5DFA)),
+                            ),
+                            // SizedBox(height: 10),
+                          ],
+                        )),
               ),
             ));
   }
@@ -398,7 +404,7 @@ class _CatDetailPageState extends State<CatDetailPage> {
                                 case DetailType.breeds:
                                   FPickers.show(
                                       context,
-                                      logic.breedList,
+                                      logic.breedList.value,
                                       logic.breeds.value,
                                       (v) => logic.inputEvent(type, v));
 
@@ -406,7 +412,7 @@ class _CatDetailPageState extends State<CatDetailPage> {
                                 case DetailType.weight:
                                   FPickers.show(
                                       context,
-                                      logic.weightList,
+                                      logic.weightList.value,
                                       logic.weight.value,
                                       (String v) => logic.inputEvent(
                                           type,
