@@ -14,7 +14,7 @@ import 'package:blufi_plugin/blufi_plugin.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:followcat/util/nav.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:network_info_plus/network_info_plus.dart';
@@ -310,8 +310,9 @@ class _PairWifiPage extends State<PairWifiPage> {
                         }
                         set();
                       }
-                      Get.back();
-                      Get.back();
+                      if (!context.mounted) return;
+                      Navigator.of(context).pop();
+                      Navigator.of(context).pop();
                     },
                   ),
                   const SizedBox(height: 50)
@@ -327,6 +328,7 @@ class _PairWifiPage extends State<PairWifiPage> {
   }
 
   void _goTo() async {
+    final navigator = Navigator.of(context);
     // refresh collar data
     if (FUtil.isNotEmptyList(SessionStore().userInfo.wifis ?? [])) {
       if ((SessionStore().userInfo.wifis ?? [])
@@ -343,8 +345,8 @@ class _PairWifiPage extends State<PairWifiPage> {
     // navigate after setup
     if (p['form'] == FRoute.pairWifi) {
       // from edit flow
-      Get.back();
-      Get.back();
+      navigator.pop();
+      navigator.pop();
     } else {
       FRoute.push(FRoute.home);
     }

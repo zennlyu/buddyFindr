@@ -4,7 +4,7 @@ import 'package:followcat/common/f_color.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'register_code_logic.dart';
 
@@ -23,7 +23,7 @@ class _RegisterCodePage extends State<RegisterCodePage> {
   void initState() {
     logic.start();
     recognizerLogin.onTap = () {
-      Get.back();
+      Navigator.of(context).pop();
     };
     super.initState();
   }
@@ -74,7 +74,7 @@ class _RegisterCodePage extends State<RegisterCodePage> {
                         children: [
                           TextButton(
                               onPressed: () {
-                                Get.back(result: true);
+                                Navigator.of(context).pop(true);
                               },
                               child: Text(
                                 FUtil.isNotEmptyString(logic.phone.value)

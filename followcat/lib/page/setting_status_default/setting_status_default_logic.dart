@@ -9,6 +9,7 @@ import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/util/nav.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart' hide Image;
@@ -159,7 +160,7 @@ class SettingStatusDefaultLogic extends GetxController
           await PetStore().loadPets();
           eventBus.fire(UpdatePetInfoEvent());
           // PetStore().setDefaultPetInfo(PetStore().defaultPetInfo);
-          Get.back(result: status.value);
+          Nav.back(status.value);
         }, parse: (data) {
           return data;
         }, onComplete: (s) {

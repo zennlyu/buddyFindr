@@ -9,7 +9,7 @@ import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:followcat/core/event_bus.dart';
@@ -38,7 +38,7 @@ class _SettingPage extends State<SettingPage> {
   @override
   void initState() {
     recognizerLogin.onTap = () {
-      Get.back();
+      Navigator.of(context).pop();
     };
     super.initState();
   }
@@ -170,7 +170,7 @@ class _SettingPage extends State<SettingPage> {
                         FindLogic().update();
                         // AppLog.d("EventBus = $index");
                         AppState().notifyAppChanged();
-                        Get.back();
+                        Navigator.of(context).pop();
                       },
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -254,7 +254,7 @@ class _SettingPage extends State<SettingPage> {
                             SettingStatusDefaultLogic().update();
                             FindLogic().update();
                             AppState().notifyAppChanged();
-                            Get.back();
+                            Navigator.of(context).pop();
                           },
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -343,7 +343,7 @@ class _SettingPage extends State<SettingPage> {
                             SettingStatusDefaultLogic().update();
                             FindLogic().update();
                             AppState().notifyAppChanged();
-                            Get.back();
+                            Navigator.of(context).pop();
                           },
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceAround,

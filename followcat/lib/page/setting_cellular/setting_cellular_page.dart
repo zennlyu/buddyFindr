@@ -4,7 +4,7 @@ import 'package:followcat/common/f_color.dart';
 import 'package:followcat/page/setting_cellular/round_check_box.dart';
 
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -219,7 +219,7 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
               color: FColor.colorBlue108,
               radius: 30,
               onTap: () {
-                Get.back();
+                Navigator.of(context).pop();
               },
             ),
             Container()

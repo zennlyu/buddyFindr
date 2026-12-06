@@ -3,7 +3,7 @@ import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LightPage extends StatelessWidget {
@@ -48,7 +48,7 @@ class LightPage extends StatelessWidget {
             margin: EdgeInsets.symmetric(horizontal: 26.w),
             title: 'Got it'.tr,
             onTap: () {
-              Get.back();
+              Navigator.of(context).pop();
             },
           ),
           Container(
