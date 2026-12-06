@@ -6,7 +6,6 @@ import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/f_smart_refresher.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/model/chat_info.dart';
-import 'package:followcat/model/official_info.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_time.dart';
@@ -21,7 +20,6 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 import '../../common/storage_manager.dart';
 import 'package:followcat/core/event_bus.dart';
-import '../web_page.dart';
 import 'message_logic.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/app_ui_state.dart';
@@ -498,130 +496,6 @@ class _MessagePage extends State<MessagePage> {
             )
           ],
         ),
-      ),
-    );
-  }
-
-  _type(MessageLogic ctrl) {
-    return Obx(() => Container(
-          height: 45.w,
-          child: Row(
-            children: [
-              Expanded(
-                  child: GestureDetector(
-                onTap: () => ctrl.setType(MessageType.official),
-                behavior: HitTestBehavior.opaque,
-                child: Container(
-                  alignment: Alignment.center,
-                  child: Text('Official'.tr,
-                      style: ctrl.currentType.value == MessageType.official
-                          ? FStyle.getBTS(14.sp)
-                          : FStyle.getHTS(14.sp)),
-                ),
-              )),
-              Expanded(
-                  child: Stack(
-                children: [
-                  GestureDetector(
-                    onTap: () => ctrl.setType(MessageType.cats),
-                    behavior: HitTestBehavior.opaque,
-                    child: Container(
-                      alignment: Alignment.center,
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Expanded(child: SizedBox()),
-                          Text('Cats'.tr,
-                              style: ctrl.currentType.value == MessageType.cats
-                                  ? FStyle.getBTS(14.sp)
-                                  : FStyle.getHTS(14.sp)),
-                          Expanded(
-                              child: !AppUiState().haveCatChat
-                                  ? SizedBox()
-                                  : Row(
-                                      children: [
-                                        Container(
-                                          margin: EdgeInsets.only(
-                                              right: 10, bottom: 20),
-                                          decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(100),
-                                              color: Colors.red),
-                                          width: 7,
-                                          height: 7,
-                                        ),
-                                        Spacer()
-                                      ],
-                                    )),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              )),
-            ],
-          ),
-        ));
-  }
-
-  _oItem(OfficialInfo item, BuildContext context) {
-    return Container(
-      padding: EdgeInsets.only(top: 16),
-      decoration: BoxDecoration(
-          border: Border(
-        bottom: BorderSide(width: 0.2, color: FColor.textHint),
-      )),
-      child: Column(
-        children: [
-          GestureDetector(
-            onTap: () {
-              // ForgotPasswordPage
-              // FRoute.push(FRoute.forgotPassword);
-              Navigator.of(context).push(CupertinoPageRoute(builder: (context) {
-                return WebPage(
-                  initialUrl: 'http://www.followcat.us',
-                  title: 'Message',
-                );
-              }));
-            },
-            child: Container(
-                margin: EdgeInsets.only(left: 28, right: 28),
-                alignment: Alignment.center,
-                child: FUtil.isEmptyString(item.imageUrl!)
-                    ? SizedBox()
-                    : ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
-                        child: FImage(
-                          "",
-                          url: item.imageUrl,
-                          fit: BoxFit.fitWidth,
-                        ))),
-          ),
-          Container(
-            margin: EdgeInsets.only(left: 28, right: 28, top: 7, bottom: 7),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(item.title ?? '', style: FStyle.getBTS(16.sp)),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(TimeUtil.convertTime(int.parse(item.ts!)),
-                        textAlign: TextAlign.left, style: FStyle.getHTS(12.sp)),
-                    SizedBox(height: 5),
-                    Text("Followcat",
-                        textAlign: TextAlign.left,
-                        style: FStyle.getHTS(12.sp,
-                            color: FColor.colorBlue4D5DFA)),
-                  ],
-                )
-              ],
-            ),
-          )
-        ],
       ),
     );
   }

@@ -381,32 +381,6 @@ class _SettingPage extends State<SettingPage> {
     }
   }
 
-  Widget _pet(avt, petId, cId, item) {
-    return GestureDetector(
-        onTap: () {
-          widget.openEndDrawer.call();
-        },
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            FImage('assets/icons/cat.png',
-                width: 42.w,
-                height: 42.w,
-                url: PetStore().defaultPetInfo.avt,
-                radius: 100),
-            CircularPercentIndicator(
-              radius: 28.0,
-              lineWidth: 5.0,
-              animation: true,
-              percent: item.online == true ? item.battery * 0.01 : 0,
-              // percent: ctrl.percent*0.01,
-              circularStrokeCap: CircularStrokeCap.round,
-              progressColor: FColor.colorGreenBattery,
-            ),
-          ],
-        ));
-  }
-
   Widget _petOffline(avt, petId, cId, item) {
     return GestureDetector(
         onTap: () {},
@@ -618,20 +592,6 @@ class _SettingPage extends State<SettingPage> {
         'assets/icons/setting/$img.svg',
         width: 40.w,
         height: 40.w,
-      ),
-    );
-  }
-
-  Widget _imgSmall(String img, {Color? color}) {
-    return Container(
-      decoration: BoxDecoration(
-          color: color ?? c1, borderRadius: BorderRadius.circular(100)),
-      width: 36.w,
-      height: 36.w,
-      child: FSvgImage(
-        'assets/icons/setting/$img.svg',
-        width: 48.w,
-        height: 48.w,
       ),
     );
   }

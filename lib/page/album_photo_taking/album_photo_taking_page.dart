@@ -18,7 +18,6 @@ import 'package:followcat/model/pic_info.dart';
 
 import 'package:photo_view/photo_view.dart';
 
-import '../../base_widget/f_tips.dart';
 import '../../util/f_util.dart';
 
 //图库
@@ -257,29 +256,5 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                 ],
               ),
             ));
-  }
-
-  _showPhotoingToast() {
-    Widget toast = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 12.0),
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(50.0), color: FColor.borderBg
-          // color: Colors.greenAccent,
-          ),
-      child: Container(
-          margin: EdgeInsets.only(left: 10, right: 10),
-          width: MediaQuery.of(context).size.width,
-          height: 30,
-          child: Row(
-            children: [
-              Text(
-                "Photoing",
-                style: FStyle.getBTS(15),
-              ),
-            ],
-          )),
-    );
-
-    FTips.widget(toast, durationMs: 1500);
   }
 }

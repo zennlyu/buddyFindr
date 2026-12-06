@@ -1,11 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'logout_bottom_sheet.dart';
-import 'package:followcat/base_widget/simple_confirm_dialog.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/page/cat_info/cat_info_logic.dart';
 import 'package:followcat/util/f_route.dart';
-import 'package:followcat/util/f_util.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -154,72 +151,6 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                     alignment: Alignment.centerRight)),
             SizedBox(width: 15.w),
             Icon(Icons.keyboard_arrow_right, size: 20, color: FColor.textHint)
-          ],
-        ),
-      ),
-    );
-  }
-
-  _item(BuildContext context, int index) {
-    if (FUtil.lengthOfList(PetStore().removeDefaultList) > index)
-      return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () {
-            PetStore().setDefaultPetInfo(PetStore().removeDefaultList[index]);
-            setState(() {});
-          },
-          child: Container(
-            padding: EdgeInsets.only(bottom: 12.w),
-            alignment: Alignment.centerRight,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                // FSvgImage('assets/icons/sync_alt_black.svg', width: 20, height: 20),
-                SizedBox(width: 10.w),
-                FImage(
-                  'assets/icons/cat.png',
-                  width: 35.w,
-                  height: 35.w,
-                  radius: 100,
-                  url: PetStore().removeDefaultList[index].avt,
-                )
-              ],
-            ),
-          ));
-    return GestureDetector(
-      onTap: () {
-        SimpleConfirmDialog.show(
-            context: context,
-            content: '',
-            title: 'Add a pet'.tr,
-            cancelButtonString: 'Cat'.tr,
-            okButtonString: 'Dog'.tr,
-            onOK: () {
-              FRoute.push(FRoute.catInfo,
-                  arguments: {'form': FRoute.home, 'petType': PetType.dog});
-            },
-            onCancel: () {
-              FRoute.push(FRoute.catInfo,
-                  arguments: {'form': FRoute.home, 'petType': PetType.cat});
-            });
-      },
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        padding: EdgeInsets.only(bottom: 12.w),
-        alignment: Alignment.centerRight,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            Container(
-              width: 35.w,
-              height: 35.w,
-              decoration: BoxDecoration(
-                  color: FColor.borderBg,
-                  borderRadius: BorderRadius.circular(100)),
-              alignment: Alignment.center,
-              child:
-                  FSvgImage('assets/icons_v2.1/add.svg', width: 17, height: 17),
-            )
           ],
         ),
       ),

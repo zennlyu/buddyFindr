@@ -75,24 +75,6 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
     }
   }
 
-  Widget _connectiviryTitle(String string, FStyle fstyle) {
-    return Container(
-      // padding: EdgeInsets.symmetric(vertical: 20.w, horizontal: 20.w),
-      padding: EdgeInsets.only(left: 20.w, top: 30.w),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 20,
-          ),
-          Expanded(
-              child: Text(
-            string.tr,
-          )),
-        ],
-      ),
-    );
-  }
-
   @override
   void dispose() {
     _connectivitySubscription.cancel();
