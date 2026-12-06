@@ -951,3 +951,13 @@
 - App 文件 197→196；shim importers 111→110；analyze 0；全部门禁绿。
 
 **APP-01 仍 active**：下一步 pet 列表/详情页。
+
+---
+
+## Round 74 — 2026-12-06 · TipDialog 空 controller 清理
+
+- `TipDialog` / `TipBatteryDialog` 的 `GetBuilder<TipDialogController>` 状态从未被读取；
+- 直接返回 `Dialog`，删除 controller 文件；
+- App 文件 196→195；shim importers 110→109；analyze 0；全部门禁绿。
+
+**APP-01 仍 active**：下一步 pet 列表/详情页。
