@@ -14,7 +14,7 @@ import 'package:followcat/util/f_util.dart';
 import 'package:followcat/util/websocket_manager.dart';
 
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/core/event_bus.dart';
 import '../../util/f_route.dart';

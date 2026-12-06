@@ -9,7 +9,7 @@ import 'package:followcat/model/blufi_result_info.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:blufi_plugin/blufi_plugin.dart';
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:followcat/util/nav.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

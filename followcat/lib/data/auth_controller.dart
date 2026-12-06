@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:followcat/base_widget/f_tips.dart';
+import 'package:followcat/common/language.dart';
 import 'package:followcat/common/storage_manager.dart';
 import 'package:followcat/model/conf_info.dart';
 import 'package:followcat/model/user_info.dart';
@@ -12,7 +13,6 @@ import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:followcat/util/websocket_manager.dart';
 import 'package:followcat/core/util/device_id.dart';
-import 'package:followcat/compat/getx_shim.dart';
 
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/session_store.dart';

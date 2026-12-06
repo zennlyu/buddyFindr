@@ -4,8 +4,8 @@ import 'package:followcat/model/pet_info.dart';
 import 'package:followcat/base_widget/f_image.dart';
 
 import 'package:flutter/material.dart';
+import 'package:followcat/common/language.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:followcat/compat/getx_shim.dart';
 
 import '../../util/f_route.dart';
 import 'package:followcat/data/session_store.dart';
