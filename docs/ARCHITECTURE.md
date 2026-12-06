@@ -85,43 +85,48 @@ cmd/api ──▶ internal/<domain>/handler ──▶ service ──▶ reposito
 
 ## 4. App（`followcat/`）
 
-### 4.1 分层（当前真实依赖，含违规）
+### 4.1 分层（当前真实依赖）
 
 ```
-main.dart（入口；eventBus 已移到 core/event_bus.dart，入口不再被反向依赖）
-  page/ (139 文件, 73% LOC) ──▶ network/ (101 边) ──▶ Dio/interceptors ──▶ 后端
-        │                     └─▶ data/ (74 边)         │
-        ├─▶ model/                                   composer (envelope 解包)
-        └─▶ compat/getx_shim.dart (151 importers)      mock/demo_adapter
-  base_widget/ (34 文件) ──▶ network/ (3 文件直接发请求：违规)
+main.dart（入口；eventBus 在 core/event_bus.dart）
+  page/ (124 文件, 74% LOC) ──▶ network/ ──▶ Dio/interceptors ──▶ 后端
+        │                     └─▶ data/         │
+        ├─▶ model/                             composer (envelope 解包)
+        └─▶ compat/getx_shim.dart (123 importers)  mock/demo_adapter
+  base_widget/ (无 network 依赖)
+  data/ 按概念拆分：SessionStore / PetStore / SocialStore / LocationService /
+        BreedCatalog / AppUiState / AuthController（仅登录编排）
 ```
 
-已知违规（治理目标见 [`TASK_POOL.md`](TASK_POOL.md)）：
-- `page → network/data` 直接访问；`base_widget → network`。
-- `model → data`（模型读取全局状态）。
-- `network → base_widget`（网络层弹 toast）。
-- `data/user_data.dart` 是上帝对象（auth/pets/collars/WS/geolocation/navigation）。
+`tool/arch_check.dart` 强制分层规则，当前 **0 条违规**：
+- page 不再直接 import `network/service` 或 `network/composer`（页面通过 logic/service）；
+- `base_widget` 不访问 `data`/`network`；
+- `model` 不读取全局状态；
+- `network` 不依赖 `base_widget`（不再弹 toast）。
 
 ### 4.2 状态与导航（短期现实）
 
-- 兼容层 `compat/getx_shim.dart` 自实现 GetX 语义（Rx/Obx/GetBuilder/路由）。
-- `tool/arch_check.dart` 在 CI 中强制分层规则；**当前 0 条容忍违规**（network 不再依赖 UI，
-  model 不再依赖全局状态，base_widget 不再直接访问 data/network）。
-- `provider` 与 `go_router` 已在 `pubspec.yaml` 中声明，但**零引用**；`GetMaterialApp` 仍是入口。
-- 决策：保留 shim 作为过渡、逐步迁移到单一 `AppState` + go_router；不得新增 shim API。见 [ADR-0004](adr/0004-app-state-and-routing.md)。
+- 兼容层 `compat/getx_shim.dart` 自实现 GetX 语义（Rx/Obx/GetBuilder/路由），123 个文件 import；
+  全局 registry 现有 54 处 `Get.put`、11 处 `Get.delete`。
+- `provider` 与 `go_router` 已从 `pubspec.yaml` **移除**；`GetMaterialApp` 仍是入口。
+- 决策：保留 shim 作为只读过渡层、禁止新增 shim API；逐步迁移到单一 `AppState` + go_router。
+  见 [ADR-0004](adr/0004-app-state-and-routing.md)。
+- 死代码治理：`tool/reachable_check.dart` 在 CI 中要求所有 `lib/**.dart` 从 `main.dart` 可达。
 
 ### 4.3 设计系统
 
-- 颜色 token 在 `common/f_color.dart`（38 个），但仍有 555 处裸 `Color(0x..)`。
-- 文本样式/间距/圆角大量内联（82 `TextStyle(`, 69 `fontSize:`, 433 `EdgeInsets.*`）。
-- 对话框 5 套、Toast 3 套、Loading 3 套；禁止新增第 4 套，迁移清单在任务池。
+- 颜色 token 在 `common/f_color.dart`（38 个 token）；裸 `Color(0x..)`/`Colors.*` 仅剩 **114 处**，
+  `tool/ui_rules.dart` 基线只允许下降。
+- 文本样式/间距/圆角仍有大量内联；硬编码 CJK 字符串 462 处，基线只允许下降。
+- 弹窗统一走 `PopupWindow.showSheet`；toast 统一 `FTips`/OKToast；loading 统一 `FLoading`。
+  禁止新增并行实现。
 
 ## 5. 契约与数据所有权
 
 | 概念 | 权威来源 | 说明 |
 |---|---|---|
-| HTTP 接口 | `api/openapi.yaml` | 当前与 Go 路由存在漂移（tag/email 家族未实现、3 条线上路由未记录） |
-| 响应信封 | `pkg/httpserver.StandardResponse` | `code=0` 成功；错误时 `code` 复用 HTTP 状态；OpenAPI 中 78 条 200 响应以 `allOf` 引用 |
+| HTTP 接口 | `api/openapi.yaml` | 72 paths / 83 ops；与 Go 路由双向 parity 由测试强制；tag/email 家族未实现，已标 deprecated（API-01） |
+| 响应信封 | `pkg/httpserver.StandardResponse` | `code=0` 成功；错误时 `code` 复用 HTTP 状态；OpenAPI 中 83 条 200 响应全部以 `allOf` 引用 |
 | 鉴权 | `pkg/httpserver.AuthMiddleware` + `auth.JWTManager` | Bearer access token；WS 同样用 header；multipart 上传仅 Bearer（ADR-0006） |
 | 请求签名 | `pkg/httpserver.SignMiddleware`（服务端）/ `lib/core/util/fc_sign.dart`（客户端） | 仅写请求 |
 | 数据库 schema | `ft-backend-go/migrations/000001_init_schema.up.sql` | 唯一 migration；`pkg/postgres/queries` 已删除（无 sqlc） |
