@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/compat/getx_shim.dart';
 
-import '../util/f_route.dart';
+import '../../util/f_route.dart';
 
 class LogoutBottomSheet {
   static Future openModalBottomSheet({required BuildContext context}) async {

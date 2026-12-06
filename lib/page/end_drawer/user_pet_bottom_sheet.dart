@@ -3,10 +3,10 @@ import 'package:followcat/common/f_color.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../data/user_data.dart';
-import '../model/pet_info.dart';
-import '../util/websocket_manager.dart';
-import 'f_image.dart';
+import '../../data/user_data.dart';
+import '../../model/pet_info.dart';
+import '../../util/websocket_manager.dart';
+import '../../base_widget/f_image.dart';
 
 class UserPetBottomSheet extends StatefulWidget {
   String petId;

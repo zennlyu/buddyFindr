@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:followcat/base_widget/f_image.dart';
-import 'package:followcat/base_widget/logout_bottom_sheet.dart';
+import 'logout_bottom_sheet.dart';
 import 'package:followcat/base_widget/simple_confirm_dialog.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/data/user_data.dart';
@@ -10,7 +10,7 @@ import 'package:followcat/util/f_util.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../base_widget/user_pet_bottom_sheet.dart';
+import 'user_pet_bottom_sheet.dart';
 import '../web_page.dart';
 import 'end_drawer_logic.dart';
 

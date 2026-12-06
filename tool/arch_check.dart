@@ -10,15 +10,9 @@
 
 import 'dart:io';
 
-/// (rule id, file) pairs that are still tolerated. Keep this list shrinking.
-const Map<String, Set<String>> knownViolations = {
-  // Bottom sheets that read global stores directly (APP-11).
-  'base_widget->data': {
-    'lib/base_widget/logout_bottom_sheet.dart',
-    'lib/base_widget/pet_bottom_sheet.dart',
-    'lib/base_widget/user_pet_bottom_sheet.dart',
-  },
-};
+/// (rule id, file) pairs that are still tolerated. Empty as of round 3: the
+/// rules are now absolute. Add an entry only with a TASK_POOL id and a plan.
+const Map<String, Set<String>> knownViolations = {};
 
 String normalize(String from, String uri) {
   if (uri.startsWith('package:followcat/')) {

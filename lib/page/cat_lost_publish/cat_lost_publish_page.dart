@@ -21,7 +21,7 @@ import '../../base_widget/button_widget.dart';
 import '../../base_widget/f_image.dart';
 import '../../base_widget/f_pickers.dart';
 import '../../base_widget/f_tips.dart';
-import '../../base_widget/pet_bottom_sheet.dart';
+import 'pet_bottom_sheet.dart';
 import '../../base_widget/popup_window.dart';
 import '../../base_widget/take_picture_bottom_sheet.dart';
 import '../../data/user_data.dart';

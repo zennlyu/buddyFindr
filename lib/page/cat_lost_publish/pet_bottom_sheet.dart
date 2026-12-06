@@ -1,9 +1,9 @@
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
 
-import '../data/user_data.dart';
-import '../model/pet_info.dart';
-import 'f_image.dart';
+import '../../data/user_data.dart';
+import '../../model/pet_info.dart';
+import '../../base_widget/f_image.dart';
 
 class PetBottomSheet extends StatefulWidget {
   String petId;
