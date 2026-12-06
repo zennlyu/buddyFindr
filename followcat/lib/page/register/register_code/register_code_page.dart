@@ -78,7 +78,7 @@ class _RegisterCodePage extends State<RegisterCodePage> {
                               },
                               child: Text(
                                 FUtil.isNotEmptyString(logic.phone.value)
-                                    ? 'Change the Email Adress'.tr
+                                    ? 'Change the Email Address'.tr
                                     : 'Change the phone number'.tr,
                                 style: FStyle.getBTS(14.sp,
                                     color: FColor.textClick),

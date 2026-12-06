@@ -79,7 +79,7 @@ class FPickers {
                 color: FColor.textHint,
               ),
             )), onConfirm: (p, position) async {
-      onResult?.call(position == 0 ? 'Enlgish' : 'Simplified Chinese'.tr);
+      onResult?.call(position == 0 ? 'English' : 'Simplified Chinese'.tr);
       if (position == 0) {
         StorageManager.sharedPreferences
             .setString(FStorageKey.language, 'en_US');
