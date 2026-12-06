@@ -174,3 +174,5 @@
 | DONE-85 | 修复 6 处 async gap 后使用 BuildContext；删除 login 的空 loading 辅助，infos 81→75 | followcat `c04d274` |
 | DONE-86 | 将 `use_build_context_synchronously` 与 `unrelated_type_equality_checks` 提升为 error | followcat `e2630bf` |
 | DONE-87 | isEmpty/字符串插值/枚举命名/局部下划线归一，infos 75→49 | followcat `c55a7ae` |
+| DONE-88 | 22 个 createState 公开类型、9 个多余 Container、死字段/类型/lint 清零：**0 diagnostics** | followcat `ec2dc01` |
+| DONE-89 | CI 改为 `flutter analyze --fatal-infos`，锁定零诊断 | followcat `8185b8d` |

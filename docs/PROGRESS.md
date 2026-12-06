@@ -589,3 +589,15 @@
 | `c55a7ae` | 11 个模型的 `length == 0` → `isEmpty`；3 处字符串拼接 → 插值；`CaptureModes`/`RescueType` 枚举值改为 lowerCamelCase 并迁移调用点；`no_leading_underscores` 自动修正（含 1 处参数遮蔽修复） | 0 errors / 0 warnings；infos 75→**49** |
 
 **Round 41 结束基线**：App 204 文件、0 errors / 0 warnings / 49 infos；arch 0；reachable 204/204；shim 123/123；ui 462/114/0；后端 18 包全绿。
+
+---
+
+## Round 42 — 2026-12-06 · analyzer 零诊断里程碑
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `ec2dc01` | 22 个 `createState` 返回公开 `State<Widget>`；删除 9 个多余 `Container` 包装、find/lost-pet 死字段；`var` → 显式 `int?/Object?/StreamSubscription?`；`Lost_pet_deatil_info.dart` 更名 `lost_pet_detail_info.dart`；函数类型参数与剩余拼接/插值修正 | **0 errors / 0 warnings / 0 infos** |
+| `3cc2c30` | 裸色值基线 114→110（删除注释中的色值） | ui 462/110/0 |
+| `8185b8d` | CI 从 warnings-fatal 升级为 `flutter analyze --fatal-infos` | 锁定零诊断 |
+
+**Round 42 结束基线**：App 204 文件、**0 errors / 0 warnings / 0 infos**；arch 0；reachable 204/204；shim 123/123；ui 462/110/0；后端 18 包全绿。
