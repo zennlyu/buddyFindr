@@ -62,10 +62,7 @@ class RescueLogic extends GetxController with SubscriptionTracker {
 
   getDistance(num la, num lo) {
     return FUtil.getDistanceUnit(
-        la,
-        lo,
-        LocationService().currentPosition.latitude,
-        LocationService().currentPosition.longitude);
+        la, lo, LocationService().latitude, LocationService().longitude);
   }
 
   changeItemStatus(String petId, int status) async {

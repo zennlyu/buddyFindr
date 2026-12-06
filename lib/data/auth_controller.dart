@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:followcat/base_widget/f_tips.dart';
-import 'package:followcat/base_widget/tip_dialog/tip_dialog.dart';
 import 'package:followcat/common/storage_manager.dart';
 import 'package:followcat/model/conf_info.dart';
 import 'package:followcat/model/user_info.dart';
@@ -41,10 +40,8 @@ class AuthController {
       AppLog.d('token missing');
       return;
     }
-    bool handlePermission = await LocationService().ensurePermission();
-    if (handlePermission == false) {
-      return;
-    }
+    // Location is a best-effort enrichment; it must never block login.
+    await LocationService().ensurePermission();
     FLoading.show();
     await LocationService().getCurrentPosition();
     //存储token数据
@@ -81,24 +78,25 @@ class AuthController {
   //登陆成功后 加跳转逻辑
   loginAfter(UserToken token) async {
     await loginSuccess(token);
-    if (LocationService().serviceEnabled) {
-      Get.dialog(TipDialog('Please turn on the mobile location service'.tr));
+    if (!LocationService().locationEnabled) {
+      // Non-blocking: the user can still use the app; map features will ask
+      // again when they actually need a position.
+      FTips.toast('Please turn on the mobile location service'.tr);
+    }
+    if (FUtil.isEmptyString(SessionStore().userInfo.email ?? '')) {
+      // FRoute.offAndToNamed(FRoute.bindEmail);
+      return;
+    } else if (SessionStore().userInfo.hasPwd != true) {
+      FRoute.push(FRoute.createAccountSetPwdPage);
+      return;
     } else {
-      if (FUtil.isEmptyString(SessionStore().userInfo.email ?? '')) {
-        // FRoute.offAndToNamed(FRoute.bindEmail);
-        return;
-      } else if (SessionStore().userInfo.hasPwd != true) {
-        FRoute.push(FRoute.createAccountSetPwdPage);
-        return;
-      } else {
-        StorageManager.sharedPreferences.setBool(FStorageKey.hasLogin, true);
-      }
+      StorageManager.sharedPreferences.setBool(FStorageKey.hasLogin, true);
+    }
 
-      if (FUtil.isEmptyList(PetStore().petInfoList)) {
-        FRoute.offAndToNamed(FRoute.catRegister);
-      } else {
-        FRoute.offAndToNamed(FRoute.home);
-      }
+    if (FUtil.isEmptyList(PetStore().petInfoList)) {
+      FRoute.offAndToNamed(FRoute.catRegister);
+    } else {
+      FRoute.offAndToNamed(FRoute.home);
     }
   }
 

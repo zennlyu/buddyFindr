@@ -35,10 +35,8 @@ class HomeLogic extends GetxController {
   uploadPetLocation() async {
     await LocationService().getCurrentPosition();
     await FComposer.compose(
-        FService.uploadPetNoCollarLocation(
-            PetStore().defaultPetInfo.petId,
-            LocationService().currentPosition.longitude,
-            LocationService().currentPosition.latitude),
+        FService.uploadPetNoCollarLocation(PetStore().defaultPetInfo.petId,
+            LocationService().longitude, LocationService().latitude),
         FRequestCallback(
             onSuccess: (data) async {},
             parse: (data) {

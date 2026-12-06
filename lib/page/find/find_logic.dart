@@ -35,8 +35,7 @@ class FindLogic extends GetxController with SubscriptionTracker {
   Completer<GoogleMapController> gmapCtrl = Completer();
   Map<MarkerId, Marker> markers = <MarkerId, Marker>{}.obs;
   CameraPosition mapCenter = CameraPosition(
-    target: LatLng(LocationService().currentPosition.latitude,
-        LocationService().currentPosition.longitude),
+    target: LatLng(LocationService().latitude, LocationService().longitude),
     // target: LatLng(22.766878,113.926744),
     zoom: 13,
   );
@@ -174,8 +173,8 @@ class FindLogic extends GetxController with SubscriptionTracker {
     distance.value = FUtil.getDistance(
         PetStore().defaultCollarInfo.la ?? 0.0,
         PetStore().defaultCollarInfo.lo ?? 0.0,
-        LocationService().currentPosition.latitude,
-        LocationService().currentPosition.longitude);
+        LocationService().latitude,
+        LocationService().longitude);
   }
 
   void initData() async {
@@ -403,8 +402,8 @@ class FindLogic extends GetxController with SubscriptionTracker {
 
   void addUser() async {
     LatLng latLng = LatLng(
-      LocationService().currentPosition.latitude,
-      LocationService().currentPosition.longitude,
+      LocationService().latitude,
+      LocationService().longitude,
     );
     var bd = await rootBundle.load("assets/icons/my_location.png");
 
@@ -431,8 +430,8 @@ class FindLogic extends GetxController with SubscriptionTracker {
       (PetStore().defaultCollarInfo.lo ?? 0.0).toDouble(),
     ));
     points.add(LatLng(
-      LocationService().currentPosition.latitude,
-      LocationService().currentPosition.longitude,
+      LocationService().latitude,
+      LocationService().longitude,
     ));
     AppLog.d('Number of points: ${points.length}');
     return points;
@@ -447,10 +446,10 @@ class FindLogic extends GetxController with SubscriptionTracker {
   _updateLatLng() async {
     AppLog.d('_updateLatLng');
     final GoogleMapController mapCtrl = await gmapCtrl.future;
-    num minLat = LocationService().currentPosition.latitude;
-    num minLng = LocationService().currentPosition.longitude;
-    num maxLat = LocationService().currentPosition.latitude;
-    num maxLng = LocationService().currentPosition.longitude;
+    num minLat = LocationService().latitude;
+    num minLng = LocationService().longitude;
+    num maxLat = LocationService().latitude;
+    num maxLng = LocationService().longitude;
     final collarLo = PetStore().defaultCollarInfo.lo;
     final collarLa = PetStore().defaultCollarInfo.la;
     if (collarLo != null && minLng > collarLo) {

@@ -336,10 +336,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
 
   String getDistance(num la, num lo) {
     return FUtil.getDistanceUnit(
-        la,
-        lo,
-        LocationService().currentPosition.latitude,
-        LocationService().currentPosition.longitude);
+        la, lo, LocationService().latitude, LocationService().longitude);
   }
 
   // 分页指示器

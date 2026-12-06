@@ -1,9 +1,9 @@
 // ============================================================================
 // location_service.dart — device location state and permissions
 // ============================================================================
-// Extracted verbatim from the former UserData god object so session state no longer owns geolocation.
-// NOTE: APP-LOC-01 tracks a suspected inverted `serviceEnabled` check in
-// ensurePermission/loginAfter; behaviour is intentionally unchanged here.
+// Extracted from the former UserData god object so session state no longer
+// owns geolocation. Login must not depend on location: permission is requested
+// best-effort, and callers use the null-safe latitude/longitude getters.
 
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/core/config/demo_config.dart';
@@ -15,8 +15,12 @@ class LocationService {
   LocationService._();
 
   final GeolocatorPlatform _platform = GeolocatorPlatform.instance;
-  late Position currentPosition;
-  bool serviceEnabled = true;
+  Position? _currentPosition;
+  bool locationEnabled = true;
+
+  bool get hasPosition => _currentPosition != null;
+  double get latitude => _currentPosition?.latitude ?? 0;
+  double get longitude => _currentPosition?.longitude ?? 0;
 
   Future<void> getCurrentPosition() async {
     final androidSettings = AndroidSettings(
@@ -25,27 +29,29 @@ class LocationService {
       forceLocationManager: true,
       timeLimit: const Duration(seconds: 4),
     );
-    currentPosition = (await _platform.getLastKnownPosition())!;
-    AppLog.d(
-        'currentPosition = ${currentPosition.latitude} ${currentPosition.longitude}');
     try {
-      await _platform
-          .getCurrentPosition(locationSettings: androidSettings)
-          .then((value) {
-        currentPosition = value;
-        AppLog.d('currentPosition2 = ${value.latitude} ${value.longitude}');
-      });
-    } catch (_) {}
+      final last = await _platform.getLastKnownPosition();
+      if (last != null) {
+        _currentPosition = last;
+        AppLog.d('last known position = ${last.latitude} ${last.longitude}');
+      }
+      final value =
+          await _platform.getCurrentPosition(locationSettings: androidSettings);
+      _currentPosition = value;
+      AppLog.d('current position = ${value.latitude} ${value.longitude}');
+    } catch (e) {
+      AppLog.d('location unavailable: $e');
+    }
   }
 
   Future<bool> ensurePermission() async {
     if (DemoConfig.enabled) {
-      // Demo mode: pretend location is granted so login can proceed.
-      serviceEnabled = false;
+      // Demo mode: pretend location is granted so the app can proceed.
+      locationEnabled = false;
       return true;
     }
-    serviceEnabled = await _platform.isLocationServiceEnabled();
-    if (serviceEnabled) {
+    locationEnabled = await _platform.isLocationServiceEnabled();
+    if (!locationEnabled) {
       AppLog.d('Location services are disabled.');
       return false;
     }
