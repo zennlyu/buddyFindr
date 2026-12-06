@@ -1082,3 +1082,14 @@
 - App 文件 193→192；shim 104→103；Get.put 34→30；analyze 0。
 
 **APP-01 仍 active**：剩余 find/place/friends/pair/album 等页面。
+
+---
+
+## Round 86 — 2026-12-06 · APP-01 delete-flow 切片
+
+- 账号删除、宠物删除、项圈复位三页自持 controller；
+- 移除 `Get.put`，补 `start()`/`close()`；
+- 账号删除页不再 import shim；
+- Get.put 30→27；shim 103→102；analyze 0。
+
+**APP-01 仍 active**：剩余 find/place/friends/pair/album/cat-register。
