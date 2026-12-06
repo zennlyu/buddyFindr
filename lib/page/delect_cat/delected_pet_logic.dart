@@ -9,7 +9,7 @@ import '../../network/service/f_service.dart';
 
 class DelectedPetLogic extends GetxController {
   var pageController = PageController();
-  var textController =TextEditingController();
+  var textController = TextEditingController();
   var sendText = '${'Send'.tr}'.obs;
   bool canSendCode = true;
   int codeLength = 60;
@@ -20,17 +20,18 @@ class DelectedPetLogic extends GetxController {
     super.onInit();
   }
 
-  popPage(BuildContext context){
+  popPage(BuildContext context) {
     Navigator.pop(context);
   }
 
-  nextPage(int index){
-    pageController.animateToPage(index,duration: const Duration(milliseconds: 200), curve: Curves.linear);
+  nextPage(int index) {
+    pageController.animateToPage(index,
+        duration: const Duration(milliseconds: 200), curve: Curves.linear);
   }
 
   removePet(String petId) async {
     await FComposer.compose(
-        FService.removePet(petId,code.value),
+        FService.removePet(petId, code.value),
         FRequestCallback(onSuccess: (d) {
           nextPage(2); //跳转结果页
         }, parse: (data) {

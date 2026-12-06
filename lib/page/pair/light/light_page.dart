@@ -8,13 +8,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'light_logic.dart';
 
-
 class LightPage extends StatelessWidget {
   final logic = Get.put(LightLogic());
   TapGestureRecognizer recognizer = TapGestureRecognizer();
-
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -29,13 +25,17 @@ class LightPage extends StatelessWidget {
           Container(
             alignment: Alignment.centerLeft,
             margin: EdgeInsets.only(left: 33),
-            child: Text('Not seeing a light',style: FStyle.getBTS(36.sp),textAlign: TextAlign.center),
+            child: Text('Not seeing a light',
+                style: FStyle.getBTS(36.sp), textAlign: TextAlign.center),
           ),
           SizedBox(height: 50.w),
           Container(
             alignment: Alignment.centerLeft,
             margin: EdgeInsets.only(left: 33),
-            child: Text('Long click for the buttom\n or Try charging the divice for 30 mins'.tr,style: FStyle.getPTS(16.sp)),
+            child: Text(
+                'Long click for the buttom\n or Try charging the divice for 30 mins'
+                    .tr,
+                style: FStyle.getPTS(16.sp)),
           ),
           Container(
             alignment: Alignment.center,
@@ -48,7 +48,7 @@ class LightPage extends StatelessWidget {
             color: FColor.colorBlue6C8AF4,
             margin: EdgeInsets.symmetric(horizontal: 26.w),
             title: 'Got it'.tr,
-            onTap: (){
+            onTap: () {
               Get.back();
             },
           ),
@@ -63,8 +63,8 @@ class LightPage extends StatelessWidget {
                 text: TextSpan(children: [
                   TextSpan(
                       text: 'If non of the above work, contact:',
-                      style: TextStyle(
-                          fontSize: 12.sp, color: FColor.textHint)),
+                      style:
+                          TextStyle(fontSize: 12.sp, color: FColor.textHint)),
                   TextSpan(
                       text: 'support.followcat.us'.tr,
                       style: TextStyle(

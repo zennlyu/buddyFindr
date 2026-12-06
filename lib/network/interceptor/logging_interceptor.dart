@@ -1,4 +1,3 @@
-
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:logger/logger.dart';
@@ -19,13 +18,14 @@ class LogsInterceptors extends InterceptorsWrapper {
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
-    Logger().d(err.response??"");
+    Logger().d(err.response ?? "");
     super.onError(err, handler);
   }
 
   @override
   void onResponse(Response response, ResponseInterceptorHandler handler) {
-    debugPrint('--- 返回的${response.requestOptions.baseUrl}${response.requestOptions.path} ----');
+    debugPrint(
+        '--- 返回的${response.requestOptions.baseUrl}${response.requestOptions.path} ----');
     Logger().d(response.data);
     super.onResponse(response, handler);
   }

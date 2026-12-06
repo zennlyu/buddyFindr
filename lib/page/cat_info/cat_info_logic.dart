@@ -1,4 +1,3 @@
-
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
@@ -102,7 +101,7 @@ class CatInfoLogic extends GetxController {
         spayed.value ? (genderInt.value == 1 ? 3 : 4) : genderInt.value;
     PetInfo petInfo = PetInfo(
         name: name.value,
-        weight:FUtil.uploadPetWeight(weight.value),
+        weight: FUtil.uploadPetWeight(weight.value),
         birthday: birthday.value,
         gender: postGender,
         avt: url.value,
@@ -118,7 +117,8 @@ class CatInfoLogic extends GetxController {
           if (Get.arguments != null && Get.arguments['form'] == FRoute.home) {
             Get.back();
           } else {
-            FRoute.offAndToNamed(FRoute.pairFirst, arguments: {'petId': petInfo.petId});
+            FRoute.offAndToNamed(FRoute.pairFirst,
+                arguments: {'petId': petInfo.petId});
           }
         }, parse: (data) {
           return data;
@@ -143,7 +143,9 @@ class CatInfoLogic extends GetxController {
         ? (BaseData().breedInfo.cat ?? <String>[])
         : (BaseData().breedInfo.dog ?? <String>[]);
 
-    weightList.value = petType == PetType.cat ? PetInfo().catWightList: PetInfo().dogWightList;
+    weightList.value = petType == PetType.cat
+        ? PetInfo().catWightList
+        : PetInfo().dogWightList;
     update();
     super.onInit();
   }

@@ -18,7 +18,6 @@ import '../../model/pet_info.dart';
 import 'setting_logic.dart';
 import 'package:followcat/page/setting_status_default/setting_status_default_logic.dart';
 
-
 class SettingPage extends StatefulWidget {
   final Function openEndDrawer;
   SettingPage(this.openEndDrawer);
@@ -58,20 +57,21 @@ class _SettingPage extends State<SettingPage> {
     Widget toast = Container(
       padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 12.0),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(50.0),
-        color: FColor.borderBg
-        // color: Colors.greenAccent,
-      ),
+          borderRadius: BorderRadius.circular(50.0), color: FColor.borderBg
+          // color: Colors.greenAccent,
+          ),
       child: Container(
-        margin: EdgeInsets.only(left: 10, right: 10),
-        width: MediaQuery.of(context).size.width,
-        height: 30,
-        child: Row(
-          children: [
-            Text("Switch to $_toast", style: FStyle.getBTS(15),),
-          ],
-        )
-      ),
+          margin: EdgeInsets.only(left: 10, right: 10),
+          width: MediaQuery.of(context).size.width,
+          height: 30,
+          child: Row(
+            children: [
+              Text(
+                "Switch to $_toast",
+                style: FStyle.getBTS(15),
+              ),
+            ],
+          )),
     );
 
     fToast.showToast(
@@ -94,32 +94,31 @@ class _SettingPage extends State<SettingPage> {
                 onTap: () {
                   widget.openEndDrawer.call();
                 },
-                child:Stack(
+                child: Stack(
                   alignment: Alignment.center,
                   children: [
                     FImage('assets/icons/cat.png',
                         width: 42.w,
                         height: 42.w,
                         url: UserData().defaultPetInfo.avt,
-                        radius: 100
-                    ),
+                        radius: 100),
                     CircularPercentIndicator(
                       radius: 28.0,
                       lineWidth: 5.0,
                       animation: true,
-                      percent: UserData().isNotCollarPet(UserData().defaultPetInfo.petId)
+                      percent: UserData()
+                              .isNotCollarPet(UserData().defaultPetInfo.petId)
                           ? 0
                           : UserData().defaultCollarInfo.online != false
-                          ? (UserData().defaultCollarInfo.battery ?? 0) *0.01
-                          : 0,
+                              ? (UserData().defaultCollarInfo.battery ?? 0) *
+                                  0.01
+                              : 0,
                       // percent: ctrl.percent*0.01,
-                      circularStrokeCap:
-                      CircularStrokeCap.round,
+                      circularStrokeCap: CircularStrokeCap.round,
                       progressColor: FColor.colorGreenBattery,
                     ),
                   ],
-                )
-            ),
+                )),
             Padding(padding: EdgeInsets.only(right: 20))
           ],
         ),
@@ -128,12 +127,11 @@ class _SettingPage extends State<SettingPage> {
             await UserData().userCollars();
             eventBus.fire(UpdateCollarListEvent());
           },
-          child: ListView(
-              children: [
-                SizedBox(height: 30),
-                ...List.generate(petInfoListLength, (index) => _item(index, ctrl)).toList(),
-              ]
-          ),
+          child: ListView(children: [
+            SizedBox(height: 30),
+            ...List.generate(petInfoListLength, (index) => _item(index, ctrl))
+                .toList(),
+          ]),
         ),
       ),
     );
@@ -148,7 +146,7 @@ class _SettingPage extends State<SettingPage> {
         alignment: Alignment.topRight,
         children: [
           Container(
-            width: MediaQuery.of(context).size.width/2,
+            width: MediaQuery.of(context).size.width / 2,
             decoration: BoxDecoration(
                 color: Colors.white, // 背景色
                 borderRadius: BorderRadius.circular((30)),
@@ -156,24 +154,30 @@ class _SettingPage extends State<SettingPage> {
                   BoxShadow(
                       blurRadius: 10,
                       offset: Offset.zero,
-                      color: Colors.grey.withValues(alpha: 0.2)
-                  )
-                ]
-            ),
-            margin: EdgeInsets.only(left: 20.w, right: 190.w, bottom: 20.w, top: 1.w),
+                      color: Colors.grey.withValues(alpha: 0.2))
+                ]),
+            margin: EdgeInsets.only(
+                left: 20.w, right: 190.w, bottom: 20.w, top: 1.w),
             padding: EdgeInsets.only(left: 10.w, right: 10.w, top: 10.w),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
                   padding: EdgeInsets.only(left: 15),
-                  child: Text("${UserData().petInfoList[index].name}", style: FStyle.getHTS(13),),
+                  child: Text(
+                    "${UserData().petInfoList[index].name}",
+                    style: FStyle.getHTS(13),
+                  ),
                 ),
                 Container(
-                    margin: EdgeInsets.only(bottom: 10.w,),
+                    margin: EdgeInsets.only(
+                      bottom: 10.w,
+                    ),
                     child: InkWell(
                       onTap: () {
-                        UserData().setDefaultPetInfo(UserData().petInfoList[index],);
+                        UserData().setDefaultPetInfo(
+                          UserData().petInfoList[index],
+                        );
                         eventBus.fire(UpdateBatteryPercent(0, false));
                         _showToast("${UserData().petInfoList[index].name}");
                         SettingStatusDefaultLogic().update();
@@ -194,20 +198,25 @@ class _SettingPage extends State<SettingPage> {
                           _settingLink(),
                         ],
                       ),
-                    )
-                )
+                    ))
               ],
             ),
           ),
-          if ( UserData().defaultPetInfo.petId == UserData().petInfoList[index].petId) Container(
-            margin: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 20.w, top: 1.w),
-            child: FSvgImage("assets/icons/status_reminder.svg"),
-          ),
+          if (UserData().defaultPetInfo.petId ==
+              UserData().petInfoList[index].petId)
+            Container(
+              margin: EdgeInsets.only(
+                  left: 20.w, right: 20.w, bottom: 20.w, top: 1.w),
+              child: FSvgImage("assets/icons/status_reminder.svg"),
+            ),
         ],
       );
     } else {
-      if ( UserData().CollarPetInfoList.contains(UserData().petInfoList[index]) ) {
-        int collarIndex = UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId);
+      if (UserData()
+          .CollarPetInfoList
+          .contains(UserData().petInfoList[index])) {
+        int collarIndex = UserData().collarList.indexWhere(
+            (item) => item.petId == UserData().petInfoList[index].petId);
         print("collarIndex : $collarIndex");
         CollarInfo item = UserData().collarList[collarIndex];
         // 已绑定,显示离线
@@ -220,26 +229,40 @@ class _SettingPage extends State<SettingPage> {
                   color: Colors.grey.withValues(alpha: 0.4), // 背景色
                   borderRadius: BorderRadius.circular((30)),
                 ),
-                margin: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 20.w, top: 1.w),
+                margin: EdgeInsets.only(
+                    left: 20.w, right: 20.w, bottom: 20.w, top: 1.w),
                 padding: EdgeInsets.only(left: 10.w, right: 10.w, top: 10.w),
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
                         padding: EdgeInsets.only(left: 15),
-                        child: Text("${UserData().petInfoList[index].name}", style: FStyle.getHTS(13),),
+                        child: Text(
+                          "${UserData().petInfoList[index].name}",
+                          style: FStyle.getHTS(13),
+                        ),
                       ),
                       Container(
-                        margin: EdgeInsets.only(bottom: 10.w,),
+                        margin: EdgeInsets.only(
+                          bottom: 10.w,
+                        ),
                         child: InkWell(
                           onTap: () {
-                            UserData().setDefaultPetInfo(UserData().petInfoList[index],);
-                            eventBus.fire(
-                                UpdateBatteryPercent(
-                                    UserData().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery ?? 0,
-                                    false
-                                )
+                            UserData().setDefaultPetInfo(
+                              UserData().petInfoList[index],
                             );
+                            eventBus.fire(UpdateBatteryPercent(
+                                UserData()
+                                        .collarList[UserData()
+                                            .collarList
+                                            .indexWhere((item) =>
+                                                item.petId ==
+                                                UserData()
+                                                    .petInfoList[index]
+                                                    .petId)]
+                                        .battery ??
+                                    0,
+                                false));
                             _showToast("${UserData().petInfoList[index].name}");
                             print("EventBus = " + '$index');
                             SettingStatusDefaultLogic().update();
@@ -266,14 +289,15 @@ class _SettingPage extends State<SettingPage> {
                           ),
                         ),
                       )
-                    ]
+                    ]),
+              ),
+              if (UserData().defaultPetInfo.petId ==
+                  UserData().petInfoList[index].petId)
+                Positioned(
+                  top: 3,
+                  right: 20,
+                  child: FSvgImage("assets/icons/status_reminder.svg"),
                 ),
-              ),
-              if ( UserData().defaultPetInfo.petId == UserData().petInfoList[index].petId) Positioned(
-                top: 3,
-                right: 20,
-                child: FSvgImage("assets/icons/status_reminder.svg"),
-              ),
             ],
           );
         }
@@ -290,28 +314,46 @@ class _SettingPage extends State<SettingPage> {
                     BoxShadow(
                         blurRadius: 10,
                         offset: Offset.zero,
-                        color: Colors.grey.withValues(alpha: 0.2)
-                    )
+                        color: Colors.grey.withValues(alpha: 0.2))
                   ]),
-              margin: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 20.w, top: 1.w),
+              margin: EdgeInsets.only(
+                  left: 20.w, right: 20.w, bottom: 20.w, top: 1.w),
               padding: EdgeInsets.only(left: 10.w, right: 10.w, top: 10.w),
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
                       padding: EdgeInsets.only(left: 15),
-                      child: Text("${UserData().petInfoList[index].name}", style: FStyle.getHTS(13),),
+                      child: Text(
+                        "${UserData().petInfoList[index].name}",
+                        style: FStyle.getHTS(13),
+                      ),
                     ),
                     Container(
-                        margin: EdgeInsets.only(bottom: 10.w,),
+                        margin: EdgeInsets.only(
+                          bottom: 10.w,
+                        ),
                         child: InkWell(
                           onTap: () {
-                            UserData().setDefaultPetInfo(UserData().petInfoList[index],);
+                            UserData().setDefaultPetInfo(
+                              UserData().petInfoList[index],
+                            );
                             eventBus.fire(UpdateBatteryPercent(
-                                UserData().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery ?? 0,
-                                false
-                            ));
-                            print("EventBus = " + '$index' + " and " + "${ UserData().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery}");
+                                UserData()
+                                        .collarList[UserData()
+                                            .collarList
+                                            .indexWhere((item) =>
+                                                item.petId ==
+                                                UserData()
+                                                    .petInfoList[index]
+                                                    .petId)]
+                                        .battery ??
+                                    0,
+                                false));
+                            print("EventBus = " +
+                                '$index' +
+                                " and " +
+                                "${UserData().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery}");
                             FLoading.show();
                             _showToast("${UserData().petInfoList[index].name}");
                             SettingStatusDefaultLogic().update();
@@ -330,16 +372,16 @@ class _SettingPage extends State<SettingPage> {
                               _cellulaData(),
                             ],
                           ),
-                        )
-                    )
-                  ]
+                        ))
+                  ]),
+            ),
+            if (UserData().defaultPetInfo.petId ==
+                UserData().petInfoList[index].petId)
+              Positioned(
+                top: 3,
+                right: 20,
+                child: FSvgImage("assets/icons/status_reminder.svg"),
               ),
-            ),
-            if (UserData().defaultPetInfo.petId == UserData().petInfoList[index].petId) Positioned(
-              top: 3,
-              right: 20,
-              child: FSvgImage("assets/icons/status_reminder.svg"),
-            ),
           ],
         );
       }
@@ -351,45 +393,35 @@ class _SettingPage extends State<SettingPage> {
         onTap: () {
           widget.openEndDrawer.call();
         },
-        child:Stack(
-
+        child: Stack(
           alignment: Alignment.center,
           children: [
-
             FImage('assets/icons/cat.png',
                 width: 42.w,
                 height: 42.w,
                 url: UserData().defaultPetInfo.avt,
-                radius: 100
-            ),
+                radius: 100),
             CircularPercentIndicator(
               radius: 28.0,
               lineWidth: 5.0,
               animation: true,
-              percent: item.online == true ? item.battery*0.01 : 0,
+              percent: item.online == true ? item.battery * 0.01 : 0,
               // percent: ctrl.percent*0.01,
-              circularStrokeCap:
-              CircularStrokeCap.round,
+              circularStrokeCap: CircularStrokeCap.round,
               progressColor: FColor.colorGreenBattery,
             ),
           ],
-        )
-    );
+        ));
   }
 
   Widget _petOffline(avt, petId, cId, item) {
     return GestureDetector(
         onTap: () {},
-        child:Stack(
+        child: Stack(
           alignment: Alignment.center,
           children: [
-            FImage(
-                'assets/icons/cat.png',
-                width: 44,
-                height: 44,
-                url: avt,
-                radius: 100
-            ),
+            FImage('assets/icons/cat.png',
+                width: 44, height: 44, url: avt, radius: 100),
             CircularPercentIndicator(
               radius: 28.0,
               lineWidth: 5.0,
@@ -400,8 +432,7 @@ class _SettingPage extends State<SettingPage> {
               progressColor: FColor.colorGreenBattery,
             ),
           ],
-        )
-    );
+        ));
     // return GestureDetector(
     //   child: FImage(null, width: 60, height: 60, url: avt, radius: 100),
     //   behavior: HitTestBehavior.opaque,
@@ -411,28 +442,22 @@ class _SettingPage extends State<SettingPage> {
   Widget _petOnline(avt, petId, cId, item) {
     return GestureDetector(
         onTap: () {},
-        child:Stack(
+        child: Stack(
           alignment: Alignment.center,
           children: [
-            FImage(
-                'assets/icons/cat.png',
-                width: 44,
-                height: 44,
-                url: avt,
-                radius: 100
-            ),
+            FImage('assets/icons/cat.png',
+                width: 44, height: 44, url: avt, radius: 100),
             CircularPercentIndicator(
               radius: 28.0,
               lineWidth: 5.0,
               animation: true,
-              percent: item.online == true ? item.battery*0.01 : 0,
+              percent: item.online == true ? item.battery * 0.01 : 0,
               // percent: ctrl.percent*0.01,
               circularStrokeCap: CircularStrokeCap.round,
               progressColor: FColor.colorGreenBattery,
             ),
           ],
-        )
-    );
+        ));
   }
 
   Widget _petWithoutCollar(avt, petId, cId) {
@@ -454,12 +479,7 @@ class _SettingPage extends State<SettingPage> {
   }
 
   Widget _spaceTaker() {
-    return GestureDetector(
-      child: Container(
-          width: 60,
-          height: 60
-      )
-    );
+    return GestureDetector(child: Container(width: 60, height: 60));
   }
 
   Widget _cellulaData() {
@@ -469,10 +489,7 @@ class _SettingPage extends State<SettingPage> {
       child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () async {},
-          child: FSvgImage(
-              'assets/icons/percenter.svg',
-              width: 130)
-      ),
+          child: FSvgImage('assets/icons/percenter.svg', width: 130)),
     );
   }
 
@@ -482,58 +499,103 @@ class _SettingPage extends State<SettingPage> {
       if (UserData().isNotCollarPet(UserData().defaultPetInfo.petId)) {
         if (UserData().defaultCollarInfo.online == true) {
           if (UserData().defaultCollarInfo.networkInfo?.type == 1) {
-            if ((UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0) < 70 ) {
+            if ((UserData()
+                        .defaultCollarInfo
+                        .networkInfo
+                        ?.collarWifiInfo
+                        ?.rssi ??
+                    0) <
+                70) {
               strength = 1;
-            } else if ((UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0) >= 70 && (UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0) < 85) {
+            } else if ((UserData()
+                            .defaultCollarInfo
+                            .networkInfo
+                            ?.collarWifiInfo
+                            ?.rssi ??
+                        0) >=
+                    70 &&
+                (UserData()
+                            .defaultCollarInfo
+                            .networkInfo
+                            ?.collarWifiInfo
+                            ?.rssi ??
+                        0) <
+                    85) {
               strength = 2;
-            } else if ((UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi ?? 0) >= 85) {
+            } else if ((UserData()
+                        .defaultCollarInfo
+                        .networkInfo
+                        ?.collarWifiInfo
+                        ?.rssi ??
+                    0) >=
+                85) {
               strength = 3;
             }
           } else {
-            if ((UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0) < 75) {
+            if ((UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ??
+                    0) <
+                75) {
               strength = 4;
-            } else if ((UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0) >= 75 && (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0) < 90){
+            } else if ((UserData()
+                            .defaultCollarInfo
+                            .networkInfo
+                            ?.cellularInfo
+                            ?.rsrp ??
+                        0) >=
+                    75 &&
+                (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ??
+                        0) <
+                    90) {
               strength = 5;
-            } else if ((UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ?? 0) >=90 ){
+            } else if ((UserData()
+                        .defaultCollarInfo
+                        .networkInfo
+                        ?.cellularInfo
+                        ?.rsrp ??
+                    0) >=
+                90) {
               strength = 6;
             }
-          };
+          }
+          ;
         }
       }
-    };
+    }
+    ;
     return Container(
       decoration: BoxDecoration(
           color: Color.fromRGBO(242, 242, 242, 0.5),
-          borderRadius: BorderRadius.circular(100)
-      ),
+          borderRadius: BorderRadius.circular(100)),
       width: 60.w,
       height: 60.w,
       child: strength == 1
           ? FSvgImage('assets/icons/wifi_high.svg', width: 100)
           : strength == 2
-          ? FSvgImage('assets/icons/setting_wifi.svg', width: 100)
-          : strength == 3
-          ? FSvgImage('assets/icons/wifi_low.svg', width: 100)
-          : strength == 4
-          ? FSvgImage('assets/icons/cellular_high.svg', width: 100)
-          : strength == 5
-          ? FSvgImage('assets/icons/cellular_middle.svg', width: 100)
-          : FSvgImage('assets/icons/cellular_low.svg', width: 50),
+              ? FSvgImage('assets/icons/setting_wifi.svg', width: 100)
+              : strength == 3
+                  ? FSvgImage('assets/icons/wifi_low.svg', width: 100)
+                  : strength == 4
+                      ? FSvgImage('assets/icons/cellular_high.svg', width: 100)
+                      : strength == 5
+                          ? FSvgImage('assets/icons/cellular_middle.svg',
+                              width: 100)
+                          : FSvgImage('assets/icons/cellular_low.svg',
+                              width: 50),
     );
   }
 
   Widget _powerMode(petId, cId, CollarInfo collarInfo) {
     return Container(
-        decoration: BoxDecoration(
-            color: Color.fromRGBO(242, 242, 242, 0),
-            borderRadius: BorderRadius.circular(100)),
+      decoration: BoxDecoration(
+          color: Color.fromRGBO(242, 242, 242, 0),
+          borderRadius: BorderRadius.circular(100)),
+      width: 60.w,
+      height: 60.w,
+      child: FImage(
+        "assets/icons/watch_${collarInfo.mode == 0 ? 'light1' : collarInfo.mode == 1 ? 'middle' : 'high'}.png",
         width: 60.w,
         height: 60.w,
-        child: FImage(
-          "assets/icons/watch_${collarInfo.mode == 0 ? 'light1' : collarInfo.mode == 1 ? 'middle' : 'high'}.png",
-          width: 60.w,
-          height: 60.w,
-        ),
+      ),
     );
   }
 
@@ -545,7 +607,10 @@ class _SettingPage extends State<SettingPage> {
               borderRadius: BorderRadius.circular(100)),
           width: 55.w,
           height: 55.w,
-          child: _img('setting_links', color: FColor.colorBlue6C8AF4Light,)),
+          child: _img(
+            'setting_links',
+            color: FColor.colorBlue6C8AF4Light,
+          )),
       behavior: HitTestBehavior.opaque,
     );
   }

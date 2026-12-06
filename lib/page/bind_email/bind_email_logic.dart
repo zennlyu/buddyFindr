@@ -28,7 +28,6 @@ class BindEmailLogic extends GetxController {
   }
 
   bind() async {
-
     try {
       FLoading.show();
       await FComposer.compose(
@@ -43,14 +42,12 @@ class BindEmailLogic extends GetxController {
                 }, parse: (data) {
                   return data;
                 }, onComplete: (d) {
-
                   FLoading.dismiss();
                 }));
           }, parse: (data) {
             return data;
           }, onComplete: (d) {
             if (d) {
-
               FLoading.dismiss();
             }
           }));
@@ -90,7 +87,6 @@ class BindEmailLogic extends GetxController {
               return data;
             }, onComplete: (d) {
               if (d) {
-
                 canSendCode = true;
               }
             }));

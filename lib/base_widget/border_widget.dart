@@ -31,7 +31,6 @@ class _BorderWidgetState extends State<BorderWidget> {
               color: FColor.borderBg),
       margin: widget.margin ?? EdgeInsets.only(left: 36.w, right: 36.w),
       height: widget.height ?? 36.w,
-
       alignment: Alignment.centerLeft,
       child: widget.child,
     );

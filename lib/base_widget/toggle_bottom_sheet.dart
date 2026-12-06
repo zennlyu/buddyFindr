@@ -25,7 +25,6 @@ class ToggleBottomSheet extends StatefulWidget {
         });
   }
 
-
   @override
   _ToggleBottomSheetState createState() => _ToggleBottomSheetState();
 }
@@ -44,7 +43,6 @@ class _ToggleBottomSheetState extends State<ToggleBottomSheet> {
       case 0:
         currentType = ToggleType.Power;
         break;
-
     }
     super.initState();
   }
@@ -66,7 +64,6 @@ class _ToggleBottomSheetState extends State<ToggleBottomSheet> {
                   height: 20.w,
                   child:
                       Icon(Icons.keyboard_arrow_up, color: FColor.primeColor),
-
                 ),
               ),
               Container(
@@ -77,7 +74,6 @@ class _ToggleBottomSheetState extends State<ToggleBottomSheet> {
               ),
               GestureDetector(
                 onTap: () {
-
                   Get.back();
                   widget.sure(2);
                 },
@@ -87,7 +83,6 @@ class _ToggleBottomSheetState extends State<ToggleBottomSheet> {
                     SizedBox(width: 51.w),
                     FSvgImage('assets/icons/setting/toggle_on_black_t.svg',
                         width: 30.w, height: 30.w, color: Colors.black),
-
                     SizedBox(width: 18.w),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -115,7 +110,6 @@ class _ToggleBottomSheetState extends State<ToggleBottomSheet> {
                                   ? FColor.textClick
                                   : null),
                         )
-
                       ],
                     )
                   ],
@@ -124,7 +118,6 @@ class _ToggleBottomSheetState extends State<ToggleBottomSheet> {
               SizedBox(height: 15.w),
               GestureDetector(
                 onTap: () {
-
                   Get.back();
                   widget.sure(1);
                 },
@@ -138,7 +131,6 @@ class _ToggleBottomSheetState extends State<ToggleBottomSheet> {
                       height: 30.w,
                       color: Colors.black,
                     ),
-
                     SizedBox(width: 18.w),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -166,7 +158,6 @@ class _ToggleBottomSheetState extends State<ToggleBottomSheet> {
                                   ? FColor.textClick
                                   : null),
                         )
-
                       ],
                     )
                   ],
@@ -175,7 +166,6 @@ class _ToggleBottomSheetState extends State<ToggleBottomSheet> {
               SizedBox(height: 15.w),
               GestureDetector(
                 onTap: () {
-
                   Get.back();
                   widget.sure(0);
                 },
@@ -189,7 +179,6 @@ class _ToggleBottomSheetState extends State<ToggleBottomSheet> {
                       height: 30.w,
                       color: Colors.black,
                     ),
-
                     SizedBox(width: 18.w),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -217,7 +206,6 @@ class _ToggleBottomSheetState extends State<ToggleBottomSheet> {
                                   ? FColor.textClick
                                   : null),
                         )
-
                       ],
                     )
                   ],
@@ -234,4 +222,3 @@ enum ToggleType {
   Default,
   Power,
 }
-

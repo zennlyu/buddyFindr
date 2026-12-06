@@ -32,7 +32,7 @@ class ChatPage extends StatefulWidget {
   _ChatPageState createState() => _ChatPageState();
 }
 
-class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
+class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
   final logic = Get.put(ChatPageLogic());
   late String text;
   late TextEditingController controller;
@@ -62,7 +62,8 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
     print('聊天用户id = ${logic.friendUserId} 猫id = ${logic.friendPetId}');
     controller = TextEditingController();
     var chatHistory = StorageManager.sharedPreferences.getStringList(
-        FStorageKey.chatMessageListHistory + (UserData().defaultPetInfo.petId ?? '')+
+        FStorageKey.chatMessageListHistory +
+            (UserData().defaultPetInfo.petId ?? '') +
             "${logic.friendUserId}" +
             "${logic.friendPetId}");
     if (chatHistory != null) {
@@ -77,7 +78,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       Future.delayed(
           Duration(milliseconds: 100),
-              () => scrollController
+          () => scrollController
               .jumpTo(scrollController.position.maxScrollExtent));
     });
     super.initState();
@@ -94,7 +95,6 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
     isKeyboardActived = false;
   }
 
-
   @override
   void didChangeMetrics() {
     super.didChangeMetrics();
@@ -104,7 +104,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
         if (isKeyboardActived) {
           Future.delayed(
               Duration(milliseconds: 100),
-                  () => scrollController
+              () => scrollController
                   .jumpTo(scrollController.position.maxScrollExtent));
           // isKeyboardActived = false;
           // // 使输入框失去焦点
@@ -115,7 +115,6 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
       }
     });
   }
-
 
   _getMsg() {
     var data = {
@@ -164,7 +163,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
         setState(() {});
         Future.delayed(
             Duration(milliseconds: 200),
-                () => scrollController
+            () => scrollController
                 .jumpTo(scrollController.position.maxScrollExtent));
       }
     });
@@ -189,7 +188,8 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver{
   Future<void> saveChatList() async {
     //缓存聊天记录
     await StorageManager.sharedPreferences.setStringList(
-        FStorageKey.chatMessageListHistory + (UserData().defaultPetInfo.petId ?? '')+
+        FStorageKey.chatMessageListHistory +
+            (UserData().defaultPetInfo.petId ?? '') +
             "${logic.friendUserId}" +
             "${logic.friendPetId}",
         chatList.map((e) {

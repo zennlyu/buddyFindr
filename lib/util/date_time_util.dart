@@ -52,7 +52,7 @@ class DateTimeUtil {
       'Nov',
       'Dec'
     ];
-    return "${month[date.month -1]}-${date.day}-${date.year}";
+    return "${month[date.month - 1]}-${date.day}-${date.year}";
   }
 
   static String timeShowLocationStr(DateTime date) {
@@ -71,9 +71,8 @@ class DateTimeUtil {
       'Dec'
     ];
     // print('=====================>${month[date.month -1]}-${date.day}');
-    return "${month[date.month -1]}-${date.day}";
+    return "${month[date.month - 1]}-${date.day}";
   }
-
 
   static bool isToday(String timeString) {
     DateTime now = DateTime.now();

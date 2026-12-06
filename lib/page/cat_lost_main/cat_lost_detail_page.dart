@@ -1,4 +1,3 @@
-
 import 'package:card_swiper/card_swiper.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/common/f_color.dart';
@@ -35,23 +34,29 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
               title: ctrl.lostPetInfo.value.title ?? "",
               actions: [
                 Visibility(
-                  visible:UserData().petInfoList.where((element) => element.petId ==ctrl.lostPetInfo.value.petId ).toList().length == 1,
+                    visible: UserData()
+                            .petInfoList
+                            .where((element) =>
+                                element.petId == ctrl.lostPetInfo.value.petId)
+                            .toList()
+                            .length ==
+                        1,
                     child: SizedBox(
-                  child: IconButton(
-                    icon: Image.asset(
-                      "assets/icons_v2.1/cat_info_edit.png",
-                      width: 24,
-                      fit: BoxFit.fitWidth,
-                    ),
-                    color: Colors.white,
-                    onPressed: () {
-                      FRoute.push(FRoute.catLostPublish,
-                          arguments: {"lost": ctrl.lostPetInfo.value});
-                    },
-                  ),
-                  width: 50,
-                  height: 50,
-                ))
+                      child: IconButton(
+                        icon: Image.asset(
+                          "assets/icons_v2.1/cat_info_edit.png",
+                          width: 24,
+                          fit: BoxFit.fitWidth,
+                        ),
+                        color: Colors.white,
+                        onPressed: () {
+                          FRoute.push(FRoute.catLostPublish,
+                              arguments: {"lost": ctrl.lostPetInfo.value});
+                        },
+                      ),
+                      width: 50,
+                      height: 50,
+                    ))
               ],
             ),
             body: Column(
@@ -124,7 +129,8 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                       context,
                       _callItem(
                           ctrl.lostPetInfo.value.owner ?? "",
-                         "+"+ ctrl.lostPetInfo.value.zone +
+                          "+" +
+                              ctrl.lostPetInfo.value.zone +
                               " " +
                               ctrl.lostPetInfo.value.phone));
                 },
@@ -282,11 +288,12 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                     height: 5,
                   ),
                   Row(
-                    children: [      FSvgImage(
-                      'assets/icons_v2.1/location_d.svg',
-                      width: 13,
-                      height: 12,
-                    ),
+                    children: [
+                      FSvgImage(
+                        'assets/icons_v2.1/location_d.svg',
+                        width: 13,
+                        height: 12,
+                      ),
                       Container(
                           constraints: BoxConstraints(
                             maxWidth: 100,
@@ -295,7 +302,8 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                               "${getDistance(double.parse(ctrl.lostPetInfo.value.la ?? "0.0"), double.parse(ctrl.lostPetInfo.value.lo ?? "0.0"))} away",
                               overflow: TextOverflow.ellipsis,
                               maxLines: 1,
-                              style: FStyle.getHTS(12))),],
+                              style: FStyle.getHTS(12))),
+                    ],
                   ),
                   SizedBox(
                     height: 5,
@@ -480,5 +488,4 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
         scheme: 'mailto', path: email, query: 'subject=$subject&body=$body');
     await launchUrl(launchUri);
   }
-
 }

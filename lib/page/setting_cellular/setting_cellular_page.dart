@@ -36,43 +36,40 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
             Container(
               padding: EdgeInsets.only(left: 23),
               alignment: Alignment.bottomLeft,
-              child: Text(
-                  "Data Usage",
-                  style: FStyle.getBTS(18)
-                // TextStyle(
-                //     color: Colors.black,
-                //     fontWeight: FontWeight.w700,
-                //     fontSize: 26.0),
-              ),
+              child: Text("Data Usage", style: FStyle.getBTS(18)
+                  // TextStyle(
+                  //     color: Colors.black,
+                  //     fontWeight: FontWeight.w700,
+                  //     fontSize: 26.0),
+                  ),
             ),
             Container(
-                padding: EdgeInsets.all(10.0),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                child: LinearPercentIndicator(
-                  barRadius: Radius.circular(100),
-                  animation: true,
-                  lineHeight: 20.0,
-                  animationDuration: 1000,
-                  percent: percent,
-                  progressColor: FColor.colorPurple7A4DFA,
-                ),
+              padding: EdgeInsets.all(10.0),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: LinearPercentIndicator(
+                barRadius: Radius.circular(100),
+                animation: true,
+                lineHeight: 20.0,
+                animationDuration: 1000,
+                percent: percent,
+                progressColor: FColor.colorPurple7A4DFA,
+              ),
             ),
             Container(
               padding: EdgeInsets.only(left: 23),
               alignment: Alignment.bottomLeft,
-              child:  RichText(
+              child: RichText(
                 text: TextSpan(
                     text: "${percent * 100}",
                     style: FStyle.getBTS(20),
                     children: <TextSpan>[
                       TextSpan(
                         text: '/100.0MB Used',
-                        style:  FStyle.getBTS(14),
+                        style: FStyle.getBTS(14),
                       ),
-                    ]
-                ),
+                    ]),
               ),
               // child: Text(
               //   "${percent * 100}/100.0MB Used",
@@ -89,10 +86,7 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
             Container(
               padding: EdgeInsets.only(left: 23),
               alignment: Alignment.bottomLeft,
-              child: Text(
-                  "Subscription",
-                  style: FStyle.getBTS(18)
-              ),
+              child: Text("Subscription", style: FStyle.getBTS(18)),
             ),
             SizedBox(
               height: 10,
@@ -102,8 +96,7 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
               alignment: Alignment.bottomLeft,
               child: Text(
                   "Your free trial for 10MB plan will be expired at June,03,2022",
-                  style: FStyle.getHTS(12)
-              ),
+                  style: FStyle.getHTS(12)),
             ),
             SizedBox(
               height: 20,
@@ -122,7 +115,7 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
                     itemBuilder: (ctx, index) {
                       return GestureDetector(
                         onTap: () {
-                          for (var i = 0 ; i < checkItems.length; i++) {
+                          for (var i = 0; i < checkItems.length; i++) {
                             checkItems[i] = false;
                           }
                           setState(() {
@@ -132,7 +125,8 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
                         },
                         child: AnimatedContainer(
                             duration: const Duration(milliseconds: 200),
-                            margin: EdgeInsets.only(left: 20, right: 20, top: 15),
+                            margin:
+                                EdgeInsets.only(left: 20, right: 20, top: 15),
                             width: 110,
                             height: 43,
                             decoration: BoxDecoration(
@@ -142,7 +136,8 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
                                 BoxShadow(
                                     blurRadius: 10,
                                     offset: Offset.zero,
-                                    color: FColor.colorBlue108.withValues(alpha: 0.2))
+                                    color: FColor.colorBlue108
+                                        .withValues(alpha: 0.2))
                               ],
                             ),
                             child: Row(
@@ -153,9 +148,7 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
                                       color: current == index
                                           ? FColor.colorBlue108
                                           : FColor.borderBg,
-                                      borderRadius: BorderRadius.circular(25)
-
-                                  ),
+                                      borderRadius: BorderRadius.circular(25)),
                                   width: 100,
                                   height: 40,
                                   margin: EdgeInsets.all(4),
@@ -189,32 +182,33 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
                                 Padding(
                                   padding: EdgeInsets.only(left: 50, right: 10),
                                   child: RoundCheckBox(
-                                      size: 15,
-                                      checkedWidget: const Icon(
-                                        Icons.check,
-                                        color:Colors.white,
-                                        size: 10,
-                                      ),
-                                      checkedColor: Color(0xFF3C78FF),
-                                      uncheckedColor: Color(0x003C78FF),
-                                      border: Border.all(
-                                          color: current == index
-                                              ? FColor.colorBlue108
-                                              : Colors.black,
-                                          width: 1),
-                                      isChecked: checkItems[index],
+                                    size: 15,
+                                    checkedWidget: const Icon(
+                                      Icons.check,
+                                      color: Colors.white,
+                                      size: 10,
+                                    ),
+                                    checkedColor: Color(0xFF3C78FF),
+                                    uncheckedColor: Color(0x003C78FF),
+                                    border: Border.all(
+                                        color: current == index
+                                            ? FColor.colorBlue108
+                                            : Colors.black,
+                                        width: 1),
+                                    isChecked: checkItems[index],
                                     // onTap: (bool) {  },
-                                      // onTap: (index) {}
+                                    // onTap: (index) {}
                                   ),
                                 ),
                               ],
-                            )
-                        ),
+                            )),
                       );
                     }),
               ),
             ),
-            SizedBox(height: 40,),
+            SizedBox(
+              height: 40,
+            ),
             ButtonWidget(
               margin: EdgeInsets.only(left: 24.w, right: 24.w),
               height: 42,

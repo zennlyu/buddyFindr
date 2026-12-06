@@ -53,8 +53,7 @@ class Cluster<T extends ClusterItem> {
   }
 
   @override
-  String toString() =>
-      'Cluster(count: $count, location: $location)';
+  String toString() => 'Cluster(count: $count, location: $location)';
 }
 
 // ---------------------------------------------------------------------------
@@ -223,11 +222,10 @@ class ClusterManager<T extends ClusterItem> {
       if (r.isCluster == true) {
         // It's a multi-point cluster; extract child points.
         final children = fluster.points(r.clusterId!);
-        final childItems =
-            children.map((c) => c.item).whereType<T>().toList();
+        final childItems = children.map((c) => c.item).whereType<T>().toList();
         if (childItems.isNotEmpty) {
-          clusters.add(Cluster<T>(
-              childItems, LatLng(r.latitude!, r.longitude!)));
+          clusters
+              .add(Cluster<T>(childItems, LatLng(r.latitude!, r.longitude!)));
         }
       } else {
         // Single point.
@@ -240,15 +238,17 @@ class ClusterManager<T extends ClusterItem> {
 
   LatLngBounds _inflateBounds(LatLngBounds bounds, double extra) {
     final double maxLng = (180 - pow(10, -10.0)).toDouble();
-    double lngDelta = extra *
-        (bounds.northeast.longitude - bounds.southwest.longitude);
+    double lngDelta =
+        extra * (bounds.northeast.longitude - bounds.southwest.longitude);
     double latDelta =
         extra * (bounds.northeast.latitude - bounds.southwest.latitude);
 
-    double eLng =
-        (bounds.northeast.longitude + lngDelta).clamp(-maxLng, maxLng).toDouble();
-    double wLng =
-        (bounds.southwest.longitude - lngDelta).clamp(-maxLng, maxLng).toDouble();
+    double eLng = (bounds.northeast.longitude + lngDelta)
+        .clamp(-maxLng, maxLng)
+        .toDouble();
+    double wLng = (bounds.southwest.longitude - lngDelta)
+        .clamp(-maxLng, maxLng)
+        .toDouble();
 
     return LatLngBounds(
       southwest: LatLng(
@@ -291,8 +291,7 @@ class ClusterManager<T extends ClusterItem> {
             fontWeight: FontWeight.normal),
       );
       painter.layout();
-      painter.paint(
-          canvas,
+      painter.paint(canvas,
           Offset(size / 2 - painter.width / 2, size / 2 - painter.height / 2));
     }
 

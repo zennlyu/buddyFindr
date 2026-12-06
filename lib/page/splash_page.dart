@@ -17,18 +17,17 @@ class _SplashPageState extends State<SplashPage> {
         body: Container(
             height: double.infinity,
             width: double.infinity,
-            decoration: BoxDecoration(
-                color:FColor.colorBlue6C7EF4
+            decoration: BoxDecoration(color: FColor.colorBlue6C7EF4
                 // gradient: LinearGradient(
                 //     begin: Alignment.topCenter,
                 //     end: Alignment.bottomCenter,
                 //     stops: [0.0, 1.0],
                 //     colors: [FColor.colorLaunch1, FColor.colorLaunch2])
-        ),
+                ),
             child: Stack(
               alignment: Alignment.center,
               children: [
-                  Container(
+                Container(
                   margin: EdgeInsets.only(bottom: 100.h),
                   child: Image.asset(
                     'assets/icons_v2.1/launch_sign.png',
@@ -62,7 +61,6 @@ class _SplashPageState extends State<SplashPage> {
     // TODO: implement initState
     super.initState();
     if (UserData().isLogin) countDown();
-
   }
 
   // 倒计时
@@ -72,7 +70,7 @@ class _SplashPageState extends State<SplashPage> {
   }
 
   void newHomePage() {
-    Navigator.of(context).pushReplacement(
-        CupertinoPageRoute(builder: (BuildContext context) =>LoginWelcomePage()));
+    Navigator.of(context).pushReplacement(CupertinoPageRoute(
+        builder: (BuildContext context) => LoginWelcomePage()));
   }
 }

@@ -15,13 +15,13 @@ class SimpleConfirmDialog extends StatefulWidget {
   final bool needCancel;
   static show(
       {required BuildContext context,
-  double? width,
-  String? title,
+      double? width,
+      String? title,
       required String content,
-  Function? onOK,
-  String? okButtonString,
-  Function? onCancel,
-  String? cancelButtonString,
+      Function? onOK,
+      String? okButtonString,
+      Function? onCancel,
+      String? cancelButtonString,
       bool needCancel = true}) {
     showDialog(
         context: context,
@@ -111,7 +111,6 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
                             textScaleFactor: 1,
                             style:
                                 FStyle.getBTS(20.sp, color: FColor.textClick),
-
                           ),
                         ),
                       ),
@@ -137,7 +136,6 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
                             widget.cancelButtonString ?? 'No',
                             style:
                                 FStyle.getBTS(20.sp, color: FColor.textClick),
-
                           ),
                         ),
                       ),

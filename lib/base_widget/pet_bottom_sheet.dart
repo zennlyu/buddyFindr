@@ -12,12 +12,11 @@ class PetBottomSheet extends StatefulWidget {
   PetBottomSheet(
     this.petId,
     this.function, {
-  Key? key,
+    Key? key,
   });
 
   static Future show(
-    String petId, Function function,
-    BuildContext context) async {
+      String petId, Function function, BuildContext context) async {
     return showModalBottomSheet(
         context: context,
         isScrollControlled: true,
@@ -25,7 +24,12 @@ class PetBottomSheet extends StatefulWidget {
             borderRadius: BorderRadius.only(
                 topRight: Radius.circular(20), topLeft: Radius.circular(20))),
         builder: (context) {
-          return Container(height: 50.0 + UserData().petInfoList.length * 70, child: PetBottomSheet(petId,function,));
+          return Container(
+              height: 50.0 + UserData().petInfoList.length * 70,
+              child: PetBottomSheet(
+                petId,
+                function,
+              ));
         });
   }
 

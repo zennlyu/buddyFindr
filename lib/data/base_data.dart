@@ -9,7 +9,6 @@ class BaseData {
   late BreedInfo breedInfo;
   int homeTabIndex = 3;
 
-
   bool placeRefresh = false;
   bool findRefresh = false;
   bool haveCatChat = false;
@@ -85,7 +84,6 @@ class BaseData {
     if (homeTabIndex == 3) {
       placeRefresh = true;
       eventBus.fire(RefreshTabEvent(tab: 3));
-
     }
     placeRefresh = true;
     findRefresh = true;
@@ -105,12 +103,13 @@ class BaseData {
     eventBus.fire(RefreshTabEvent(tab: v));
   }
 
-  int getPetBreedId(bool isDog,String petName){
-    List<PetIdInfo> petList = isDog ?  (BaseData().breedInfo.dogModels ?? <PetIdInfo>[]) : (BaseData().breedInfo.catModels ?? <PetIdInfo>[]);
-    PetIdInfo info =  petList.firstWhere((element) => element.breed == petName);
+  int getPetBreedId(bool isDog, String petName) {
+    List<PetIdInfo> petList = isDog
+        ? (BaseData().breedInfo.dogModels ?? <PetIdInfo>[])
+        : (BaseData().breedInfo.catModels ?? <PetIdInfo>[]);
+    PetIdInfo info = petList.firstWhere((element) => element.breed == petName);
     return info.id!;
   }
-
 
   factory BaseData() {
     return _instance;

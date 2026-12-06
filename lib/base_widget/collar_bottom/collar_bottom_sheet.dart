@@ -118,6 +118,7 @@ class _CollarBottomSheetState extends State<CollarBottomSheet> {
     }
   }
 }
+
 class ChangeCollarType {
   static String edit = 'edit';
   static String remove = 'remove';

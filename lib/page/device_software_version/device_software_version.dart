@@ -9,7 +9,8 @@ import 'device_software_version_logic.dart';
 
 class DeviceSoftwareVersionPage extends StatefulWidget {
   @override
-  State<DeviceSoftwareVersionPage> createState() => _DeviceSoftwareVersionPageState();
+  State<DeviceSoftwareVersionPage> createState() =>
+      _DeviceSoftwareVersionPageState();
 }
 
 class _DeviceSoftwareVersionPageState extends State<DeviceSoftwareVersionPage> {
@@ -29,51 +30,57 @@ class _DeviceSoftwareVersionPageState extends State<DeviceSoftwareVersionPage> {
   @override
   Widget build(context) {
     return GetBuilder(
-      init: DeviceSoftwareVersionLogic(),
+        init: DeviceSoftwareVersionLogic(),
         builder: (ctrl) => Scaffold(
             appBar: FAppBar(
               title: 'Name',
             ),
             backgroundColor: Colors.white,
             // appBar: FAppBar(title: 'Account Security'.tr),
-            body: visible == false ? Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Container(
-                      width: MediaQuery.of(context).size.width/2,
-                      height: MediaQuery.of(context).size.height/7,
-                    child: BallCirclePulseLoading(
-                      ballStyle: BallStyle(
-                        size: 10,
-                        color: FColor.colorBlue108,
-                        ballType: BallType.solid,
+            body: visible == false
+                ? Center(
+                    child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Container(
+                        width: MediaQuery.of(context).size.width / 2,
+                        height: MediaQuery.of(context).size.height / 7,
+                        child: BallCirclePulseLoading(
+                          ballStyle: BallStyle(
+                            size: 10,
+                            color: FColor.colorBlue108,
+                            ballType: BallType.solid,
+                          ),
+                        ),
                       ),
-                    ),
-                    ),
-                    Text("Checking for update", style: FStyle.getHTS(15),),
-                  ],
-                )
-            ) : Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text("V.${item.version}", style: FStyle.getBTS(32),),
-                    SizedBox(height: 20,),
-                    Container(
-                      width: MediaQuery.of(context).size.width/2.5,
-                      child: Text(
-                        "followcat software version is up to date",
+                      Text(
+                        "Checking for update",
                         style: FStyle.getHTS(15),
-                        textAlign: TextAlign.center,
                       ),
-                    )
-                  ],
-                )
-            )
-        )
-    );
+                    ],
+                  ))
+                : Center(
+                    child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        "V.${item.version}",
+                        style: FStyle.getBTS(32),
+                      ),
+                      SizedBox(
+                        height: 20,
+                      ),
+                      Container(
+                        width: MediaQuery.of(context).size.width / 2.5,
+                        child: Text(
+                          "followcat software version is up to date",
+                          style: FStyle.getHTS(15),
+                          textAlign: TextAlign.center,
+                        ),
+                      )
+                    ],
+                  ))));
   }
 }

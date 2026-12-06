@@ -22,13 +22,15 @@ class _VoiceCatInfoState extends State<VoiceCatInfo> {
   void initState() {
     super.initState();
 
-    image = FImage('assets/icons/cat.png', url: widget.info?.avt, radius: 100, width: 60, height: 60);
-    WidgetsBinding.instance.addPostFrameCallback(
-        (_) => getUint8List(markerKey).then((markerBitmap) => widget.getBitmapImage?.call(markerBitmap)));
+    image = FImage('assets/icons/cat.png',
+        url: widget.info?.avt, radius: 100, width: 60, height: 60);
+    WidgetsBinding.instance.addPostFrameCallback((_) => getUint8List(markerKey)
+        .then((markerBitmap) => widget.getBitmapImage?.call(markerBitmap)));
   }
 
   Future<Uint8List> getUint8List(GlobalKey markerKey) async {
-    RenderRepaintBoundary? boundary = markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+    RenderRepaintBoundary? boundary =
+        markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
     var image = await boundary!.toImage(pixelRatio: 2.0);
     ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
     print('byteData = ${byteData?.lengthInBytes}');
@@ -46,29 +48,30 @@ class _VoiceCatInfoState extends State<VoiceCatInfo> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-
-              decoration: BoxDecoration(
-                  border: Border.all(color:Colors.blueAccent,width: 2),
-                  borderRadius: BorderRadius.circular(1000)),
-              margin: EdgeInsets.all(10),
-              child: Container(
                 decoration: BoxDecoration(
-                    border: Border.all(color:Colors.blueAccent,width: 3),
+                    border: Border.all(color: Colors.blueAccent, width: 2),
                     borderRadius: BorderRadius.circular(1000)),
                 margin: EdgeInsets.all(10),
                 child: Container(
-                  decoration: BoxDecoration(
-                      border: Border.all(color:Colors.blueAccent,width: 4),
-                      borderRadius: BorderRadius.circular(1000)),
-                  margin: EdgeInsets.all(10),
-                  child:Container(
                     decoration: BoxDecoration(
-                        border: Border.all(color:Colors.blueAccent,width: 1),
+                        border: Border.all(color: Colors.blueAccent, width: 3),
                         borderRadius: BorderRadius.circular(1000)),
                     margin: EdgeInsets.all(10),
-                    child:image,
-              ),
-            )))
+                    child: Container(
+                      decoration: BoxDecoration(
+                          border:
+                              Border.all(color: Colors.blueAccent, width: 4),
+                          borderRadius: BorderRadius.circular(1000)),
+                      margin: EdgeInsets.all(10),
+                      child: Container(
+                        decoration: BoxDecoration(
+                            border:
+                                Border.all(color: Colors.blueAccent, width: 1),
+                            borderRadius: BorderRadius.circular(1000)),
+                        margin: EdgeInsets.all(10),
+                        child: image,
+                      ),
+                    )))
           ],
         ),
       ),

@@ -1,4 +1,3 @@
-
 import 'package:flutter/cupertino.dart';
 import 'package:followcat/model/gps_info.dart';
 import 'package:geocoding/geocoding.dart';
@@ -25,43 +24,37 @@ class MyDetailPreviewPageLogic extends GetxController {
     super.onInit();
   }
 
-  itemChatClick(BuildContext context){
-    ChatBottomSheet.show(
-        context,
-        petInfo.value.petId!,
-        petInfo.value.userId!,
-        petInfo.value.avt!,
-        petInfo.value.name!
-    );
+  itemChatClick(BuildContext context) {
+    ChatBottomSheet.show(context, petInfo.value.petId!, petInfo.value.userId!,
+        petInfo.value.avt!, petInfo.value.name!);
   }
 
   addressGeocoder(String petId) async {
-    GPSInfo gpsInfo = await FComposer.compose(
-        FService.myCatGps(petId),
+    GPSInfo gpsInfo = await FComposer.compose(FService.myCatGps(petId),
         FRequestCallback(parse: (data) {
-          return GPSInfo.fromJson(data);
-        }));
+      return GPSInfo.fromJson(data);
+    }));
 
     List<Placemark> placemarks = await placemarkFromCoordinates(
-        double.parse("${gpsInfo.gps?.la??"0.0"}"),
-        double.parse("${gpsInfo.gps?.lo??"0.0"}"),
+        double.parse("${gpsInfo.gps?.la ?? "0.0"}"),
+        double.parse("${gpsInfo.gps?.lo ?? "0.0"}"),
         localeIdentifier: "en");
     if (placemarks.isNotEmpty)
       (selectedPetInfoAddress.value =
-      '${placemarks.first.name}, ${placemarks.first.administrativeArea}');
+          '${placemarks.first.name}, ${placemarks.first.administrativeArea}');
   }
 
   initData() async {
     FLoading.show();
     friendPetId.value = Get.arguments['petId'];
     userId.value = Get.arguments['userId'];
-    isFollow.value = Get.arguments['follow']==1;
+    isFollow.value = Get.arguments['follow'] == 1;
 
-    petPhotos.value = Get.arguments['photos'] ??[];
+    petPhotos.value = Get.arguments['photos'] ?? [];
 
     petInfo.value =
         await FComposer.compose<PetInfo>(FService.petInfo(friendPetId.value),
-            FRequestCallback(parse: (data) {
+                FRequestCallback(parse: (data) {
               return PetInfo.fromJson(data);
             })) ??
             PetInfo();

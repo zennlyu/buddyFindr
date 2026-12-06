@@ -20,15 +20,13 @@ class MessageLogic extends GetxController {
   var percent = 0;
 
   Future getBatteryPercentage(CollarInfo item) async {
-    percent = await FComposer.compose(
-        FService.particularCollar(item.cid),
+    percent = await FComposer.compose(FService.particularCollar(item.cid),
         FRequestCallback(
-          parse: (data) {
-            // print("电池的电量是: " + data['battery'].toString());
-            return data['battery'];
-          },
-        )
-    );
+      parse: (data) {
+        // print("电池的电量是: " + data['battery'].toString());
+        return data['battery'];
+      },
+    ));
   }
 
   @override
@@ -78,4 +76,3 @@ class MessageLogic extends GetxController {
 }
 
 enum MessageType { official, cats }
-

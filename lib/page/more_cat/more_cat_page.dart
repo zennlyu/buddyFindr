@@ -19,14 +19,18 @@ class MoreCatPage extends StatelessWidget {
           Expanded(child: SizedBox()),
           Container(
             alignment: Alignment.center,
-            child: Text('Do you have \nmore cats?'.tr,style: FStyle.getBTS(36.sp),textAlign: TextAlign.center),
+            child: Text('Do you have \nmore cats?'.tr,
+                style: FStyle.getBTS(36.sp), textAlign: TextAlign.center),
           ),
           Expanded(child: SizedBox()),
           Container(
             height: 65.w,
-            child: TextButton(onPressed: (){
-              FRoute.offAndToNamed(FRoute.pair,arguments: {'petId':UserData().defaultPetInfo.petId});
-              }, child: Text('No'.tr,style: FStyle.getHTS(18.sp))),
+            child: TextButton(
+                onPressed: () {
+                  FRoute.offAndToNamed(FRoute.pair,
+                      arguments: {'petId': UserData().defaultPetInfo.petId});
+                },
+                child: Text('No'.tr, style: FStyle.getHTS(18.sp))),
           ),
           ButtonWidget(
             radius: 31.w,

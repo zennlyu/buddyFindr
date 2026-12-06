@@ -4,8 +4,12 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:oktoast/oktoast.dart';
 
-class FTips{
-  static void toast(String title, {int durationTime = 2,Color? backgroundColor, Color? textColor, ToastGravity gravity = ToastGravity.CENTER}) {
+class FTips {
+  static void toast(String title,
+      {int durationTime = 2,
+      Color? backgroundColor,
+      Color? textColor,
+      ToastGravity gravity = ToastGravity.CENTER}) {
     if (title.isEmpty) {
       return;
     }
@@ -14,31 +18,34 @@ class FTips{
       position: ToastPosition.center,
       textStyle: const TextStyle(
           fontSize: 14,
-          color:Color(0xffffffff),
+          color: Color(0xffffffff),
           fontWeight: FontWeight.normal,
           decoration: TextDecoration.none),
       textPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       radius: 10.0,
       duration: Duration(seconds: durationTime),
-      backgroundColor:Color(0x80000000),
+      backgroundColor: Color(0x80000000),
     );
   }
 
-  static void snackBar(String title, String message){
+  static void snackBar(String title, String message) {
     Get.snackbar(
-      title??'',
-      message??'',
+      title ?? '',
+      message ?? '',
       icon: Padding(
         padding: EdgeInsets.only(left: 12),
-        child: Icon(Icons.error,color: Colors.red,),
+        child: Icon(
+          Icons.error,
+          color: Colors.red,
+        ),
       ),
       backgroundColor: Colors.black,
     );
   }
 }
 
-class FLoading{
-  static void init(){
+class FLoading {
+  static void init() {
     EasyLoading.instance
       ..displayDuration = const Duration(milliseconds: 2000)
       ..indicatorType = EasyLoadingIndicatorType.fadingCircle
@@ -53,11 +60,12 @@ class FLoading{
       ..userInteractions = true
       ..dismissOnTap = false;
   }
+
   static void show({String? msg}) {
     EasyLoading.show(status: (msg ?? 'Loading...').tr);
   }
-  static void dismiss(){
+
+  static void dismiss() {
     EasyLoading.dismiss();
   }
 }
-

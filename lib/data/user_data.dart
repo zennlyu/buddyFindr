@@ -40,17 +40,18 @@ class UserData {
   late CollarInfo defaultCollarInfo; //默认猫项圈
   List<PetInfo> get notCollarPetInfoList => petInfoList
       .where((element) => !(collarList.map((e) => e.petId).toList() ?? [])
-      .contains(element.petId))
+          .contains(element.petId))
       .toList();
   List<PetInfo> get CollarPetInfoList => petInfoList
       .where((element) => (collarList.map((e) => e.petId).toList() ?? [])
-      .contains(element.petId))
+          .contains(element.petId))
       .toList();
 
   List<PetInfo> get removeDefaultList =>
       petInfoList
           .where((element) => element.petId != defaultPetInfo.petId)
-          .toList() ?? [];
+          .toList() ??
+      [];
 
   static const int catNum = 6;
   late Position currentPosition;
@@ -65,12 +66,13 @@ class UserData {
   //登出
   logout({bool jumpController = true}) async {
     await StorageManager.sharedPreferences.setBool(FStorageKey.hasLogin, false);
-    var isLoginStatus = StorageManager.sharedPreferences.getBool(FStorageKey.hasLogin);
+    var isLoginStatus =
+        StorageManager.sharedPreferences.getBool(FStorageKey.hasLogin);
     WebSocketManager().disconnect(out: true);
     CollarWebSocketManager().disconnect(out: true);
     // Clear the session so AuthInterceptor stops attaching the bearer token.
     userToken = UserToken();
-    if(jumpController)FRoute.offAll(FRoute.login);
+    if (jumpController) FRoute.offAll(FRoute.login);
   }
 
   //登陆成功操作 刷也会使用，没跳转逻辑
@@ -114,7 +116,7 @@ class UserData {
   }
 
   //注册账号 存储Token
-  registerAccount(UserToken token){
+  registerAccount(UserToken token) {
     userToken = token;
   }
 
@@ -130,7 +132,7 @@ class UserData {
       } else if (UserData().userInfo.hasPwd != true) {
         FRoute.push(FRoute.createAccountSetPwdPage);
         return;
-      }else {
+      } else {
         StorageManager.sharedPreferences.setBool(FStorageKey.hasLogin, true);
       }
 
@@ -148,28 +150,30 @@ class UserData {
   }
 
   getFollowList(petId) async {
-   List<UserPet>followList = await FComposer.compose<List<UserPet>>(
-        FService.followList(petId: petId), FRequestCallback(parse: (data) {
-      return UserPet.listFromJson(data['list']);
-    })) ??
+    List<UserPet> followList = await FComposer.compose<List<UserPet>>(
+            FService.followList(petId: petId), FRequestCallback(parse: (data) {
+          return UserPet.listFromJson(data['list']);
+        })) ??
         [];
     followingList = followList.map((e) => e.petId ?? '').toList();
   }
 
   getUserLostSaveList() async {
-    List<LostPetGpsInfo>lostPet = await FComposer.compose<List<LostPetGpsInfo>>(
-        FService.getLostCollection(), FRequestCallback(parse: (data) {
-      return LostPetGpsInfo.listFromJson(data['list']);
-    })) ??
-        [];
-    collectionLostPetInfo =  lostPet.map((e) => e.petId ?? '').toList();
+    List<LostPetGpsInfo> lostPet =
+        await FComposer.compose<List<LostPetGpsInfo>>(
+                FService.getLostCollection(), FRequestCallback(parse: (data) {
+              return LostPetGpsInfo.listFromJson(data['list']);
+            })) ??
+            [];
+    collectionLostPetInfo = lostPet.map((e) => e.petId ?? '').toList();
   }
 
   //初始化默认猫
   void initDefaultPetInfo() {
     //获取本地存储的默认猫
     String defaultCat = StorageManager.sharedPreferences
-        .getString(FStorageKey.defaultCat + (userInfo.userid ?? '')) ?? '';
+            .getString(FStorageKey.defaultCat + (userInfo.userid ?? '')) ??
+        '';
 
     //已设置过猫
     defaultPetInfo = PetInfo.fromJson(json.decode(defaultCat));
@@ -206,17 +210,16 @@ class UserData {
   void setDefaultPetInfo(PetInfo petInfo) {
     WebSocketManager().send({});
     print('petId = ${petInfo.petId} collarList = ${collarList.length}');
-    CollarInfo collarInfo = collarList.firstWhere((element) => element.petId == petInfo.petId,
-        orElse: () => CollarInfo()
-    );
+    CollarInfo collarInfo = collarList.firstWhere(
+        (element) => element.petId == petInfo.petId,
+        orElse: () => CollarInfo());
     defaultCollarInfo = collarInfo;
     print('defaultCollarInfo = $defaultCollarInfo');
     defaultPetInfo = petInfo;
     //存储默认猫
     StorageManager.sharedPreferences.setString(
         FStorageKey.defaultCat + userInfo.userid!,
-        json.encode(petInfo.toJson())
-    );
+        json.encode(petInfo.toJson()));
 
     eventBus.fire(UpdateDefaultPetEvent());
     BaseData().needRefresh();
@@ -256,14 +259,15 @@ class UserData {
         })) ??
         [];
     defaultPetInfo = petInfoList.firstWhere(
-            (element) => element.petId == defaultPetInfo.petId,
+        (element) => element.petId == defaultPetInfo.petId,
         orElse: () => defaultPetInfo);
     // print('petInfoList = ${petInfoList.length}');
   }
 
   getToken() async {
     String tokenString =
-        StorageManager.sharedPreferences.getString(FStorageKey.accessToken) ?? '';
+        StorageManager.sharedPreferences.getString(FStorageKey.accessToken) ??
+            '';
     isLogin =
         StorageManager.sharedPreferences.getBool(FStorageKey.hasLogin) ?? false;
 

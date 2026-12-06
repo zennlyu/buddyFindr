@@ -43,7 +43,8 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
     /*   tabController.addListener(() {
       logic.changeTabIndex(tabController.index);
     });*/
-    getNewEventSubscription = eventBus.on<NewMessageEvent>().listen((event) async {
+    getNewEventSubscription =
+        eventBus.on<NewMessageEvent>().listen((event) async {
       logic.update();
     });
     eventBus.on<SwitchPetChatEvent>().listen((event) async {
@@ -52,7 +53,7 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
     eventBus.on<UpdateBatteryPercent>().listen((event) async {
       logic.update();
     });
-    eventBus.on<UpdateCollarListEvent>().listen((event)  async {
+    eventBus.on<UpdateCollarListEvent>().listen((event) async {
       logic.update();
     });
     // eventBus.on<UpdateFrequencyEvent>().listen((event) async {
@@ -74,102 +75,105 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
         child: GetBuilder<HomeLogic>(
             init: HomeLogic(),
             builder: (ctrl) => Builder(builder: (context) {
-              return Scaffold(
-                key: _scaffoldKey,
-                endDrawerEnableOpenDragGesture: true,
-                endDrawer: EndDrawerPage(),
-                body: TabBarView(
-                  controller: tabController,
-                  physics: NeverScrollableScrollPhysics(),
-                  children: [
-                    PlacePage(openEndDrawer),
-                    MessagePage(openEndDrawer),
-                    SettingStatusDefaultPage(openEndDrawer),
-                    // UserData().isNotCollarPet(UserData().defaultPetInfo.petId) || UserData().collarList.length == 0
-                    //     ? SettingStatusDefaultNoCollarPage(openEndDrawer)
-                    //     : (UserData().defaultCollarInfo!=null? (UserData().defaultCollarInfo.online):true)
-                    //     ? SettingStatusDefaultOfflinePage(openEndDrawer)
-                    //     : SettingStatusDefaultPage(openEndDrawer),
-                    FindPage(openEndDrawer),
-                  ],
-                ),
-                bottomNavigationBar: SafeArea(
-                  child: Obx(() => Container(
-                    height: 65,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
-                      boxShadow: [
-                        BoxShadow(
-                          color: FColor.textHint, //底色,阴影颜色
-                          offset: Offset(0, 0), //阴影位置,从什么位置开始
-                          blurRadius: 8, // 阴影模糊层度
-                          spreadRadius: 0,
-                        ) //阴影模糊大小
-                      ],
-                    ),
-                    child: TabBar(
-                      labelColor: FColor.primeColor,
-                      indicatorColor: FColor.primeColor,
-                      unselectedLabelColor: FColor.textHint,
+                  return Scaffold(
+                    key: _scaffoldKey,
+                    endDrawerEnableOpenDragGesture: true,
+                    endDrawer: EndDrawerPage(),
+                    body: TabBarView(
                       controller: tabController,
-                      onTap: (v) {
-                        logic.changeTabIndex(v);
-                      },
-                      tabs: [
-                        Tab(
-                          icon: FSvgImage(
-                              'assets/icons_v2.1/location.svg',
-                              color: ctrl.tabIndex.value == 0
-                                  ? FColor.primeColor
-                                  : FColor.textHint),
-                        ),
-                        Tab(
-                          icon: Stack(
-                            children: [
-                              FSvgImage('assets/icons_v2.1/bell.svg',
-                                  color: ctrl.tabIndex.value == 1
-                                      ? FColor.primeColor
-                                      : FColor.textHint),
-                              if (BaseData().haveCatChat)
-                                Positioned(
-                                    right: 10,
-                                    top: 10,
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                          borderRadius:
-                                          BorderRadius.circular(
-                                              100),
-                                          color: Colors.red),
-                                      width: 7,
-                                      height: 7,
-                                    ))
-                            ],
-                          ),
-                        ),
-                        Tab(
-                          icon: FSvgImage('assets/icons_v2.1/list.svg',
-                              color: ctrl.tabIndex.value == 2
-                                  ? FColor.primeColor
-                                  : FColor.textHint),
-                        ),
-                        Tab(
-                          icon: FSvgImage('assets/icons_v2.1/search.svg',
-                              color: ctrl.tabIndex.value == 3
-                                  ? FColor.primeColor
-                                  : FColor.textHint),
-                        ),
+                      physics: NeverScrollableScrollPhysics(),
+                      children: [
+                        PlacePage(openEndDrawer),
+                        MessagePage(openEndDrawer),
+                        SettingStatusDefaultPage(openEndDrawer),
+                        // UserData().isNotCollarPet(UserData().defaultPetInfo.petId) || UserData().collarList.length == 0
+                        //     ? SettingStatusDefaultNoCollarPage(openEndDrawer)
+                        //     : (UserData().defaultCollarInfo!=null? (UserData().defaultCollarInfo.online):true)
+                        //     ? SettingStatusDefaultOfflinePage(openEndDrawer)
+                        //     : SettingStatusDefaultPage(openEndDrawer),
+                        FindPage(openEndDrawer),
                       ],
                     ),
-                  )),
-                ),
-              );
-            })),
+                    bottomNavigationBar: SafeArea(
+                      child: Obx(() => Container(
+                            height: 65,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(20),
+                                  topRight: Radius.circular(20)),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: FColor.textHint, //底色,阴影颜色
+                                  offset: Offset(0, 0), //阴影位置,从什么位置开始
+                                  blurRadius: 8, // 阴影模糊层度
+                                  spreadRadius: 0,
+                                ) //阴影模糊大小
+                              ],
+                            ),
+                            child: TabBar(
+                              labelColor: FColor.primeColor,
+                              indicatorColor: FColor.primeColor,
+                              unselectedLabelColor: FColor.textHint,
+                              controller: tabController,
+                              onTap: (v) {
+                                logic.changeTabIndex(v);
+                              },
+                              tabs: [
+                                Tab(
+                                  icon: FSvgImage(
+                                      'assets/icons_v2.1/location.svg',
+                                      color: ctrl.tabIndex.value == 0
+                                          ? FColor.primeColor
+                                          : FColor.textHint),
+                                ),
+                                Tab(
+                                  icon: Stack(
+                                    children: [
+                                      FSvgImage('assets/icons_v2.1/bell.svg',
+                                          color: ctrl.tabIndex.value == 1
+                                              ? FColor.primeColor
+                                              : FColor.textHint),
+                                      if (BaseData().haveCatChat)
+                                        Positioned(
+                                            right: 10,
+                                            top: 10,
+                                            child: Container(
+                                              decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          100),
+                                                  color: Colors.red),
+                                              width: 7,
+                                              height: 7,
+                                            ))
+                                    ],
+                                  ),
+                                ),
+                                Tab(
+                                  icon: FSvgImage('assets/icons_v2.1/list.svg',
+                                      color: ctrl.tabIndex.value == 2
+                                          ? FColor.primeColor
+                                          : FColor.textHint),
+                                ),
+                                Tab(
+                                  icon: FSvgImage(
+                                      'assets/icons_v2.1/search.svg',
+                                      color: ctrl.tabIndex.value == 3
+                                          ? FColor.primeColor
+                                          : FColor.textHint),
+                                ),
+                              ],
+                            ),
+                          )),
+                    ),
+                  );
+                })),
         onWillPop: () async {
           if (DateTime.now().difference(_lastPressed) >
-                  Duration(
-                    milliseconds: 1500,
-                  )) {
+              Duration(
+                milliseconds: 1500,
+              )) {
             FTips.toast('out_app'.tr);
             //两次点击间隔超过1秒则重新计时
             _lastPressed = DateTime.now();

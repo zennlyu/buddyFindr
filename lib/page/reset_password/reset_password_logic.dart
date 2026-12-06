@@ -48,7 +48,7 @@ class ResetPasswordLogic extends GetxController {
     }
 
     await FComposer.compose(
-      //之前未设置过密码  无需传code1
+        //之前未设置过密码  无需传code1
         (UserData().userInfo.hasPwd ?? false)
             ? FService.resetUserPwd(password1.value, password2.value)
             : FService.resetUserPwd("", password2.value),

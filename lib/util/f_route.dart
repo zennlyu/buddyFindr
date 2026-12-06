@@ -199,13 +199,12 @@ class FRoute {
     GetPage(name: catFriendsDetailPage, page: () => CatFriendsDetailPage()),
     GetPage(name: chatPage, page: () => ChatPage()),
     GetPage(name: officialChatPage, page: () => OfficialChatPage()),
-
     GetPage(name: createAccountPage, page: () => CreateAccountPage()),
-    GetPage(name: createAccountSetPwdPage, page: () => CreateAccountSetPwdPage()),
+    GetPage(
+        name: createAccountSetPwdPage, page: () => CreateAccountSetPwdPage()),
     GetPage(name: myDetailPage, page: () => MyDetailPage()),
     GetPage(name: myDetailPreviewPage, page: () => MyDetailPreviewPage()),
     GetPage(name: petProfilePickerPage, page: () => PetProfilePickerPage()),
-
   ];
 
   static push(String name, {arguments, Function? result}) {
@@ -225,7 +224,6 @@ class FRoute {
       result?.call(value);
     });
   }
-
 
   static offAndToNamed(String name, {arguments, Function? result}) {
     Get.offAndToNamed(name, arguments: arguments)?.then((value) {

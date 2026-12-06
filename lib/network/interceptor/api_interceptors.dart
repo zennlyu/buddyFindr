@@ -23,7 +23,9 @@ class SignInterceptor extends InterceptorsWrapper {
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     final Map<String, dynamic> params = options.method.toUpperCase() == 'GET'
         ? Map<String, dynamic>.from(options.queryParameters)
-        : (options.data is Map ? Map<String, dynamic>.from(options.data) : <String, dynamic>{});
+        : (options.data is Map
+            ? Map<String, dynamic>.from(options.data)
+            : <String, dynamic>{});
     if (params.isNotEmpty) {
       options.headers['FC-Sign'] = fcSign(params);
     }
@@ -49,7 +51,8 @@ class AuthInterceptor extends InterceptorsWrapper {
   }
 
   @override
-  Future<void> onError(DioException err, ErrorInterceptorHandler handler) async {
+  Future<void> onError(
+      DioException err, ErrorInterceptorHandler handler) async {
     final status = err.response?.statusCode;
     if (status == 401 && !_refreshing && _canRefresh()) {
       _refreshing = true;
@@ -106,9 +109,8 @@ class AuthInterceptor extends InterceptorsWrapper {
         final updated = UserToken(
           userid: userid,
           accessToken: (d['access_token'] ?? d['accessToken']) as String?,
-          refreshToken:
-              (d['refresh_token'] ?? d['refreshToken']) as String? ??
-                  refreshToken,
+          refreshToken: (d['refresh_token'] ?? d['refreshToken']) as String? ??
+              refreshToken,
         );
         await ud.loginAfter(updated);
         return true;

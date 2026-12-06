@@ -19,50 +19,45 @@ class AlbumLogic extends GetxController {
   var index = 0.obs;
   PageController pageController = PageController();
   PhotoViewController controller = PhotoViewController();
-  CollarInfo item = UserData().collarList
-      .firstWhere((element) => element.petId == UserData().defaultPetInfo.petId,
-      orElse: () => CollarInfo()
-  );
+  CollarInfo item = UserData().collarList.firstWhere(
+      (element) => element.petId == UserData().defaultPetInfo.petId,
+      orElse: () => CollarInfo());
 
   @override
   void onInit() async {
     super.onInit();
 
-
     eventBus.on<SwitchPetChatEvent>().listen((event) async {
       update();
     });
-    picList.value = await FComposer.compose<List<PicInfo>>(
-        FService.getPics(),
-        FRequestCallback(parse: (data) {
+    picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
+            FRequestCallback(parse: (data) {
           if (data != null && data['list'] != null)
             return PicInfo.listFromJson(data['list']);
           return <PicInfo>[];
-        })
-    ) ?? [];
+        })) ??
+        [];
     update();
     eventBus.on<UpdateAlbumPics>().listen((event) async {
       print("UpdateAlbumPics!");
-      picList.value = await FComposer.compose<List<PicInfo>>(
-          FService.getPics(),
-          FRequestCallback(parse: (data) {
+      picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
+              FRequestCallback(parse: (data) {
             if (data != null && data['list'] != null)
               return PicInfo.listFromJson(data['list']);
             return <PicInfo>[];
-          })
-      ) ?? [];
+          })) ??
+          [];
       update();
     });
     eventBus.on<SwitchPetChatEvent>().listen((event) async {
       print("UpdateAlbumPics!");
-      picList.value = await FComposer.compose<List<PicInfo>>(
-          FService.getPics(),
-          FRequestCallback(parse: (data) {
+      picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
+              FRequestCallback(parse: (data) {
             if (data != null && data['list'] != null)
               return PicInfo.listFromJson(data['list']);
             return <PicInfo>[];
-          })
-      ) ?? [];
+          })) ??
+          [];
       update();
     });
     // picList.value = await FComposer.compose<List<PicInfo>>(
@@ -78,19 +73,18 @@ class AlbumLogic extends GetxController {
   }
 
   getPicList() async {
-    picList.value = await FComposer.compose<List<PicInfo>>(
-        FService.getPics(),
-        FRequestCallback(parse: (data) {
+    picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
+            FRequestCallback(parse: (data) {
           if (data != null && data['list'] != null)
             return PicInfo.listFromJson(data['list']);
           return <PicInfo>[];
-        })
-    ) ?? [];
+        })) ??
+        [];
     update();
   }
 
   select(v) {
-    int minInt = min(v,picList.length -1);
+    int minInt = min(v, picList.length - 1);
     index.value = minInt;
     pageController.animateToPage(minInt,
         duration: const Duration(milliseconds: 200), curve: Curves.linear);
@@ -105,8 +99,11 @@ class AlbumLogic extends GetxController {
     picList.removeWhere((element) => element.picId == picInfo.picId);
     await FComposer.compose<List<PicInfo>>(
         FService.deletePic(picInfo.picId),
-        FRequestCallback(onSuccess: (data){}, parse: (data) { return data; })
-    ) ;
+        FRequestCallback(
+            onSuccess: (data) {},
+            parse: (data) {
+              return data;
+            }));
     update();
   }
 

@@ -30,17 +30,16 @@ class FRequestCallback<@required T> {
 
   static bool _defaultAdditionalCheck(Response response) => true;
 
-  FRequestCallback({
-    this.onComplete,
-    this.onSuccess,
-    required this.parse,
-    this.showErrorMessageFromServer = true,
-    this.additionalCheck = _defaultAdditionalCheck,
-    this.successCode = const [200, 0],
-    this.networkErrorToast = "网络连接失败，请检查网络后重试",
-    this.showNetworkErrorToast = true,
-    this.onFailedCode,
-    this.centerToast = false,
-    this.specifiedDataToParse
-  });
+  FRequestCallback(
+      {this.onComplete,
+      this.onSuccess,
+      required this.parse,
+      this.showErrorMessageFromServer = true,
+      this.additionalCheck = _defaultAdditionalCheck,
+      this.successCode = const [200, 0],
+      this.networkErrorToast = "网络连接失败，请检查网络后重试",
+      this.showNetworkErrorToast = true,
+      this.onFailedCode,
+      this.centerToast = false,
+      this.specifiedDataToParse});
 }

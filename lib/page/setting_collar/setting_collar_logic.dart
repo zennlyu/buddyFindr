@@ -37,7 +37,6 @@ class SettingCollarLogic extends GetxController {
         .map((element) => element.petId)
         .toList()
         .contains(friendPetId.value)) {
-
       isFollow.value = true;
     }
     FLoading.dismiss();
@@ -45,7 +44,6 @@ class SettingCollarLogic extends GetxController {
   }
 
   updateFollow(v) {
-
     isFollow.value = v;
     update();
   }
@@ -74,4 +72,3 @@ class SettingCollarLogic extends GetxController {
     FLoading.dismiss();
   }
 }
-

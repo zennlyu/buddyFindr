@@ -55,8 +55,8 @@ class _BallCirclePulseLoadingState extends State<BallCirclePulseLoading>
                       ? Container(
                           width: size,
                           height: size,
-                          decoration:
-                              BoxDecoration(color: color, shape: BoxShape.circle),
+                          decoration: BoxDecoration(
+                              color: color, shape: BoxShape.circle),
                         )
                       : Container(
                           width: size,

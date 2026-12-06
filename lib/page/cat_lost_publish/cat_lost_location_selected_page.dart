@@ -93,7 +93,8 @@ class _LocationSelectedPageState extends State<LocationSelectedPage> {
                     border: InputBorder.none,
                     focusedBorder: InputBorder.none,
                     enabledBorder: InputBorder.none,
-                    contentPadding: EdgeInsets.only(bottom: 10, left: 15,top: 10),
+                    contentPadding:
+                        EdgeInsets.only(bottom: 10, left: 15, top: 10),
                   ),
                   controller: textController,
                 ),

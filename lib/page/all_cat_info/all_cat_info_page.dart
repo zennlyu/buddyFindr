@@ -30,7 +30,6 @@ class AllCatInfoPage extends StatelessWidget {
                     alignment: Alignment.center,
                     child: Text('Select a Pet to Edit'.tr,
                         style: FStyle.getHTS(14.sp, color: FColor.color6)),
-
                   ),
                   Padding(
                       padding: EdgeInsets.symmetric(horizontal: 50.w),
@@ -40,7 +39,6 @@ class AllCatInfoPage extends StatelessWidget {
                         children: [
                           ...List.generate(
                               UserData.catNum, (index) => _item(index, context))
-
                         ],
                       ))
                 ],
@@ -54,7 +52,6 @@ class AllCatInfoPage extends StatelessWidget {
         onTap: () {
           FRoute.push(FRoute.catDetail,
               arguments: UserData().petInfoList[index].petId);
-
         },
         behavior: HitTestBehavior.opaque,
         child: FImage(
@@ -81,7 +78,6 @@ class AllCatInfoPage extends StatelessWidget {
               FRoute.push(FRoute.catInfo,
                   arguments: {'form': FRoute.home, 'petType': PetType.cat});
             });
-
       },
       behavior: HitTestBehavior.opaque,
       child: Container(
@@ -96,7 +92,6 @@ class AllCatInfoPage extends StatelessWidget {
           size: 60,
           color: Colors.white,
         ),
-
       ),
     );
   }

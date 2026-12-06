@@ -21,7 +21,6 @@ class OtherCatDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (isFirst) {
-
       isFirst = false;
       logic.initData();
     }
@@ -38,7 +37,6 @@ class OtherCatDetailPage extends StatelessWidget {
                         ? FSvgImage('assets/icons/favorite.svg')
                         : FSvgImage('assets/icons/favorite_border.svg'))
               ]),
-
               body: SingleChildScrollView(
                 child: Obx(() => Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -79,7 +77,6 @@ class OtherCatDetailPage extends StatelessWidget {
                             'Weight'.tr,
                             '${ctrl.petInfo.value.weight} ${UserData().confInfo.weightCompany}',
                             context),
-
                         SizedBox(height: 44.w),
                         IconButton(
                             onPressed: () {
@@ -91,7 +88,6 @@ class OtherCatDetailPage extends StatelessWidget {
                                   ctrl.petInfo.value.name!,
                                   updateFollow: ctrl.updateFollow);
                             },
-
                             icon: Icon(Icons.message_sharp))
                       ],
                     )),
@@ -100,7 +96,6 @@ class OtherCatDetailPage extends StatelessWidget {
   }
 
   _inputItem(String title, String value, BuildContext context) {
-
     return BorderWidget(
         margin: EdgeInsets.only(bottom: 18.w, left: 36.w, right: 36.w),
         child: Row(
@@ -120,7 +115,6 @@ class OtherCatDetailPage extends StatelessWidget {
                 child: Container(
               alignment: Alignment.center,
               child: Text('${value ?? ''}', style: FStyle.getBTS(16.sp)),
-
             ))
           ],
         ));

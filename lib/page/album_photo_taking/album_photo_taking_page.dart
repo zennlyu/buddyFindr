@@ -39,7 +39,8 @@ class AlbumPhotoTakingPage extends StatefulWidget {
   State<AlbumPhotoTakingPage> createState() => _AlbumPhotoTakingPageState();
 }
 
-class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage> with SingleTickerProviderStateMixin{
+class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
+    with SingleTickerProviderStateMixin {
   final logic = Get.put(AlbumPhotoTakingLogic());
   var picInfo = PicInfo().obs; //抓拍图片
   late Timer pngTimer;
@@ -69,7 +70,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage> with Single
     super.dispose();
   }
 
-  Widget _cameraButton(){
+  Widget _cameraButton() {
     return GestureDetector(
       onTap: () {},
       child: Container(
@@ -79,48 +80,52 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage> with Single
         padding: EdgeInsets.symmetric(horizontal: 15),
         child: Column(
           children: <Widget>[
-            Text("Click the button", style: FStyle.getHTS(18, color: Colors.white)),
-            SizedBox(height: 20,),
+            Text("Click the button",
+                style: FStyle.getHTS(18, color: Colors.white)),
+            SizedBox(
+              height: 20,
+            ),
             Stack(
               children: [
                 Center(
                   child: ScaleTransition(
-                    scale: _tween.animate(
-                        CurvedAnimation(
-                          parent: _controller,
-                          curve: Curves.easeOut,
-                          reverseCurve: Curves.easeIn,
-                        )
-                    ),
-                    child: logic.onPhotoTap == true ? Container(
-                      width: MediaQuery.of(context).size.width/2,
-                      height: MediaQuery.of(context).size.height/9,
-                      child: BallCirclePulseLoading(
-                        ballStyle: BallStyle(
-                          size: 10,
-                          color: Colors.white,
-                          ballType: BallType.solid,
-                        ),
-                      ),
-                    ) : CameraButton(
-                      key: ValueKey('cameraButton'),
-                      // captureMode: captureMode.value,
-                      // isRecording: isRecording,
-                      onTap: (){
-                        // logic.snapshot(flash: 0);
-                        logic.onPhotoTap = !logic.onPhotoTap;
-                        Get.appUpdate();
-                        logic.snapshot(flash: flash1);
-                        Timer(const Duration(seconds: 10), () {
-                          eventBus.fire(UpdateAlbumPics());
-                        });
-                        logic.anotherTimer = false;
-                        Timer(timeout, () { //callback function
-                          logic.anotherTimer = true;
-                          // anotherTimer = !anotherTimer;
-                        });
-                      },
-                    ),
+                    scale: _tween.animate(CurvedAnimation(
+                      parent: _controller,
+                      curve: Curves.easeOut,
+                      reverseCurve: Curves.easeIn,
+                    )),
+                    child: logic.onPhotoTap == true
+                        ? Container(
+                            width: MediaQuery.of(context).size.width / 2,
+                            height: MediaQuery.of(context).size.height / 9,
+                            child: BallCirclePulseLoading(
+                              ballStyle: BallStyle(
+                                size: 10,
+                                color: Colors.white,
+                                ballType: BallType.solid,
+                              ),
+                            ),
+                          )
+                        : CameraButton(
+                            key: ValueKey('cameraButton'),
+                            // captureMode: captureMode.value,
+                            // isRecording: isRecording,
+                            onTap: () {
+                              // logic.snapshot(flash: 0);
+                              logic.onPhotoTap = !logic.onPhotoTap;
+                              Get.appUpdate();
+                              logic.snapshot(flash: flash1);
+                              Timer(const Duration(seconds: 10), () {
+                                eventBus.fire(UpdateAlbumPics());
+                              });
+                              logic.anotherTimer = false;
+                              Timer(timeout, () {
+                                //callback function
+                                logic.anotherTimer = true;
+                                // anotherTimer = !anotherTimer;
+                              });
+                            },
+                          ),
                     // FSvgImage("assets/icons/apple_shoot.svg", width: 70,)
                   ),
                 ),
@@ -128,10 +133,17 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage> with Single
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     GestureDetector(
-                        onTap: () { FRoute.push(FRoute.album); },
-                        child: FSvgImage("assets/icons/album_simplify.svg", width: 80, height: 80,)
+                        onTap: () {
+                          FRoute.push(FRoute.album);
+                        },
+                        child: FSvgImage(
+                          "assets/icons/album_simplify.svg",
+                          width: 80,
+                          height: 80,
+                        )),
+                    SizedBox(
+                      width: 100,
                     ),
-                    SizedBox(width: 100,),
                     GestureDetector(
                         onTap: () {
                           // _showPhotoingToast();
@@ -143,9 +155,9 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage> with Single
                           "assets/icons/flash1_off.svg",
                           width: 20,
                           height: 20,
-                          color: flash1 == 0 ? Colors.orangeAccent : Colors.white,
-                        )
-                    ),
+                          color:
+                              flash1 == 0 ? Colors.orangeAccent : Colors.white,
+                        )),
                     GestureDetector(
                       onTap: () {
                         // _showPhotoingToast();
@@ -153,7 +165,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage> with Single
                         Get.appUpdate();
                         // logic.snapshot(flash: 0);
                       },
-                      child:  FSvgImage(
+                      child: FSvgImage(
                         "assets/icons/flash1_on.svg",
                         width: 20,
                         height: 20,
@@ -167,7 +179,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage> with Single
                         Get.appUpdate();
                         // logic.snapshot(flash: 0);
                       },
-                      child:  FSvgImage(
+                      child: FSvgImage(
                         "assets/icons/flash_auto.svg",
                         width: 20,
                         height: 20,
@@ -189,78 +201,94 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage> with Single
     return GetBuilder<AlbumPhotoTakingLogic>(
         init: AlbumPhotoTakingLogic(),
         builder: (ctrl) => Scaffold(
-          backgroundColor: Colors.black,
-          appBar: AppBar(
-            title: Text('Album',
-              style: FStyle.getBTS(18, color: Colors.white),
-            ),
-            centerTitle: true,
-            backgroundColor: Colors.black,
-          ),
-          // FAppBar(
-          //   title: "Camera",
-          //   backgroundColor: Colors.white,
-          // ),
-          body: Column(
-            children: [
-              logic.anotherTimer == true ? Expanded(
-                  child: FUtil.lengthOfList(albumLogic.picList) > 1 ? PhotoView(
-                    // backgroundDecoration: BoxDecoration(color: Colors.white),
-                    imageProvider: NetworkImage(FUtil.getUrl(ctrl.picInfo.value.path!)),
-                    // imageProvider: NetworkImage(FUtil.getUrl(ctrl.picList[ctrl.picList.length-1].path)),
-                    enableRotation: false,
-                    maxScale: PhotoViewComputedScale.covered * 0.8,
-                    minScale:
-                    PhotoViewComputedScale.contained * 0.8,
-                    controller: albumLogic.controller,
-                  ) : Container()
-              ) : Expanded(
-                child: Container(
-                  margin: logic.anotherTimer == true
-                      ? EdgeInsets.only(top: 0, left: 24, right: 24)
-                      : EdgeInsets.only(top: 200, left: 24, right: 24),
-                  child: ctrl.picList.length == 0 ? Text(
-                    logic.onPhotoTap == false
-                        ? "Start to take your first shot on Followcat"
-                        : "Photoing...",
-                    style: FStyle.getBTS(42, color: Colors.white),
-                    textAlign: TextAlign.center,
-                  ) : PhotoView(
-                    // backgroundDecoration: BoxDecoration(color: Colors.white),
-                    imageProvider: NetworkImage(FUtil.getUrl(ctrl.picList.reversed.toList()[0].path ?? '')),
-                    // imageProvider: NetworkImage(FUtil.getUrl(ctrl.picList[ctrl.picList.length-1].path)),
-                    enableRotation: false,
-                    maxScale: PhotoViewComputedScale.covered * 0.8,
-                    minScale:
-                    PhotoViewComputedScale.contained * 0.8,
-                    controller: albumLogic.controller,
-                  )
+              backgroundColor: Colors.black,
+              appBar: AppBar(
+                title: Text(
+                  'Album',
+                  style: FStyle.getBTS(18, color: Colors.white),
                 ),
+                centerTitle: true,
+                backgroundColor: Colors.black,
               ),
-              _cameraButton(),
-            ],
-          ),
-        ));
+              // FAppBar(
+              //   title: "Camera",
+              //   backgroundColor: Colors.white,
+              // ),
+              body: Column(
+                children: [
+                  logic.anotherTimer == true
+                      ? Expanded(
+                          child: FUtil.lengthOfList(albumLogic.picList) > 1
+                              ? PhotoView(
+                                  // backgroundDecoration: BoxDecoration(color: Colors.white),
+                                  imageProvider: NetworkImage(
+                                      FUtil.getUrl(ctrl.picInfo.value.path!)),
+                                  // imageProvider: NetworkImage(FUtil.getUrl(ctrl.picList[ctrl.picList.length-1].path)),
+                                  enableRotation: false,
+                                  maxScale:
+                                      PhotoViewComputedScale.covered * 0.8,
+                                  minScale:
+                                      PhotoViewComputedScale.contained * 0.8,
+                                  controller: albumLogic.controller,
+                                )
+                              : Container())
+                      : Expanded(
+                          child: Container(
+                              margin: logic.anotherTimer == true
+                                  ? EdgeInsets.only(top: 0, left: 24, right: 24)
+                                  : EdgeInsets.only(
+                                      top: 200, left: 24, right: 24),
+                              child: ctrl.picList.length == 0
+                                  ? Text(
+                                      logic.onPhotoTap == false
+                                          ? "Start to take your first shot on Followcat"
+                                          : "Photoing...",
+                                      style: FStyle.getBTS(42,
+                                          color: Colors.white),
+                                      textAlign: TextAlign.center,
+                                    )
+                                  : PhotoView(
+                                      // backgroundDecoration: BoxDecoration(color: Colors.white),
+                                      imageProvider: NetworkImage(FUtil.getUrl(
+                                          ctrl.picList.reversed
+                                                  .toList()[0]
+                                                  .path ??
+                                              '')),
+                                      // imageProvider: NetworkImage(FUtil.getUrl(ctrl.picList[ctrl.picList.length-1].path)),
+                                      enableRotation: false,
+                                      maxScale:
+                                          PhotoViewComputedScale.covered * 0.8,
+                                      minScale:
+                                          PhotoViewComputedScale.contained *
+                                              0.8,
+                                      controller: albumLogic.controller,
+                                    )),
+                        ),
+                  _cameraButton(),
+                ],
+              ),
+            ));
   }
 
   _showPhotoingToast() {
     Widget toast = Container(
       padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 12.0),
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(50.0),
-          color: FColor.borderBg
-        // color: Colors.greenAccent,
-      ),
+          borderRadius: BorderRadius.circular(50.0), color: FColor.borderBg
+          // color: Colors.greenAccent,
+          ),
       child: Container(
           margin: EdgeInsets.only(left: 10, right: 10),
           width: MediaQuery.of(context).size.width,
           height: 30,
           child: Row(
             children: [
-              Text("Photoing", style: FStyle.getBTS(15),),
+              Text(
+                "Photoing",
+                style: FStyle.getBTS(15),
+              ),
             ],
-          )
-      ),
+          )),
     );
 
     fToast.showToast(

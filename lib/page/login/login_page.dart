@@ -325,7 +325,7 @@ class _LoginPage extends State<LoginPage> {
                                 child: TextFormField(
                               textAlign: TextAlign.left,
                               obscureText:
-                              ctrl.eye.value && ctrl.isPwdLogin.value,
+                                  ctrl.eye.value && ctrl.isPwdLogin.value,
                               decoration: InputDecoration(
                                 border: InputBorder.none,
                                 focusedBorder: InputBorder.none,
@@ -428,7 +428,9 @@ class _LoginPage extends State<LoginPage> {
                           ),
                         ],
                       ),
-                      SizedBox(height: 10,),
+                      SizedBox(
+                        height: 10,
+                      ),
                       Center(
                         child: ctrl.isPwdLogin.value
                             ? GestureDetector(

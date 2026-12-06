@@ -246,7 +246,6 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
             ],
           ),
         ),
-
       ],
     );
   }

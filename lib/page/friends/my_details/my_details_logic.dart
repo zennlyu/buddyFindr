@@ -45,7 +45,8 @@ class MyDetailPageLogic extends GetxController {
         update();
       } else {
         print("No images selected");
-      };
+      }
+      ;
     }
   }
 

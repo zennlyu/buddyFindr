@@ -97,7 +97,9 @@ class _RegisterCodePage extends State<RegisterCodePage> {
                             border: InputBorder.none,
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
-                            hintStyle: FStyle.getHTS(16.sp,),
+                            hintStyle: FStyle.getHTS(
+                              16.sp,
+                            ),
                             hintText: 'Confirmation code'.tr,
                             contentPadding: EdgeInsets.all(0),
                             isCollapsed: true),

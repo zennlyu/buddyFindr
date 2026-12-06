@@ -9,7 +9,7 @@ import '../../network/service/f_service.dart';
 
 class DelectedAccountLogic extends GetxController {
   var pageController = PageController();
-  var textController =TextEditingController();
+  var textController = TextEditingController();
   var sendText = '${'Send'}'.obs;
   bool canSendCode = true;
   int codeLength = 60;

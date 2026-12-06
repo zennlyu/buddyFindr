@@ -12,7 +12,7 @@ class PairWifiLogic extends GetxController {
     wifi.value = v;
   }
 
-  inputPassword(v){
+  inputPassword(v) {
     password.value = v;
   }
 

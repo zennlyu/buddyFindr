@@ -93,7 +93,7 @@ abstract class FService {
 
   //邮箱检查去重
   static Future<Response> checkEmail(email) async {
-    if(FUtil.isValidEmail(email)){
+    if (FUtil.isValidEmail(email)) {
       FTips.toast('EMail error');
       return null!;
     }
@@ -108,14 +108,15 @@ abstract class FService {
   }
 
   //用户手机号检查去重
-  static Future<Response> checkUserIphone(phone,zone) async {
+  static Future<Response> checkUserIphone(phone, zone) async {
     String pid = await DeviceId.platformUid;
-    return post('/v1/check_phone', data: {"zone":zone,"phone": phone, 'pid': pid});
+    return post('/v1/check_phone',
+        data: {"zone": zone, "phone": phone, 'pid': pid});
   }
 
   //邮箱注册
   static Future<Response> emailRegister(user, email, code) async {
-    if(FUtil.isValidEmail(email)){
+    if (FUtil.isValidEmail(email)) {
       FTips.toast('EMail error');
       return null!;
     }
@@ -130,7 +131,7 @@ abstract class FService {
 
   //注册邮箱发送验证码（无需access_token）
   static Future<Response> emailRegisterSendCode(email) async {
-    if(FUtil.isValidEmail(email)){
+    if (FUtil.isValidEmail(email)) {
       FTips.toast('EMail error');
       return null!;
     }
@@ -140,48 +141,54 @@ abstract class FService {
 
   //邮箱登录发送验证码（无需access_token）
   static Future<Response> emailLoginSendCode(email) async {
-    if(FUtil.isValidEmail(email)){
+    if (FUtil.isValidEmail(email)) {
       FTips.toast('EMail error');
       return null!;
     }
     String pid = await DeviceId.platformUid;
-    return post('/v1/vcode/login', data: {'pid': pid,'email': email });
+    return post('/v1/vcode/login', data: {'pid': pid, 'email': email});
   }
 
   static Future<Response> delectUserSendCode() async {
     String pid = await DeviceId.platformUid;
-    return post('/v1/vcode/delete_user', data: {'pid': pid,'userid': UserData().userInfo.userid });
+    return post('/v1/vcode/delete_user',
+        data: {'pid': pid, 'userid': UserData().userInfo.userid});
   }
 
   //邮箱登录发送验证码（无需access_token）
   static Future<Response> email(email) async {
-    if(FUtil.isValidEmail(email)){
+    if (FUtil.isValidEmail(email)) {
       FTips.toast('EMail error');
       return null!;
     }
     String pid = await DeviceId.platformUid;
-    return post('/v1/vcode/login', data: {'pid': pid,'email': email });
+    return post('/v1/vcode/login', data: {'pid': pid, 'email': email});
   }
 
   //用户设置更新ID（无需access_token）
   static Future<Response> updateUserAccountSendCode() async {
     String pid = await DeviceId.platformUid;
-    return post('/v1/vcode/update_user_account', data: {'pid': pid, 'userid': UserData().userInfo.userid});
+    return post('/v1/vcode/update_user_account',
+        data: {'pid': pid, 'userid': UserData().userInfo.userid});
   }
 
   //用户设置更新邮箱
   static Future<Response> updateUserEmailSendCode(email) async {
-    if(FUtil.isValidEmail(email)){
+    if (FUtil.isValidEmail(email)) {
       FTips.toast('EMail error');
       return null!;
     }
     String pid = await DeviceId.platformUid;
-    return post('/v1/vcode/update_email', data: {'pid': pid, 'userid': UserData().userInfo.userid,"email": email});
+    return post('/v1/vcode/update_email', data: {
+      'pid': pid,
+      'userid': UserData().userInfo.userid,
+      "email": email
+    });
   }
 
   //重置密码发送验证码
   static Future<Response> emailResetUserPwdSendCode(email) async {
-    if(FUtil.isValidEmail(email)){
+    if (FUtil.isValidEmail(email)) {
       FTips.toast('EMail error');
       return null!;
     }
@@ -191,7 +198,7 @@ abstract class FService {
 
   //重置密码发送验证码
   static Future<Response> emailResetUserPwd(email, code, pwd) async {
-    if(FUtil.isValidEmail(email)){
+    if (FUtil.isValidEmail(email)) {
       FTips.toast('EMail error');
       return null!;
     }
@@ -209,6 +216,7 @@ abstract class FService {
     String pid = await DeviceId.platformUid;
     return post('/v1/vcode/delete_pet', data: {'pid': pid, 'pet_id': petId});
   }
+
   //解绑设备发送验证码
   static Future<Response> detach(cid) async {
     String pid = await DeviceId.platformUid;
@@ -369,8 +377,8 @@ abstract class FService {
   }
 
   //更新没有项圈宠物的位置
-  static Future<Response> uploadPetNoCollarLocation(pet,lo,la) async {
-    return put('/v1/pet/$pet/gps', data: {'lo': lo,'la': la});
+  static Future<Response> uploadPetNoCollarLocation(pet, lo, la) async {
+    return put('/v1/pet/$pet/gps', data: {'lo': lo, 'la': la});
   }
 
   static Future<Response> getConf() async {
@@ -417,7 +425,6 @@ abstract class FService {
     return put('/v1/collar/$cid/visible', data: {'visible': visible});
   }
 
-
   //控制项圈拍照
   static Future<Response> snapshot(cid, {flash = 2}) async {
     return put('/v1/collar/$cid/snapshot', data: {'type': 0, 'flash': flash});
@@ -447,7 +454,8 @@ abstract class FService {
 
   //项圈复位
   static Future<Response> reset(cid) async {
-    return put('/v1/collar/$cid/reset', data: {'ts':DateTime.now().millisecondsSinceEpoch});
+    return put('/v1/collar/$cid/reset',
+        data: {'ts': DateTime.now().millisecondsSinceEpoch});
   }
 
   //解绑设备
@@ -492,10 +500,12 @@ abstract class FService {
     return get('/v1/pics/${UserData().defaultPetInfo.petId}');
     // return get('/v1/pics/${UserData().userInfo.userid}');
   }
+
   //7获取用户猫图库
   static Future<Response> getCatPics() async {
     return get('/v1/pics/${UserData().defaultPetInfo.petId}');
   }
+
   //8获取用户设备步数
   static Future<Response> getSteps() async {
     return Response(requestOptions: RequestOptions(path: ''), statusCode: 200);
@@ -523,12 +533,16 @@ abstract class FService {
 
   //3、关注列表
   static Future<Response> followList({String? petId}) async {
-    if ((petId ?? "").isEmpty) { petId = UserData().defaultPetInfo.petId!; }
+    if ((petId ?? "").isEmpty) {
+      petId = UserData().defaultPetInfo.petId!;
+    }
     return get('/v1/following/$petId');
   }
 
   //3、关注列表
-  static Future<Response> followListCount(String? petId) async { return get('/v1/following/$petId'); }
+  static Future<Response> followListCount(String? petId) async {
+    return get('/v1/following/$petId');
+  }
 
   //4、注销账号
   static Future<Response> accountCancellation(String? code) async {
@@ -605,17 +619,18 @@ abstract class FService {
 
   // 获取用户收藏的丢失信息
   static Future<Response> getLostCollection() async {
-    return get(
-        '/v1/lost_collection/${UserData().userInfo.userid}');
+    return get('/v1/lost_collection/${UserData().userInfo.userid}');
   }
 
   // 打开/关闭丢失开关
   static Future<Response> changeLostPetStatus(String? petId, int off) async {
     return put('/v1/lost/$petId/is_lost', data: {'is_lost': off});
   }
+
   // 删除丢猫信息
-  static Future<Response> delectedLostPet(String? petId, ) async {
+  static Future<Response> delectedLostPet(
+    String? petId,
+  ) async {
     return delete('/v1/lost/$petId');
   }
-
 }

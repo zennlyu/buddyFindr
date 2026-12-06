@@ -42,14 +42,13 @@ class LoginSetPwdLogic extends GetxController {
     pwd2.value = v;
   }
 
-
   setPassword() async {
-    if(pwd1.value != pwd2.value){
+    if (pwd1.value != pwd2.value) {
       FTips.toast('Different passwords');
       return;
     }
 
-    if (FUtil.isEmptyString(pwd1.value)||FUtil.isEmptyString(pwd2.value)) {
+    if (FUtil.isEmptyString(pwd1.value) || FUtil.isEmptyString(pwd2.value)) {
       FTips.toast('login_tip3'.tr);
       return;
     }
@@ -58,7 +57,7 @@ class LoginSetPwdLogic extends GetxController {
         FService.resetUserPwd("", pwd2.value),
         FRequestCallback(onSuccess: (data) async {
           FTips.toast('Set Successfully');
-           // FRoute.offAndToNamed(FRoute.login);
+          // FRoute.offAndToNamed(FRoute.login);
           FRoute.offAndToNamed(FRoute.home);
         }, parse: (data) {
           return data;

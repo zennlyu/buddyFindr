@@ -11,11 +11,10 @@ import 'package:flutter_pickers/time_picker/model/date_mode.dart';
 import 'package:flutter_pickers/time_picker/model/pduration.dart';
 import 'package:followcat/compat/getx_shim.dart';
 
-
 class FPickers {
   static show(BuildContext context, List<String> list, String initData,
       Function onConfirm) {
-    if(list.isEmpty)return;
+    if (list.isEmpty) return;
     Pickers.showSinglePicker(context,
         data: list,
         pickerStyle: PickerStyle(
@@ -27,7 +26,6 @@ class FPickers {
                 Icons.close,
                 color: FColor.textHint,
               ),
-
             ),
             commitButton: Container(
               alignment: Alignment.center,
@@ -42,13 +40,10 @@ class FPickers {
     });
   }
 
-
-
   static showDate(
       BuildContext context, String initialDate, selectedTime(String select)) {
     String? language =
         StorageManager.sharedPreferences.getString(FStorageKey.language);
-
 
     DatePicker.showDatePicker(context,
         // 是否展示顶部操作按钮
@@ -77,7 +72,6 @@ class FPickers {
               Icons.close,
               color: FColor.textHint,
             ),
-
           ),
           commitButton: Container(
             alignment: Alignment.center,
@@ -89,7 +83,6 @@ class FPickers {
           )),
       selectDate: getPDuration(initialDate),
       maxDate: PDuration.now(),
-
       mode: DateMode.YMD,
       onConfirm: (PDuration p) {
         selectedTime(getTimeString(p));
@@ -100,7 +93,6 @@ class FPickers {
   static showLanguage(BuildContext context, {Function? onResult}) {
     Pickers.showSinglePicker(context,
         data: ['English'.tr, 'Chinese(Simplified)'.tr],
-
         pickerStyle: PickerStyle(
             context: context,
             cancelButton: Container(
@@ -110,7 +102,6 @@ class FPickers {
                 Icons.close,
                 color: FColor.textHint,
               ),
-
             ),
             commitButton: Container(
               alignment: Alignment.center,
@@ -136,7 +127,6 @@ class FPickers {
   static showUnit(BuildContext context, {Function? onResult}) {
     Pickers.showSinglePicker(context,
         data: ['Imperial'.tr, 'Metric'.tr],
-
         pickerStyle: PickerStyle(
             context: context,
             cancelButton: Container(
@@ -146,7 +136,6 @@ class FPickers {
                 Icons.close,
                 color: FColor.textHint,
               ),
-
             ),
             commitButton: Container(
               alignment: Alignment.center,
@@ -176,7 +165,6 @@ class FPickers {
     if (time.day.toString().length == 1) {
       t += '0${time.day}';
     } else {
-
       t += '${time.day}';
     }
     return t;

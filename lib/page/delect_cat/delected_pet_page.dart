@@ -12,7 +12,7 @@ import '../../util/websocket_manager.dart';
 import 'delected_pet_logic.dart';
 
 class DelectedPetBottomSheet {
-  static void show(BuildContext context,String petName,String petId){
+  static void show(BuildContext context, String petName, String petId) {
     showPopupWindow(
       context,
       gravity: KumiPopupGravity.center,
@@ -26,7 +26,7 @@ class DelectedPetBottomSheet {
       underAppBar: true,
       // offsetX: 0,
       // offsetY: 0,
-      childSize:Size(0,0),
+      childSize: Size(0, 0),
       duration: Duration(milliseconds: 200),
       onShowStart: (pop) {
         print("showStart");
@@ -47,7 +47,7 @@ class DelectedPetBottomSheet {
         print("onClickBack");
       },
       childFun: (pop) {
-        return DelectedPetPage(petName,petId);
+        return DelectedPetPage(petName, petId);
       },
     );
   }
@@ -56,7 +56,7 @@ class DelectedPetBottomSheet {
 class DelectedPetPage extends StatefulWidget {
   final String petName;
   final String petId;
-   DelectedPetPage(this.petName,this.petId,{Key? key}) : super(key: key);
+  DelectedPetPage(this.petName, this.petId, {Key? key}) : super(key: key);
 
   @override
   State<DelectedPetPage> createState() => _DelectedPetPageState();
@@ -67,7 +67,7 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(()=>Container(
+    return Obx(() => Container(
         margin: const EdgeInsets.symmetric(horizontal: 38),
         width: double.infinity,
         decoration: BoxDecoration(
@@ -77,9 +77,9 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
         height: 180,
         child: PageView(
           controller: logic.pageController,
-          physics:NeverScrollableScrollPhysics(),
-          children: [stepPage1(),stepPage2(),stepPage3()],
-        ))) ;
+          physics: NeverScrollableScrollPhysics(),
+          children: [stepPage1(), stepPage2(), stepPage3()],
+        )));
   }
 
   Widget stepPage1() {
@@ -93,31 +93,31 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
             Text(
                 "your cat (and the collar associated with it) information will be removed permanently, are you sure?",
                 textAlign: TextAlign.center,
-                style: FStyle.getBTS(14,color: FColor.colorGray808080)),
+                style: FStyle.getBTS(14, color: FColor.colorGray808080)),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 Expanded(
                     child: ButtonWidget(
-                        onTap: (){
+                        onTap: () {
                           logic.nextPage(1);
                         },
-
                         radius: 30,
                         margin: EdgeInsets.zero,
                         color: FColor.colorBlueE9ECFF,
-                        showShadow:false,
+                        showShadow: false,
                         child: Container(
                           alignment: Alignment.center,
                           height: 30,
-                          child: Text("Remove", style: FStyle.getBTS(12,color: Colors.red)),
+                          child: Text("Remove",
+                              style: FStyle.getBTS(12, color: Colors.red)),
                         ))),
                 SizedBox(
                   width: 20,
                 ),
                 Expanded(
                   child: ButtonWidget(
-                      onTap: (){
+                      onTap: () {
                         logic.popPage(context);
                       },
                       radius: 30,
@@ -144,8 +144,7 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
-                "Enter Confirmation Code",
+            Text("Enter Confirmation Code",
                 textAlign: TextAlign.center,
                 style: FStyle.getBTS(14, color: FColor.colorGray808080)),
             Container(
@@ -158,13 +157,14 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
                         color: FColor.colorGrayF2F2F2),
                     child: Row(
                       children: [
-                        Expanded(child:   TextField(
+                        Expanded(
+                            child: TextField(
                           keyboardType: TextInputType.number,
-                          onSubmitted: (v){
+                          onSubmitted: (v) {
                             logic.removePet(widget.petId);
                           },
                           onChanged: (v) {
-                            logic.code.value =v;
+                            logic.code.value = v;
                           },
                           controller: logic.textController,
                           textAlign: TextAlign.left,
@@ -173,12 +173,12 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
                             border: InputBorder.none,
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
-                            contentPadding: EdgeInsets.only(bottom: 10, left: 15),
-                            hintStyle:
-                            FStyle.getHTS(14.sp),
+                            contentPadding:
+                                EdgeInsets.only(bottom: 10, left: 15),
+                            hintStyle: FStyle.getHTS(14.sp),
                             hintText: 'Code',
                           ),
-                        ) ),
+                        )),
                         GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: () {
@@ -189,7 +189,10 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
                             width: 70,
                             alignment: Alignment.center,
                             child: Text(logic.sendText.value,
-                                style: FStyle.getBTS(14.sp,color: logic.sendText.value == "Send"? FColor.colorBlue4D5DFA:FColor.colorGrayB2B2B2)),
+                                style: FStyle.getBTS(14.sp,
+                                    color: logic.sendText.value == "Send"
+                                        ? FColor.colorBlue4D5DFA
+                                        : FColor.colorGrayB2B2B2)),
                           ),
                         )
                       ],
@@ -202,24 +205,25 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
               children: [
                 Expanded(
                     child: ButtonWidget(
-                        onTap: (){
+                        onTap: () {
                           logic.removePet(widget.petId);
                         },
                         radius: 30,
                         margin: EdgeInsets.zero,
                         color: FColor.colorBlueE9ECFF,
-                        showShadow:false,
+                        showShadow: false,
                         child: Container(
                           alignment: Alignment.center,
                           height: 30,
-                          child: Text("Remove", style: FStyle.getBTS(12,color: Colors.red)),
+                          child: Text("Remove",
+                              style: FStyle.getBTS(12, color: Colors.red)),
                         ))),
                 SizedBox(
                   width: 20,
                 ),
                 Expanded(
                   child: ButtonWidget(
-                      onTap: (){
+                      onTap: () {
                         logic.popPage(context);
                       },
                       radius: 30,
@@ -247,17 +251,23 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text("Removed", style: FStyle.getBTS(18)),
-            SizedBox(height: 10,),
-            Text(
-                "${widget.petName} has been removed from your cat list.?",
+            SizedBox(
+              height: 10,
+            ),
+            Text("${widget.petName} has been removed from your cat list.?",
                 textAlign: TextAlign.center,
-                style: FStyle.getBTS(14,color: FColor.colorGray808080)),
-            SizedBox(height: 20,),
+                style: FStyle.getBTS(14, color: FColor.colorGray808080)),
+            SizedBox(
+              height: 20,
+            ),
             ButtonWidget(
                 onTap: () async {
-                  UserData().petInfoList.removeWhere((element) => element.petId == widget.petId);
+                  UserData()
+                      .petInfoList
+                      .removeWhere((element) => element.petId == widget.petId);
                   UserData().setDefaultPetInfo(UserData().petInfoList.first);
-                  WebSocketManager().switchPet(UserData().petInfoList.first.petId ?? '');
+                  WebSocketManager()
+                      .switchPet(UserData().petInfoList.first.petId ?? '');
                   FRoute.offAll(FRoute.home);
                 },
                 radius: 30,

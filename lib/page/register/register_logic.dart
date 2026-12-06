@@ -55,7 +55,6 @@ class RegisterLogic extends GetxController {
     if (registerType.value == RegisterType.phone) {
       phoneText.value = v;
     } else {
-
       emailText.value = v;
     }
   }
@@ -68,7 +67,6 @@ class RegisterLogic extends GetxController {
     //发送短信
     if (registerType.value == RegisterType.phone) {
       if (FUtil.isEmptyString(phoneText.value)) {
-
         FTips.toast('Please Input Phone Number'.tr);
         return;
       }
@@ -77,7 +75,6 @@ class RegisterLogic extends GetxController {
           arguments: {'zone': selectZone.value, 'phone': phoneText.value},
           result: (r) {
         if (r != null) {
-
           phoneText.value = '';
           controller.clear();
           registerType.value = RegisterType.email;
@@ -96,7 +93,6 @@ class RegisterLogic extends GetxController {
           }));
     } else {
       if (FUtil.isEmptyString(emailText.value)) {
-
         FTips.toast('Please Input Email'.tr);
         return;
       }
@@ -113,7 +109,6 @@ class RegisterLogic extends GetxController {
                       'email': emailText.value
                     }, result: (r) {
                       if (r != null) {
-
                         emailText.value = '';
                         controllerEmail.clear();
                         registerType.value = RegisterType.phone;
@@ -122,14 +117,12 @@ class RegisterLogic extends GetxController {
                   }, parse: (data) {
                     return data;
                   }, onComplete: (d) {
-
                     FLoading.dismiss();
                   }));
             }, parse: (data) {
               return data;
             }, onComplete: (d) {
               if (d) {
-
                 FLoading.dismiss();
               }
             }));
@@ -141,4 +134,3 @@ class RegisterLogic extends GetxController {
 }
 
 enum RegisterType { phone, email }
-

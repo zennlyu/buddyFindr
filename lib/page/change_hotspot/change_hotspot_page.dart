@@ -35,7 +35,6 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                       title: 'Ok'.tr,
                       onTap: ctrl.okHotspot,
                     )),
-
               ),
               body: SingleChildScrollView(
                 child: Column(
@@ -47,7 +46,6 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                       decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(20),
                           color: FColor.borderBg),
-
                       child: TextFormField(
                         textAlign: TextAlign.center,
                         initialValue: ctrl.hotspot.value,
@@ -58,7 +56,9 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                             contentPadding: EdgeInsets.only(left: 10),
                             isCollapsed: true,
                             hintText: 'First Hotspot'.tr,
-                            hintStyle: FStyle.getHTS(14.sp,)),
+                            hintStyle: FStyle.getHTS(
+                              14.sp,
+                            )),
                         style: FStyle.getBTS(14.sp),
                         onChanged: (v) => logic.inputHotspot(v, 1),
                       ),
@@ -79,7 +79,9 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                                 enabledBorder: InputBorder.none,
                                 contentPadding: EdgeInsets.only(left: 10),
                                 hintText: 'Password'.tr,
-                                hintStyle: FStyle.getHTS(14.sp,),
+                                hintStyle: FStyle.getHTS(
+                                  14.sp,
+                                ),
                                 prefixIcon: Padding(
                                     padding:
                                         EdgeInsets.symmetric(horizontal: 10)),
@@ -88,19 +90,18 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                                     ctrl.clickHotspotEye(1);
                                   },
                                   child: Padding(
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 10),
-                                    child:SizedBox(
-                                      width: 20,
-                                      height: 20,
-                                      child: FSvgImage(
-                                        'assets/icons_v2.1/pwd_eyes.svg',
-                                        color: ctrl.eys_hotspot1.value
-                                            ? FColor.color9
-                                            : FColor.textClick,
-                                      ),
-                                    )
-                                  ),
+                                      padding:
+                                          EdgeInsets.symmetric(horizontal: 10),
+                                      child: SizedBox(
+                                        width: 20,
+                                        height: 20,
+                                        child: FSvgImage(
+                                          'assets/icons_v2.1/pwd_eyes.svg',
+                                          color: ctrl.eys_hotspot1.value
+                                              ? FColor.color9
+                                              : FColor.textClick,
+                                        ),
+                                      )),
                                 )),
                             style: FStyle.getBTS(14.sp),
                             onChanged: (v) => logic.inputHotspotPassword(v, 1),
@@ -120,7 +121,6 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                       decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(20),
                           color: FColor.borderBg),
-
                       child: TextFormField(
                         textAlign: TextAlign.center,
                         initialValue: ctrl.hotspot2.value,
@@ -131,7 +131,9 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                             contentPadding: EdgeInsets.only(left: 10),
                             isCollapsed: true,
                             hintText: 'Second Hotspot'.tr,
-                            hintStyle: FStyle.getHTS(14.sp,)),
+                            hintStyle: FStyle.getHTS(
+                              14.sp,
+                            )),
                         style: FStyle.getBTS(14.sp),
                         onChanged: (v) => logic.inputHotspot(v, 2),
                       ),
@@ -152,7 +154,9 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                                 enabledBorder: InputBorder.none,
                                 contentPadding: EdgeInsets.only(left: 10),
                                 hintText: 'Password'.tr,
-                                hintStyle: FStyle.getHTS(14.sp,),
+                                hintStyle: FStyle.getHTS(
+                                  14.sp,
+                                ),
                                 prefixIcon: Padding(
                                     padding:
                                         EdgeInsets.symmetric(horizontal: 10)),
@@ -161,19 +165,18 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                                     ctrl.clickHotspotEye(2);
                                   },
                                   child: Padding(
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 10),
-                                    child: SizedBox(
-                                      width: 20,
-                                      height: 20,
-                                      child: FSvgImage(
-                                        'assets/icons_v2.1/pwd_eyes.svg',
-                                        color: ctrl.eys_hotspot2.value
-                                            ? FColor.color9
-                                            : FColor.textClick,
-                                      ),
-                                    )
-                                  ),
+                                      padding:
+                                          EdgeInsets.symmetric(horizontal: 10),
+                                      child: SizedBox(
+                                        width: 20,
+                                        height: 20,
+                                        child: FSvgImage(
+                                          'assets/icons_v2.1/pwd_eyes.svg',
+                                          color: ctrl.eys_hotspot2.value
+                                              ? FColor.color9
+                                              : FColor.textClick,
+                                        ),
+                                      )),
                                 )),
                             style: FStyle.getBTS(14.sp),
                             onChanged: (v) => logic.inputHotspotPassword(v, 2),
@@ -192,7 +195,6 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                       decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(20),
                           color: FColor.borderBg),
-
                       child: TextFormField(
                         textAlign: TextAlign.center,
                         initialValue: ctrl.hotspot3.value,
@@ -203,7 +205,9 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                             contentPadding: EdgeInsets.only(left: 10),
                             isCollapsed: true,
                             hintText: 'Third Hotspot'.tr,
-                            hintStyle: FStyle.getHTS(14.sp,)),
+                            hintStyle: FStyle.getHTS(
+                              14.sp,
+                            )),
                         style: FStyle.getBTS(14.sp),
                         onChanged: (v) => logic.inputHotspot(v, 3),
                       ),
@@ -224,7 +228,9 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                                 enabledBorder: InputBorder.none,
                                 contentPadding: EdgeInsets.only(left: 10),
                                 hintText: 'Password'.tr,
-                                hintStyle: FStyle.getHTS(14.sp,),
+                                hintStyle: FStyle.getHTS(
+                                  14.sp,
+                                ),
                                 prefixIcon: Padding(
                                     padding:
                                         EdgeInsets.symmetric(horizontal: 10)),
@@ -233,25 +239,23 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                                     ctrl.clickHotspotEye(3);
                                   },
                                   child: Padding(
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 10),
-                                    child:SizedBox(
-                                      width: 20,
-                                      height: 20,
-                                      child: FSvgImage(
-                                        'assets/icons_v2.1/pwd_eyes.svg',
-                                        color: ctrl.eys_hotspot3.value
-                                            ? FColor.color9
-                                            : FColor.textClick,
-                                      ),
-                                    )
-                                  ),
+                                      padding:
+                                          EdgeInsets.symmetric(horizontal: 10),
+                                      child: SizedBox(
+                                        width: 20,
+                                        height: 20,
+                                        child: FSvgImage(
+                                          'assets/icons_v2.1/pwd_eyes.svg',
+                                          color: ctrl.eys_hotspot3.value
+                                              ? FColor.color9
+                                              : FColor.textClick,
+                                        ),
+                                      )),
                                 )),
                             style: FStyle.getBTS(14.sp),
                             onChanged: (v) => logic.inputHotspotPassword(v, 3),
                           ),
                         )),
-
                   ],
                 ),
               ),

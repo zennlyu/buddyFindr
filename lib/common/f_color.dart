@@ -6,8 +6,8 @@ abstract class FColor {
   static const Color primeColor = Color(0xFF000000);
   static const Color textHint = Color(0xFF929292);
   static const Color dividerGray = Color(0xFFE2E5E7);
-  static const Color border = Color(0xff505050);//边框色
-  static const Color borderBg = Color(0xffEDEDED);//边框背景色
+  static const Color border = Color(0xff505050); //边框色
+  static const Color borderBg = Color(0xffEDEDED); //边框背景色
 
   static const Color textClick = Color(0xff3250DC);
 
@@ -18,7 +18,6 @@ abstract class FColor {
 
   static const Color colorLaunch1 = Color(0xff98A0DF);
   static const Color colorLaunch2 = Color(0xffADF0DC);
-
 
   static const Color colorBlack4D4D4D = Color(0xff4D4D4D);
   static const Color colorGrayF2F2F2 = Color(0xffF2F2F2);
@@ -51,11 +50,11 @@ abstract class FSize {
 }
 
 abstract class FAssets {
-  static String getImagePathV2(String image){
+  static String getImagePathV2(String image) {
     return 'assets/icons_v2.1/$image.png';
   }
 
-  static String getImagePathV1(String image){
+  static String getImagePathV1(String image) {
     return 'assets/icons/$image.png';
   }
 }
@@ -65,87 +64,67 @@ abstract class FStyle {
     {
       "elementType": "labels",
       "stylers": [
-        {
-          "weight": 1.5
-        }
+        {"weight": 1.5}
       ]
     },
     {
       "elementType": "labels.text.fill",
       "stylers": [
-        {
-          "lightness": 50
-        }
+        {"lightness": 50}
       ]
     },
     {
       "featureType": "administrative.land_parcel",
       "elementType": "labels",
       "stylers": [
-        {
-          "visibility": "off"
-        }
+        {"visibility": "off"}
       ]
     },
     {
       "featureType": "poi",
       "elementType": "labels",
       "stylers": [
-        {
-          "visibility": "off"
-        }
+        {"visibility": "off"}
       ]
     },
     {
       "featureType": "poi",
       "elementType": "labels.text",
       "stylers": [
-        {
-          "visibility": "off"
-        }
+        {"visibility": "off"}
       ]
     },
     {
       "featureType": "poi.business",
       "stylers": [
-        {
-          "visibility": "off"
-        }
+        {"visibility": "off"}
       ]
     },
     {
       "featureType": "poi.business",
       "elementType": "labels",
       "stylers": [
-        {
-          "visibility": "off"
-        }
+        {"visibility": "off"}
       ]
     },
     {
       "featureType": "road",
       "elementType": "labels.icon",
       "stylers": [
-        {
-          "visibility": "off"
-        }
+        {"visibility": "off"}
       ]
     },
     {
       "featureType": "road.local",
       "elementType": "labels",
       "stylers": [
-        {
-          "visibility": "off"
-        }
+        {"visibility": "off"}
       ]
     },
     {
       "featureType": "transit",
       "stylers": [
-        {
-          "visibility": "off"
-        }
+        {"visibility": "off"}
       ]
     }
   ]);
@@ -153,24 +132,42 @@ abstract class FStyle {
   static const String? fontFamily = 'Inter';
   static const String fontFamilyy = 'Inter';
   //默认字体
-  static TextStyle getPTS(double size, {TextDecoration? decoration}){
-    return TextStyle(color: FColor.primeColor,fontSize: size,fontFamily: fontFamily, decoration: decoration);
+  static TextStyle getPTS(double size, {TextDecoration? decoration}) {
+    return TextStyle(
+        color: FColor.primeColor,
+        fontSize: size,
+        fontFamily: fontFamily,
+        decoration: decoration);
   }
 
   //灰色字体
-  static TextStyle getHTS(double size,{Color? color, String? fontFamily,FontWeight? fontWeight, TextDecoration? decoration}){
-    return TextStyle(color: color??FColor.textHint,fontSize: size,fontFamily: fontFamily??fontFamilyy,decoration: decoration,fontWeight:fontWeight?? FontWeight.w400);
+  static TextStyle getHTS(double size,
+      {Color? color,
+      String? fontFamily,
+      FontWeight? fontWeight,
+      TextDecoration? decoration}) {
+    return TextStyle(
+        color: color ?? FColor.textHint,
+        fontSize: size,
+        fontFamily: fontFamily ?? fontFamilyy,
+        decoration: decoration,
+        fontWeight: fontWeight ?? FontWeight.w400);
   }
 
   //白色色字体
-  static TextStyle getWTS(double size){
-    return TextStyle(color: Colors.white,fontSize: size,fontFamily: fontFamily);
+  static TextStyle getWTS(double size) {
+    return TextStyle(
+        color: Colors.white, fontSize: size, fontFamily: fontFamily);
   }
 
   //加粗字体
-  static TextStyle getBTS(double size,{Color? color, FontWeight? fontWeight,TextDecoration? decoration}){
-    return TextStyle(color: color??FColor.primeColor,fontSize: size,fontFamily: fontFamily,fontWeight: fontWeight?? FontWeight.w700,decoration: decoration);
+  static TextStyle getBTS(double size,
+      {Color? color, FontWeight? fontWeight, TextDecoration? decoration}) {
+    return TextStyle(
+        color: color ?? FColor.primeColor,
+        fontSize: size,
+        fontFamily: fontFamily,
+        fontWeight: fontWeight ?? FontWeight.w700,
+        decoration: decoration);
   }
 }
-
-

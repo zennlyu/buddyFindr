@@ -8,8 +8,15 @@ class FSmartRefresher extends StatefulWidget {
   final RefreshController? controller;
   final bool? enablePullDown;
   final bool? enablePullUp;
-  const FSmartRefresher({this.child,this.controller,this.onLoading,this.onRefresh,this.enablePullDown,this.enablePullUp,Key? key}) : super(key: key);
-
+  const FSmartRefresher(
+      {this.child,
+      this.controller,
+      this.onLoading,
+      this.onRefresh,
+      this.enablePullDown,
+      this.enablePullUp,
+      Key? key})
+      : super(key: key);
 
   @override
   _FSmartRefresherState createState() => _FSmartRefresherState();
@@ -29,7 +36,9 @@ class _FSmartRefresherState extends State<FSmartRefresher> {
           } else if (mode == LoadStatus.loading) {
             body = Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               Container(
-                  width: 25, height: 25, child: CircularProgressIndicator(strokeWidth: 3)),
+                  width: 25,
+                  height: 25,
+                  child: CircularProgressIndicator(strokeWidth: 3)),
               SizedBox(width: 5),
               Text('正在加载...')
             ]);
@@ -57,15 +66,17 @@ class _FSmartRefresherState extends State<FSmartRefresher> {
             body = Text("刷新中...");
           }
           return Container(
-            height: 50.0,
-            alignment: Alignment.center,
-            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Container(
-                  width: 25, height: 25, child: CircularProgressIndicator(strokeWidth: 3)),
-              SizedBox(width: 5),
-              body
-            ])
-          );
+              height: 50.0,
+              alignment: Alignment.center,
+              child:
+                  Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Container(
+                    width: 25,
+                    height: 25,
+                    child: CircularProgressIndicator(strokeWidth: 3)),
+                SizedBox(width: 5),
+                body
+              ]));
         },
       ),
       onLoading: () => widget.onLoading?.call(),

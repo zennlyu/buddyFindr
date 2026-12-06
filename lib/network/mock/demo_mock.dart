@@ -109,7 +109,9 @@ class DemoAdapter implements HttpClientAdapter {
     return ResponseBody.fromString(
       jsonEncode(envelope),
       200,
-      headers: {'content-type': ['application/json']},
+      headers: {
+        'content-type': ['application/json']
+      },
       statusMessage: 'OK',
     );
   }

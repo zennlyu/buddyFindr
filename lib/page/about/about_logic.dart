@@ -1,5 +1,3 @@
 import 'package:followcat/compat/getx_shim.dart';
 
-class AboutLogic extends GetxController {
-
-}
+class AboutLogic extends GetxController {}

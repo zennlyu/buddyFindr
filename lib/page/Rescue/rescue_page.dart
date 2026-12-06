@@ -249,9 +249,10 @@ class _RescuePageState extends State<RescuePage> {
                         width: 13,
                         height: 12,
                       ),
-                      Text(DateTimeUtil.timeShowEnStr(
+                      Text(
+                          DateTimeUtil.timeShowEnStr(
                               DateTime.fromMicrosecondsSinceEpoch(
-                                  int.parse(info.lostTs!)*1000)),
+                                  int.parse(info.lostTs!) * 1000)),
                           style: FStyle.getHTS(11)),
                       FSvgImage(
                         'assets/icons_v2.1/location_d.svg',

@@ -36,7 +36,9 @@ class AccountPage extends StatelessWidget {
                                 border: InputBorder.none,
                                 focusedBorder: InputBorder.none,
                                 enabledBorder: InputBorder.none,
-                                hintStyle: FStyle.getHTS(16.sp,),
+                                hintStyle: FStyle.getHTS(
+                                  16.sp,
+                                ),
                                 hintText: 'ID'.tr,
                                 prefixIcon: Padding(
                                     padding:
@@ -57,7 +59,9 @@ class AccountPage extends StatelessWidget {
                               border: InputBorder.none,
                               focusedBorder: InputBorder.none,
                               enabledBorder: InputBorder.none,
-                              hintStyle: FStyle.getHTS(16.sp,),
+                              hintStyle: FStyle.getHTS(
+                                16.sp,
+                              ),
                               hintText: 'Password'.tr,
                               prefixIcon: Padding(
                                   padding:

@@ -9,9 +9,7 @@ import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
-
 class ImageDraw {
-
   //返回纯图片
   static Future<BitmapDescriptor> getMarkerUrlIcon(
       String url, Size size) async {
@@ -27,12 +25,13 @@ class ImageDraw {
         .endRecording()
         .toImage(size.width.toInt(), size.height.toInt());
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
-    return BitmapDescriptor.fromBytes(data?.buffer.asUint8List() ?? Uint8List(0));
+    return BitmapDescriptor.fromBytes(
+        data?.buffer.asUint8List() ?? Uint8List(0));
   }
 
   //聚合状态
   static Future<BitmapDescriptor> getMarkerBitmap(int size,
-      {String? text,Color? hexColor,String? subTitle}) async {
+      {String? text, Color? hexColor, String? subTitle}) async {
     print("首页聚合猫");
     final ui.PictureRecorder pictureRecorder = ui.PictureRecorder();
     final Canvas canvas = Canvas(pictureRecorder);
@@ -43,32 +42,35 @@ class ImageDraw {
     // canvas.drawCircle(Offset(size / 2, size / 2), size / 2.2, paint2);
     canvas.drawCircle(Offset(size / 2, size / 2), size / 2.8, paint1);
 
-    if ((text??"").isNotEmpty) {
+    if ((text ?? "").isNotEmpty) {
       TextPainter painter = TextPainter(textDirection: TextDirection.ltr);
       painter.text = TextSpan(
-        text:"$text" ,
+        text: "$text",
         style: FStyle.getBTS(50, color: Colors.white),
       );
       painter.layout();
       painter.paint(
         canvas,
-        Offset(size / 2 - painter.width / 2, (size / 2 - painter.height / 2) -10),
+        Offset(
+            size / 2 - painter.width / 2, (size / 2 - painter.height / 2) - 10),
       );
 
       TextPainter painter1 = TextPainter(textDirection: TextDirection.ltr);
       painter1.text = TextSpan(
-        text:subTitle ,
+        text: subTitle,
         style: FStyle.getHTS(30, color: Colors.white),
       );
       painter1.layout();
       painter1.paint(
         canvas,
-        Offset(size / 2 - painter1.width / 2, (size / 2 + painter.height /2) -15),
+        Offset(size / 2 - painter1.width / 2,
+            (size / 2 + painter.height / 2) - 15),
       );
     }
     final img = await pictureRecorder.endRecording().toImage(size, size);
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
-    return BitmapDescriptor.fromBytes(data?.buffer.asUint8List() ?? Uint8List(0));
+    return BitmapDescriptor.fromBytes(
+        data?.buffer.asUint8List() ?? Uint8List(0));
   }
 
   static Future<BitmapDescriptor> getMarkerIcon(ui.Image image, Size size,
@@ -111,10 +113,12 @@ class ImageDraw {
         .endRecording()
         .toImage(size.width.toInt(), size.height.toInt());
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
-    return BitmapDescriptor.fromBytes(data?.buffer.asUint8List() ?? Uint8List(0));
+    return BitmapDescriptor.fromBytes(
+        data?.buffer.asUint8List() ?? Uint8List(0));
   }
 
-  static Future<ui.Image> getImageFromPath(String url, {String? iconUrl}) async {
+  static Future<ui.Image> getImageFromPath(String url,
+      {String? iconUrl}) async {
 //    File imageFile = File(imagePath);
 
     Uint8List imageBytes = await getHttpMarker(url);
@@ -331,8 +335,7 @@ class ImageDraw {
       style: TextStyle(fontSize: 35.0, color: Colors.white),
     );
     textPainter.layout();
-    textPainter.paint(
-        canvas, Offset(0, tagWidth / 2 - textPainter.height / 2));
+    textPainter.paint(canvas, Offset(0, tagWidth / 2 - textPainter.height / 2));
 
     // Oval for the image
     Rect oval = Rect.fromLTWH(imageOffset / 2, imageOffset / 2 + spaceTop,
@@ -359,9 +362,9 @@ class ImageDraw {
     return BitmapDescriptor.fromBytes(uint8List);
   }
 
-
   static Future<Uint8List> getUint8List(GlobalKey markerKey) async {
-    RenderRepaintBoundary boundary = markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary;
+    RenderRepaintBoundary boundary =
+        markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary;
     var image = await boundary.toImage(pixelRatio: 2.0);
     ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
     print('byteData = ${byteData!.lengthInBytes}');

@@ -13,11 +13,7 @@ class SettingTrackPage extends StatefulWidget {
 }
 
 class _SettingTrackPage extends State<SettingTrackPage> {
-  List<String> items = [
-    "Day",
-    "Week",
-    "Month"
-  ];
+  List<String> items = ["Day", "Week", "Month"];
   int current = 0;
 
   @override

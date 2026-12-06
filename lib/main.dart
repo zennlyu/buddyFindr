@@ -43,11 +43,10 @@ main() async {
     await firebaseUtil.init();
   }
 
-  BaseData().breedInfo = await FComposer.compose(
-      FService.breeds(),
+  BaseData().breedInfo = await FComposer.compose(FService.breeds(),
       FRequestCallback(parse: (data) {
-        return BreedInfo.fromJson(data); })
-  );
+    return BreedInfo.fromJson(data);
+  }));
 
   print(BaseData().breedInfo);
 
@@ -56,15 +55,16 @@ main() async {
   runApp(
     ScreenUtilInit(
         designSize: const Size(390, 844),
-        builder: (context, child) => OKToast(child: GetMaterialApp(
-          debugShowCheckedModeBanner: false,
-          title: 'FOLLOWCAT',
-          theme: amsTheme,
-          translations: Language(),
-          locale: Language.getLocale(),
-          initialRoute: FRoute.splash,
-          getPages: FRoute.getPages,
-          builder: EasyLoading.init(),
-        ))),
+        builder: (context, child) => OKToast(
+                child: GetMaterialApp(
+              debugShowCheckedModeBanner: false,
+              title: 'FOLLOWCAT',
+              theme: amsTheme,
+              translations: Language(),
+              locale: Language.getLocale(),
+              initialRoute: FRoute.splash,
+              getPages: FRoute.getPages,
+              builder: EasyLoading.init(),
+            ))),
   );
 }

@@ -5,7 +5,8 @@ import '../common/f_color.dart';
 import 'button_widget.dart';
 
 class PopupWindow {
-  static void show(BuildContext context, Widget child,{bool clickBackDismiss=true}) {
+  static void show(BuildContext context, Widget child,
+      {bool clickBackDismiss = true}) {
     showPopupWindow(
       context,
       gravity: KumiPopupGravity.center,

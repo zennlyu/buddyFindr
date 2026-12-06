@@ -6,4 +6,3 @@ class DeviceSoftwareVersionLogic extends GetxController {
     super.onInit();
   }
 }
-

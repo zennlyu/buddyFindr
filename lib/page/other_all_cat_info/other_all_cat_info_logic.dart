@@ -4,7 +4,6 @@ import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/compat/getx_shim.dart';
 
-
 class OtherAllCatInfoLogic extends GetxController {
   var petInfoList = <PetInfo>[].obs;
   var userId = ''.obs;

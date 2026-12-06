@@ -1,4 +1,3 @@
-
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/util/f_util.dart';
@@ -19,7 +18,10 @@ class _OfficialChatPageState extends State<OfficialChatPage> {
   final logic = Get.put(ChatPageLogic());
   late String text;
   late TextEditingController controller;
-  List<String> chatList = ['Hello! Yes, there are kittens, Age 1.5months. will be ready to move in lateoctober or erly november','Your device has charged!'];
+  List<String> chatList = [
+    'Hello! Yes, there are kittens, Age 1.5months. will be ready to move in lateoctober or erly november',
+    'Your device has charged!'
+  ];
   late ScrollController scrollController;
 
   @override
@@ -34,7 +36,6 @@ class _OfficialChatPageState extends State<OfficialChatPage> {
 
   @override
   void dispose() {
-
     super.dispose();
   }
 
@@ -43,9 +44,7 @@ class _OfficialChatPageState extends State<OfficialChatPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: FAppBar(
-        title: 'Followcat'
-      ),
+      appBar: FAppBar(title: 'Followcat'),
       backgroundColor: Colors.white,
       body: Column(
         // mainAxisSize: MainAxisSize.min,
@@ -61,9 +60,7 @@ class _OfficialChatPageState extends State<OfficialChatPage> {
                       controller: scrollController,
                       itemCount: FUtil.lengthOfList(chatList),
                       itemBuilder: (context, index) {
-                        return _item(
-                          chatList[index],index
-                        );
+                        return _item(chatList[index], index);
                       }))),
           // Container(
           //   color: FColor.colorGrayF5F5F5,
@@ -99,15 +96,15 @@ class _OfficialChatPageState extends State<OfficialChatPage> {
     );
   }
 
-  Widget _item(String,index) {
+  Widget _item(String, index) {
     // print("============> ${item.isMy}, $nextMy");
     return Padding(
         padding: EdgeInsets.symmetric(vertical: 5),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            FImage( 'assets/icons_v2.1/maomao.png',
-                url:'', width: 50, height: 50, radius: 100),
+            FImage('assets/icons_v2.1/maomao.png',
+                url: '', width: 50, height: 50, radius: 100),
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -119,7 +116,7 @@ class _OfficialChatPageState extends State<OfficialChatPage> {
                   margin: EdgeInsets.only(bottom: 40),
                   padding: EdgeInsets.fromLTRB(15, 4.5, 15, 4.5),
                   decoration: BoxDecoration(
-                    color:  index == 1? Color(0xFF1A1A1A):Color(0xFFF5F5F5),
+                    color: index == 1 ? Color(0xFF1A1A1A) : Color(0xFFF5F5F5),
                     borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(15),
                         topRight: Radius.circular(15),
@@ -128,7 +125,9 @@ class _OfficialChatPageState extends State<OfficialChatPage> {
                   child: Text(
                     String,
                     textAlign: TextAlign.left,
-                    style: FStyle.getHTS(16.sp, color:index==1? Color(0xFFB3FC03):Color(0xFFF13C03)),
+                    style: FStyle.getHTS(16.sp,
+                        color:
+                            index == 1 ? Color(0xFFB3FC03) : Color(0xFFF13C03)),
                   ),
                 ),
               ],

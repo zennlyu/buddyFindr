@@ -41,7 +41,8 @@ class CatFriendsLogic extends GetxController {
 
   getFollowerList() async {
     followerList.value = await FComposer.compose<List<UserPet>>(
-            FService.followerList(petId: petId), FRequestCallback(parse: (data) {
+            FService.followerList(petId: petId),
+            FRequestCallback(parse: (data) {
           return UserPet.listFromJson(data['list']);
         })) ??
         [];
@@ -66,20 +67,15 @@ class CatFriendsLogic extends GetxController {
     return '${placemarks.first.name}, ${placemarks.first.administrativeArea}';
   }
 
-
   addAllAddress() {
     followingList.map((element) async {
-      element.address = await addressGeocoder(element.lo!,element.la!);
-     }
-    );
+      element.address = await addressGeocoder(element.lo!, element.la!);
+    });
 
     followerList.map((element) async {
-      element.address = await addressGeocoder(element.lo!,element.la!);
-    }
-    );
+      element.address = await addressGeocoder(element.lo!, element.la!);
+    });
   }
-
-
 }
 
 enum FollowType { recommended, follower, following }

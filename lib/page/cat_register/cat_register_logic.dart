@@ -3,7 +3,7 @@ import 'package:followcat/compat/getx_shim.dart';
 class CatRegisterLogic extends GetxController {
   var petCatType = true.obs;
 
-  changPetType(){
+  changPetType() {
     petCatType.value = !petCatType.value;
   }
 
@@ -11,5 +11,4 @@ class CatRegisterLogic extends GetxController {
   void dispose() {
     super.dispose();
   }
-
 }

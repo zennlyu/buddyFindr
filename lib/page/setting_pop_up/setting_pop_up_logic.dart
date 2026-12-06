@@ -13,7 +13,7 @@ class DetachCollarLogic extends GetxController {
   var pageController = PageController();
   var sendText = '${'Send'.tr}'.obs;
   bool canSendCode = true;
-  var textController =TextEditingController();
+  var textController = TextEditingController();
   int codeLength = 60;
   var code = ''.obs;
   late Timer timer;
@@ -28,7 +28,8 @@ class DetachCollarLogic extends GetxController {
   }
 
   nextPage(int index) {
-    pageController.animateToPage(index, duration: const Duration(milliseconds: 200), curve: Curves.linear);
+    pageController.animateToPage(index,
+        duration: const Duration(milliseconds: 200), curve: Curves.linear);
   }
 
   //注销账号
@@ -44,28 +45,22 @@ class DetachCollarLogic extends GetxController {
 
   // detach
   detachDevice(cid) async {
-    await FComposer.compose(
-        FService.detach(cid),
-        FRequestCallback(
-            parse: (data) {
-              return data;
-            })
-    );
+    await FComposer.compose(FService.detach(cid),
+        FRequestCallback(parse: (data) {
+      return data;
+    }));
   }
 
   resetCollar(cid) async {
     //code.value
     await FComposer.compose(
-      FService.deleteCollar(cid, code.value),
-      FRequestCallback(
-          onComplete: (data) async {
-            await UserData().userCollars();
-            eventBus.fire(UpdateCollarListEvent());
-          },
-          parse: (data) {
-            return data;
-          })
-    );
+        FService.deleteCollar(cid, code.value),
+        FRequestCallback(onComplete: (data) async {
+          await UserData().userCollars();
+          eventBus.fire(UpdateCollarListEvent());
+        }, parse: (data) {
+          return data;
+        }));
   }
 
   sendCode() async {
@@ -97,8 +92,7 @@ class DetachCollarLogic extends GetxController {
               if (d) {
                 canSendCode = true;
               }
-            })
-        );
+            }));
       } catch (e) {
         canSendCode = true;
         sendText.value = 'Send'.tr;

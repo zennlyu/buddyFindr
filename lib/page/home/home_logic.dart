@@ -16,7 +16,7 @@ class HomeLogic extends GetxController {
   Map<MarkerId, Marker> markers = <MarkerId, Marker>{}.obs;
 
   changeTabIndex(v) {
-    if(v == 0 && UserData().defaultCollarInfo == null){
+    if (v == 0 && UserData().defaultCollarInfo == null) {
       uploadPetLocation();
     }
     if (v == tabIndex.value) return;
@@ -33,11 +33,15 @@ class HomeLogic extends GetxController {
   uploadPetLocation() async {
     await UserData().getCurrentPosition();
     await FComposer.compose(
-        FService.uploadPetNoCollarLocation(UserData().defaultPetInfo.petId,  UserData().currentPosition.longitude , UserData().currentPosition.latitude),
-        FRequestCallback(onSuccess: (data) async {
-        }, parse: (data) {
-          return data;
-        }));
+        FService.uploadPetNoCollarLocation(
+            UserData().defaultPetInfo.petId,
+            UserData().currentPosition.longitude,
+            UserData().currentPosition.latitude),
+        FRequestCallback(
+            onSuccess: (data) async {},
+            parse: (data) {
+              return data;
+            }));
   }
 
   setMode() async {

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 
 import 'dropdown_search.dart';
 
-
 class SelectDialog<T> extends StatefulWidget {
   final T? selectedValue;
   final List<T>? items;
@@ -37,7 +36,7 @@ class SelectDialog<T> extends StatefulWidget {
   final bool autoFocusSearchBox;
 
   const SelectDialog({
-  Key? key,
+    Key? key,
     this.popupTitle,
     this.items,
     this.maxHeight,
@@ -121,7 +120,8 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
                     } else if (snapshot.hasData) {
                       return _loadingWidget();
                     } else if ((snapshot.data?.isEmpty ?? false)) {
-                      return widget.emptyBuilder?.call(context) ?? const SizedBox.shrink();
+                      return widget.emptyBuilder?.call(context) ??
+                          const SizedBox.shrink();
                     }
                     return ListView.builder(
                       shrinkWrap: true,
@@ -147,7 +147,7 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder:(context)=>AlertDialog(
+      builder: (context) => AlertDialog(
         title: Text("Error while getting online items"),
         content: _errorWidget(error),
         actions: <Widget>[
@@ -171,7 +171,8 @@ class _SelectDialogState<T> extends State<SelectDialog<T>> {
         valueListenable: _loadingNotifier,
         builder: (context, bool isLoading, wid) {
           if (isLoading) {
-            return widget.loadingBuilder?.call(context) ?? const SizedBox.shrink();
+            return widget.loadingBuilder?.call(context) ??
+                const SizedBox.shrink();
           }
           return Container();
         });

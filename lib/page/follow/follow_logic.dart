@@ -49,4 +49,3 @@ class FollowLogic extends GetxController {
 }
 
 enum FollowType { recommended, follower, following }
-

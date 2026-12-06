@@ -64,7 +64,7 @@ class _AccountEditPageState extends State<AccountEditPage> {
                 radius: 20,
                 margin: EdgeInsets.only(left: 36, right: 36, bottom: 8),
                 title: 'Set',
-                onTap: (){
+                onTap: () {
                   ctrl.saveEvent(context);
                 },
               ),

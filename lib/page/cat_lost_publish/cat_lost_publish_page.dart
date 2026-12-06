@@ -853,8 +853,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
     await FComposer.compose(
         FService.postLost(data),
         FRequestCallback(onSuccess: (data) async {
-
-          if(logic.editMode){
+          if (logic.editMode) {
             Navigator.popUntil(context, (route) {
               if (route.settings.name == FRoute.rescuePage) {
                 return true;
@@ -862,7 +861,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                 return false;
               }
             });
-          }else{
+          } else {
             FRoute.offAndToNamed(FRoute.rescuePage);
           }
           eventBus.fire(UploadLostListMapPetEvent());

@@ -483,8 +483,7 @@ Future<T?> offNamed<T>(String name, {Object? arguments, Object? result}) =>
 Future<T?> offAllNamed<T>(String name, {Object? arguments, Object? result}) =>
     Nav.offAllNamed<T>(name, arguments: arguments);
 
-Future<T?> offAndToNamed<T>(String name,
-        {Object? arguments, Object? result}) =>
+Future<T?> offAndToNamed<T>(String name, {Object? arguments, Object? result}) =>
     Nav.offAndToNamed<T>(name, arguments: arguments);
 
 void back<T extends Object?>({Object? result}) => Nav.back<T>(result as T?);
@@ -548,8 +547,7 @@ Future<T?> _offAndToNamedDelegate<T>(String name,
     offAndToNamed<T>(name, arguments: arguments, result: result);
 void _backDelegate<T extends Object?>({Object? result}) =>
     back<T>(result: result);
-Future<T?> _dialogDelegate<T>(Widget child,
-        {bool barrierDismissible = true}) =>
+Future<T?> _dialogDelegate<T>(Widget child, {bool barrierDismissible = true}) =>
     dialog<T>(child, barrierDismissible: barrierDismissible);
 void _snackbarDelegate(String title, String message,
         {Color? backgroundColor, Widget? icon}) =>
@@ -594,8 +592,7 @@ class Get {
   static void back<T extends Object?>({Object? result}) =>
       _backDelegate<T>(result: result);
 
-  static Future<T?> dialog<T>(Widget child,
-          {bool barrierDismissible = true}) =>
+  static Future<T?> dialog<T>(Widget child, {bool barrierDismissible = true}) =>
       _dialogDelegate<T>(child, barrierDismissible: barrierDismissible);
 
   static void snackbar(String title, String message,

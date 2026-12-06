@@ -73,7 +73,6 @@ class ForgotPasswordLogic extends GetxController {
               return data;
             }, onComplete: (d) {
               if (d) {
-
                 canSendCode = true;
               }
             }));
@@ -100,7 +99,6 @@ class ForgotPasswordLogic extends GetxController {
 
     await FComposer.compose(
         FService.emailResetUserPwd(account.value, code.value, password.value),
-
         FRequestCallback(onSuccess: (data) async {
           FTips.toast('Set Successfully');
           Get.back();

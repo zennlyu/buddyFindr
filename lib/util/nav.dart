@@ -49,7 +49,8 @@ class Nav {
   static Future<T?> offAllNamed<T>(String name, {Object? arguments}) {
     final st = state;
     if (st == null) return Future.value(null);
-    return st.pushNamedAndRemoveUntil<T>(name, arguments: arguments, (_) => false);
+    return st.pushNamedAndRemoveUntil<T>(
+        name, arguments: arguments, (_) => false);
   }
 
   /// Push a named route, remove the current route, then land on the new one.
@@ -100,7 +101,8 @@ class Nav {
 
   /// Show a dialog. Mirrors Nav.dialog. Uses the global navigator context.
   /// Returns a Future<T?> that completes with the value passed to Navigator.pop.
-  static Future<T?> dialog<T>(WidgetBuilder builder, {bool barrierDismissible = true}) {
+  static Future<T?> dialog<T>(WidgetBuilder builder,
+      {bool barrierDismissible = true}) {
     final ctx = context;
     if (ctx == null) return Future.value(null);
     return showDialog<T>(

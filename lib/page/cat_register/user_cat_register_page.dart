@@ -15,7 +15,6 @@ class UserCatRegisterPage extends StatefulWidget {
 }
 
 class _UserCatRegisterPage extends State<UserCatRegisterPage> {
-
   TapGestureRecognizer recognizerSkip = TapGestureRecognizer();
 
   @override
@@ -30,84 +29,76 @@ class _UserCatRegisterPage extends State<UserCatRegisterPage> {
   Widget build(BuildContext context) {
     return GetBuilder<CatRegisterLogic>(
         init: CatRegisterLogic(),
-        builder: (ctrl) =>
-            Scaffold(
-                appBar: FAppBar(title: "Add Pet"),
-                body:Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(height: 25),
-                      Expanded(child: SizedBox()),
-                      Center(
-                        // margin: EdgeInsets.only(left: 33),
-                        child: Text('I want to add a',
-                            style: FStyle.getBTS(36),
-                            textAlign: TextAlign.center),
-                      ),
-                      SizedBox(
-                        height: 50,
-                      ),
-                      GestureDetector(
-                          onTap: () {
-                            ctrl.changPetType();
-                          },
-                          child: Center(
-                              child: Obx(
-                                    () =>
-                                    Text(
-                                      'Cat'.tr,
-                                      style: FStyle.getBTS(96.sp,
-                                          color: ctrl.petCatType.value
-                                              ? FColor.textClick
-                                              : FColor.colorGrayEBECFA),
-                                    ),
-                              ))),
-
-                      Center(
-                        child: Container(
-                          margin: EdgeInsets.only(top: 20, bottom: 20),
-                          width: 106.sp,
-                          height: 1,
-                          color: FColor.colorGrayB2B2B2,
-                        ),
-                      ),
-                      GestureDetector(
-                          onTap: () {
-                            ctrl.changPetType();
-                          },
-                          child: Center(
-                              child: Obx(
-                                    () =>
-                                    Text(
-                                      'Dog'.tr,
-                                      style: FStyle.getBTS(96.sp,
-                                          color: ctrl.petCatType.value
-                                              ? FColor.colorGrayEBECFA
-                                              : FColor.textClick),
-                                    ),
-                              ))),
-
-                      Expanded(child: SizedBox()),
-                      ButtonWidget(
-                        height: 40.w,
-                        radius: 31.w,
-                        color: FColor.colorBlue6C8AF4,
-                        title: 'Next'.tr,
-                        margin: EdgeInsets.symmetric(horizontal: 20.w),
-                        onTap: () {
-                          FRoute.offAndToNamed(FRoute.catInfo,
-                              arguments: {
-                                'petType': ctrl.petCatType.value
-                                    ? PetType.cat
-                                    : PetType.dog
-                              });
-                        },
-                      ),
-                      SizedBox(
-                        height: 50,
-                      ),
-                    ],
+        builder: (ctrl) => Scaffold(
+              appBar: FAppBar(title: "Add Pet"),
+              body: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: 25),
+                  Expanded(child: SizedBox()),
+                  Center(
+                    // margin: EdgeInsets.only(left: 33),
+                    child: Text('I want to add a',
+                        style: FStyle.getBTS(36), textAlign: TextAlign.center),
                   ),
-                ));
+                  SizedBox(
+                    height: 50,
+                  ),
+                  GestureDetector(
+                      onTap: () {
+                        ctrl.changPetType();
+                      },
+                      child: Center(
+                          child: Obx(
+                        () => Text(
+                          'Cat'.tr,
+                          style: FStyle.getBTS(96.sp,
+                              color: ctrl.petCatType.value
+                                  ? FColor.textClick
+                                  : FColor.colorGrayEBECFA),
+                        ),
+                      ))),
+                  Center(
+                    child: Container(
+                      margin: EdgeInsets.only(top: 20, bottom: 20),
+                      width: 106.sp,
+                      height: 1,
+                      color: FColor.colorGrayB2B2B2,
+                    ),
+                  ),
+                  GestureDetector(
+                      onTap: () {
+                        ctrl.changPetType();
+                      },
+                      child: Center(
+                          child: Obx(
+                        () => Text(
+                          'Dog'.tr,
+                          style: FStyle.getBTS(96.sp,
+                              color: ctrl.petCatType.value
+                                  ? FColor.colorGrayEBECFA
+                                  : FColor.textClick),
+                        ),
+                      ))),
+                  Expanded(child: SizedBox()),
+                  ButtonWidget(
+                    height: 40.w,
+                    radius: 31.w,
+                    color: FColor.colorBlue6C8AF4,
+                    title: 'Next'.tr,
+                    margin: EdgeInsets.symmetric(horizontal: 20.w),
+                    onTap: () {
+                      FRoute.offAndToNamed(FRoute.catInfo, arguments: {
+                        'petType':
+                            ctrl.petCatType.value ? PetType.cat : PetType.dog
+                      });
+                    },
+                  ),
+                  SizedBox(
+                    height: 50,
+                  ),
+                ],
+              ),
+            ));
   }
 }

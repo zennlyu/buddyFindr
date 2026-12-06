@@ -7,7 +7,7 @@ class CameraButton extends StatefulWidget {
   final Function? onTap;
 
   CameraButton({
-  Key? key,
+    Key? key,
     this.captureMode,
     this.isRecording,
     this.onTap,
@@ -33,8 +33,8 @@ class _CameraButtonState extends State<CameraButton>
       lowerBound: 0.0,
       upperBound: 0.1,
     )..addListener(() {
-      setState(() {});
-    });
+        setState(() {});
+      });
   }
 
   @override
@@ -91,9 +91,9 @@ class CameraButtonPainter extends CustomPainter {
   final bool? isRecording;
 
   CameraButtonPainter(
-      this.captureMode, {
-        this.isRecording = false,
-      });
+    this.captureMode, {
+    this.isRecording = false,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -119,7 +119,7 @@ class CameraButtonPainter extends CustomPainter {
           bgPainter);
     } else {
       bgPainter.color =
-      captureMode == CaptureModes.PHOTO ? Colors.white : Colors.red;
+          captureMode == CaptureModes.PHOTO ? Colors.white : Colors.red;
       canvas.drawCircle(center, radius - 8, bgPainter);
     }
   }

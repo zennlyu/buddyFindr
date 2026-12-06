@@ -22,7 +22,6 @@ class AccountLogic extends GetxController {
   }
 
   next() {
-
     FTips.toast('接口暂未提供');
     FRoute.offAndToNamed(FRoute.login);
   }

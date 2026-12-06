@@ -8,7 +8,6 @@ import 'package:flutter_chat_bubble/clippers/chat_bubble_clipper_9.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
 class Bubble extends StatefulWidget {
   final String text;
   final Color? backGroundColor;
@@ -43,7 +42,8 @@ class _BubbleState extends State<Bubble> {
           backGroundColor: widget.backGroundColor ?? FColor.textClick,
           clipper:
               ChatBubbleClipper4(type: BubbleType.receiverBubble, radius: 3),
-          child: Text(widget.text ?? '', style: FStyle.getHTS(16.sp,color: Colors.black)),
+          child: Text(widget.text ?? '',
+              style: FStyle.getHTS(16.sp, color: Colors.black)),
         );
       case FBubbleType.right:
         return ChatBubble(

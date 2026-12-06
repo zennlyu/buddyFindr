@@ -35,7 +35,6 @@ class OtherAllCatInfoPage extends StatelessWidget {
                               FUtil.lengthOfList(ctrl.petInfoList),
                               (index) =>
                                   _item(ctrl.petInfoList[index], context, ctrl))
-
                         ],
                       ))
                 ],

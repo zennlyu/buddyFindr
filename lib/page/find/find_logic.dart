@@ -34,7 +34,8 @@ class FindLogic extends GetxController {
   Completer<GoogleMapController> gmapCtrl = Completer();
   Map<MarkerId, Marker> markers = <MarkerId, Marker>{}.obs;
   CameraPosition mapCenter = CameraPosition(
-    target: LatLng(UserData().currentPosition.latitude, UserData().currentPosition.longitude),
+    target: LatLng(UserData().currentPosition.latitude,
+        UserData().currentPosition.longitude),
     // target: LatLng(22.766878,113.926744),
     zoom: 13,
   );
@@ -48,11 +49,11 @@ class FindLogic extends GetxController {
   var currentType = FindType.finish.obs;
   var distance = 0.0.obs;
   var catInfo = <Widget>[].obs;
-  var picInfo = PicInfo().obs;//抓拍图片
+  var picInfo = PicInfo().obs; //抓拍图片
   var percent;
 
   // 离线找猫需求变量组
-  var jsonBeep = {"beep":"on"};
+  var jsonBeep = {"beep": "on"};
   var jsonPhotos = {"AT+TAKINGPIC=0,2"};
   final info = NetworkInfo();
   bool areWeInOfflineMode = false;
@@ -75,8 +76,8 @@ class FindLogic extends GetxController {
 
   @override
   onInit() async {
-    getBatteryPercentage(UserData().defaultCollarInfo).then((value) =>
-        super.onInit(),
+    getBatteryPercentage(UserData().defaultCollarInfo).then(
+      (value) => super.onInit(),
     );
     super.onInit();
     eventBus.on<UpdateBatteryPercent>().listen((event) async {
@@ -86,7 +87,7 @@ class FindLogic extends GetxController {
     });
     // initData();
     eventBus.on<RefreshTabEvent>().listen((event) async {
-      if(event.tab == 0) {
+      if (event.tab == 0) {
         isAgree.value = false;
         if (BaseData().findRefresh) {
           print('--------开始刷新RefreshFindEvent------------');
@@ -112,14 +113,15 @@ class FindLogic extends GetxController {
     timer = null!;
   }
 
-  onSocketEvent(RawSocketEvent e, RawDatagramSocket _bindSocket){
-    switch(e){
+  onSocketEvent(RawSocketEvent e, RawDatagramSocket _bindSocket) {
+    switch (e) {
       case RawSocketEvent.read:
         {
           Datagram dg = _bindSocket.receive()!;
           var decoder = Utf8Decoder();
           String msg = decoder.convert(dg.data); // 将UTF8数据解码
-          print('收到来自${dg.address.toString()}:${dg.port}的数据：${dg.data.length}字节数据 内容:$msg');
+          print(
+              '收到来自${dg.address.toString()}:${dg.port}的数据：${dg.data.length}字节数据 内容:$msg');
         }
         break;
       case RawSocketEvent.write:
@@ -141,7 +143,8 @@ class FindLogic extends GetxController {
   }
 
   void UDPToP() async {
-    RawDatagramSocket.bind(InternetAddress.anyIPv4, portIListenOn).then((RawDatagramSocket udpSocket) {
+    RawDatagramSocket.bind(InternetAddress.anyIPv4, portIListenOn)
+        .then((RawDatagramSocket udpSocket) {
       udpSocket.broadcastEnabled = true;
       if (areWeInOfflineMode == false) {
         udpSocket.close();
@@ -150,14 +153,16 @@ class FindLogic extends GetxController {
       udpSocket.listen((e) {
         Datagram dg = udpSocket.receive()!;
         // FTips.toast("得到广播地址 ${String.fromCharCodes(dg.data)} from ${dg.address}: ${dg.port}");
-        if(String.fromCharCodes(dg.data).contains("follow cat broadCast data")) {
-          FTips.toast("得到followcat设备的地址 ${String.fromCharCodes(dg.data)} from ${dg.address}: ${dg.port}");
+        if (String.fromCharCodes(dg.data)
+            .contains("follow cat broadCast data")) {
+          FTips.toast(
+              "得到followcat设备的地址 ${String.fromCharCodes(dg.data)} from ${dg.address}: ${dg.port}");
           secondUDPPort = dg;
           udpSocket.close();
           FTips.toast("得到广播地址后关闭第一个 socketClosed udpsocket");
         }
       });
-      List<int> data =utf8.encode('TEST');
+      List<int> data = utf8.encode('TEST');
       udpSocket.send(data, InternetAddress.anyIPv4, portIListenOn);
       // udpSocket.send(data, InternetAddress.anyIPv4, portIListenOn);
       print("send ${udpSocket.address} ${udpSocket.port}");
@@ -174,7 +179,7 @@ class FindLogic extends GetxController {
     } else if (connectivityResult == ConnectivityResult.wifi) {
       // 网络类型为WIFI
       _netType = "WIFI";
-    }else{
+    } else {
       _netType = "未联接";
     }
     print(_netType);
@@ -197,18 +202,19 @@ class FindLogic extends GetxController {
     update();
     //不延迟的话执行绘制可能会出错
     getDistance();
-    Future.delayed(Duration(seconds: 2),(){
+    Future.delayed(Duration(seconds: 2), () {
       _updateLatLng();
       addPolyline();
     });
     _timer();
   }
 
-  _timer(){
+  _timer() {
     return;
     timer.cancel();
-    timer = Timer.periodic(Duration(seconds: 5), (timer) async{
-      if(currentType.value == FindType.focusing || currentType.value == FindType.voice){
+    timer = Timer.periodic(Duration(seconds: 5), (timer) async {
+      if (currentType.value == FindType.focusing ||
+          currentType.value == FindType.voice) {
         //重新获取位置
         await UserData().getCurrentPosition();
         //计算距离
@@ -226,52 +232,51 @@ class FindLogic extends GetxController {
     initData();
     update();
     print('oldMode = ${UserData().defaultCollarInfo.mode}');
-    StorageManager.sharedPreferences.setInt(FStorageKey.oldMode,UserData().defaultCollarInfo.mode ?? 0);
+    StorageManager.sharedPreferences
+        .setInt(FStorageKey.oldMode, UserData().defaultCollarInfo.mode ?? 0);
     print('clickAgree2');
     setMode();
   }
 
   setMode() async {
-    try{
+    try {
       FLoading.show();
       await FComposer.compose(
           FService.collarMode(UserData().defaultCollarInfo.cid, 2),
-          FRequestCallback(onSuccess: (data) async {
-          }, parse: (data) {
-            return data;
-          }));
-      FLoading.dismiss();
-    }catch(e){
-      FLoading.dismiss();
-    }
-  }
-
-  buzz(open,{Function? onSuccess}) async {
-    try{
-      FLoading.show();
-      await FComposer.compose(
-          FService.buzz(UserData().defaultCollarInfo.cid,open),
           FRequestCallback(
-              onSuccess: (data) async {
-                onSuccess?.call();
-              },
+              onSuccess: (data) async {},
               parse: (data) {
                 return data;
               }));
       FLoading.dismiss();
-
-    } catch(e) {
+    } catch (e) {
       FLoading.dismiss();
     }
   }
 
-  selectType(FindType type,BuildContext context) async{
-    if(type == FindType.voice && currentType.value != FindType.voice){
-      await buzz(1, onSuccess: (){
+  buzz(open, {Function? onSuccess}) async {
+    try {
+      FLoading.show();
+      await FComposer.compose(
+          FService.buzz(UserData().defaultCollarInfo.cid, open),
+          FRequestCallback(onSuccess: (data) async {
+            onSuccess?.call();
+          }, parse: (data) {
+            return data;
+          }));
+      FLoading.dismiss();
+    } catch (e) {
+      FLoading.dismiss();
+    }
+  }
+
+  selectType(FindType type, BuildContext context) async {
+    if (type == FindType.voice && currentType.value != FindType.voice) {
+      await buzz(1, onSuccess: () {
         currentType.value = FindType.voice;
         update();
-        Future.delayed(Duration(seconds: 60),()async{
-          if(currentType.value == FindType.voice) {
+        Future.delayed(Duration(seconds: 60), () async {
+          if (currentType.value == FindType.voice) {
             await buzz(0, onSuccess: () {
               currentType.value = FindType.voiceFinish;
               update();
@@ -279,16 +284,16 @@ class FindLogic extends GetxController {
           }
         });
       });
-    }else{
-      if(currentType.value == FindType.voice){
-        await buzz(0,onSuccess: (){
+    } else {
+      if (currentType.value == FindType.voice) {
+        await buzz(0, onSuccess: () {
           currentType.value = FindType.voiceFinish;
           update();
         });
       }
     }
 
-    switch(type){
+    switch (type) {
       case FindType.init:
       case FindType.finish:
       case FindType.voiceFinish:
@@ -298,7 +303,7 @@ class FindLogic extends GetxController {
         await _updateLatLng();
         await getInfoList();
 
-        Future.delayed(Duration(seconds: 2),(){
+        Future.delayed(Duration(seconds: 2), () {
           currentType.value = FindType.finish;
           update();
         });
@@ -311,7 +316,7 @@ class FindLogic extends GetxController {
         snapshot();
         break;
       case FindType.hotspot:
-        if(FUtil.isEmptyList(UserData().defaultCollarInfo.hotspots ?? [])){
+        if (FUtil.isEmptyList(UserData().defaultCollarInfo.hotspots ?? [])) {
           FTips.toast('set hotspot'.tr);
           return;
         }
@@ -321,7 +326,8 @@ class FindLogic extends GetxController {
         // FTips.toast("Make sure to turn on the hotspot".tr);
         break;
     }
-    if(currentType.value != FindType.hotspot && !markers.containsKey(MarkerId(userMapId))){
+    if (currentType.value != FindType.hotspot &&
+        !markers.containsKey(MarkerId(userMapId))) {
       // addUser();
     }
   }
@@ -338,7 +344,7 @@ class FindLogic extends GetxController {
       points: _createPoints(),
     );
     polylines[polylineId] = polyline;
-    await Future.delayed(Duration(milliseconds: 500),(){});
+    await Future.delayed(Duration(milliseconds: 500), () {});
     // await getInfoList();
     update();
   }
@@ -348,8 +354,8 @@ class FindLogic extends GetxController {
     GPSInfo gpsInfo = await FComposer.compose(
         FService.myCatGps(UserData().defaultCollarInfo.petId),
         FRequestCallback(parse: (data) {
-          return GPSInfo.fromJson(data);
-        }));
+      return GPSInfo.fromJson(data);
+    }));
 
     catInfo.value = [
       CatInfo(
@@ -362,7 +368,8 @@ class FindLogic extends GetxController {
               gpsInfo.gps?.lo ?? 0.0,
             );
 
-            addMarker(latLng, UserData().defaultCollarInfo.petId ?? '', BitmapDescriptor.fromBytes(img));
+            addMarker(latLng, UserData().defaultCollarInfo.petId ?? '',
+                BitmapDescriptor.fromBytes(img));
           })
     ];
     update();
@@ -381,7 +388,8 @@ class FindLogic extends GetxController {
               (UserData().defaultCollarInfo.lo ?? 0.0).toDouble(),
             );
 
-            addMarker(latLng, UserData().defaultCollarInfo.petId ?? '', BitmapDescriptor.fromBytes(img));
+            addMarker(latLng, UserData().defaultCollarInfo.petId ?? '',
+                BitmapDescriptor.fromBytes(img));
           })
     ];
     update();
@@ -400,7 +408,8 @@ class FindLogic extends GetxController {
               (UserData().defaultCollarInfo.lo ?? 0.0).toDouble(),
             );
 
-            addMarker(latLng, UserData().defaultCollarInfo.petId ?? '', BitmapDescriptor.fromBytes(img));
+            addMarker(latLng, UserData().defaultCollarInfo.petId ?? '',
+                BitmapDescriptor.fromBytes(img));
           })
     ];
     update();
@@ -413,8 +422,10 @@ class FindLogic extends GetxController {
       (UserData().defaultCollarInfo.lo ?? 0.0).toDouble(),
     );
 
-    Image image = await ImageDraw.getImageFromPath(FUtil.getUrl(UserData().defaultCollarInfo.avt ?? ''));
-    BitmapDescriptor icon = await ImageDraw.getMarkerIcon(image, Size(120, 120));
+    Image image = await ImageDraw.getImageFromPath(
+        FUtil.getUrl(UserData().defaultCollarInfo.avt ?? ''));
+    BitmapDescriptor icon =
+        await ImageDraw.getMarkerIcon(image, Size(120, 120));
     addMarker(latLng, UserData().defaultCollarInfo.petId ?? '', icon);
     //添加用户
     addUser();
@@ -427,7 +438,8 @@ class FindLogic extends GetxController {
     );
     var bd = await rootBundle.load("assets/icons/my_location.png");
 
-    BitmapDescriptor userIcon = BitmapDescriptor.fromBytes(bd.buffer.asUint8List());
+    BitmapDescriptor userIcon =
+        BitmapDescriptor.fromBytes(bd.buffer.asUint8List());
     addMarker(latLng, userMapId, userIcon);
   }
 
@@ -498,10 +510,10 @@ class FindLogic extends GetxController {
   snapshot({flash}) async {
     return;
     picInfo.value = PicInfo();
-    try{
+    try {
       FLoading.show();
       String picId = await FComposer.compose(
-          FService.snapshot(UserData().defaultCollarInfo.cid,flash: flash),
+          FService.snapshot(UserData().defaultCollarInfo.cid, flash: flash),
           FRequestCallback(
               onSuccess: (data) async {},
               parse: (data) {
@@ -516,16 +528,18 @@ class FindLogic extends GetxController {
           if (pngTimerNum < 8 && FUtil.isEmptyString(picInfo.value.path!)) {
             pngTimerNum += 2;
             picInfo.value = await FComposer.compose<PicInfo>(
-                FService.getPic(picId),
-                FRequestCallback(
-                    onSuccess: (data) async {},
-                    showNetworkErrorToast: false,
-                    parse: (data) {
-                      return PicInfo.fromJson(data);
-                    })) ?? PicInfo();
+                    FService.getPic(picId),
+                    FRequestCallback(
+                        onSuccess: (data) async {},
+                        showNetworkErrorToast: false,
+                        parse: (data) {
+                          return PicInfo.fromJson(data);
+                        })) ??
+                PicInfo();
           } else {
-            print('拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value.path!) ? '获取不到照片':'获取到照片'}');
-            if(FUtil.isEmptyString(picInfo.value.path!)){
+            print(
+                '拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value.path!) ? '获取不到照片' : '获取到照片'}');
+            if (FUtil.isEmptyString(picInfo.value.path!)) {
               FTips.toast('Photo taking failed'.tr);
             }
             FLoading.dismiss();
@@ -536,21 +550,17 @@ class FindLogic extends GetxController {
         });
         update();
       });
-
-    }catch(e){
-    }
+    } catch (e) {}
   }
 
   Future getBatteryPercentage(CollarInfo item) async {
-    percent = await FComposer.compose(
-        FService.particularCollar(item.cid),
+    percent = await FComposer.compose(FService.particularCollar(item.cid),
         FRequestCallback(
-          parse: (data) {
-            // print("电池的电量是: " + data['battery'].toString());
-            return data['battery'];
-          },
-        )
-    );
+      parse: (data) {
+        // print("电池的电量是: " + data['battery'].toString());
+        return data['battery'];
+      },
+    ));
   }
 }
 

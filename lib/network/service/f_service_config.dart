@@ -9,8 +9,7 @@ class FServiceConfig extends NetworkConfig {
   static const bool useHttps =
       bool.fromEnvironment('API_USE_HTTPS', defaultValue: false);
 
-  static String host =
-      _envHost.isNotEmpty ? _envHost : '139.159.243.184';
+  static String host = _envHost.isNotEmpty ? _envHost : '139.159.243.184';
   // '16.163.107.70';
   //'api.followcat.me';
   @override

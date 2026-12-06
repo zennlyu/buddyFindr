@@ -70,7 +70,6 @@ class ChangeWifiLogic extends GetxController {
     print('w = ${wifi.value} p = ${password.value}');
     if (FUtil.isEmptyString(wifi.value) ||
         FUtil.isEmptyString(password.value)) {
-
       FTips.toast('Please enter the first WiFi and password'.tr);
       return;
     }
@@ -132,7 +131,6 @@ class ChangeWifiLogic extends GetxController {
             return data;
           }));
     } catch (e) {
-
       FLoading.dismiss();
     }
   }

@@ -19,8 +19,6 @@ class CatFriendsDetailLogic extends GetxController {
   var userId = ''.obs;
   var selectedPetInfoAddress = ''.obs;
 
-
-
   @override
   void onInit() async {
     print("====================================>创建详情页");
@@ -28,30 +26,24 @@ class CatFriendsDetailLogic extends GetxController {
     super.onInit();
   }
 
-  itemChatClick(BuildContext context){
-    if(petInfo.value.busi == 1){
+  itemChatClick(BuildContext context) {
+    if (petInfo.value.busi == 1) {
       FTips.toast("You can't do this with your own pet");
       return;
     }
-      ChatBottomSheet.show(
-          context,
-          petInfo.value.petId!,
-          petInfo.value.userId!,
-          petInfo.value.avt!,
-          petInfo.value.name!
-      );
+    ChatBottomSheet.show(context, petInfo.value.petId!, petInfo.value.userId!,
+        petInfo.value.avt!, petInfo.value.name!);
   }
 
   addressGeocoder(String petId) async {
-    GPSInfo gpsInfo = await FComposer.compose(
-        FService.myCatGps(petId),
+    GPSInfo gpsInfo = await FComposer.compose(FService.myCatGps(petId),
         FRequestCallback(parse: (data) {
-          return GPSInfo.fromJson(data);
-        }));
+      return GPSInfo.fromJson(data);
+    }));
 
     List<Placemark> placemarks = await placemarkFromCoordinates(
-        double.parse("${gpsInfo.gps?.la??"0.0"}"),
-        double.parse("${gpsInfo.gps?.lo??"0.0"}"),
+        double.parse("${gpsInfo.gps?.la ?? "0.0"}"),
+        double.parse("${gpsInfo.gps?.lo ?? "0.0"}"),
         localeIdentifier: "en");
     if (placemarks.isNotEmpty)
       (selectedPetInfoAddress.value =
@@ -62,7 +54,7 @@ class CatFriendsDetailLogic extends GetxController {
     FLoading.show();
     friendPetId.value = Get.arguments['petId'];
     userId.value = Get.arguments['userId'];
-    isFollow.value = Get.arguments['follow']==1;
+    isFollow.value = Get.arguments['follow'] == 1;
     petInfo.value =
         await FComposer.compose<PetInfo>(FService.petInfo(friendPetId.value),
                 FRequestCallback(parse: (data) {
@@ -71,9 +63,7 @@ class CatFriendsDetailLogic extends GetxController {
             PetInfo();
     addressGeocoder(friendPetId.value);
 
-
-    if (UserData().followingList
-        .contains(friendPetId.value)) {
+    if (UserData().followingList.contains(friendPetId.value)) {
       isFollow.value = true;
     }
     FLoading.dismiss();
@@ -81,7 +71,7 @@ class CatFriendsDetailLogic extends GetxController {
   }
 
   follow() async {
-    if(petInfo.value.busi == 1){
+    if (petInfo.value.busi == 1) {
       FTips.toast("You can't do this with your own pet");
       return;
     }

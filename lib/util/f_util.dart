@@ -7,7 +7,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 
-
 abstract class FUtil {
   static RegExp _ipRegExp = RegExp(
       r"^((25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(25[0-5]|2[0-4]\d|[01]?\d\d?)$");
@@ -53,12 +52,11 @@ abstract class FUtil {
       (_ipRegExp.hasMatch(address) || address.toLowerCase().startsWith("usb"));
 
   static bool isValidEmail(String email) {
-     if (email.isEmpty) return false;
-     // 邮箱正则
-     String regexEmail = "^\\w+([-+.]\\w+)*@\\w+([-.]\\w+)*\\.\\w+([-.]\\w+)*\$";
-     return RegExp(regexEmail).hasMatch(email);
+    if (email.isEmpty) return false;
+    // 邮箱正则
+    String regexEmail = "^\\w+([-+.]\\w+)*@\\w+([-.]\\w+)*\\.\\w+([-.]\\w+)*\$";
+    return RegExp(regexEmail).hasMatch(email);
   }
-
 
   /// null or valid error message
   static String getErrorMessage(Response response) {

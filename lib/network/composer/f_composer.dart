@@ -51,7 +51,8 @@ abstract class FComposer {
       final envelope = response.data;
       if (envelope is Map) {
         if (envelope['code'] is int) code = envelope['code'] as int;
-        if (envelope['message'] is String) message = envelope['message'] as String;
+        if (envelope['message'] is String)
+          message = envelope['message'] as String;
       }
       if (callback.showNetworkErrorToast) {
         FTips.toast(message,
@@ -77,9 +78,8 @@ abstract class FComposer {
     }
     if (callback.showNetworkErrorToast) {
       FTips.toast(message,
-          gravity: callback.centerToast
-              ? ToastGravity.CENTER
-              : ToastGravity.BOTTOM);
+          gravity:
+              callback.centerToast ? ToastGravity.CENTER : ToastGravity.BOTTOM);
     }
     callback.onFailedCode?.call(code, message);
   }

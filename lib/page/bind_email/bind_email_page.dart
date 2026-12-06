@@ -27,7 +27,6 @@ class _BindEmailPage extends State<BindEmailPage> {
               appBar: FAppBar(
                 title: 'Bind email'.tr,
               ),
-
               body: Column(
                 children: [
                   Expanded(child: SizedBox()),
@@ -44,10 +43,11 @@ class _BindEmailPage extends State<BindEmailPage> {
                             contentPadding: EdgeInsets.only(left: 10),
                             isCollapsed: true,
                             hintText: 'email'.tr,
-                            hintStyle: FStyle.getHTS(14.sp,)),
+                            hintStyle: FStyle.getHTS(
+                              14.sp,
+                            )),
                         style: FStyle.getBTS(14.sp),
                         onChanged: logic.inputEmail),
-
                   ),
                   /*Row(
                     children: [
@@ -99,7 +99,6 @@ class _BindEmailPage extends State<BindEmailPage> {
     if (FUtil.isEmptyList(UserData().petInfoList)) {
       FRoute.push(FRoute.catRegister);
     } else {
-
       FRoute.push(FRoute.home);
     }
   }

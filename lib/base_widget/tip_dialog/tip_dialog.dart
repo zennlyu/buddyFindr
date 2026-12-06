@@ -32,7 +32,6 @@ class TipDialog extends StatelessWidget {
                 style: FStyle.getPTS(16.sp),
                 textAlign: TextAlign.center,
               ),
-
               SizedBox(height: 10),
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
@@ -88,7 +87,6 @@ class TipBatteryDialog extends StatelessWidget {
                   width: MediaQuery.of(context).size.width,
                   height: 1,
                   color: Color(0xffF8F8F8)),
-
               SizedBox(height: 25),
               GestureDetector(
                 behavior: HitTestBehavior.opaque,

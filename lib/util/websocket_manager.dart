@@ -45,9 +45,7 @@ class WebSocketManager {
 
   WebSocketManager._();
 
-  static void init() async {
-    
-  }
+  static void init() async {}
 
   StatusEnum isConnect = StatusEnum.close; //默认为未连接
 
@@ -109,7 +107,6 @@ class WebSocketManager {
       case handshake:
         if (data['code'] != 0) {
           //服务端主动断链 需重连
-          
         } else {
           //握手成功 切换宠物
           switchPet(UserData().defaultPetInfo.petId ?? '');
@@ -265,9 +262,7 @@ class CollarWebSocketManager {
 
   CollarWebSocketManager._();
 
-  static void init() async {
-    
-  }
+  static void init() async {}
 
   StatusEnum isConnect = StatusEnum.close; //默认为未连接
 
@@ -318,7 +313,6 @@ class CollarWebSocketManager {
       case handshake:
         if (data['code'] != 0) {
           //服务端主动断链 需重连
-          
         } else {
           timer?.cancel();
           timer = null;
@@ -356,12 +350,10 @@ class CollarWebSocketManager {
                 c.online = false;
               }
               eventBus.fire(UpdateCollarListEvent());
-              Get.dialog(
-                  TipDialog(
-                    '${c.name}(${cData['cid']}) \n${(c.online ?? false) ? 'online'.tr : 'offline'.tr}',
-                    success: true,
-                  )
-              );
+              Get.dialog(TipDialog(
+                '${c.name}(${cData['cid']}) \n${(c.online ?? false) ? 'online'.tr : 'offline'.tr}',
+                success: true,
+              ));
               break;
             case cmd1002:
               print('电量 = $cData');
@@ -382,8 +374,7 @@ class CollarWebSocketManager {
                     Get.dialog(TipDialog(
                         '${c.name}(${cData['cid']}) \n${c.battery} ${'of battery remaining'.tr}'));
                   }
-                  if ((c.battery ?? 0) <= 5 &&
-                      ((c.batteryTip ?? 0) > 5)) {
+                  if ((c.battery ?? 0) <= 5 && ((c.batteryTip ?? 0) > 5)) {
                     c.batteryTip = 5;
                     print('batteryTip = ${c.batteryTip} ${c.battery}');
                     Get.dialog(TipDialog(

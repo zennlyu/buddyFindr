@@ -19,55 +19,47 @@ class _DeviceRenamePageState extends State<DeviceRenamePage> {
           title: 'Name',
         ),
         backgroundColor: Colors.white,
-            // appBar: FAppBar(title: 'Account Security'.tr),
-        body: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                height: 40,
-              ),
-              Container(
-                  height: 40,
-                  child: BorderWidget(
-                      margin: EdgeInsets.only( left: 20.w, right: 20.w),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        color: FColor.colorGrayF2F2F2
-                      ),
-                      child: Row(
-                        children: [
-                        Expanded(
-                            child: TextField(
-                              onChanged: (v) {},
-                              textAlign: TextAlign.left,
-                              style: FStyle.getBTS(14.sp),
-                              decoration: InputDecoration(
-                                border: InputBorder.none,
-                                focusedBorder: InputBorder.none,
-                                enabledBorder: InputBorder.none,
-                                contentPadding: EdgeInsets.only(top: 10,left: 15),
-                                hintStyle:
-                                FStyle.getHTS(14.sp),
-                                hintText: 'Please Enter'.tr,
-                                suffixIcon: GestureDetector(
-                                  behavior: HitTestBehavior.opaque,
-                                  child: Container(
-                                    padding: EdgeInsets.symmetric(vertical: 10),
-                                    child: FSvgImage(
-                                      'assets/icons_v2.1/info_shut.svg',
-                                      width: 13,
-                                      height: 15,
-                                    ),
-                                  ),
-                                ),
+        // appBar: FAppBar(title: 'Account Security'.tr),
+        body: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SizedBox(
+            height: 40,
+          ),
+          Container(
+              height: 40,
+              child: BorderWidget(
+                  margin: EdgeInsets.only(left: 20.w, right: 20.w),
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      color: FColor.colorGrayF2F2F2),
+                  child: Row(
+                    children: [
+                      Expanded(
+                          child: TextField(
+                        onChanged: (v) {},
+                        textAlign: TextAlign.left,
+                        style: FStyle.getBTS(14.sp),
+                        decoration: InputDecoration(
+                          border: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          contentPadding: EdgeInsets.only(top: 10, left: 15),
+                          hintStyle: FStyle.getHTS(14.sp),
+                          hintText: 'Please Enter'.tr,
+                          suffixIcon: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            child: Container(
+                              padding: EdgeInsets.symmetric(vertical: 10),
+                              child: FSvgImage(
+                                'assets/icons_v2.1/info_shut.svg',
+                                width: 13,
+                                height: 15,
                               ),
-                            )),
-                      ],
-                    )
-                )
-              ),
-            ]
-        )
-    );
+                            ),
+                          ),
+                        ),
+                      )),
+                    ],
+                  ))),
+        ]));
   }
 }

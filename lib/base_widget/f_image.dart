@@ -69,10 +69,10 @@ class FImage extends StatelessWidget {
                     : NetWorkImgView(url!,
                         fit: fit, width: width, height: height, color: color)
                 : Image.asset(name,
-                        width: width,
-                        height: height,
-                        color: color,
-                        fit: BoxFit.fill)));
+                    width: width,
+                    height: height,
+                    color: color,
+                    fit: BoxFit.fill)));
   }
 }
 
@@ -81,29 +81,29 @@ Widget NetSvgImgView(String url,
     String resize = '', //oss图片压缩
     BoxFit fit = BoxFit.cover, //oss图片压缩
     double? height,
-  double? width,
-  Color? color,
-  PlaceholderWidgetBuilder? placeholder,
-  LoadingErrorWidgetBuilder? errorWidget,
+    double? width,
+    Color? color,
+    PlaceholderWidgetBuilder? placeholder,
+    LoadingErrorWidgetBuilder? errorWidget,
     bool showErr = true}) {
   if (url.endsWith(".svg")) return SizedBox();
-  https://tag.followcat.net/res/avt/official/cat_shadow/1/1D4.svg
+  https: //tag.followcat.net/res/avt/official/cat_shadow/1/1D4.svg
   // assets/avt/official/cat_shadow/1/1D4.svg
   // 'assets/icons/pair.gif'gif
-  if(url.contains("/res/avt/")){
+  if (url.contains("/res/avt/")) {
     List imageUrlArray = url.split("/res/");
-    String svgPath = "assets/"+imageUrlArray.last;
-    svgPath= svgPath.replaceAll(".svg",".png");
+    String svgPath = "assets/" + imageUrlArray.last;
+    svgPath = svgPath.replaceAll(".svg", ".png");
 
     // print("===========>"+svgPath);
-    var svg =  Image.asset(svgPath,
-        width: width, height: height, fit: BoxFit.cover);
+    var svg =
+        Image.asset(svgPath, width: width, height: height, fit: BoxFit.cover);
 
     return svg;
   }
   return SvgPicture.network(
     url,
-    width:width ,
+    width: width,
     height: height,
     color: color,
     placeholderBuilder: (BuildContext context) => Image.asset(placeholderImg,
@@ -118,10 +118,10 @@ Widget NetWorkImgView(String imgUrl,
     String resize = '', //oss图片压缩
     BoxFit fit = BoxFit.cover,
     double? height,
-  double? width,
-  Color? color,
-  PlaceholderWidgetBuilder? placeholder,
-  LoadingErrorWidgetBuilder? errorWidget,
+    double? width,
+    Color? color,
+    PlaceholderWidgetBuilder? placeholder,
+    LoadingErrorWidgetBuilder? errorWidget,
     bool showErr = true}) {
   //网络图片路径不正确
   if (imgUrl.startsWith('http')) {

@@ -30,7 +30,8 @@ class AlbumPhotoTakingLogic extends GetxController {
   //拍照
   snapshot({flash}) async {
     times = 0;
- return;     picInfo.value = PicInfo();
+    return;
+    picInfo.value = PicInfo();
     try {
       FLoading.show();
       String picId = await FComposer.compose(
@@ -40,8 +41,7 @@ class AlbumPhotoTakingLogic extends GetxController {
               parse: (data) {
                 if (data != null) return data['picId'];
                 return null!;
-              })
-      );
+              }));
       newPicId = picId;
       pngTimer.cancel();
       pngTimer = null!;
@@ -51,19 +51,20 @@ class AlbumPhotoTakingLogic extends GetxController {
           if (pngTimerNum < 8 && FUtil.isEmptyString(picInfo.value.path!)) {
             pngTimerNum += 2;
             picInfo.value = await FComposer.compose<PicInfo>(
-                FService.getPic(picId),
-                FRequestCallback(
-                    onSuccess: (data) async {},
-                    showNetworkErrorToast: false,
-                    parse: (data) {
-                      return PicInfo.fromJson(data);
-                    })) ??
+                    FService.getPic(picId),
+                    FRequestCallback(
+                        onSuccess: (data) async {},
+                        showNetworkErrorToast: false,
+                        parse: (data) {
+                          return PicInfo.fromJson(data);
+                        })) ??
                 PicInfo();
             onPhotoTap = false;
             Get.appUpdate();
           } else {
             times += 1;
-            print('拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value.path!) ? '获取不到照片' : '获取到照片'}');
+            print(
+                '拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value.path!) ? '获取不到照片' : '获取到照片'}');
             if (FUtil.isEmptyString(picInfo.value.path!)) {
               if (times < 2) FTips.toast('Photo taking failed'.tr);
               onPhotoTap = false;
@@ -85,40 +86,38 @@ class AlbumPhotoTakingLogic extends GetxController {
   void onInit() async {
     super.onInit();
     controller = PhotoViewController();
-    picList.value = await FComposer.compose<List<PicInfo>>(
-        FService.getPics(),
-        FRequestCallback(parse: (data) {
+    picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
+            FRequestCallback(parse: (data) {
           if (data != null && data['list'] != null)
             return PicInfo.listFromJson(data['list']);
           return <PicInfo>[];
-        })
-    ) ?? [];
+        })) ??
+        [];
     update();
     eventBus.on<UpdateAlbumPics>().listen((event) async {
       print("UpdateAlbumPics!");
-      picList.value = await FComposer.compose<List<PicInfo>>(
-          FService.getPics(),
-          FRequestCallback(parse: (data) {
+      picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
+              FRequestCallback(parse: (data) {
             if (data != null && data['list'] != null)
               return PicInfo.listFromJson(data['list']);
             return <PicInfo>[];
-          })
-      ) ?? [];
+          })) ??
+          [];
       update();
     });
     eventBus.on<SwitchPetChatEvent>().listen((event) async {
       print("UpdateAlbumPics!");
-      picList.value = await FComposer.compose<List<PicInfo>>(
-          FService.getPics(),
-          FRequestCallback(parse: (data) {
+      picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
+              FRequestCallback(parse: (data) {
             if (data != null && data['list'] != null)
               return PicInfo.listFromJson(data['list']);
             return <PicInfo>[];
-          })
-      ) ?? [];
+          })) ??
+          [];
       update();
     });
   }
+
   @override
   void onClose() {
     controller.dispose();

@@ -7,17 +7,19 @@ import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/compat/getx_shim.dart';
 
 class DashBoardLogic extends GetxController {
-  CollarInfo item = UserData()
-      .collarList
-      .firstWhere((element) => element.petId == UserData().defaultPetInfo.petId,
+  CollarInfo item = UserData().collarList.firstWhere(
+      (element) => element.petId == UserData().defaultPetInfo.petId,
       orElse: () => CollarInfo());
 
   setMode(CollarInfo item, int mode) async {
     FLoading.show();
     await FComposer.compose(
         FService.collarMode(item.cid, mode),
-        FRequestCallback(onSuccess: (data) async {item.mode = mode;}, parse: (data) {return data;})
-    );
+        FRequestCallback(onSuccess: (data) async {
+          item.mode = mode;
+        }, parse: (data) {
+          return data;
+        }));
     FLoading.dismiss();
   }
 

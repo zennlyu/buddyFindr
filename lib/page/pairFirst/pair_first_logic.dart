@@ -11,19 +11,20 @@ class PairFirstLogic extends GetxController {
 
   bindCollar(cid) async {
     await FComposer.compose(
-        FService.collar({'cid':cid,'pet_id':petId,"userid":UserData().userToken.userid}),
-        FRequestCallback(
-            onSuccess: (data) async {
-              FTips.toast('blufi_success'.tr);
-              await UserData().updateCollars();
-              Map<String,dynamic> p = Get.arguments;
-              p['cid'] = cid;
-              FRoute.push(FRoute.pairWifi, arguments: p);
-            },
-            parse: (data) {
-              return data;
-            })
-    );
+        FService.collar({
+          'cid': cid,
+          'pet_id': petId,
+          "userid": UserData().userToken.userid
+        }),
+        FRequestCallback(onSuccess: (data) async {
+          FTips.toast('blufi_success'.tr);
+          await UserData().updateCollars();
+          Map<String, dynamic> p = Get.arguments;
+          p['cid'] = cid;
+          FRoute.push(FRoute.pairWifi, arguments: p);
+        }, parse: (data) {
+          return data;
+        }));
     FLoading.dismiss();
   }
 

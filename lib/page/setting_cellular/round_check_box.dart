@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 ///Widget that draw a beautiful checkbox rounded. Provided with animation if wanted
 class RoundCheckBox extends StatefulWidget {
   const RoundCheckBox({
-  Key? key,
+    Key? key,
     this.isChecked,
     this.checkedWidget,
     this.uncheckedWidget,
@@ -140,10 +140,10 @@ class _RoundCheckBoxState extends State<RoundCheckBox> {
     );
   }
 
-  BorderRadius get borderRadius{
-    if(widget.isRound){
-      return BorderRadius.circular(size/2);
-    }else{
+  BorderRadius get borderRadius {
+    if (widget.isRound) {
+      return BorderRadius.circular(size / 2);
+    } else {
       return BorderRadius.zero;
     }
   }

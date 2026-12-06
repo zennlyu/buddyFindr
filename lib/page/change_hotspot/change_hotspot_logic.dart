@@ -98,7 +98,6 @@ class ChangeHotspotLogic extends GetxController {
             return data;
           }));
     } catch (e) {
-
       FLoading.dismiss();
     }
   }

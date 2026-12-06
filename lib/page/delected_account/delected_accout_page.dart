@@ -10,7 +10,7 @@ import '../../data/user_data.dart';
 import 'delected_accout_logic.dart';
 
 class DelectedAccountBottomSheet {
-  static void show(BuildContext context){
+  static void show(BuildContext context) {
     showPopupWindow(
       context,
       gravity: KumiPopupGravity.center,
@@ -24,7 +24,7 @@ class DelectedAccountBottomSheet {
       underAppBar: true,
       // offsetX: 0,
       // offsetY: 0,
-      childSize:Size(0,0),
+      childSize: Size(0, 0),
       duration: Duration(milliseconds: 200),
       onShowStart: (pop) {
         print("showStart");
@@ -73,8 +73,8 @@ class _DelectedAccountPageState extends State<DelectedAccountPage> {
         height: 180,
         child: PageView(
           controller: logic.pageController,
-          physics:NeverScrollableScrollPhysics(),
-          children: [stepPage1(),stepPage2(),stepPage3()],
+          physics: NeverScrollableScrollPhysics(),
+          children: [stepPage1(), stepPage2(), stepPage3()],
         ));
   }
 
@@ -89,19 +89,19 @@ class _DelectedAccountPageState extends State<DelectedAccountPage> {
             Text(
                 "your cat information will be removed permanently, are you sure?",
                 textAlign: TextAlign.center,
-                style: FStyle.getBTS(14,color: FColor.colorGray808080)),
+                style: FStyle.getBTS(14, color: FColor.colorGray808080)),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 Expanded(
                     child: ButtonWidget(
-                      onTap: (){
-                        logic.nextPage(1);
-                      },
+                        onTap: () {
+                          logic.nextPage(1);
+                        },
                         radius: 30,
                         margin: EdgeInsets.zero,
                         color: FColor.colorBlueE9ECFF,
-                        showShadow:false,
+                        showShadow: false,
                         child: Container(
                           alignment: Alignment.center,
                           height: 30,
@@ -112,9 +112,9 @@ class _DelectedAccountPageState extends State<DelectedAccountPage> {
                 ),
                 Expanded(
                   child: ButtonWidget(
-                    onTap: (){
-                      logic.popPage(context);
-                    },
+                      onTap: () {
+                        logic.popPage(context);
+                      },
                       radius: 30,
                       margin: EdgeInsets.zero,
                       color: FColor.colorBlue6C8AF4,
@@ -150,17 +150,17 @@ class _DelectedAccountPageState extends State<DelectedAccountPage> {
                     margin: EdgeInsets.only(left: 20.w, right: 20.w),
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(20),
-                        color: FColor.colorGrayF2F2F2
-                    ),
+                        color: FColor.colorGrayF2F2F2),
                     child: Row(
                       children: [
-                        Expanded(child:   TextField(
+                        Expanded(
+                            child: TextField(
                           keyboardType: TextInputType.number,
-                          onSubmitted: (v){
+                          onSubmitted: (v) {
                             logic.accountCancellation();
                           },
                           onChanged: (v) {
-                            logic.code.value =v;
+                            logic.code.value = v;
                           },
                           controller: logic.textController,
                           textAlign: TextAlign.left,
@@ -169,12 +169,12 @@ class _DelectedAccountPageState extends State<DelectedAccountPage> {
                             border: InputBorder.none,
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
-                            contentPadding: EdgeInsets.only(bottom: 10, left: 15),
-                            hintStyle:
-                            FStyle.getHTS(14.sp),
+                            contentPadding:
+                                EdgeInsets.only(bottom: 10, left: 15),
+                            hintStyle: FStyle.getHTS(14.sp),
                             hintText: 'Code',
                           ),
-                        ) ),
+                        )),
                         GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: () {
@@ -185,36 +185,41 @@ class _DelectedAccountPageState extends State<DelectedAccountPage> {
                             width: 70,
                             alignment: Alignment.center,
                             child: Text(logic.sendText.value,
-                                style: FStyle.getBTS(14.sp,color: logic.sendText.value == "Send"? FColor.colorBlue4D5DFA:FColor.colorGrayB2B2B2)),
+                                style: FStyle.getBTS(14.sp,
+                                    color: logic.sendText.value == "Send"
+                                        ? FColor.colorBlue4D5DFA
+                                        : FColor.colorGrayB2B2B2)),
                           ),
                         )
                       ],
-                    )
-                 )),
-            SizedBox(height: 15,),
+                    ))),
+            SizedBox(
+              height: 15,
+            ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 Expanded(
                     child: ButtonWidget(
-                        onTap: (){
+                        onTap: () {
                           logic.accountCancellation();
                         },
                         radius: 30,
                         margin: EdgeInsets.zero,
                         color: FColor.colorBlueE9ECFF,
-                        showShadow:false,
+                        showShadow: false,
                         child: Container(
                           alignment: Alignment.center,
                           height: 30,
-                          child: Text("Remove", style: FStyle.getBTS(12,color: Colors.red)),
+                          child: Text("Remove",
+                              style: FStyle.getBTS(12, color: Colors.red)),
                         ))),
                 SizedBox(
                   width: 20,
                 ),
                 Expanded(
                   child: ButtonWidget(
-                      onTap: (){
+                      onTap: () {
                         logic.popPage(context);
                       },
                       radius: 30,
@@ -242,17 +247,20 @@ class _DelectedAccountPageState extends State<DelectedAccountPage> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text("Delete Account?", style: FStyle.getBTS(18)),
-            SizedBox(height: 10,),
-            Text(
-                "Thanks for your presious time. You’re welcome to come back?",
+            SizedBox(
+              height: 10,
+            ),
+            Text("Thanks for your presious time. You’re welcome to come back?",
                 textAlign: TextAlign.center,
-                style: FStyle.getBTS(14,color: FColor.colorGray808080)),
-            SizedBox(height: 10,),
+                style: FStyle.getBTS(14, color: FColor.colorGray808080)),
+            SizedBox(
+              height: 10,
+            ),
             ButtonWidget(
-              onTap: (){
-                logic.popPage(context);
-                UserData().logout();
-              },
+                onTap: () {
+                  logic.popPage(context);
+                  UserData().logout();
+                },
                 radius: 30,
                 margin: EdgeInsets.zero,
                 color: FColor.colorBlue6C8AF4,

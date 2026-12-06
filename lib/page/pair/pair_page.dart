@@ -29,8 +29,8 @@ class _PairPage extends State<PairPage> {
   bool isCloseStop = false;
   TapGestureRecognizer recognizer = TapGestureRecognizer();
 
-  bool initScan = true;//初次扫描，安卓要先点一次，第二点击才能开始扫到。
-  bool haveBlufi = false;//判断是否打开蓝牙并且能扫到项圈
+  bool initScan = true; //初次扫描，安卓要先点一次，第二点击才能开始扫到。
+  bool haveBlufi = false; //判断是否打开蓝牙并且能扫到项圈
   var pairInfo;
 
   @override
@@ -39,7 +39,7 @@ class _PairPage extends State<PairPage> {
     super.dispose();
   }
 
-  _close()async{
+  _close() async {
     isCloseStop = true;
     await BlufiPlugin.instance.requestCloseConnection();
     await BlufiPlugin.instance.stopScan();
@@ -48,7 +48,7 @@ class _PairPage extends State<PairPage> {
   @override
   void initState() {
     initPlatformState();
-    recognizer.onTap = (){
+    recognizer.onTap = () {
       FRoute.offAndToNamed(FRoute.home);
     };
     BlufiPlugin.instance.onMessageReceived(
@@ -65,7 +65,7 @@ class _PairPage extends State<PairPage> {
                 initScan = false;
                 print("initscan：$initScan");
               } else {
-                haveBlufi = true;//能进来说明蓝牙开启，并且能扫到项圈
+                haveBlufi = true; //能进来说明蓝牙开启，并且能扫到项圈
                 Map<String, dynamic> peripheral = mapData['value'];
                 String address = peripheral['address'];
                 String name = peripheral['name'];
@@ -76,13 +76,13 @@ class _PairPage extends State<PairPage> {
               }
               break;
             case BlufiKey.stopResult:
-              if(isCloseStop){
+              if (isCloseStop) {
                 return;
               }
-              if (initStop){
+              if (initStop) {
                 BlufiPlugin.instance.scanDeviceInfo(filterString: 'BLUFI');
-                Future.delayed(Duration(seconds: 8),(){
-                  if(haveBlufi){
+                Future.delayed(Duration(seconds: 8), () {
+                  if (haveBlufi) {
                     _fail(message: 'start_blufi_tip'.tr);
                     print('请确保打开手机蓝牙和项圈准备好');
                   }
@@ -93,7 +93,8 @@ class _PairPage extends State<PairPage> {
                 if (info.value?.toString() == '1') {
                   currentKey = BlufiKey.scanResult; //当前进行到停止扫码；
                   print('Blufi 停止扫码成功 = ${scanResult.keys.first}');
-                  BlufiPlugin.instance.connectPeripheral(peripheralAddress: scanResult.keys.first);
+                  BlufiPlugin.instance.connectPeripheral(
+                      peripheralAddress: scanResult.keys.first);
                 } else {
                   print('Blufi 停止扫码失败');
                   _fail();
@@ -103,7 +104,7 @@ class _PairPage extends State<PairPage> {
             case BlufiKey.peripheralConnect:
               if (info.value.toString() == '1') {
                 // print('Blufi 链接成功');
-                Future.delayed(Duration(seconds: 3),(){
+                Future.delayed(Duration(seconds: 3), () {
                   currentKey = BlufiKey.peripheralConnect; // 当前进行到链接成功；
                   // 链接成功后 发送激活数据
                   _sendData();
@@ -143,14 +144,14 @@ class _PairPage extends State<PairPage> {
   }
 
   //发送激活命令
-  _sendData(){
+  _sendData() {
     String command = 'FC000100';
     print('Blufi 开始发送自定义');
     BlufiPlugin.instance.postCustomData(command);
   }
 
-  _fail({message}){
-    FTips.toast(message??'blufi_fail'.tr);
+  _fail({message}) {
+    FTips.toast(message ?? 'blufi_fail'.tr);
     FLoading.dismiss();
   }
 
@@ -173,95 +174,97 @@ class _PairPage extends State<PairPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment:CrossAxisAlignment.start,
-            children: [
-              NavBackItem(),
-              SizedBox(height: 20),
-              Container(
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            NavBackItem(),
+            SizedBox(height: 20),
+            Container(
+              alignment: Alignment.centerLeft,
+              padding: EdgeInsets.symmetric(horizontal: 30.w),
+              child: Text('Link Followcat',
+                  style: FStyle.getBTS(36.sp), textAlign: TextAlign.center),
+            ),
+            SizedBox(height: 80.w),
+            Container(
+              child: Image.asset('assets/icons/pair.gif'),
+            ),
+            SizedBox(height: 80),
+            ButtonWidget(
+              radius: 31.w,
+              height: 40.w,
+              margin: EdgeInsets.symmetric(horizontal: 26.w),
+              title: 'Link',
+              color: FColor.colorBlue6C8AF4,
+              onTap: () async {
+                print("sd");
+                Get.appUpdate();
+                FLoading.show();
+                switch (currentKey) {
+                  case BlufiKey.scanResult:
+                    await BlufiPlugin.instance
+                        .scanDeviceInfo(filterString: 'BLUFI');
+                    initStop = true;
+                    await BlufiPlugin.instance.stopScan();
+                    break;
+                  case BlufiKey.peripheralConnect:
+                    _sendData();
+                    break;
+                  case BlufiKey.receiveDeviceCustomData: //激活成功接口失败
+                    FLoading.show();
+                    FRoute.push(FRoute.pairWifi, arguments: {
+                      "pet_id": logic.petId,
+                      "device_id": deviceId,
+                    });
+                }
+              },
+            ),
+            GestureDetector(
+              onTap: () {
+                FRoute.push(FRoute.light);
+              },
+              behavior: HitTestBehavior.opaque,
+              child: Container(
                 alignment: Alignment.centerLeft,
-                padding: EdgeInsets.symmetric(horizontal: 30.w),
-                child: Text('Link Followcat', style: FStyle.getBTS(36.sp), textAlign: TextAlign.center),
+                padding: EdgeInsets.only(left: 30, top: 15),
+                child: Text('I don’t see a light'.tr,
+                    style: FStyle.getBTS(12.sp, color: FColor.textClick),
+                    textAlign: TextAlign.center),
               ),
-              SizedBox(height: 80.w),
-              Container(child: Image.asset('assets/icons/pair.gif'),),
-              SizedBox(height: 80),
-              ButtonWidget(
-                radius: 31.w,
-                height: 40.w,
-                margin: EdgeInsets.symmetric(horizontal: 26.w),
-                title: 'Link',
-                color: FColor.colorBlue6C8AF4,
-                onTap: () async {
-                  print("sd");
-                  Get.appUpdate();
-                  FLoading.show();
-                  switch(currentKey) {
-                    case BlufiKey.scanResult:
-                      await BlufiPlugin.instance.scanDeviceInfo(filterString: 'BLUFI');
-                      initStop = true;
-                      await BlufiPlugin.instance.stopScan();
-                      break;
-                    case BlufiKey.peripheralConnect:
-                      _sendData();
-                      break;
-                    case BlufiKey.receiveDeviceCustomData://激活成功接口失败
-                      FLoading.show();
-                      FRoute.push(FRoute.pairWifi, arguments: {
-                        "pet_id": logic.petId,
-                        "device_id": deviceId,
-                      });
-                  }
-                },
-              ),
-              GestureDetector(
-                onTap: () {
-                  FRoute.push(FRoute.light);
-                },
-                behavior: HitTestBehavior.opaque,
-                child: Container(
-                  alignment: Alignment.centerLeft,
-                  padding: EdgeInsets.only(left: 30,top: 15),
-                  child: Text('I don’t see a light'.tr,
-                      style: FStyle.getBTS(12.sp, color: FColor.textClick), textAlign: TextAlign.center),
+            ),
+            Container(
+              margin: EdgeInsets.only(left: 15, right: 15, top: 7),
+              height: 0.5,
+              width: double.infinity,
+              color: FColor.colorGrayE6E6E6,
+            ),
+            Container(
+                alignment: Alignment.centerLeft,
+                margin: EdgeInsets.only(left: 30, top: 7),
+                padding: EdgeInsets.only(
+                  bottom: 45.w,
                 ),
+                child: RichText(
+                  text: TextSpan(children: [
+                    TextSpan(
+                        text: 'I don’t have a Followcat,',
+                        style: FStyle.getBTS(12, color: FColor.textHint)),
+                    TextSpan(
+                        text: 'Skip',
+                        style: FStyle.getBTS(12, color: FColor.colorBlue4D5DFA),
+                        recognizer: recognizer),
+                  ]),
+                )),
+            Center(
+              child: Text(
+                '配对状态：$pairInfo',
+                style: FStyle.getBTS(12),
               ),
-              Container(
-                margin: EdgeInsets.only(left: 15,right: 15,top: 7),
-                height: 0.5,
-                width: double.infinity,
-                color: FColor.colorGrayE6E6E6,
-              ),
-              Container(
-                  alignment: Alignment.centerLeft,
-                  margin: EdgeInsets.only(left: 30,top: 7),
-                  padding: EdgeInsets.only(
-                    bottom: 45.w,
-                  ),
-                  child: RichText(
-                    text: TextSpan(children: [
-                      TextSpan(
-                          text: 'I don’t have a Followcat,',
-                          style: FStyle.getBTS(12,color: FColor.textHint)
-                      ),
-                      TextSpan(
-                          text: 'Skip',
-                          style: FStyle.getBTS(12,color: FColor.colorBlue4D5DFA),
-                          recognizer:recognizer
-                      ),
-                    ]),
-                  )
-              ),
-              Center(
-                child: Text(
-                  '配对状态：$pairInfo',
-                  style: FStyle.getBTS(12),
-                ),
-              )
-            ],
-          ),
+            )
+          ],
         ),
-      );
+      ),
+    );
   }
 }

@@ -14,11 +14,12 @@ class TimeUtil {
         //同一月
         if (nowTime.day == msgTime.day) {
           //同一天 时:分
-          String hour = msgTime.hour.toString(), minute =  msgTime.minute.toString();
-          if(FUtil.lengthOfString(hour) == 1){
+          String hour = msgTime.hour.toString(),
+              minute = msgTime.minute.toString();
+          if (FUtil.lengthOfString(hour) == 1) {
             hour = '0$hour';
           }
-          if(FUtil.lengthOfString(minute) == 1) {
+          if (FUtil.lengthOfString(minute) == 1) {
             minute = '0$minute';
           }
 

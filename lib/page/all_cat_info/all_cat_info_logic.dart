@@ -10,7 +10,6 @@ class AllCatInfoLogic extends GetxController {
       update();
     });
     eventBus.on<UpdatePetInfoEvent>().listen((event) async {
-
       update();
     });
 

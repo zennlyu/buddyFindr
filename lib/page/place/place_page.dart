@@ -13,7 +13,8 @@ import '../../util/f_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/compat/getx_shim.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart' hide Cluster, ClusterManager;
+import 'package:google_maps_flutter/google_maps_flutter.dart'
+    hide Cluster, ClusterManager;
 import '../../util/f_route.dart';
 
 import '../delect_cat/set_pet_state/set_pet_page.dart';
@@ -55,12 +56,11 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
     });
   }
 
-  void chatInit(){
-
-  }
-  void lineInit(){
+  void chatInit() {}
+  void lineInit() {
     logic.manager = _initLineClusterManager();
   }
+
   @override
   void dispose() {
     Get.delete<PlaceLogic>();
@@ -74,7 +74,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
 
   ClusterManager _initLineClusterManager() {
     return ClusterManager<Place>(logic.items, logic.updateMarkers,
-        markerBuilder: _markerBuilder,stopClusteringZoom: 1);
+        markerBuilder: _markerBuilder, stopClusteringZoom: 1);
   }
 
   Future<Marker> Function(Cluster<Place>) get _markerBuilder =>
@@ -85,7 +85,9 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
             hexColor: logic.mapDisplayModeIndex == 0
                 ? FColor.colorBlue6C8AF4
                 : FColor.colorYellowFDBE1E,
-            text: (cluster.count ?? 0) == 1 ? "" : (cluster.count ?? 0).toString());
+            text: (cluster.count ?? 0) == 1
+                ? ""
+                : (cluster.count ?? 0).toString());
 
         if ((cluster.count ?? 0) == 1) {
           BitmapDescriptor img = logic.iconMap[cluster.items?.last.petId]!;
@@ -93,29 +95,31 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
             img = logic.iconMap[cluster.items?.last.petId]!;
           } else if (logic.mapDisplayModeIndex == 1) {
             img = logic.iconLostMap[cluster.items?.last.petId]!;
-          }else if (logic.mapDisplayModeIndex == 2) {
+          } else if (logic.mapDisplayModeIndex == 2) {
             img = logic.iconLocationMap[cluster.items?.last.petId]!;
           }
           icon = img;
-        };
+        }
+        ;
 
         return Marker(
             markerId: MarkerId(cluster.getId() ?? ''),
             position: cluster.location ?? const LatLng(0, 0),
-
-            anchor:Offset(0.5, 0.7),
+            anchor: Offset(0.5, 0.7),
             onTap: () {
               if ((cluster.items?.length ?? 0) == 1) {
                 if (logic.mapDisplayModeIndex == 0) {
-                  logic.onMarkerTapped(MarkerId(cluster.items?.last.petId ?? ''));
+                  logic.onMarkerTapped(
+                      MarkerId(cluster.items?.last.petId ?? ''));
                 } else if (logic.mapDisplayModeIndex == 1) {
-                  logic.onHelpMarkerTapped(MarkerId(cluster.items?.last.petId ?? ''));
+                  logic.onHelpMarkerTapped(
+                      MarkerId(cluster.items?.last.petId ?? ''));
                 }
               }
               print('cluster---- $cluster');
               cluster.items?.forEach((p) => print(p));
             },
-            icon:icon);
+            icon: icon);
       };
 
   @override
@@ -483,7 +487,8 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                   Stack(alignment: Alignment.center, children: [
                                 Container(
                                   decoration: BoxDecoration(
-                                    color: Color(0xFFF96D64).withValues(alpha: 0.2),
+                                    color: Color(0xFFF96D64)
+                                        .withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(100),
                                   ),
                                   width: 200,
@@ -491,7 +496,8 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                 ),
                                 Container(
                                   decoration: BoxDecoration(
-                                    color: Color(0xFFF96D64).withValues(alpha: 0.2),
+                                    color: Color(0xFFF96D64)
+                                        .withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(50),
                                   ),
                                   width: 100,
@@ -522,7 +528,8 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                   Stack(alignment: Alignment.center, children: [
                                 Container(
                                   decoration: BoxDecoration(
-                                    color: Color(0xFFD264F9).withValues(alpha: 0.2),
+                                    color: Color(0xFFD264F9)
+                                        .withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(100),
                                   ),
                                   width: 200,
@@ -530,7 +537,8 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                 ),
                                 Container(
                                   decoration: BoxDecoration(
-                                    color: Color(0xFFFD681B).withValues(alpha: 0.2),
+                                    color: Color(0xFFFD681B)
+                                        .withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(50),
                                   ),
                                   width: 100,

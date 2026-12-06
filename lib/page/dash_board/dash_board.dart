@@ -16,7 +16,7 @@ class DashBoard extends StatefulWidget {
   final double progress;
 
   DashBoard({
-  Key? key,
+    Key? key,
     this.width = 180,
     this.height = 180,
     this.min = 0,
@@ -31,44 +31,67 @@ class DashBoard extends StatefulWidget {
 class _DashBoardState extends State<DashBoard> {
   @override
   Widget build(BuildContext context) => GetBuilder<DashBoardLogic>(
-    init: DashBoardLogic(),
-    builder: (ctrl) => Scaffold(
+        init: DashBoardLogic(),
+        builder: (ctrl) => Scaffold(
           appBar: FAppBar(title: "Track Setting"),
           body: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(height: 20,),
-              Stack(
-                  alignment: AlignmentDirectional.center,
-                  children: [
-                    ctrl.item.mode == 0
-                        ? FImage("assets/icons/watch_light1.png", width: 300, height: 300,)
-                        : ctrl.item.mode == 1
-                        ? FImage("assets/icons/watch_middle.png", width: 300, height: 300,)
-                        : FImage("assets/icons/watch_high.png", width: 300, height: 300,),
-                  ]
+              SizedBox(
+                height: 20,
               ),
-              Text("Tracking updates: every ${ctrl.item.mode == 0 ? "1 day" : ctrl.item.mode == 1 ? "1 hour" : "5 seconds"}", style: FStyle.getPTS(20), softWrap: true, maxLines: 2, textAlign: TextAlign.center,),
-              SizedBox(height: 8,),
-              Text("Battery life estimate: ${ctrl.item.mode == 0 ? "30 days" : ctrl.item.mode == 1 ? "7 days" : "2 days"}", style: FStyle.getPTS(20), softWrap: true, maxLines: 2, textAlign: TextAlign.center,),
+              Stack(alignment: AlignmentDirectional.center, children: [
+                ctrl.item.mode == 0
+                    ? FImage(
+                        "assets/icons/watch_light1.png",
+                        width: 300,
+                        height: 300,
+                      )
+                    : ctrl.item.mode == 1
+                        ? FImage(
+                            "assets/icons/watch_middle.png",
+                            width: 300,
+                            height: 300,
+                          )
+                        : FImage(
+                            "assets/icons/watch_high.png",
+                            width: 300,
+                            height: 300,
+                          ),
+              ]),
+              Text(
+                "Tracking updates: every ${ctrl.item.mode == 0 ? "1 day" : ctrl.item.mode == 1 ? "1 hour" : "5 seconds"}",
+                style: FStyle.getPTS(20),
+                softWrap: true,
+                maxLines: 2,
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(
+                height: 8,
+              ),
+              Text(
+                "Battery life estimate: ${ctrl.item.mode == 0 ? "30 days" : ctrl.item.mode == 1 ? "7 days" : "2 days"}",
+                style: FStyle.getPTS(20),
+                softWrap: true,
+                maxLines: 2,
+                textAlign: TextAlign.center,
+              ),
               Center(
                 child: Container(
                   // margin:  EdgeInsets.all(100),
-                  margin:  EdgeInsets.only(left: 100, right: 100, bottom: 100, top: 30),
+                  margin: EdgeInsets.only(
+                      left: 100, right: 100, bottom: 100, top: 30),
                   padding: EdgeInsets.only(top: 25, bottom: 25),
                   decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius:
-                      BorderRadius.circular((25)),
+                      borderRadius: BorderRadius.circular((25)),
                       boxShadow: <BoxShadow>[
                         BoxShadow(
                             blurRadius: 10,
                             offset: Offset.zero,
-                            color: Colors.grey.withValues(alpha: 0.1)
-                        )
-                      ]
-                  ),
+                            color: Colors.grey.withValues(alpha: 0.1))
+                      ]),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
@@ -76,7 +99,7 @@ class _DashBoardState extends State<DashBoard> {
                         child: Icon(Icons.remove),
                         onTap: () {
                           setState(() {
-                            if(ctrl.item.mode!<=2 && ctrl.item.mode! >= 1 ) {
+                            if (ctrl.item.mode! <= 2 && ctrl.item.mode! >= 1) {
                               ctrl.item.mode = ctrl.item.mode! - 1;
                               ctrl.setMode(ctrl.item, ctrl.item.mode!);
                             }
@@ -89,7 +112,9 @@ class _DashBoardState extends State<DashBoard> {
                         child: Icon(Icons.add),
                         onTap: () {
                           setState(() {
-                            if(ctrl.item.mode!<=1 && ctrl.item.mode! >= 0 ) {ctrl.item.mode = ctrl.item.mode! + 1;}
+                            if (ctrl.item.mode! <= 1 && ctrl.item.mode! >= 0) {
+                              ctrl.item.mode = ctrl.item.mode! + 1;
+                            }
                             ctrl.setMode(ctrl.item, ctrl.item.mode!);
                             eventBus.fire(UpdateFrequencyEvent());
                             print("eventBusUpdateFrequencyEvent started");
@@ -103,7 +128,7 @@ class _DashBoardState extends State<DashBoard> {
             ],
           ),
         ),
-  );
+      );
 }
 
 class _DashBoardPainter extends CustomPainter {
@@ -114,7 +139,9 @@ class _DashBoardPainter extends CustomPainter {
   late num min;
   late num max;
 
-  _DashBoardPainter(double strokeSize, this.progress) : max = 100, min = 0 {
+  _DashBoardPainter(double strokeSize, this.progress)
+      : max = 100,
+        min = 0 {
     this._strokeSize = strokeSize;
     if (progress < min) progress = 0;
     if (progress > max) progress = max;
@@ -139,7 +166,6 @@ class _DashBoardPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeWidth = 25
       ..shader = LinearGradient(
-
         colors: <Color>[
           // Colors.pinkAccent,
           // Colors.deepPurpleAccent,
@@ -158,8 +184,7 @@ class _DashBoardPainter extends CustomPainter {
         _toRadius(136),
         _toRadius(270),
         false,
-        _paint
-    );
+        _paint);
 
     _paint
       ..color = Colors.cyan
@@ -170,8 +195,7 @@ class _DashBoardPainter extends CustomPainter {
         _toRadius(120),
         progress * _toRadius(300 / (max - min)),
         false,
-        _paint
-    );
+        _paint);
   }
 
   double _toRadius(num degree) => degree * Math.pi / 180;

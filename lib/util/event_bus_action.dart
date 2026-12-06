@@ -1,6 +1,5 @@
 import 'package:followcat/model/chat_info.dart';
 
-
 class LoginSuccessEvent {
   LoginSuccessEvent();
 }
@@ -31,7 +30,6 @@ class NewMessageEvent {
 }
 
 class GetChatListEvent {
-
   List<ChatInfo>? chatList;
   GetChatListEvent({this.chatList});
 }
@@ -60,6 +58,7 @@ class SwitchPetChatEvent {
 class UploadLostMapPetEvent {
   UploadLostMapPetEvent();
 }
+
 class UploadLostListMapPetEvent {
   UploadLostListMapPetEvent();
 }

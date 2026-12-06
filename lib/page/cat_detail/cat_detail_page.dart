@@ -66,7 +66,7 @@ class _CatDetailPageState extends State<CatDetailPage> {
                                           arguments: {
                                             "family": logic.petInfo.family
                                           }, result: (v) {
-                                        if (v!=null) {
+                                        if (v != null) {
                                           ctrl.inputEvent(DetailType.url, v);
                                         }
                                       });
@@ -128,8 +128,8 @@ class _CatDetailPageState extends State<CatDetailPage> {
                         SizedBox(height: 100.h),
                         TextButton(
                           onPressed: () {
-                            DelectedPetBottomSheet.show(
-                                context, logic.name.value, logic.petInfo.petId!);
+                            DelectedPetBottomSheet.show(context,
+                                logic.name.value, logic.petInfo.petId!);
                           },
                           child: Text("       Remove pet",
                               style: FStyle.getBTS(12,

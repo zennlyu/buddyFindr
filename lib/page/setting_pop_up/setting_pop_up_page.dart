@@ -10,7 +10,7 @@ import '../../data/user_data.dart';
 import 'setting_pop_up_logic.dart';
 
 class DetachCollarBottomSheet {
-  static void show(BuildContext context, String cId){
+  static void show(BuildContext context, String cId) {
     showPopupWindow(
       context,
       gravity: KumiPopupGravity.center,
@@ -24,7 +24,7 @@ class DetachCollarBottomSheet {
       underAppBar: true,
       // offsetX: 0,
       // offsetY: 0,
-      childSize:Size(0,0),
+      childSize: Size(0, 0),
       duration: Duration(milliseconds: 200),
       onShowStart: (pop) {
         print("showStart");
@@ -54,9 +54,7 @@ class DetachCollarBottomSheet {
 class DetachCollarPage extends StatefulWidget {
   final String cId;
 
-  DetachCollarPage(
-      this.cId
-  );
+  DetachCollarPage(this.cId);
 
   @override
   State<DetachCollarPage> createState() => _DetachCollarPageState();
@@ -86,7 +84,7 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
         child: PageView(
           controller: logic.pageController,
           physics: NeverScrollableScrollPhysics(),
-          children: [stepPage1(),stepPage2(),stepPage3()],
+          children: [stepPage1(), stepPage2(), stepPage3()],
         ));
   }
 
@@ -98,22 +96,21 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text("Reset Collar?", style: FStyle.getBTS(18)),
-            Text(
-                "your device will be reset",
+            Text("your device will be reset",
                 textAlign: TextAlign.center,
-                style: FStyle.getBTS(14,color: FColor.colorGray808080)),
+                style: FStyle.getBTS(14, color: FColor.colorGray808080)),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 Expanded(
                     child: ButtonWidget(
-                        onTap: (){
+                        onTap: () {
                           logic.nextPage(1);
                         },
                         radius: 30,
                         margin: EdgeInsets.zero,
                         color: FColor.colorBlueE9ECFF,
-                        showShadow:false,
+                        showShadow: false,
                         child: Container(
                           alignment: Alignment.center,
                           height: 30,
@@ -124,7 +121,7 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
                 ),
                 Expanded(
                   child: ButtonWidget(
-                      onTap: (){
+                      onTap: () {
                         logic.popPage(context);
                       },
                       radius: 30,
@@ -162,18 +159,17 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
                     margin: EdgeInsets.only(left: 20.w, right: 20.w),
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(20),
-                        color: FColor.colorGrayF2F2F2
-                    ),
+                        color: FColor.colorGrayF2F2F2),
                     child: Row(
                       children: [
                         Expanded(
-                            child:  TextField(
+                            child: TextField(
                           keyboardType: TextInputType.number,
-                          onSubmitted: (v){
+                          onSubmitted: (v) {
                             logic.detachDevice(collarId);
                           },
                           onChanged: (v) {
-                            logic.code.value =v;
+                            logic.code.value = v;
                           },
                           // controller: TextEditingController(),
                           controller: logic.textController,
@@ -183,12 +179,12 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
                             border: InputBorder.none,
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
-                            contentPadding: EdgeInsets.only(bottom: 10, left: 15),
-                            hintStyle:
-                            FStyle.getHTS(14.sp),
+                            contentPadding:
+                                EdgeInsets.only(bottom: 10, left: 15),
+                            hintStyle: FStyle.getHTS(14.sp),
                             hintText: 'Code',
                           ),
-                        ) ),
+                        )),
                         GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: () {
@@ -198,21 +194,18 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
                             padding: EdgeInsets.only(left: 20, right: 10),
                             width: 70,
                             alignment: Alignment.center,
-                            child: Text(
-                                logic.sendText.value,
-                                style: FStyle.getBTS(
-                                    14.sp,
+                            child: Text(logic.sendText.value,
+                                style: FStyle.getBTS(14.sp,
                                     color: logic.sendText.value == "Send"
-                                    ? FColor.colorBlue4D5DFA
-                                    : FColor.colorGrayB2B2B2
-                                )
-                            ),
+                                        ? FColor.colorBlue4D5DFA
+                                        : FColor.colorGrayB2B2B2)),
                           ),
                         )
                       ],
-                    )
-                )),
-            SizedBox(height: 15,),
+                    ))),
+            SizedBox(
+              height: 15,
+            ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
@@ -227,18 +220,19 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
                         radius: 30,
                         margin: EdgeInsets.zero,
                         color: FColor.colorBlueE9ECFF,
-                        showShadow:false,
+                        showShadow: false,
                         child: Container(
                           alignment: Alignment.center,
                           height: 30,
-                          child: Text("Remove", style: FStyle.getBTS(12,color: Colors.red)),
+                          child: Text("Remove",
+                              style: FStyle.getBTS(12, color: Colors.red)),
                         ))),
                 SizedBox(
                   width: 20,
                 ),
                 Expanded(
                   child: ButtonWidget(
-                      onTap: (){
+                      onTap: () {
                         logic.popPage(context);
                       },
                       radius: 30,
@@ -250,9 +244,7 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
                           child: Text(
                             "Back",
                             style: FStyle.getBTS(12, color: Colors.white),
-                          )
-                      )
-                  ),
+                          ))),
                 )
               ],
             )
@@ -268,14 +260,17 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text("Delete Account?", style: FStyle.getBTS(18)),
-            SizedBox(height: 10,),
-            Text(
-                "Thanks for your presious time. You’re welcome to come back?",
+            SizedBox(
+              height: 10,
+            ),
+            Text("Thanks for your presious time. You’re welcome to come back?",
                 textAlign: TextAlign.center,
-                style: FStyle.getBTS(14,color: FColor.colorGray808080)),
-            SizedBox(height: 10,),
+                style: FStyle.getBTS(14, color: FColor.colorGray808080)),
+            SizedBox(
+              height: 10,
+            ),
             ButtonWidget(
-                onTap: (){
+                onTap: () {
                   logic.popPage(context);
                   UserData().logout();
                 },
@@ -288,9 +283,7 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
                     child: Text(
                       "OK",
                       style: FStyle.getBTS(12, color: Colors.white),
-                    )
-                )
-            )
+                    )))
           ],
         ));
   }

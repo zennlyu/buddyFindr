@@ -5,7 +5,6 @@ import 'package:followcat/compat/getx_shim.dart';
 
 import 'cat_lost_collection_logic.dart';
 
-
 class CatLostCollectionPage extends StatefulWidget {
   @override
   _CatLostCollectionPage createState() => new _CatLostCollectionPage();

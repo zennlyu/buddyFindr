@@ -1,4 +1,3 @@
-
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
@@ -74,19 +73,18 @@ class CatDetailLogic extends GetxController {
     }
   }
 
-
   Future getMultiImages(int index) async {
     final List<XFile> selectedImages = await multiPicker.pickMultiImage();
-      if (selectedImages.isNotEmpty) {
-        if (index == petPhotos.length || petPhotos.isEmpty) {
-          petPhotos.add(selectedImages.last);
-        } else {
-          petPhotos[index] = selectedImages.last;
-        }
-        update();
+    if (selectedImages.isNotEmpty) {
+      if (index == petPhotos.length || petPhotos.isEmpty) {
+        petPhotos.add(selectedImages.last);
       } else {
-        print("No images selected");
+        petPhotos[index] = selectedImages.last;
       }
+      update();
+    } else {
+      print("No images selected");
+    }
   }
 
   cleanName() {
@@ -132,29 +130,29 @@ class CatDetailLogic extends GetxController {
 
     var photos = petPhotos;
     var index = [];
-    if(photos.isNotEmpty){
-      for (var file in photos){
-        if (file is XFile){
+    if (photos.isNotEmpty) {
+      for (var file in photos) {
+        if (file is XFile) {
           index.add(photos.indexOf(file));
         }
       }
     }
 
-    if(index.isNotEmpty){
-      for (int index in index){
+    if (index.isNotEmpty) {
+      for (int index in index) {
         String url = await FService.updateLostPet(photos[index].path);
         photos[index] = url;
       }
     }
 
-    int postGender =  spayed.value? (gender.value ==1 ? 3:4):gender.value;
+    int postGender = spayed.value ? (gender.value == 1 ? 3 : 4) : gender.value;
     PetInfo newPetInfo = PetInfo(
         name: name.value,
         weight: FUtil.uploadPetWeight(weight.value),
         birthday: birthday.value,
         gender: postGender,
         avt: url.value,
-        breed_id:BaseData().getPetBreedId(petInfo.isDog,breeds.value),
+        breed_id: BaseData().getPetBreedId(petInfo.isDog, breeds.value),
         cert: petInfo.cert,
         photos: photos,
         status: status.value);
@@ -182,7 +180,6 @@ class CatDetailLogic extends GetxController {
 
   @override
   void onInit() async {
-
     weightCompany.value = UserData().confInfo.weightCompany;
     petInfo = await FComposer.compose<PetInfo>(FService.petInfo(petId),
             FRequestCallback(parse: (data) {
@@ -196,19 +193,24 @@ class CatDetailLogic extends GetxController {
     controller.text = petInfo.name!;
     controller.selection = TextSelection.fromPosition(TextPosition(
         affinity: TextAffinity.downstream,
-        offset: FUtil.isEmptyString(petInfo.name ?? "") ? 0 : (petInfo.name ?? "").length));
+        offset: FUtil.isEmptyString(petInfo.name ?? "")
+            ? 0
+            : (petInfo.name ?? "").length));
 
     statusController.text = petInfo.status ?? "";
     statusController.selection = TextSelection.fromPosition(TextPosition(
         affinity: TextAffinity.downstream,
-        offset:
-            FUtil.isEmptyString(petInfo.status ?? "") ? 0 : (petInfo.status ?? "").length));
+        offset: FUtil.isEmptyString(petInfo.status ?? "")
+            ? 0
+            : (petInfo.status ?? "").length));
 
     breeds.value = petInfo.breed ?? "";
     status.value = petInfo.status ?? "";
     birthday.value = petInfo.birthday ?? "";
     spayed.value = (petInfo.gender ?? 0) > 2;
-    gender.value = (petInfo.gender ?? 0) > 2 ? (petInfo.gender ?? 0) - 2 : (petInfo.gender ?? 0);
+    gender.value = (petInfo.gender ?? 0) > 2
+        ? (petInfo.gender ?? 0) - 2
+        : (petInfo.gender ?? 0);
     weight.value = '${FUtil.getPetWeight(petInfo.weight ?? "")}';
     petPhotos.value = petInfo.photos ?? [];
     weightController.text = weight.value;
@@ -216,8 +218,9 @@ class CatDetailLogic extends GetxController {
         affinity: TextAffinity.downstream,
         offset: FUtil.isEmptyString(weight.value) ? 0 : weight.value.length));
     url.value = petInfo.avt!;
-    breedList.value =
-        petInfo.isDog ? (BaseData().breedInfo.dog ?? <String>[]) : (BaseData().breedInfo.cat ?? <String>[]);
+    breedList.value = petInfo.isDog
+        ? (BaseData().breedInfo.dog ?? <String>[])
+        : (BaseData().breedInfo.cat ?? <String>[]);
 
     update();
     super.onInit();

@@ -114,16 +114,15 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                         )),
                     Expanded(
                         child: MediaQuery.removePadding(
-                      removeTop: true,
-                      context: context,
-                      child: Padding(
-                        padding: EdgeInsets.only(top: 10,bottom: 10),
-                        child: ListView.builder(
-                            itemCount: FUtil.lengthOfList(ctrl.petList),
-                            itemBuilder: (context, index) =>
-                                _followItem(ctrl.petList[index], ctrl)),
-                      )
-                    )),
+                            removeTop: true,
+                            context: context,
+                            child: Padding(
+                              padding: EdgeInsets.only(top: 10, bottom: 10),
+                              child: ListView.builder(
+                                  itemCount: FUtil.lengthOfList(ctrl.petList),
+                                  itemBuilder: (context, index) =>
+                                      _followItem(ctrl.petList[index], ctrl)),
+                            ))),
                     // SizedBox(height: 10,),
                   ],
                 ))));
@@ -139,7 +138,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
           });
         },
         child: Container(
-          margin: EdgeInsets.only(top: 10, left: 20, right: 20,bottom: 10),
+          margin: EdgeInsets.only(top: 10, left: 20, right: 20, bottom: 10),
           padding: EdgeInsets.all(15),
           height: 100,
           decoration: BoxDecoration(

@@ -1,9 +1,7 @@
-
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'cat_lost_item_logic.dart';
-
 
 class CatLostItemPage extends StatefulWidget {
   @override
@@ -68,11 +66,9 @@ class _CatLostItemPage extends State<CatLostItemPage> {
                 ],
               ),
             ),
-
           ),
         ],
       ),
     );
   }
 }
-

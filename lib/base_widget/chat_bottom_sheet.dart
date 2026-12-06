@@ -30,14 +30,9 @@ class ChatBottomSheet extends StatefulWidget {
   final Function? updateFollow;
   final ChatUser? sendUser;
 
-  ChatBottomSheet(
-      this.friendPetId,
-      this.friendUserId,
-      this.friendPetAvt,
-      this.friendPetName, {
-        this.updateFollow,
-        this.sendUser
-      });
+  ChatBottomSheet(this.friendPetId, this.friendUserId, this.friendPetAvt,
+      this.friendPetName,
+      {this.updateFollow, this.sendUser});
 
   static Future show(BuildContext context, String friendPetId,
       String friendUserId, String friendPetAvt, String friendPetName,

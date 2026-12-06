@@ -41,7 +41,7 @@ class _PairWifiPage extends State<PairWifiPage> {
   String cid = "";
   String pet_id = "";
   String device_id = "";
-  Map<String,dynamic> p = Get.arguments;
+  Map<String, dynamic> p = Get.arguments;
   // FRoute.push(FRoute.pairWifi, arguments: p);
 
   inputWifiName(v) {
@@ -55,9 +55,11 @@ class _PairWifiPage extends State<PairWifiPage> {
       cid = Get.arguments['cid'];
       pet_id = Get.arguments['pet_id'];
       device_id = Get.arguments['device_id'];
-      print("从 pairPage 传来的 $cid $pet_id $device_id ${UserData().userToken.userid}");
+      print(
+          "从 pairPage 传来的 $cid $pet_id $device_id ${UserData().userToken.userid}");
     }
-    _connectivitySubscription = _connectivity.onConnectivityChanged.listen(_updateConnectionStatus);
+    _connectivitySubscription =
+        _connectivity.onConnectivityChanged.listen(_updateConnectionStatus);
     initPlatformState();
 
     BlufiPlugin.instance.onMessageReceived(
@@ -75,11 +77,12 @@ class _PairWifiPage extends State<PairWifiPage> {
                 FTips.toast('blufi_success_wifi'.tr);
                 try {
                   await FComposer.compose(
-                      FService.setCollarHotspot([WifiInfo(
-                          name: wifiName,
-                          ssid: wifiName,
-                          pwd: logic.password.value
-                      )],1, cid),
+                      FService.setCollarHotspot([
+                        WifiInfo(
+                            name: wifiName,
+                            ssid: wifiName,
+                            pwd: logic.password.value)
+                      ], 1, cid),
                       FRequestCallback(onSuccess: (data) async {
                         FLoading.dismiss();
                         _goTo();
@@ -170,7 +173,8 @@ class _PairWifiPage extends State<PairWifiPage> {
       wifiName = (await info.getWifiName()) ?? ''; // FooNetwork
       var wifiBSSID = await info.getWifiBSSID(); // 11:22:33:44:55:66
       var wifiIP = await info.getWifiIP(); // 192.168.1.43
-      var wifiIPv6 = await info.getWifiIPv6(); // 2001:0db8:85a3:0000:0000:8a2e:0370:7334
+      var wifiIPv6 =
+          await info.getWifiIPv6(); // 2001:0db8:85a3:0000:0000:8a2e:0370:7334
       var wifiSubmask = await info.getWifiSubmask(); // 255.255.255.0
       var wifiBroadcast = await info.getWifiBroadcast(); // 192.168.1.255
       var wifiGateway = await info.getWifiGatewayIP();
@@ -181,16 +185,17 @@ class _PairWifiPage extends State<PairWifiPage> {
 
   bindCollar(cid) async {
     await FComposer.compose(
-        FService.collar({'cid':device_id,'pet_id':pet_id,"userid":UserData().userToken.userid}),
-        FRequestCallback(
-            onSuccess: (data) async {
-              FTips.toast('blufi_success'.tr);
-              await UserData().updateCollars();
-            },
-            parse: (data) {
-              return data;
-            })
-    );
+        FService.collar({
+          'cid': device_id,
+          'pet_id': pet_id,
+          "userid": UserData().userToken.userid
+        }),
+        FRequestCallback(onSuccess: (data) async {
+          FTips.toast('blufi_success'.tr);
+          await UserData().updateCollars();
+        }, parse: (data) {
+          return data;
+        }));
     FLoading.dismiss();
   }
 
@@ -199,209 +204,216 @@ class _PairWifiPage extends State<PairWifiPage> {
     return GetBuilder<PairWifiLogic>(
         init: PairWifiLogic(),
         builder: (ctrl) => Scaffold(
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              NavBackItem(),
-              SizedBox(height: 20),
-              Container(
-                alignment: Alignment.centerLeft,
-                margin: EdgeInsets.only(left: 33),
-                child: Text('Network setting',
-                    style: FStyle.getBTS(36.sp), textAlign: TextAlign.center),
-              ),
-              SizedBox(height: 40.w),
-              Container(
-                alignment: Alignment.centerLeft,
-                padding: EdgeInsets.only(bottom: 20),
-                margin: EdgeInsets.only(left: 33),
-                child: Text('Wi-Fi',
-                    style: FStyle.getBTS(21.sp), textAlign: TextAlign.center),
-              ),
-              BorderWidget(
-                height: 40,
-                margin:
-                EdgeInsets.only(left: 36.w, right: 36.w, bottom: 9.w),
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color: FColor.borderBg),
-                child: TextFormField(
-                  textAlign: TextAlign.left,
-                  // initialValue: ctrl.wifi2.value,
-                  decoration: InputDecoration(
-                      border: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      contentPadding: EdgeInsets.only(left: 10),
-                      isCollapsed: true,
-                      hintText: 'First Wi-Fi'.tr,
-                      hintStyle: FStyle.getHTS(
-                        14.sp,
-                      )),
-                  style: FStyle.getBTS(14.sp),
-                  onChanged: logic.inputWifi,
-                ),
-              ),
-              BorderWidget(
-                height: 40,
-                margin:
-                EdgeInsets.only(left: 36.w, right: 36.w, bottom: 9.w),
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color: FColor.borderBg),
-                child: TextFormField(
-                  textAlign: TextAlign.left,
-                  // initialValue: ctrl.wifi2.value,
-                  decoration: InputDecoration(
-                      border: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      contentPadding: EdgeInsets.only(left: 10),
-                      isCollapsed: true,
-                      hintText: 'Password'.tr,
-                      hintStyle: FStyle.getHTS(
-                        14.sp,
-                      )),
-                  style: FStyle.getBTS(14.sp),
-                  onChanged: logic.inputPassword,
-                ),
-              ),
-              SizedBox(height: 20.h),
-              Container(
-                alignment: Alignment.centerLeft,
-                padding: EdgeInsets.only(bottom: 20),
-                margin: EdgeInsets.only(left: 33),
-                child: Text('Hotspot (Emergency connection)',
-                    style: FStyle.getBTS(21.sp), textAlign: TextAlign.center),
-              ),
-              BorderWidget(
-                height: 40,
-                margin:
-                EdgeInsets.only(left: 36.w, right: 36.w, bottom: 9.w),
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color: FColor.borderBg),
-                child: TextFormField(
-                  textAlign: TextAlign.left,
-                  // initialValue: ctrl.wifi2.value,
-                  decoration: InputDecoration(
-                      border: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      contentPadding: EdgeInsets.only(left: 10),
-                      isCollapsed: true,
-                      hintText: 'Hotspot ID *'.tr,
-                      hintStyle: FStyle.getHTS(
-                        14.sp,
-                      )),
-                  style: FStyle.getBTS(14.sp),
-                  onChanged: logic.inputHotspot,
-                ),
-              ),
-              BorderWidget(
-                height: 40,
-                margin:
-                EdgeInsets.only(left: 36.w, right: 36.w, bottom: 9.w),
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color: FColor.borderBg),
-                child: TextFormField(
-                  textAlign: TextAlign.left,
-                  // initialValue: ctrl.wifi2.value,
-                  decoration: InputDecoration(
-                      border: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      contentPadding: EdgeInsets.only(left: 10),
-                      isCollapsed: true,
-                      hintText: 'Password *'.tr,
-                      hintStyle: FStyle.getHTS(
-                        14.sp,
-                      )),
-                  style: FStyle.getBTS(14.sp),
-                  onChanged: logic.inputHotSpotPassword,
-                ),
-              ),
-              SizedBox(height:20.h),
-              Container(
-                margin: EdgeInsets.only(left: 33,right: 33),
-                child: Text(
-                    'Please fill in your phone’s hotspot, it can be useful when in emergent case (in no WiFi and no cellular environment).',
-                    style: FStyle.getBTS(16.sp, color: FColor.colorBlue4D5DFA),
-                    textAlign: TextAlign.left
-                ),
-              ),
-              SizedBox(height:60.h),
-              ButtonWidget(
-                radius: 31.w,
-                height: 40,
-                color: FColor.colorBlue6C8AF4,
-                margin: EdgeInsets.symmetric(horizontal: 26.w),
-                title: 'Connect'.tr,
-                onTap: () async {
-                  if (FUtil.isNotEmptyString(ctrl.password.value)) {
-                    await FComposer.compose(
-                        FService.collar({
-                          'cid':device_id,
-                          'pet_id':pet_id,
-                          "userid":UserData().userToken.userid
-                        }),
-                        FRequestCallback(
-                            onSuccess: (data) async {
+              body: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  NavBackItem(),
+                  SizedBox(height: 20),
+                  Container(
+                    alignment: Alignment.centerLeft,
+                    margin: EdgeInsets.only(left: 33),
+                    child: Text('Network setting',
+                        style: FStyle.getBTS(36.sp),
+                        textAlign: TextAlign.center),
+                  ),
+                  SizedBox(height: 40.w),
+                  Container(
+                    alignment: Alignment.centerLeft,
+                    padding: EdgeInsets.only(bottom: 20),
+                    margin: EdgeInsets.only(left: 33),
+                    child: Text('Wi-Fi',
+                        style: FStyle.getBTS(21.sp),
+                        textAlign: TextAlign.center),
+                  ),
+                  BorderWidget(
+                    height: 40,
+                    margin:
+                        EdgeInsets.only(left: 36.w, right: 36.w, bottom: 9.w),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20),
+                        color: FColor.borderBg),
+                    child: TextFormField(
+                      textAlign: TextAlign.left,
+                      // initialValue: ctrl.wifi2.value,
+                      decoration: InputDecoration(
+                          border: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          contentPadding: EdgeInsets.only(left: 10),
+                          isCollapsed: true,
+                          hintText: 'First Wi-Fi'.tr,
+                          hintStyle: FStyle.getHTS(
+                            14.sp,
+                          )),
+                      style: FStyle.getBTS(14.sp),
+                      onChanged: logic.inputWifi,
+                    ),
+                  ),
+                  BorderWidget(
+                    height: 40,
+                    margin:
+                        EdgeInsets.only(left: 36.w, right: 36.w, bottom: 9.w),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20),
+                        color: FColor.borderBg),
+                    child: TextFormField(
+                      textAlign: TextAlign.left,
+                      // initialValue: ctrl.wifi2.value,
+                      decoration: InputDecoration(
+                          border: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          contentPadding: EdgeInsets.only(left: 10),
+                          isCollapsed: true,
+                          hintText: 'Password'.tr,
+                          hintStyle: FStyle.getHTS(
+                            14.sp,
+                          )),
+                      style: FStyle.getBTS(14.sp),
+                      onChanged: logic.inputPassword,
+                    ),
+                  ),
+                  SizedBox(height: 20.h),
+                  Container(
+                    alignment: Alignment.centerLeft,
+                    padding: EdgeInsets.only(bottom: 20),
+                    margin: EdgeInsets.only(left: 33),
+                    child: Text('Hotspot (Emergency connection)',
+                        style: FStyle.getBTS(21.sp),
+                        textAlign: TextAlign.center),
+                  ),
+                  BorderWidget(
+                    height: 40,
+                    margin:
+                        EdgeInsets.only(left: 36.w, right: 36.w, bottom: 9.w),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20),
+                        color: FColor.borderBg),
+                    child: TextFormField(
+                      textAlign: TextAlign.left,
+                      // initialValue: ctrl.wifi2.value,
+                      decoration: InputDecoration(
+                          border: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          contentPadding: EdgeInsets.only(left: 10),
+                          isCollapsed: true,
+                          hintText: 'Hotspot ID *'.tr,
+                          hintStyle: FStyle.getHTS(
+                            14.sp,
+                          )),
+                      style: FStyle.getBTS(14.sp),
+                      onChanged: logic.inputHotspot,
+                    ),
+                  ),
+                  BorderWidget(
+                    height: 40,
+                    margin:
+                        EdgeInsets.only(left: 36.w, right: 36.w, bottom: 9.w),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20),
+                        color: FColor.borderBg),
+                    child: TextFormField(
+                      textAlign: TextAlign.left,
+                      // initialValue: ctrl.wifi2.value,
+                      decoration: InputDecoration(
+                          border: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          contentPadding: EdgeInsets.only(left: 10),
+                          isCollapsed: true,
+                          hintText: 'Password *'.tr,
+                          hintStyle: FStyle.getHTS(
+                            14.sp,
+                          )),
+                      style: FStyle.getBTS(14.sp),
+                      onChanged: logic.inputHotSpotPassword,
+                    ),
+                  ),
+                  SizedBox(height: 20.h),
+                  Container(
+                    margin: EdgeInsets.only(left: 33, right: 33),
+                    child: Text(
+                        'Please fill in your phone’s hotspot, it can be useful when in emergent case (in no WiFi and no cellular environment).',
+                        style:
+                            FStyle.getBTS(16.sp, color: FColor.colorBlue4D5DFA),
+                        textAlign: TextAlign.left),
+                  ),
+                  SizedBox(height: 60.h),
+                  ButtonWidget(
+                    radius: 31.w,
+                    height: 40,
+                    color: FColor.colorBlue6C8AF4,
+                    margin: EdgeInsets.symmetric(horizontal: 26.w),
+                    title: 'Connect'.tr,
+                    onTap: () async {
+                      if (FUtil.isNotEmptyString(ctrl.password.value)) {
+                        await FComposer.compose(
+                            FService.collar({
+                              'cid': device_id,
+                              'pet_id': pet_id,
+                              "userid": UserData().userToken.userid
+                            }),
+                            FRequestCallback(onSuccess: (data) async {
                               FTips.toast('blufi_success'.tr);
                               await UserData().updateCollars();
                               await FComposer.compose(
-                                  FService.setCollarHotspot([WifiInfo(
-                                      name: logic.wifi.value,
-                                      ssid: logic.wifi.value,
-                                      pwd: logic.password.value
-                                  )], 1, cid),
+                                  FService.setCollarHotspot([
+                                    WifiInfo(
+                                        name: logic.wifi.value,
+                                        ssid: logic.wifi.value,
+                                        pwd: logic.password.value)
+                                  ], 1, cid),
                                   FRequestCallback(onSuccess: (data) async {
-                                    print("设置 wifi 成功：${logic.wifi.value} + ${logic.password.value}");
+                                    print(
+                                        "设置 wifi 成功：${logic.wifi.value} + ${logic.password.value}");
                                   }, parse: (data) {
                                     return data;
-                                  })
-                              );
+                                  }));
                               await FComposer.compose(
-                                  FService.setCollarHotspot([WifiInfo(
-                                      name: logic.hotspot.value,
-                                      ssid: logic.hotspot.value,
-                                      pwd: logic.hotspotPassword.value
-                                  )], 2, cid),
+                                  FService.setCollarHotspot([
+                                    WifiInfo(
+                                        name: logic.hotspot.value,
+                                        ssid: logic.hotspot.value,
+                                        pwd: logic.hotspotPassword.value)
+                                  ], 2, cid),
                                   FRequestCallback(onSuccess: (data) async {
-                                    print("设置热点成功：${logic.hotspot.value} + ${logic.hotspotPassword.value}");
+                                    print(
+                                        "设置热点成功：${logic.hotspot.value} + ${logic.hotspotPassword.value}");
                                   }, parse: (data) {
                                     return data;
-                                  })
-                              );
-                            },
-                            parse: (data) {
+                                  }));
+                            }, parse: (data) {
                               return data;
-                            })
-                    );
-                    set();
-                  }
-                  Get.back();
-                  Get.back();
-                },
+                            }));
+                        set();
+                      }
+                      Get.back();
+                      Get.back();
+                    },
+                  ),
+                  SizedBox(height: 50)
+                ],
               ),
-              SizedBox(height: 50)
-            ],
-          ),
-        )
-    );
+            ));
   }
 
   void set() async {
     FLoading.show();
-    await BlufiPlugin.instance.configProvision(username: logic.wifi.value, password: logic.password.value);
+    await BlufiPlugin.instance.configProvision(
+        username: logic.wifi.value, password: logic.password.value);
   }
 
   void _goTo() async {
     //更新项圈数据
-    if(FUtil.isNotEmptyList(UserData().userInfo.wifis ?? [])){
-      if((UserData().userInfo.wifis ?? []).map((e) => e.name).contains(wifiName)){
-        UserData().userInfo.wifis?.add(WifiInfo(name: wifiName, pwd: logic.password.value));
+    if (FUtil.isNotEmptyList(UserData().userInfo.wifis ?? [])) {
+      if ((UserData().userInfo.wifis ?? [])
+          .map((e) => e.name)
+          .contains(wifiName)) {
+        UserData()
+            .userInfo
+            .wifis
+            ?.add(WifiInfo(name: wifiName, pwd: logic.password.value));
       }
     }
     await UserData().userCollars();

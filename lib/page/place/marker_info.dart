@@ -1,7 +1,6 @@
 import 'dart:typed_data';
 import 'dart:ui';
 
-
 import '../../base_widget/f_image.dart';
 import '../../common/f_color.dart';
 import '../../data/user_data.dart';
@@ -9,7 +8,6 @@ import '../../model/collar_info.dart';
 import '../../model/gps_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-
 
 class MarkerInfo extends StatefulWidget {
   final Function? getBitmapImage;

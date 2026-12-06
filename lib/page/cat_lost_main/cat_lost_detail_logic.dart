@@ -46,10 +46,12 @@ class CatLostDetailLogic extends GetxController {
             parse: (data) {
       return data;
     }));
-    lostPetInfo.value = LostPet.fromJson(Map<String, dynamic>.from(data!)) ?? LostPet();
+    lostPetInfo.value =
+        LostPet.fromJson(Map<String, dynamic>.from(data!)) ?? LostPet();
     double la = double.parse(lostPetInfo.value.la ?? "0.0");
     double lo = double.parse(lostPetInfo.value.lo ?? "0.0");
-    lostPetInfoLostTs.value = (double.parse(lostPetInfo.value.lostTs!)*1000).toInt();
+    lostPetInfoLostTs.value =
+        (double.parse(lostPetInfo.value.lostTs!) * 1000).toInt();
     place.value = await FUtil.addressGeocoder(la, lo);
     final GoogleMapController mapCtrl = await gMapCtrl.future;
     mapCtrl.animateCamera(

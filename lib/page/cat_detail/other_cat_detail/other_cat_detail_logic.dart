@@ -15,7 +15,6 @@ class OtherCatDetailLogic extends GetxController {
 
   @override
   void onInit() async {
-
     super.onInit();
   }
 
@@ -39,7 +38,6 @@ class OtherCatDetailLogic extends GetxController {
         .map((element) => element.petId)
         .toList()
         .contains(friendPetId.value)) {
-
       isFollow.value = true;
     }
     FLoading.dismiss();
@@ -47,7 +45,6 @@ class OtherCatDetailLogic extends GetxController {
   }
 
   updateFollow(v) {
-
     isFollow.value = v;
     update();
   }
@@ -76,4 +73,3 @@ class OtherCatDetailLogic extends GetxController {
     FLoading.dismiss();
   }
 }
-

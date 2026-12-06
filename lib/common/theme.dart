@@ -292,27 +292,52 @@ final ThemeData amsTheme = ThemeData(
       ),
       borderRadius: BorderRadius.all(Radius.circular(0.0)),
     )),
-    appBarTheme: AppBarTheme(systemOverlayStyle: SystemUiOverlayStyle.light), colorScheme: ColorScheme.fromSwatch().copyWith(secondary: FColor.textClick), checkboxTheme: CheckboxThemeData(
- fillColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
- if (states.contains(WidgetState.disabled)) { return null; }
- if (states.contains(WidgetState.selected)) { return Color(0xff1e88e5); }
- return null;
- }),
- ), radioTheme: RadioThemeData(
- fillColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
- if (states.contains(WidgetState.disabled)) { return null; }
- if (states.contains(WidgetState.selected)) { return Color(0xff1e88e5); }
- return null;
- }),
- ), switchTheme: SwitchThemeData(
- thumbColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
- if (states.contains(WidgetState.disabled)) { return null; }
- if (states.contains(WidgetState.selected)) { return Color(0xff1e88e5); }
- return null;
- }),
- trackColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
- if (states.contains(WidgetState.disabled)) { return null; }
- if (states.contains(WidgetState.selected)) { return Color(0xff1e88e5); }
- return null;
- }),
- ), bottomAppBarTheme: BottomAppBarThemeData(color: Color(0xffffffff)));
+    appBarTheme: AppBarTheme(systemOverlayStyle: SystemUiOverlayStyle.light),
+    colorScheme: ColorScheme.fromSwatch().copyWith(secondary: FColor.textClick),
+    checkboxTheme: CheckboxThemeData(
+      fillColor:
+          WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
+        if (states.contains(WidgetState.disabled)) {
+          return null;
+        }
+        if (states.contains(WidgetState.selected)) {
+          return Color(0xff1e88e5);
+        }
+        return null;
+      }),
+    ),
+    radioTheme: RadioThemeData(
+      fillColor:
+          WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
+        if (states.contains(WidgetState.disabled)) {
+          return null;
+        }
+        if (states.contains(WidgetState.selected)) {
+          return Color(0xff1e88e5);
+        }
+        return null;
+      }),
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor:
+          WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
+        if (states.contains(WidgetState.disabled)) {
+          return null;
+        }
+        if (states.contains(WidgetState.selected)) {
+          return Color(0xff1e88e5);
+        }
+        return null;
+      }),
+      trackColor:
+          WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
+        if (states.contains(WidgetState.disabled)) {
+          return null;
+        }
+        if (states.contains(WidgetState.selected)) {
+          return Color(0xff1e88e5);
+        }
+        return null;
+      }),
+    ),
+    bottomAppBarTheme: BottomAppBarThemeData(color: Color(0xffffffff)));

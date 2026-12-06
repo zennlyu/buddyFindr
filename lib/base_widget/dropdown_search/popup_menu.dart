@@ -14,10 +14,10 @@ const double _kMenuScreenPadding = 0.0;
 
 class _MenuItem extends SingleChildRenderObjectWidget {
   const _MenuItem({
-  Key? key,
+    Key? key,
     required this.onLayout,
-  Widget? child,
-  })  : super(key: key, child: child);
+    Widget? child,
+  }) : super(key: key, child: child);
 
   final ValueChanged<Size> onLayout;
 
@@ -34,8 +34,7 @@ class _MenuItem extends SingleChildRenderObjectWidget {
 }
 
 class _RenderMenuItem extends RenderShiftedBox {
-  _RenderMenuItem(this.onLayout, [RenderBox? child])
-      : super(child);
+  _RenderMenuItem(this.onLayout, [RenderBox? child]) : super(child);
 
   ValueChanged<Size> onLayout;
 
@@ -101,13 +100,13 @@ class CustomPopupMenuItem<T> extends PopupMenuEntry<T> {
   ///
   /// The `enabled` and `height` arguments must not be null.
   const CustomPopupMenuItem({
-  Key? key,
+    Key? key,
     this.value,
     this.enabled = true,
     this.height = kMinInteractiveDimension,
     this.textStyle,
     required this.child,
-  })  : super(key: key);
+  }) : super(key: key);
 
   /// The value that will be returned by [customShowMenu] if this entry is selected.
   final T? value;
@@ -199,7 +198,7 @@ class PopupMenuItemState<T, W extends CustomPopupMenuItem<T>> extends State<W> {
         alignment: AlignmentDirectional.centerStart,
         constraints: BoxConstraints(minHeight: widget.height),
         padding:
-        const EdgeInsets.symmetric(horizontal: _kMenuHorizontalPadding),
+            const EdgeInsets.symmetric(horizontal: _kMenuHorizontalPadding),
         child: buildChild(),
       ),
     );
@@ -222,7 +221,7 @@ class PopupMenuItemState<T, W extends CustomPopupMenuItem<T>> extends State<W> {
 
 class _PopupMenu<T> extends StatelessWidget {
   const _PopupMenu({
-  Key? key,
+    Key? key,
     this.route,
     this.semanticLabel,
   }) : super(key: key);
@@ -232,7 +231,9 @@ class _PopupMenu<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double unit = 1.0 / (route!.items.length + 1.5); // 1.0 for the width and 0.5 for the last item's fade.
+    final double unit = 1.0 /
+        (route!.items.length +
+            1.5); // 1.0 for the width and 0.5 for the last item's fade.
     final List<Widget> children = <Widget>[];
     final PopupMenuThemeData popupMenuTheme = PopupMenuTheme.of(context);
 
@@ -265,10 +266,10 @@ class _PopupMenu<T> extends StatelessWidget {
     }
 
     final CurveTween opacity =
-    CurveTween(curve: const Interval(0.0, 1.0 / 3.0));
+        CurveTween(curve: const Interval(0.0, 1.0 / 3.0));
     final CurveTween width = CurveTween(curve: Interval(0.0, unit));
     final CurveTween height =
-    CurveTween(curve: Interval(0.0, unit * route!.items.length));
+        CurveTween(curve: Interval(0.0, unit * route!.items.length));
 
     final Widget? child = ConstrainedBox(
       constraints: const BoxConstraints(minWidth: _kMenuMinWidth),
@@ -281,7 +282,7 @@ class _PopupMenu<T> extends StatelessWidget {
           label: semanticLabel,
           child: SingleChildScrollView(
             padding:
-            const EdgeInsets.symmetric(vertical: _kMenuVerticalPadding),
+                const EdgeInsets.symmetric(vertical: _kMenuVerticalPadding),
             child: ListBody(children: children),
           ),
         ),
@@ -356,7 +357,7 @@ class _PopupMenuRouteLayout extends SingleChildLayoutDelegate {
     final double positionBottom = position.bottom;
     final double positionLeft = position.left;
     final double positionRight = position.right;
-    
+
     double y = positionTop;
     double selectedItemOffset = _kMenuVerticalPadding;
     for (int index = 0; index < selectedItemIndex; index += 1)
@@ -526,8 +527,8 @@ Future<T?> customShowMenu<T>({
   assert(items.isNotEmpty);
   assert(debugCheckHasMaterialLocalizations(context));
 
-  String label = semanticLabel ??
-      MaterialLocalizations.of(context).popupMenuLabel;
+  String label =
+      semanticLabel ?? MaterialLocalizations.of(context).popupMenuLabel;
 
   return Navigator.of(context, rootNavigator: useRootNavigator).push(
     _PopupMenuRoute<T>(

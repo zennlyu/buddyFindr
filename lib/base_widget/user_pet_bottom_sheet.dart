@@ -17,7 +17,7 @@ class UserPetBottomSheet extends StatefulWidget {
     this.petId,
     this.selFunction,
     this.addFunction, {
-  Key? key,
+    Key? key,
   });
 
   static Future show(String petId, BuildContext context,
@@ -57,7 +57,8 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
             child: ListView.builder(
           itemCount: UserData().petInfoList.length,
           itemBuilder: (BuildContext context, int index) {
-            return _petItem(UserData().petInfoList[index], UserData().petInfoList[index].petId == widget.petId);
+            return _petItem(UserData().petInfoList[index],
+                UserData().petInfoList[index].petId == widget.petId);
           },
         )),
         _addItem(),
@@ -117,15 +118,15 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
                         width: 3,
                       ),
                       Visibility(
-                        visible: petInfo.redDot,
+                          visible: petInfo.redDot,
                           child: Container(
-                        width: 10,
-                        height: 10,
-                        decoration: BoxDecoration(
-                          color: Colors.red,
-                          borderRadius: BorderRadius.circular(5),
-                        ),
-                      ))
+                            width: 10,
+                            height: 10,
+                            decoration: BoxDecoration(
+                              color: Colors.red,
+                              borderRadius: BorderRadius.circular(5),
+                            ),
+                          ))
                     ],
                   )),
                   Visibility(

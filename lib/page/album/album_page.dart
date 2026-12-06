@@ -63,7 +63,8 @@ class _AlbumPageState extends State<AlbumPage> {
                               backgroundDecoration:
                                   BoxDecoration(color: Colors.black),
                               imageProvider: NetworkImage(FUtil.getUrl(
-                                  ctrl.picList.reversed.toList()[index].path ?? '')),
+                                  ctrl.picList.reversed.toList()[index].path ??
+                                      '')),
                               enableRotation: false,
                               maxScale: PhotoViewComputedScale.covered * 0.8,
                               minScale: PhotoViewComputedScale.contained * 0.8,
@@ -89,9 +90,10 @@ class _AlbumPageState extends State<AlbumPage> {
                                             child: FImage(
                                               '',
                                               url: FUtil.getUrl(ctrl
-                                                  .picList.reversed
-                                                  .toList()[index]
-                                                  .path ?? ''),
+                                                      .picList.reversed
+                                                      .toList()[index]
+                                                      .path ??
+                                                  ''),
                                               width: 50.w,
                                               height: 40.w,
                                             )),
@@ -111,9 +113,10 @@ class _AlbumPageState extends State<AlbumPage> {
                             onPressed: () async {
                               print('sss');
                               await FService.savePic(FUtil.getUrl(ctrl
-                                  .picList.reversed
-                                  .toList()[ctrl.index.value]
-                                  .path ?? ''));
+                                      .picList.reversed
+                                      .toList()[ctrl.index.value]
+                                      .path ??
+                                  ''));
                             },
                           )),
                           Expanded(

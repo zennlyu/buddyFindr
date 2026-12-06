@@ -6,7 +6,7 @@
 #   analyze  — errors are fatal; warnings/infos are reported, not fatal yet
 #              (legacy baseline, ratcheted down batch by batch)
 #   test     — must pass
-#   format   — NOT enforced yet: 189/244 files are unformatted (tracked debt)
+#   format   — enforced (one-time normalization applied in the governance batch)
 # ============================================================================
 name: App CI (Flutter)
 
@@ -38,6 +38,9 @@ jobs:
 
       - name: Architecture boundaries
         run: dart run tool/arch_check.dart
+
+      - name: Format check
+        run: dart format --output=none --set-exit-if-changed lib test
 
       - name: Analyze (errors fatal, warnings/infos informational)
         run: flutter analyze --no-fatal-warnings --no-fatal-infos

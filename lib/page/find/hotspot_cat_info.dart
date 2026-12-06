@@ -6,7 +6,6 @@ import 'package:followcat/model/collar_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
-
 class HotspotCatInfo extends StatefulWidget {
   final Function? getBitmapImage;
   final CollarInfo? info;
@@ -22,13 +21,15 @@ class _HotspotCatInfoState extends State<HotspotCatInfo> {
   void initState() {
     super.initState();
 
-    image = FImage('assets/icons/cat.png', url: widget.info?.avt, radius: 100, width: 60, height: 60);
-    WidgetsBinding.instance.addPostFrameCallback(
-        (_) => getUint8List(markerKey).then((markerBitmap) => widget.getBitmapImage?.call(markerBitmap)));
+    image = FImage('assets/icons/cat.png',
+        url: widget.info?.avt, radius: 100, width: 60, height: 60);
+    WidgetsBinding.instance.addPostFrameCallback((_) => getUint8List(markerKey)
+        .then((markerBitmap) => widget.getBitmapImage?.call(markerBitmap)));
   }
 
   Future<Uint8List> getUint8List(GlobalKey markerKey) async {
-    RenderRepaintBoundary? boundary = markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+    RenderRepaintBoundary? boundary =
+        markerKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
     var image = await boundary!.toImage(pixelRatio: 2.0);
     ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
     print('byteData = ${byteData?.lengthInBytes}');
@@ -37,15 +38,14 @@ class _HotspotCatInfoState extends State<HotspotCatInfo> {
 
   @override
   Widget build(BuildContext context) {
-
-      return RepaintBoundary(
-        key: markerKey,
-        child: Container(
-          decoration: BoxDecoration(
-              border: Border.all(color:Colors.blueAccent,width: 3),
-              borderRadius: BorderRadius.circular(100)),
-          child: image,
-        ),
-      );
+    return RepaintBoundary(
+      key: markerKey,
+      child: Container(
+        decoration: BoxDecoration(
+            border: Border.all(color: Colors.blueAccent, width: 3),
+            borderRadius: BorderRadius.circular(100)),
+        child: image,
+      ),
+    );
   }
 }

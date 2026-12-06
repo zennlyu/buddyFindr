@@ -33,7 +33,6 @@ class RescueLogic extends GetxController {
     super.onInit();
   }
 
-
   getMineList() async {
     mineList.value = await FComposer.compose<List<LostPetGpsInfo>>(
             FService.getMineLostPet(), FRequestCallback(parse: (data) {
@@ -53,10 +52,7 @@ class RescueLogic extends GetxController {
   }
 
   getDistance(num la, num lo) {
-    return FUtil.getDistanceUnit(
-        la,
-        lo,
-        UserData().currentPosition.latitude,
+    return FUtil.getDistanceUnit(la, lo, UserData().currentPosition.latitude,
         UserData().currentPosition.longitude);
   }
 

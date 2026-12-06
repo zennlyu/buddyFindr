@@ -63,7 +63,6 @@ class _FollowPage extends State<FollowPage> {
               ),
             ),
           )),
-
     );
   }
 
@@ -124,7 +123,6 @@ class _FollowPage extends State<FollowPage> {
                 child: Text('Following'.tr),
               ),
             )
-
         ],
       ),
     );
@@ -172,5 +170,4 @@ class _FollowPage extends State<FollowPage> {
           ),
         ));
   }
-
 }

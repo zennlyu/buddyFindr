@@ -33,8 +33,7 @@ class _ForgotPasswordPage extends State<ForgotPasswordPage> {
                         EdgeInsets.only(left: 36.w, right: 36.w, bottom: 10.w),
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(20),
-                        color: FColor.borderBg
-                    ),
+                        color: FColor.borderBg),
                     child: TextFormField(
                       textAlign: TextAlign.left,
                       decoration: InputDecoration(
@@ -43,7 +42,9 @@ class _ForgotPasswordPage extends State<ForgotPasswordPage> {
                           enabledBorder: InputBorder.none,
                           contentPadding: EdgeInsets.only(left: 15),
                           hintText: 'Email'.tr,
-                          hintStyle: FStyle.getHTS(14.sp,),
+                          hintStyle: FStyle.getHTS(
+                            14.sp,
+                          ),
                           isCollapsed: true),
                       style: FStyle.getBTS(14.sp),
                       onChanged: logic.inputAccount,
@@ -54,8 +55,7 @@ class _ForgotPasswordPage extends State<ForgotPasswordPage> {
                           left: 36.w, right: 36.w, bottom: 10.w),
                       decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(20),
-                          color: FColor.borderBg
-                      ),
+                          color: FColor.borderBg),
                       child: TextFormField(
                         textAlign: TextAlign.left,
                         obscureText: ctrl.eye.value,
@@ -63,9 +63,11 @@ class _ForgotPasswordPage extends State<ForgotPasswordPage> {
                             border: InputBorder.none,
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
-                            contentPadding: EdgeInsets.only(left: 15,top: 5),
+                            contentPadding: EdgeInsets.only(left: 15, top: 5),
                             hintText: 'New Password'.tr,
-                            hintStyle: FStyle.getHTS(14.sp,),
+                            hintStyle: FStyle.getHTS(
+                              14.sp,
+                            ),
                             suffixIcon: GestureDetector(
                               onTap: () {
                                 ctrl.clickEye();
@@ -92,8 +94,7 @@ class _ForgotPasswordPage extends State<ForgotPasswordPage> {
                         EdgeInsets.only(left: 36.w, right: 36.w, bottom: 10.w),
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(20),
-                        color: FColor.borderBg
-                    ),
+                        color: FColor.borderBg),
                     child: Row(
                       children: [
                         Expanded(
@@ -103,9 +104,12 @@ class _ForgotPasswordPage extends State<ForgotPasswordPage> {
                             border: InputBorder.none,
                             focusedBorder: InputBorder.none,
                             enabledBorder: InputBorder.none,
-                            contentPadding: EdgeInsets.only(left: 15,bottom: 13),
+                            contentPadding:
+                                EdgeInsets.only(left: 15, bottom: 13),
                             hintText: 'Verification code'.tr,
-                            hintStyle: FStyle.getHTS(14.sp,),
+                            hintStyle: FStyle.getHTS(
+                              14.sp,
+                            ),
                             // prefixIcon: Padding(
                             //     padding: EdgeInsets.symmetric(horizontal: 3)),
                           ),

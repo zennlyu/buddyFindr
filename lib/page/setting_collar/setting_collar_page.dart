@@ -10,7 +10,7 @@ import 'setting_collar_logic.dart';
 
 class SettingCollarPage extends StatelessWidget {
   CollarInfo item = Get.arguments;
-  var timeStamp = new DateTime.now().millisecondsSinceEpoch;  //时间戳
+  var timeStamp = new DateTime.now().millisecondsSinceEpoch; //时间戳
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +27,8 @@ class SettingCollarPage extends StatelessWidget {
                   height: 40,
                 ),
                 Container(
-                  padding: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 8.w),
+                  padding:
+                      EdgeInsets.only(left: 20.w, right: 20.w, bottom: 8.w),
                   alignment: Alignment.centerLeft,
                   child: BottomLine(),
                 ),
@@ -54,8 +55,10 @@ class SettingCollarPage extends StatelessWidget {
                       child: TextButton(
                         onPressed: () {
                           DetachCollarBottomSheet.show(context, item.cid!);
-                          },
-                        child: Text("Reset", style: FStyle.getBTS(12, color: FColor.colorBlue4D5DFA)),
+                        },
+                        child: Text("Reset",
+                            style: FStyle.getBTS(12,
+                                color: FColor.colorBlue4D5DFA)),
                       ),
                     ),
                     Container(
@@ -79,9 +82,7 @@ class SettingCollarPage extends StatelessWidget {
                   ],
                 )
               ],
-            )
-        )
-    );
+            )));
   }
 
   _item(String title, String title1, GestureTapCallback onTap) {
@@ -93,25 +94,25 @@ class SettingCollarPage extends StatelessWidget {
           alignment: Alignment.centerLeft,
           height: 65,
           child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Container(
-                    margin: EdgeInsets.all(10),
-                    child: Row(
-                      children: [
-                        Expanded(child: Text(title, style: FStyle.getBTS(16.sp))),
-                        // Text(value,style: FStyle.getBTS(16.sp,color: FColor.colorGray808080)),
-                        SizedBox(width: 10.w),
-                        Text(title1, style: FStyle.getHTS(15.sp)),
-                        Icon(Icons.keyboard_arrow_right,
-                            size: 20, color: FColor.textHint),
-                      ],
-                    ),
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                margin: EdgeInsets.all(10),
+                child: Row(
+                  children: [
+                    Expanded(child: Text(title, style: FStyle.getBTS(16.sp))),
+                    // Text(value,style: FStyle.getBTS(16.sp,color: FColor.colorGray808080)),
+                    SizedBox(width: 10.w),
+                    Text(title1, style: FStyle.getHTS(15.sp)),
+                    Icon(Icons.keyboard_arrow_right,
+                        size: 20, color: FColor.textHint),
+                  ],
                 ),
-                BottomLine()
-              ],
-            )),
+              ),
+              BottomLine()
+            ],
+          )),
     );
   }
 

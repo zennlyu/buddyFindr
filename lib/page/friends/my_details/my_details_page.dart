@@ -27,109 +27,102 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
   Widget build(BuildContext context) {
     return GetBuilder<MyDetailPageLogic>(
         init: MyDetailPageLogic(),
-        builder: (ctrl) =>
-            Scaffold(
-                appBar: FAppBar(title: ctrl.petInfo.value.name),
-                backgroundColor: Colors.white,
-                body: Obx(
-                      () =>
-                      SingleChildScrollView(
+        builder: (ctrl) => Scaffold(
+            appBar: FAppBar(title: ctrl.petInfo.value.name),
+            backgroundColor: Colors.white,
+            body: Obx(
+              () => SingleChildScrollView(
+                  child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    children: [
+                      SizedBox(
+                        width: 80,
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          SetPetStateBottomSheet.show(context, (v) {
+                            ctrl.changeState(v);
+                          });
+                        },
+                        child: Container(
+                          padding: EdgeInsets.fromLTRB(15, 5, 15, 5),
+                          decoration: BoxDecoration(
+                              color: FColor.colorBlueE9ECFF,
+                              borderRadius: BorderRadius.only(
+                                topRight: Radius.circular(15),
+                                bottomRight: Radius.circular(15),
+                                topLeft: Radius.circular(15),
+                              )),
+                          child: Text(
+                            ctrl.status.value ?? "Hello",
+                            style: FStyle.getBTS(14),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                  Container(
+                    margin: EdgeInsets.only(left: 34, right: 34),
+                    child: _contentItem(ctrl),
+                  ),
+                  Container(
+                    margin: EdgeInsets.only(left: 34, right: 34, bottom: 20),
+                    child: _infoCardItem(ctrl),
+                  ),
+                  _photoItem(ctrl),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  ButtonWidget(
+                    color: FColor.colorBlue6C8AF4,
+                    radius: 20,
+                    margin:
+                        EdgeInsets.only(left: 20.w, right: 20.w, bottom: 8.w),
+                    title: 'Save',
+                    onTap: () {
+                      ctrl.save();
+                    },
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  GestureDetector(
+                      onTap: () {
+                        FRoute.push(FRoute.myDetailPreviewPage, arguments: {
+                          "petId": ctrl.petInfo.value.petId,
+                          "photos": ctrl.pushPageImagePath()
+                        });
+                      },
+                      child: Center(
                           child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(
-                                height: 10,
+                        children: [
+                          SizedBox(
+                            height: 15,
+                            child: Text(
+                              "Check Visit-version",
+                              style: FStyle.getBTS(
+                                14,
                               ),
-                              Row(
-                                children: [
-                                  SizedBox(
-                                    width: 80,
-                                  ),
-                                  GestureDetector(
-                                    onTap: () {
-                                      SetPetStateBottomSheet.show(context, (v){
-                                        ctrl.changeState(v);
-                                      });
-                                    },
-                                    child: Container(
-                                      padding: EdgeInsets.fromLTRB(
-                                          15, 5, 15, 5),
-                                      decoration: BoxDecoration(
-                                          color: FColor.colorBlueE9ECFF,
-                                          borderRadius: BorderRadius.only(
-                                            topRight: Radius.circular(15),
-                                            bottomRight: Radius.circular(15),
-                                            topLeft: Radius.circular(15),
-                                          )),
-                                      child: Text(
-                                        ctrl.status.value ?? "Hello",
-                                        style: FStyle.getBTS(14),
-                                      ),
-                                    ),
-                                  )
-
-                                ],
-                              ),
-                              Container(
-                                margin: EdgeInsets.only(left: 34, right: 34),
-                                child: _contentItem(ctrl),
-                              ),
-                              Container(
-                                margin: EdgeInsets.only(
-                                    left: 34, right: 34, bottom: 20),
-                                child: _infoCardItem(ctrl),
-                              ),
-                              _photoItem(ctrl),
-                              SizedBox(
-                                height: 20,
-                              ),
-                              ButtonWidget(
-                                color: FColor.colorBlue6C8AF4,
-                                radius: 20,
-                                margin:
-                                EdgeInsets.only(
-                                    left: 20.w, right: 20.w, bottom: 8.w),
-                                title: 'Save',
-                                onTap: () {
-                                  ctrl.save();
-                                },
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                              GestureDetector(
-                                  onTap: () {
-                                    FRoute.push(
-                                        FRoute.myDetailPreviewPage, arguments: {
-                                      "petId": ctrl.petInfo.value.petId,
-                                      "photos": ctrl.pushPageImagePath()
-                                    });
-                                  },
-                                  child: Center(
-                                      child: Column(
-                                        children: [
-                                          SizedBox(
-                                            height: 15,
-                                            child: Text(
-                                              "Check Visit-version",
-                                              style: FStyle.getBTS(
-                                                14,
-                                              ),
-                                            ),
-                                          ),
-                                          Container(
-                                            color: Colors.black,
-                                            height: 1,
-                                            width: 143.w,
-                                          )
-                                        ],
-                                      ))),
-                              SizedBox(
-                                height: 30,
-                              ),
-                            ],
-                          )),
-                )));
+                            ),
+                          ),
+                          Container(
+                            color: Colors.black,
+                            height: 1,
+                            width: 143.w,
+                          )
+                        ],
+                      ))),
+                  SizedBox(
+                    height: 30,
+                  ),
+                ],
+              )),
+            )));
   }
 
   _infoCardItem(MyDetailPageLogic ctrl) {
@@ -147,9 +140,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
           height: 5,
         ),
         Text(
-          "${FUtil.getAgeByBri(DateTime.parse(
-              ctrl.petInfo.value.birthday ?? "2022-10-10"))} years old, ${ctrl
-              .petInfo.value.weight}Lb",
+          "${FUtil.getAgeByBri(DateTime.parse(ctrl.petInfo.value.birthday ?? "2022-10-10"))} years old, ${ctrl.petInfo.value.weight}Lb",
           style: FStyle.getHTS(12),
         ),
         SizedBox(
@@ -193,7 +184,8 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                   borderRadius: BorderRadius.circular(200),
                   child: FImage(
                     'assets/icons/cat.png',
-                    url: "https://tag.followcat.net/res/lostpet/1567079582559899648/3e5c36b7-62db-4aa8-9b34-36b04061cdeb",
+                    url:
+                        "https://tag.followcat.net/res/lostpet/1567079582559899648/3e5c36b7-62db-4aa8-9b34-36b04061cdeb",
                     // url: ctrl.petInfo.value.avt,
                     width: 70,
                     height: 70,
@@ -257,57 +249,57 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
   Widget _photoChildItem(int index, MyDetailPageLogic ctrl) {
     return LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
-          return Stack(
-            alignment: Alignment.center,
-            children: [
-              GestureDetector(
-                onTap: () {
-                  ctrl.getMultiImages(index);
-                },
-                child: Container(
-                  width: constraints.maxWidth,
-                  height: constraints.maxHeight,
-                  decoration: BoxDecoration(
-                    color: FColor.colorGrayF5F5F5,
-                    // border: Border.all(color: Colors.grey.withOpacity(0.3)),
-                    borderRadius: BorderRadius.circular(15),
-                  ),
-                  child: ctrl.petPhotos.length < index + 1
-                      ? Icon(
-                    CupertinoIcons.plus,
-                    color: FColor.colorGray808080,
-                  )
-                      :  getPhotosUrl(ctrl.petPhotos[index]),
-                ),
+      return Stack(
+        alignment: Alignment.center,
+        children: [
+          GestureDetector(
+            onTap: () {
+              ctrl.getMultiImages(index);
+            },
+            child: Container(
+              width: constraints.maxWidth,
+              height: constraints.maxHeight,
+              decoration: BoxDecoration(
+                color: FColor.colorGrayF5F5F5,
+                // border: Border.all(color: Colors.grey.withOpacity(0.3)),
+                borderRadius: BorderRadius.circular(15),
               ),
-              Visibility(
-                  visible: ctrl.petPhotos.length > index,
-                  child: Positioned(
-                      top: 0,
-                      right: 0,
-                      child: GestureDetector(
-                        onTap: () {
-                          ctrl.petPhotos.removeAt(index);
-                        },
-                        child: Container(
-                          padding: EdgeInsets.only(top: 5),
-                          width: 20,
-                          height: 20,
-                          decoration: BoxDecoration(
-                              color: Colors.black.withValues(alpha: 0.5),
-                              borderRadius: BorderRadius.only(
-                                topRight: Radius.circular(15),
-                              )),
-                          child: Icon(
-                            CupertinoIcons.clear_thick,
-                            color: Colors.white,
-                            size: 10,
-                          ),
-                        ),
-                      )))
-            ],
-          );
-        });
+              child: ctrl.petPhotos.length < index + 1
+                  ? Icon(
+                      CupertinoIcons.plus,
+                      color: FColor.colorGray808080,
+                    )
+                  : getPhotosUrl(ctrl.petPhotos[index]),
+            ),
+          ),
+          Visibility(
+              visible: ctrl.petPhotos.length > index,
+              child: Positioned(
+                  top: 0,
+                  right: 0,
+                  child: GestureDetector(
+                    onTap: () {
+                      ctrl.petPhotos.removeAt(index);
+                    },
+                    child: Container(
+                      padding: EdgeInsets.only(top: 5),
+                      width: 20,
+                      height: 20,
+                      decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.5),
+                          borderRadius: BorderRadius.only(
+                            topRight: Radius.circular(15),
+                          )),
+                      child: Icon(
+                        CupertinoIcons.clear_thick,
+                        color: Colors.white,
+                        size: 10,
+                      ),
+                    ),
+                  )))
+        ],
+      );
+    });
   }
 
   getPhotosUrl(dynamic t) {

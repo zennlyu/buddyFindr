@@ -25,44 +25,40 @@ class CatLostItemLogic extends GetxController {
   var lostDate = "Please select a date".obs;
   var lostPlace = "Please select a place".obs;
 
-
   var selectZone = ZoneInfo().obs;
   var zoneList = <ZoneInfo>[].obs;
-  PetInfo get selectPetInfo => UserData().petInfoList.firstWhere((element) => element.petId == petId);
-
+  PetInfo get selectPetInfo =>
+      UserData().petInfoList.firstWhere((element) => element.petId == petId);
 
   @override
   onInit() async {
-    if(Get.arguments != null ){
-      lostPetInfo.value =  Get.arguments['lost'];
-      selectZone.value = ZoneInfo(country: "",zone:lostPetInfo.value.zone );
+    if (Get.arguments != null) {
+      lostPetInfo.value = Get.arguments['lost'];
+      selectZone.value = ZoneInfo(country: "", zone: lostPetInfo.value.zone);
       editMode = true;
     }
 
-    zoneList.value = await FComposer.compose<List<ZoneInfo>>(
-        FService.zones(),
-        FRequestCallback(
-            parse: (data) {
-              return ZoneInfo.listFromJson(data['list']);
-            }));
-    if(FUtil.isNotEmptyList(zoneList)){
-      if(selectZone.value.country ==null && selectZone.value.zone ==null ){
-        selectZone.value  = zoneList[0];
+    zoneList.value = await FComposer.compose<List<ZoneInfo>>(FService.zones(),
+        FRequestCallback(parse: (data) {
+      return ZoneInfo.listFromJson(data['list']);
+    }));
+    if (FUtil.isNotEmptyList(zoneList)) {
+      if (selectZone.value.country == null && selectZone.value.zone == null) {
+        selectZone.value = zoneList[0];
       }
     }
 
     super.onInit();
   }
 
-  updateLostPetInfo(TextEditingController Controller,Function imagesCallBack){
+  updateLostPetInfo(TextEditingController Controller, Function imagesCallBack) {
     avt.value = selectPetInfo.avt!;
     Controller.text = selectPetInfo.name!;
     imagesCallBack(selectPetInfo.photos);
   }
 
-  changeZone(ZoneInfo info){
+  changeZone(ZoneInfo info) {
     selectZone.value = info;
-
   }
 
 //

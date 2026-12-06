@@ -26,6 +26,7 @@ class StorageManager {
     await localStorage.ready;
   }
 }
+
 abstract class FStorageKey {
   static const language = "cat_Language";
   static const accessToken = "cat_access_token";

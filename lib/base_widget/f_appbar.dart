@@ -33,19 +33,18 @@ class FAppBar extends StatefulWidget implements PreferredSizeWidget {
   final Widget? leading;
   final bool needLeading;
   final Widget? titleWidget;
-  FAppBar({
-    this.title,
-    this.elevation,
-    this.backAction,
-    this.backgroundColor,
-    this.color,
-    this.fontWeight,
-    this.brightness,
-    this.actions,
-    this.leading,
-    this.needLeading = true,
-    this.titleWidget
-  });
+  FAppBar(
+      {this.title,
+      this.elevation,
+      this.backAction,
+      this.backgroundColor,
+      this.color,
+      this.fontWeight,
+      this.brightness,
+      this.actions,
+      this.leading,
+      this.needLeading = true,
+      this.titleWidget});
 
   @override
   _FAppBarState createState() => _FAppBarState();
@@ -109,11 +108,7 @@ class NavBackItem extends StatefulWidget {
   final VoidCallback? backAction;
   final String? navTitle;
   final Widget? rightChild;
-  NavBackItem({
-    this.backAction,
-    this.navTitle,
-    this.rightChild
-  });
+  NavBackItem({this.backAction, this.navTitle, this.rightChild});
   @override
   State<NavBackItem> createState() => _NavBackItemState();
 }
@@ -125,36 +120,34 @@ class _NavBackItemState extends State<NavBackItem> {
         margin: EdgeInsets.only(top: 30),
         // color: Colors.red,
         height: 45,
-        child: Stack(
-          children: [
-            Positioned(
-              left: 0,
-              child: IconButton(
-                icon: FSvgImage(
-                  'assets/icons_v2.1/back.svg',
-                  width: 45,
-                  height: 45,
-                ),
-                color: Colors.white,
-                onPressed: () {
-                  widget.backAction?.call();
-                },
+        child: Stack(children: [
+          Positioned(
+            left: 0,
+            child: IconButton(
+              icon: FSvgImage(
+                'assets/icons_v2.1/back.svg',
+                width: 45,
+                height: 45,
               ),
+              color: Colors.white,
+              onPressed: () {
+                widget.backAction?.call();
+              },
             ),
-            Align(
-              child: Text(
-                widget.navTitle!,
-                textAlign: TextAlign.center,
-                style: FStyle.getHTS(18,
-                    color: Colors.black, fontWeight: FontWeight.bold),
-              ),
+          ),
+          Align(
+            child: Text(
+              widget.navTitle!,
+              textAlign: TextAlign.center,
+              style: FStyle.getHTS(18,
+                  color: Colors.black, fontWeight: FontWeight.bold),
             ),
-            Positioned(
-              right: 0,
-              child: widget.rightChild ?? SizedBox(),
-            ),
-         ]
-        ));
+          ),
+          Positioned(
+            right: 0,
+            child: widget.rightChild ?? SizedBox(),
+          ),
+        ]));
   }
 }
 
@@ -171,7 +164,6 @@ class _BottomLineState extends State<BottomLine> {
   Widget build(BuildContext context) {
     return Container(
       margin: widget.margin ?? EdgeInsets.only(left: 0, right: 0),
-
       height: 1,
       color: FColor.colorGrayE6E6E6,
     );

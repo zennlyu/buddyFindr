@@ -10,5 +10,4 @@ abstract class NetworkConfig {
   int get sendTimeout;
 
   ResponseType get responseType;
-
 }

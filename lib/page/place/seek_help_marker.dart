@@ -14,7 +14,7 @@ class SeekHelpMarker extends StatefulWidget {
   final bool isSelect;
 
   SeekHelpMarker({
-  Key? key,
+    Key? key,
     this.getBitmapImage,
     this.info,
     this.isSelect = false,
@@ -37,7 +37,6 @@ class _SeekHelpMarkerState extends State<SeekHelpMarker> {
       width: 60,
       fit: BoxFit.fill,
     );
-
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       Future.delayed(const Duration(milliseconds: 80), () {
@@ -63,12 +62,11 @@ class _SeekHelpMarkerState extends State<SeekHelpMarker> {
       child: Container(
         // color: Colors.red,
         child: Stack(
-  alignment: Alignment.center,
+          alignment: Alignment.center,
           children: [
             Container(
-              margin: EdgeInsets.only(top: widget.info?.family ==2? 40: 30),
-              child:
-              ClipRRect(
+              margin: EdgeInsets.only(top: widget.info?.family == 2 ? 40 : 30),
+              child: ClipRRect(
                 borderRadius: BorderRadius.circular(100),
                 child: Container(
                   // color: Colors.black,
@@ -79,7 +77,7 @@ class _SeekHelpMarkerState extends State<SeekHelpMarker> {
               ),
             ),
             Container(
-              margin: EdgeInsets.only(bottom: 40),
+                margin: EdgeInsets.only(bottom: 40),
                 padding: EdgeInsets.fromLTRB(10, 5, 10, 5),
                 // constraints: BoxConstraints(minWidth: 130),
                 decoration: BoxDecoration(
@@ -103,13 +101,13 @@ class _SeekHelpMarkerState extends State<SeekHelpMarker> {
                 )),
             Container(
               margin: EdgeInsets.only(bottom: 10),
-              child:   FSvgImage(
+              child: FSvgImage(
                 'assets/icons_v2.1/chatBottom.svg',
                 width: 16,
                 height: 12,
-                color:  FColor.colorYellowFDBE1E,
-              ),)
-          ,
+                color: FColor.colorYellowFDBE1E,
+              ),
+            ),
           ],
         ),
       ),

@@ -20,7 +20,6 @@ typedef Widget DropdownSearchPopupItemBuilder<T>(
   BuildContext context,
   T item,
   bool isSelected,
-
 );
 
 enum Mode { DIALOG, BOTTOM_SHEET, MENU }
@@ -224,11 +223,11 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
       children: <Widget>[
         Expanded(
           child: widget.dropdownBuilder?.call(
-                  context,
-                  data,
-                  _selectedItemAsString(data),
-                ) ?? SizedBox(),
-
+                context,
+                data,
+                _selectedItemAsString(data),
+              ) ??
+              SizedBox(),
         ),
         _manageTrailingIcons(data),
       ],
@@ -240,7 +239,9 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
       enabled: widget.enabled,
       onSaved: widget.onSaved,
       validator: widget.validator,
-      autovalidateMode: widget.autoValidate ? AutovalidateMode.always : AutovalidateMode.disabled,
+      autovalidateMode: widget.autoValidate
+          ? AutovalidateMode.always
+          : AutovalidateMode.disabled,
       initialValue: widget.selectedItem,
       builder: (FormFieldState<T> state) {
         if (state.value != value) {
@@ -252,9 +253,8 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
             valueListenable: _isFocused,
             builder: (context, bool isFocused, w) {
               return InputDecorator(
-                isEmpty: value == null &&
-                    (widget.dropdownBuilderSupportsNullItem),
-
+                isEmpty:
+                    value == null && (widget.dropdownBuilderSupportsNullItem),
                 isFocused: isFocused,
                 decoration: _manageDropdownDecoration(state),
                 child: _defaultSelectItemWidget(value),
@@ -270,7 +270,6 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
             InputDecoration(
                 contentPadding: EdgeInsets.fromLTRB(12, 12, 0, 0),
                 border: OutlineInputBorder()))
-
         .applyDefaults(Theme.of(state.context).inputDecorationTheme)
         .copyWith(
             enabled: widget.enabled,
@@ -284,8 +283,8 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
   String _selectedItemAsString(T data) {
     if (data == null) {
       return "";
-    } else    return widget.itemAsString?.call(data) ?? '';
-
+    } else
+      return widget.itemAsString?.call(data) ?? '';
   }
 
   ///function that manage Trailing icons(close, dropDown)
@@ -352,7 +351,8 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
     // Here we get the render object of our physical button, later to get its size & position
     final RenderBox popupButtonObject = context.findRenderObject() as RenderBox;
     // Get the render object of the overlay used in `Navigator` / `MaterialApp`, i.e. screen size reference
-    final RenderBox overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
+    final RenderBox overlay =
+        Overlay.of(context).context.findRenderObject() as RenderBox;
     // Calculate the show-up area for the dropdown using button's size & position based on the `overlay` used as the coordinate space.
     final RelativeRect position = RelativeRect.fromSize(
       Rect.fromPoints(
@@ -362,7 +362,6 @@ class _DropdownSearchState<T> extends State<DropdownSearch<T>> {
         popupButtonObject.localToGlobal(
             popupButtonObject.size.bottomRight(Offset.zero),
             ancestor: overlay),
-
       ),
       Size(overlay.size.width, overlay.size.height),
     );

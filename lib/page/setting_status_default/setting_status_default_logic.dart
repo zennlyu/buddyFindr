@@ -16,7 +16,6 @@ import 'package:followcat/model/pic_info.dart';
 import 'package:flutter/material.dart' hide Image;
 import 'package:followcat/core/event_bus.dart';
 
-
 class SettingStatusDefaultLogic extends GetxController {
   var picInfo = PicInfo().obs; //抓拍图片
   late Timer pngTimer;
@@ -46,15 +45,13 @@ class SettingStatusDefaultLogic extends GetxController {
   var percent;
 
   Future getBatteryPercentage(CollarInfo item) async {
-    percent = await FComposer.compose(
-        FService.particularCollar(item.cid),
+    percent = await FComposer.compose(FService.particularCollar(item.cid),
         FRequestCallback(
-          parse: (data) {
-            // print("电池的电量是: " + data['battery'].toString());
-            return data['battery'];
-          },
-        )
-    );
+      parse: (data) {
+        // print("电池的电量是: " + data['battery'].toString());
+        return data['battery'];
+      },
+    ));
   }
 
   updateBattery(CollarInfo item) async {
@@ -147,7 +144,7 @@ class SettingStatusDefaultLogic extends GetxController {
         birthday: birthday.value,
         gender: genderList.indexOf(gender.value) + 1,
         avt: url.value,
-        breed_id:BaseData().getPetBreedId(petInfo.isDog,breeds.value),
+        breed_id: BaseData().getPetBreedId(petInfo.isDog, breeds.value),
         cert: petInfo.cert,
         status: status.value);
     if (status.value != petInfo.status) {
@@ -206,13 +203,13 @@ class SettingStatusDefaultLogic extends GetxController {
           if (pngTimerNum < 8 && FUtil.isEmptyString(picInfo.value.path!)) {
             pngTimerNum += 2;
             picInfo.value = await FComposer.compose<PicInfo>(
-                FService.getPic(picId),
-                FRequestCallback(
-                    onSuccess: (data) async {},
-                    showNetworkErrorToast: false,
-                    parse: (data) {
-                      return PicInfo.fromJson(data);
-                    })) ??
+                    FService.getPic(picId),
+                    FRequestCallback(
+                        onSuccess: (data) async {},
+                        showNetworkErrorToast: false,
+                        parse: (data) {
+                          return PicInfo.fromJson(data);
+                        })) ??
                 PicInfo();
           } else {
             print(
@@ -240,7 +237,9 @@ class SettingStatusDefaultLogic extends GetxController {
       print("UpdateFrequencyEvent called");
       update();
     });
-    getBatteryPercentage(UserData().defaultCollarInfo).then((value) => super.onInit(),);
+    getBatteryPercentage(UserData().defaultCollarInfo).then(
+      (value) => super.onInit(),
+    );
     eventBus.on<UpdateBatteryPercent>().listen((event) async {
       percent = event.battery;
       print("Place Page: ${percent}");

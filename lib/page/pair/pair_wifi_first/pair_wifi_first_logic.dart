@@ -4,11 +4,11 @@ class PairWifiFirstLogic extends GetxController {
   var account = ''.obs;
   var password = ''.obs;
   var eye = true.obs;
-  inputPassword(v){
+  inputPassword(v) {
     password.value = v;
   }
 
-  clickEye(){
+  clickEye() {
     eye.value = !eye.value;
   }
 

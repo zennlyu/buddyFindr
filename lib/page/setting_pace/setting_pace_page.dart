@@ -73,52 +73,53 @@ class _SettingPacePage extends State<SettingPacePage> {
           children: [
             SizedBox(height: 10),
             Container(
-              margin: EdgeInsets.all(10.0),
-              width: 390,
-              decoration: BoxDecoration(
-                  color: FColor.borderBg,
-                  borderRadius: BorderRadius.circular(50.w),
-                  boxShadow: <BoxShadow>[
-                    BoxShadow(
-                        blurRadius: 10,
-                        offset: Offset.zero,
-                        color: Colors.black.withValues(alpha: 0))
-                  ]),
-              child: Center(
-                child: SizedBox(
-                  height: 40,
-                  child: ListView.builder(
-                      physics: const BouncingScrollPhysics(),
-                      itemCount: items.length,
-                      scrollDirection: Axis.horizontal,
-                      padding: EdgeInsets.only(left: 5, right: 5),
-                      itemBuilder: (ctx, index) {
-                        return GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              current = index;
-                              _updateValues();
-                            });
-                          },
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
-                            margin: EdgeInsets.only(top: 5, bottom: 5),
-                            width: MediaQuery.of(context).size.width / 3.24,
-                            height: 30,
-                            decoration: BoxDecoration(
-                                color: current == index
-                                    ? FColor.colorBlue108
-                                    : FColor.borderBg,
-                                borderRadius: BorderRadius.circular(25)),
-                            child: Center(
-                              child: Text(items[index],
-                                  style: FStyle.getBTS(12, color: Colors.white)),
+                margin: EdgeInsets.all(10.0),
+                width: 390,
+                decoration: BoxDecoration(
+                    color: FColor.borderBg,
+                    borderRadius: BorderRadius.circular(50.w),
+                    boxShadow: <BoxShadow>[
+                      BoxShadow(
+                          blurRadius: 10,
+                          offset: Offset.zero,
+                          color: Colors.black.withValues(alpha: 0))
+                    ]),
+                child: Center(
+                  child: SizedBox(
+                    height: 40,
+                    child: ListView.builder(
+                        physics: const BouncingScrollPhysics(),
+                        itemCount: items.length,
+                        scrollDirection: Axis.horizontal,
+                        padding: EdgeInsets.only(left: 5, right: 5),
+                        itemBuilder: (ctx, index) {
+                          return GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                current = index;
+                                _updateValues();
+                              });
+                            },
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              margin: EdgeInsets.only(top: 5, bottom: 5),
+                              width: MediaQuery.of(context).size.width / 3.24,
+                              height: 30,
+                              decoration: BoxDecoration(
+                                  color: current == index
+                                      ? FColor.colorBlue108
+                                      : FColor.borderBg,
+                                  borderRadius: BorderRadius.circular(25)),
+                              child: Center(
+                                child: Text(items[index],
+                                    style:
+                                        FStyle.getBTS(12, color: Colors.white)),
+                              ),
                             ),
-                          ),
-                        );
-                      }),
-                ),
-              )),
+                          );
+                        }),
+                  ),
+                )),
             Padding(
               padding: EdgeInsets.all(20),
               child: current == 0

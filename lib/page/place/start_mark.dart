@@ -137,7 +137,8 @@ class _StartMarkState extends State<StartMark> {
                 'assets/icons_v2.1/chatBottom.svg',
                 width: 16,
                 height: 12,
-                color:  isStyle ? FColor.colorBlue6C7AF4 : FColor.colorBlueE9ECFF,
+                color:
+                    isStyle ? FColor.colorBlue6C7AF4 : FColor.colorBlueE9ECFF,
               ),
             )
           ],

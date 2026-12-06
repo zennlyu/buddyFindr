@@ -158,9 +158,16 @@ class _MessagePage extends State<MessagePage> {
     for (ChatInfo infoJ in list) {
       bool isHas = false;
       for (ChatInfo infoK in chatList) {
-        if(infoJ.recipient?.petId == UserData().defaultPetInfo?.petId || infoJ.sender?.petId == UserData().defaultPetInfo.petId){
-          String petIdK =  infoK.recipient?.petId == UserData().defaultPetInfo?.petId ? infoK.sender?.petId: infoK.recipient?.petId;
-          String petIdJ =  infoJ.recipient?.petId == UserData().defaultPetInfo?.petId ? infoJ.sender?.petId: infoJ.recipient?.petId;
+        if (infoJ.recipient?.petId == UserData().defaultPetInfo?.petId ||
+            infoJ.sender?.petId == UserData().defaultPetInfo.petId) {
+          String petIdK =
+              infoK.recipient?.petId == UserData().defaultPetInfo?.petId
+                  ? infoK.sender?.petId
+                  : infoK.recipient?.petId;
+          String petIdJ =
+              infoJ.recipient?.petId == UserData().defaultPetInfo?.petId
+                  ? infoJ.sender?.petId
+                  : infoJ.recipient?.petId;
           if (petIdK == petIdJ) {
             if ((infoK.ts ?? 0) < (infoJ.ts ?? 0)) {
               infoK.latestMsg = infoJ.latestMsg;
@@ -177,16 +184,21 @@ class _MessagePage extends State<MessagePage> {
         chatList.add(infoJ);
       }
     }
-
   }
-
 
   void addChatList(List<ChatInfo> list) {
     for (ChatInfo infoJ in list) {
       for (ChatInfo infoK in chatList) {
-        if(infoJ.recipient?.petId == UserData().defaultPetInfo?.petId || infoJ.sender?.petId == UserData().defaultPetInfo.petId){
-          String petIdK =  infoK.recipient?.petId == UserData().defaultPetInfo?.petId ? infoK.sender?.petId: infoK.recipient?.petId;
-          String petIdJ =  infoJ.recipient?.petId == UserData().defaultPetInfo?.petId ? infoJ.sender?.petId: infoJ.recipient?.petId;
+        if (infoJ.recipient?.petId == UserData().defaultPetInfo?.petId ||
+            infoJ.sender?.petId == UserData().defaultPetInfo.petId) {
+          String petIdK =
+              infoK.recipient?.petId == UserData().defaultPetInfo?.petId
+                  ? infoK.sender?.petId
+                  : infoK.recipient?.petId;
+          String petIdJ =
+              infoJ.recipient?.petId == UserData().defaultPetInfo?.petId
+                  ? infoJ.sender?.petId
+                  : infoJ.recipient?.petId;
           if (petIdK == petIdJ) {
             if ((infoK.ts ?? 0) < (infoJ.ts ?? 0)) {
               infoK.latestMsg = infoJ.msg?.text;
@@ -246,9 +258,11 @@ class _MessagePage extends State<MessagePage> {
                                   radius: 28.0,
                                   lineWidth: 5.0,
                                   animation: true,
-                                  percent: UserData().defaultCollarInfo.online != false
-                                      ? ctrl.percent * 0.01
-                                      : 0,
+                                  percent:
+                                      UserData().defaultCollarInfo.online !=
+                                              false
+                                          ? ctrl.percent * 0.01
+                                          : 0,
                                   circularStrokeCap: CircularStrokeCap.round,
                                   progressColor: FColor.colorGreenBattery,
                                 ),
@@ -286,22 +300,20 @@ class _MessagePage extends State<MessagePage> {
                     setState(() {});
                   },
                   child: ListView.builder(
-                      itemCount: chatList.length +1,
+                      itemCount: chatList.length + 1,
                       itemBuilder: (context, index) {
-                        if(index==0)return _officialItem();
-                        return _item(chatList[index-1], index-1);
+                        if (index == 0) return _officialItem();
+                        return _item(chatList[index - 1], index - 1);
                       })))
         ],
       )),
     );
   }
 
-  Widget _officialItem(){
+  Widget _officialItem() {
     return GestureDetector(
       onTap: () {
-        FRoute.push(FRoute.officialChatPage, arguments: {
-
-        });
+        FRoute.push(FRoute.officialChatPage, arguments: {});
         // item.unreadFlag = false;
         print('userId = ${UserData().userInfo.userid}');
         //
@@ -319,8 +331,8 @@ class _MessagePage extends State<MessagePage> {
       child: Container(
         decoration: BoxDecoration(
             border: Border(
-              bottom: BorderSide(width: 0.2, color: FColor.textHint),
-            )),
+          bottom: BorderSide(width: 0.2, color: FColor.textHint),
+        )),
         margin: EdgeInsets.symmetric(horizontal: 28),
         height: 70,
         alignment: Alignment.centerLeft,
@@ -346,7 +358,7 @@ class _MessagePage extends State<MessagePage> {
                         top: 0,
                         right: 0,
                         child: Visibility(
-                          visible:true,
+                          visible: true,
                           child: Container(
                             alignment: Alignment.center,
                             width: 15,
@@ -361,21 +373,21 @@ class _MessagePage extends State<MessagePage> {
                 )),
             Expanded(
                 child: SizedBox(
-                  // height: 70,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text("Followcat", style: FStyle.getBTS(16.sp)),
-                      Container(
-                        padding: EdgeInsets.symmetric(vertical: 5),
-                        child: Text('Battery 10% remaining',
-                            overflow: TextOverflow.ellipsis,
-                            style: FStyle.getHTS(12.sp,color: Color(0xFFF13C03))),
-                      )
-                    ],
-                  ),
-                )),
+              // height: 70,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text("Followcat", style: FStyle.getBTS(16.sp)),
+                  Container(
+                    padding: EdgeInsets.symmetric(vertical: 5),
+                    child: Text('Battery 10% remaining',
+                        overflow: TextOverflow.ellipsis,
+                        style: FStyle.getHTS(12.sp, color: Color(0xFFF13C03))),
+                  )
+                ],
+              ),
+            )),
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               mainAxisSize: MainAxisSize.min,

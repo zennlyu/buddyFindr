@@ -28,7 +28,7 @@ class TakePictureBottomSheet {
   }
 
   Future openModalBottomSheet(
-      {required BuildContext context,Function? result}) async {
+      {required BuildContext context, Function? result}) async {
     final _picker = ImagePicker();
     return await showModalBottomSheet(
         context: context,
