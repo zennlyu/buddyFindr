@@ -13,7 +13,7 @@
   "lib/page/album_photo_taking/album_photo_taking_page.dart": 3,
   "lib/page/album_photo_taking/take_photo_button.dart": 2,
   "lib/page/cat_lost_main/cat_lost_detail_page.dart": 1,
-  "lib/page/cat_lost_publish/cat_lost_location_selected_page.dart": 2,
+  "lib/page/cat_lost_publish/cat_lost_location_selected_page.dart": 1,
   "lib/page/cat_lost_publish/cat_lost_publish_page.dart": 6,
   "lib/page/change_wifi/change_wifi_page.dart": 1,
   "lib/page/chat/chat_page.dart": 1,

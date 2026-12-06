@@ -3,9 +3,12 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 
 abstract class FColor {
-  static const Color primeColor = Color(0xFF000000);
-  static const Color black = Color(0xFF000000);
-  static const Color white = Color(0xFFFFFFFF);
+  static const Color primeColor = Colors.black;
+  static const Color black = Colors.black;
+  static const Color white = Colors.white;
+  static const Color black87 = Colors.black87;
+  static const Color black54 = Colors.black54;
+  static const Color black12 = Colors.black12;
   static const Color brandBlue = Color(0xFF6C7EF4);
   static const Color danger = Color(0xFFF44336);
   static const Color textHint = Color(0xFF929292);

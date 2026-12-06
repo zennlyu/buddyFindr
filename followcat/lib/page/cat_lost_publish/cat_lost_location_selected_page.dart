@@ -129,7 +129,7 @@ class _LocationSelectedPageState extends State<LocationSelectedPage> {
             //       style: TextStyle(
             //         fontWeight: FontWeight.w400,
             //         fontStyle: FontStyle.normal,
-            //         color: Color(0xFFFFFFFF),
+            //         color: FColor.white,
             //         fontSize: 19,
             //         // height: 19/19,
             //       ),
