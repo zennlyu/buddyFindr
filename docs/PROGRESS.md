@@ -1611,3 +1611,11 @@ SEC-07 的代码侧准备完成；实际数据库回填仍需运维执行。
 - 修复 `FSvgImage` 在 `url == null` 时使用 `url!` 的空指针崩溃；
 - 新增 AboutPage widget 测试，覆盖真实 FAppBar + FSvgImage；
 - 全套 **15 个测试全绿**，analyze 0。
+
+---
+
+## Round 136 — 2026-12-06 · race + shuffle 验证
+
+- 本地 `go test -race ./...` 全绿；
+- 本地 `go test -shuffle=on ./...` 全绿；
+- CI test job 加入 `-shuffle=on`，防止测试顺序依赖。
