@@ -5,7 +5,6 @@
 // tool/api_path_check.dart in CI). Paths are pure string builders: they never
 // read session state, so they are trivially testable.
 //
-// Known non-contract paths are marked TODO(API-03); they currently have no Go
 // implementation and need a product decision (see docs/TASK_POOL.md).
 // ============================================================================
 
