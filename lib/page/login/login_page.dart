@@ -381,7 +381,7 @@ class _LoginPage extends State<LoginPage> {
                             left: 20.w, right: 20.w, bottom: 8.w),
                         title: 'Log in',
                         onTap: () {
-                          ctrl.login(context);
+                          ctrl.login();
                         },
                       ),
                       SizedBox(height: 8.w),

@@ -45,6 +45,7 @@ class TakePictureBottomSheet {
                         source: ImageSource.camera,
                         maxHeight: 1920,
                         maxWidth: 1080);
+                    if (!context.mounted) return;
                     Navigator.pop(context, image?.path);
                     if (image != null) {
                       result?.call(await cropImage(image.path));
@@ -60,6 +61,7 @@ class TakePictureBottomSheet {
                         source: ImageSource.gallery,
                         maxHeight: 1920,
                         maxWidth: 1080);
+                    if (!context.mounted) return;
                     Navigator.pop(context, image?.path);
                     if (image != null) {
                       result?.call(await cropImage(image.path));

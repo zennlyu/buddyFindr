@@ -823,7 +823,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
 
     final published = await logic.postLost(data);
     FLoading.dismiss();
-    if (!published) return;
+    if (!mounted || !published) return;
     if (logic.editMode) {
       Navigator.popUntil(context, (route) {
         return route.settings.name == FRoute.rescuePage;

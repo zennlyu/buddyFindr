@@ -108,7 +108,7 @@ class LoginLogic extends GetxController {
     }
   }
 
-  login(BuildContext context) async {
+  login() async {
     if (FUtil.isEmptyString(account.value)) {
       FTips.toast('login_tip2'.tr);
       return;
@@ -123,7 +123,6 @@ class LoginLogic extends GetxController {
       FTips.toast('login_tip1'.tr);
       return;
     }
-    showLogin(context);
     try {
       if (isPwdLogin.value) {
         // account.value = '3598267954@qq.com';
@@ -135,7 +134,6 @@ class LoginLogic extends GetxController {
             FRequestCallback(onSuccess: (data) async {
               await AuthController().loginAfter(data);
               codePwdController.text = '';
-              hideLogin(context);
             }, parse: (data) {
               return UserToken.fromJson(data);
             }));
@@ -148,13 +146,11 @@ class LoginLogic extends GetxController {
             FRequestCallback(onSuccess: (data) async {
               await AuthController().loginAfter(data);
               codePwdController.text = '';
-              hideLogin(context);
             }, parse: (data) {
               return UserToken.fromJson(data);
             }));
       }
     } catch (e) {
-      hideLogin(context);
       FTips.toast('Service exception'.tr);
     }
   }
@@ -167,18 +163,6 @@ class LoginLogic extends GetxController {
         }, parse: (data) {
           return UserToken.fromJson(data);
         }));
-  }
-
-  showLogin(BuildContext context) {
-    // loginStatusTip = true;
-    // PopupWindow.show(context, loadingFrameItem(), clickBackDismiss: false);
-  }
-
-  hideLogin(BuildContext context) {
-    // if (loginStatusTip) {
-    //   loginStatusTip = false;
-    //   Navigator.of(context).pop();
-    // }
   }
 
   Widget loadingFrameItem() {
