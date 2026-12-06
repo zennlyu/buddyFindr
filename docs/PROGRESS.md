@@ -1234,3 +1234,15 @@
 - Obx 35→31；shim 98→93；App 文件 191→192；analyze 0。
 
 **APP-01 仍 active**：继续迁移 Rx/Obx 到 ValueNotifier。
+
+---
+
+## Round 100 — 2026-12-06 · APP-01 密码页去 Rx
+
+- `ResetPasswordLogic`、`ForgotPasswordLogic` 改 `AppController`；
+- 所有 Rx 字段改 `ValueNotifier`；
+- `Get.back` → `Nav.back`；
+- 页面 `Obx` → `AnimatedBuilder`，不再 import shim；
+- shim 93→89；Obx 31→29；analyze 0。
+
+**APP-01 仍 active**：继续迁移剩余 29 个 Obx。
