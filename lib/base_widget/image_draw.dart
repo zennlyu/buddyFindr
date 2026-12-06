@@ -369,7 +369,7 @@ class ImageDraw {
     var image = await boundary.toImage(pixelRatio: 2.0);
     ByteData? byteData = await image.toByteData(format: ImageByteFormat.png);
     AppLog.d('byteData = ${byteData!.lengthInBytes}');
-    return byteData!.buffer.asUint8List();
+    return byteData.buffer.asUint8List();
   }
 
   @override

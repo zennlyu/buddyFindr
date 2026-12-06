@@ -102,9 +102,4 @@ class CatFriendsDetailLogic extends GetxController {
     }
     FLoading.dismiss();
   }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
 }

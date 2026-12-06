@@ -6,9 +6,4 @@ class CatRegisterLogic extends GetxController {
   changPetType() {
     petCatType.value = !petCatType.value;
   }
-
-  @override
-  void dispose() {
-    super.dispose();
-  }
 }

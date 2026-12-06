@@ -271,7 +271,7 @@ class _PopupMenu<T> extends StatelessWidget {
     final CurveTween height =
         CurveTween(curve: Interval(0.0, unit * route!.items.length));
 
-    final Widget? child = ConstrainedBox(
+    final Widget child = ConstrainedBox(
       constraints: const BoxConstraints(minWidth: _kMenuMinWidth),
       child: IntrinsicWidth(
         stepWidth: _kMenuWidthStep,

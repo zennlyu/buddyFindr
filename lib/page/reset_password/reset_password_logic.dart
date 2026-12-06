@@ -21,11 +21,6 @@ class ResetPasswordLogic extends GetxController {
 
   TextEditingController controller = TextEditingController();
 
-  @override
-  void onInit() {
-    super.onInit();
-  }
-
   resetPassword() async {
     if (SessionStore().userInfo.hasPwd ?? false) {
       if (FUtil.isEmptyString(password1.value) ||

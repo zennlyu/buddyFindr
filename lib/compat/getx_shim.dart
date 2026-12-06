@@ -550,7 +550,7 @@ void _backDelegate<T extends Object?>({Object? result}) =>
 Future<T?> _dialogDelegate<T>(Widget child, {bool barrierDismissible = true}) =>
     dialog<T>(child, barrierDismissible: barrierDismissible);
 void _snackbarDelegate(String title, String message,
-        {Color? backgroundColor, Widget? icon}) =>
+        {Color? backgroundColor}) =>
     snackbar(title, message, backgroundColor: backgroundColor);
 void _appUpdateDelegate() => appUpdate();
 void _updateLocaleDelegate(Locale locale) => updateLocale(locale);

@@ -22,9 +22,4 @@ class DashBoardLogic extends GetxController {
         }));
     FLoading.dismiss();
   }
-
-  @override
-  void onInit() async {
-    super.onInit();
-  }
 }

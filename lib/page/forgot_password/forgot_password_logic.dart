@@ -21,10 +21,6 @@ class ForgotPasswordLogic extends GetxController {
   var code = ''.obs;
   late Timer timer;
   TextEditingController controller = TextEditingController();
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
   //输入框
   inputAccount(v) {

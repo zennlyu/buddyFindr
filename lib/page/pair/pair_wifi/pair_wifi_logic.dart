@@ -24,9 +24,4 @@ class PairWifiLogic extends GetxController with PairingActions {
   inputHotSpotPassword(v) {
     hotspotPassword.value = v;
   }
-
-  @override
-  void onInit() {
-    super.onInit();
-  }
 }

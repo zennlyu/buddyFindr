@@ -13,11 +13,6 @@ class OtherCatDetailLogic extends GetxController {
   var friendPetId = ''.obs;
   var userId = ''.obs;
 
-  @override
-  void onInit() async {
-    super.onInit();
-  }
-
   initData() async {
     FLoading.show();
     friendPetId.value = Get.arguments['petId'];

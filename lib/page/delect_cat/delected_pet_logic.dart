@@ -16,10 +16,6 @@ class DelectedPetLogic extends GetxController {
   int codeLength = 60;
   var code = ''.obs;
   late Timer timer;
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
   popPage(BuildContext context) {
     Navigator.pop(context);

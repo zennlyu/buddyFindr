@@ -129,7 +129,7 @@ abstract class FStyle {
     }
   ]);
 
-  static const String? fontFamily = 'Inter';
+  static const String fontFamily = 'Inter';
   static const String fontFamilyy = 'Inter';
   //默认字体
   static TextStyle getPTS(double size, {TextDecoration? decoration}) {

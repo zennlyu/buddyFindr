@@ -12,10 +12,6 @@ class SettingCollarLogic extends GetxController {
   var isFollow = false.obs;
   var friendPetId = ''.obs;
   var userId = ''.obs;
-  @override
-  void onInit() async {
-    super.onInit();
-  }
 
   initData() async {
     FLoading.show();

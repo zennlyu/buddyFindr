@@ -12,9 +12,4 @@ class PairWifiFirstLogic extends GetxController with PairingActions {
   clickEye() {
     eye.value = !eye.value;
   }
-
-  @override
-  void onInit() {
-    super.onInit();
-  }
 }

@@ -25,11 +25,6 @@ class CreateAccountLogic extends GetxController {
   late Timer timer;
   TextEditingController controller = TextEditingController();
 
-  @override
-  void onInit() {
-    super.onInit();
-  }
-
   //输入框
   inputAccount(v) {
     account.value = v;

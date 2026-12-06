@@ -17,11 +17,6 @@ class DelectedAccountLogic extends GetxController {
   var code = ''.obs;
   late Timer timer;
 
-  @override
-  void onInit() {
-    super.onInit();
-  }
-
   popPage(BuildContext context) {
     Navigator.pop(context);
   }

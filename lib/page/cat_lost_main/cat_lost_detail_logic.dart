@@ -34,11 +34,6 @@ class CatLostDetailLogic extends GetxController {
     super.onInit();
   }
 
-  @override
-  void dispose() {
-    super.dispose();
-  }
-
   getData(String petID) async {
     Map data =
         await FComposer.compose(FService.getLost(petID), FRequestCallback(
@@ -47,7 +42,7 @@ class CatLostDetailLogic extends GetxController {
       return data;
     }));
     lostPetInfo.value =
-        LostPet.fromJson(Map<String, dynamic>.from(data!)) ?? LostPet();
+        LostPet.fromJson(Map<String, dynamic>.from(data)) ?? LostPet();
     double la = double.parse(lostPetInfo.value.la ?? "0.0");
     double lo = double.parse(lostPetInfo.value.lo ?? "0.0");
     lostPetInfoLostTs.value =
