@@ -13,7 +13,7 @@ import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/firebase_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/data/app_ui_state.dart';
 
@@ -28,7 +28,7 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
   late TabController tabController;
   late DateTime _lastPressed;
 
-  final logic = Get.put(HomeLogic());
+  final HomeLogic logic = HomeLogic();
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final List<StreamSubscription<dynamic>> _subscriptions = [];
 
@@ -38,6 +38,7 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
       subscription.cancel();
     }
     tabController.dispose();
+    logic.dispose();
     super.dispose();
   }
 
@@ -48,21 +49,22 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
     /*   tabController.addListener(() {
       logic.changeTabIndex(tabController.index);
     });*/
-    _subscriptions.add(
-        eventBus.on<NewMessageEvent>().listen((event) async => logic.update()));
+    _subscriptions.add(eventBus
+        .on<NewMessageEvent>()
+        .listen((event) async => logic.refresh()));
     _subscriptions.add(eventBus
         .on<SwitchPetChatEvent>()
-        .listen((event) async => logic.update()));
+        .listen((event) async => logic.refresh()));
     _subscriptions.add(eventBus
         .on<UpdateBatteryPercent>()
-        .listen((event) async => logic.update()));
+        .listen((event) async => logic.refresh()));
     _subscriptions.add(eventBus
         .on<UpdateCollarListEvent>()
-        .listen((event) async => logic.update()));
+        .listen((event) async => logic.refresh()));
     // eventBus.on<UpdateFrequencyEvent>().listen((event) async {
     //   AppLog.d("UpdateFrequencyEvent called");
     //   FTips.toast("UpdateFrequencyEvent called");
-    //   logic.update();
+    //   logic.refresh();
     // });
 
     super.initState();
@@ -86,9 +88,9 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
         }
         await SystemChannels.platform.invokeMethod('SystemNavigator.pop');
       },
-      child: GetBuilder<HomeLogic>(
-          init: HomeLogic(),
-          builder: (ctrl) => Builder(builder: (context) {
+      child: AnimatedBuilder(
+          animation: logic,
+          builder: (context, _) => Builder(builder: (context) {
                 return Scaffold(
                   key: _scaffoldKey,
                   endDrawerEnableOpenDragGesture: true,
@@ -109,75 +111,80 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
                     ],
                   ),
                   bottomNavigationBar: SafeArea(
-                    child: Obx(() => Container(
-                          height: 65,
-                          decoration: const BoxDecoration(
-                            color: FColor.white,
-                            borderRadius: BorderRadius.only(
-                                topLeft: Radius.circular(20),
-                                topRight: Radius.circular(20)),
-                            boxShadow: [
-                              BoxShadow(
-                                color: FColor.textHint, //底色,阴影颜色
-                                offset: Offset(0, 0), //阴影位置,从什么位置开始
-                                blurRadius: 8, // 阴影模糊层度
-                                spreadRadius: 0,
-                              ) //阴影模糊大小
-                            ],
-                          ),
-                          child: TabBar(
-                            labelColor: FColor.primeColor,
-                            indicatorColor: FColor.primeColor,
-                            unselectedLabelColor: FColor.textHint,
-                            controller: tabController,
-                            onTap: (v) {
-                              logic.changeTabIndex(v);
-                            },
-                            tabs: [
-                              Tab(
-                                icon: FSvgImage(
-                                    'assets/icons_v2.1/location.svg',
-                                    color: ctrl.tabIndex.value == 0
-                                        ? FColor.primeColor
-                                        : FColor.textHint),
+                    child: ValueListenableBuilder<int>(
+                        valueListenable: logic.tabIndex,
+                        builder: (context, tabIndex, _) => Container(
+                              height: 65,
+                              decoration: const BoxDecoration(
+                                color: FColor.white,
+                                borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(20),
+                                    topRight: Radius.circular(20)),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: FColor.textHint, //底色,阴影颜色
+                                    offset: Offset(0, 0), //阴影位置,从什么位置开始
+                                    blurRadius: 8, // 阴影模糊层度
+                                    spreadRadius: 0,
+                                  ) //阴影模糊大小
+                                ],
                               ),
-                              Tab(
-                                icon: Stack(
-                                  children: [
-                                    FSvgImage('assets/icons_v2.1/bell.svg',
-                                        color: ctrl.tabIndex.value == 1
+                              child: TabBar(
+                                labelColor: FColor.primeColor,
+                                indicatorColor: FColor.primeColor,
+                                unselectedLabelColor: FColor.textHint,
+                                controller: tabController,
+                                onTap: (v) {
+                                  logic.changeTabIndex(v);
+                                },
+                                tabs: [
+                                  Tab(
+                                    icon: FSvgImage(
+                                        'assets/icons_v2.1/location.svg',
+                                        color: logic.tabIndex.value == 0
                                             ? FColor.primeColor
                                             : FColor.textHint),
-                                    if (AppUiState().haveCatChat)
-                                      Positioned(
-                                          right: 10,
-                                          top: 10,
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                                borderRadius:
-                                                    BorderRadius.circular(100),
-                                                color: Colors.red),
-                                            width: 7,
-                                            height: 7,
-                                          ))
-                                  ],
-                                ),
+                                  ),
+                                  Tab(
+                                    icon: Stack(
+                                      children: [
+                                        FSvgImage('assets/icons_v2.1/bell.svg',
+                                            color: logic.tabIndex.value == 1
+                                                ? FColor.primeColor
+                                                : FColor.textHint),
+                                        if (AppUiState().haveCatChat)
+                                          Positioned(
+                                              right: 10,
+                                              top: 10,
+                                              child: Container(
+                                                decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            100),
+                                                    color: Colors.red),
+                                                width: 7,
+                                                height: 7,
+                                              ))
+                                      ],
+                                    ),
+                                  ),
+                                  Tab(
+                                    icon: FSvgImage(
+                                        'assets/icons_v2.1/list.svg',
+                                        color: logic.tabIndex.value == 2
+                                            ? FColor.primeColor
+                                            : FColor.textHint),
+                                  ),
+                                  Tab(
+                                    icon: FSvgImage(
+                                        'assets/icons_v2.1/search.svg',
+                                        color: logic.tabIndex.value == 3
+                                            ? FColor.primeColor
+                                            : FColor.textHint),
+                                  ),
+                                ],
                               ),
-                              Tab(
-                                icon: FSvgImage('assets/icons_v2.1/list.svg',
-                                    color: ctrl.tabIndex.value == 2
-                                        ? FColor.primeColor
-                                        : FColor.textHint),
-                              ),
-                              Tab(
-                                icon: FSvgImage('assets/icons_v2.1/search.svg',
-                                    color: ctrl.tabIndex.value == 3
-                                        ? FColor.primeColor
-                                        : FColor.textHint),
-                              ),
-                            ],
-                          ),
-                        )),
+                            )),
                   ),
                 );
               })),
