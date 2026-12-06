@@ -22,7 +22,7 @@ class CatFriendsDetailLogic extends GetxController {
 
   @override
   void onInit() async {
-    AppLog.d("====================================>创建详情页");
+    AppLog.d('====================================> create detail page');
     initData();
     super.onInit();
   }

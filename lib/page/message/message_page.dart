@@ -180,7 +180,7 @@ class _MessagePage extends State<MessagePage> with SubscriptionTracker {
         }
       }
       if (isHas) {
-        AppLog.d("缓存新数据====>${infoJ.latestMsg}");
+        AppLog.d('cached new data====>${infoJ.latestMsg}');
         chatList.add(infoJ);
       }
     }

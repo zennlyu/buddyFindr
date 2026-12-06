@@ -80,7 +80,7 @@ class FindLogic extends GetxController with SubscriptionTracker {
       if (event.tab == 0) {
         isAgree.value = false;
         if (AppUiState().findRefresh) {
-          AppLog.d('--------开始刷新RefreshFindEvent------------');
+          AppLog.d('-------- start RefreshFindEvent ------------');
           AppUiState().findRefresh = false;
           initData();
           update();

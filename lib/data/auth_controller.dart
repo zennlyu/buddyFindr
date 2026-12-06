@@ -38,7 +38,7 @@ class AuthController {
   loginSuccess(UserToken token) async {
     SessionStore().userToken = token;
     if (FUtil.isEmptyString(SessionStore().userToken.accessToken!)) {
-      AppLog.d('token缺失');
+      AppLog.d('token missing');
       return;
     }
     bool handlePermission = await LocationService().ensurePermission();

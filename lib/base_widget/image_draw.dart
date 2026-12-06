@@ -32,7 +32,7 @@ class ImageDraw {
   //聚合状态
   static Future<BitmapDescriptor> getMarkerBitmap(int size,
       {String? text, Color? hexColor, String? subTitle}) async {
-    AppLog.d("首页聚合猫");
+    AppLog.d('aggregate cats on home');
     final ui.PictureRecorder pictureRecorder = ui.PictureRecorder();
     final Canvas canvas = Canvas(pictureRecorder);
     final Paint paint1 = Paint()..color = hexColor!;

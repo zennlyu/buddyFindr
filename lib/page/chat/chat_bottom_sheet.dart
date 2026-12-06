@@ -81,7 +81,8 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
   void initState() {
     scrollController = ScrollController();
     WebSocketManager().printStatus();
-    AppLog.d('聊天用户id = ${widget.friendUserId} 猫id = ${widget.friendPetId}');
+    AppLog.d(
+        'chat user id = ${widget.friendUserId} pet id = ${widget.friendPetId}');
     controller = TextEditingController();
     _getMsg();
     _listenChatInfo();
@@ -256,7 +257,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
                     ),
                     GestureDetector(
                       onTap: () {
-                        AppLog.d('发送');
+                        AppLog.d('send');
                         chatInfo = ChatInfo(
                             sender: ChatUser(
                                 userid: SessionStore().userToken.userid,

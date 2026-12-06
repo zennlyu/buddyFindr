@@ -72,7 +72,7 @@ class _PairPage extends State<PairPage> {
                 String name = peripheral['name'];
                 scanResult[address] = name;
                 //扫码得到结果，停止扫码
-                AppLog.d('Blufi 扫描成功：name = $name');
+                AppLog.d('Blufi scan success: name = $name');
                 BlufiPlugin.instance.stopScan();
               }
               break;
@@ -85,7 +85,8 @@ class _PairPage extends State<PairPage> {
                 Future.delayed(const Duration(seconds: 8), () {
                   if (haveBlufi) {
                     _fail(message: 'start_blufi_tip'.tr);
-                    AppLog.d('请确保打开手机蓝牙和项圈准备好');
+                    AppLog.d(
+                        'ensure phone Bluetooth is on and the collar is ready');
                   }
                 });
                 initStop = false;
@@ -93,11 +94,12 @@ class _PairPage extends State<PairPage> {
                 //停止扫码后，开始链接
                 if (info.value?.toString() == '1') {
                   currentKey = BlufiKey.scanResult; //当前进行到停止扫码；
-                  AppLog.d('Blufi 停止扫码成功 = ${scanResult.keys.first}');
+                  AppLog.d(
+                      'Blufi stop scan success = ${scanResult.keys.first}');
                   BlufiPlugin.instance.connectPeripheral(
                       peripheralAddress: scanResult.keys.first);
                 } else {
-                  AppLog.d('Blufi 停止扫码失败');
+                  AppLog.d('Blufi stop scan failed');
                   _fail();
                 }
               }
@@ -116,7 +118,7 @@ class _PairPage extends State<PairPage> {
               break;
             case BlufiKey.postCustomData: // 发送激活后，硬件返回，解析返回结果
               if (info.value.toString() == '1') {
-                AppLog.d('Blufi 发送自定义数据成功');
+                AppLog.d('Blufi send custom data success');
               } else {
                 _fail(message: 'Blufi 发送自定义数据失败');
               }
@@ -147,7 +149,7 @@ class _PairPage extends State<PairPage> {
   //发送激活命令
   _sendData() {
     String command = 'FC000100';
-    AppLog.d('Blufi 开始发送自定义');
+    AppLog.d('Blufi start sending custom data');
     BlufiPlugin.instance.postCustomData(command);
   }
 

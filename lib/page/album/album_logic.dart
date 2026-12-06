@@ -102,12 +102,12 @@ class AlbumLogic extends GetxController with SubscriptionTracker {
         duration: const Duration(milliseconds: 200), curve: Curves.linear);
     update();
 
-    AppLog.d("当前选择${index.value} minInt $minInt");
+    AppLog.d('selected ${index.value} minInt $minInt');
   }
 
   delete(v) async {
     PicInfo picInfo = picList.reversed.toList()[v];
-    AppLog.d("点击删除$v ");
+    AppLog.d('delete $v');
     picList.removeWhere((element) => element.picId == picInfo.picId);
     await FComposer.compose<List<PicInfo>>(
         FService.deletePic(picInfo.picId),

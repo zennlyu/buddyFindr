@@ -59,7 +59,8 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
     // 创建一个界面变化的观察者
     WidgetsBinding.instance.addObserver(this);
     WebSocketManager().printStatus();
-    AppLog.d('聊天用户id = ${logic.friendUserId} 猫id = ${logic.friendPetId}');
+    AppLog.d(
+        'chat user id = ${logic.friendUserId} pet id = ${logic.friendPetId}');
     controller = TextEditingController();
     var chatHistory = StorageManager.sharedPreferences.getStringList(
         "${FStorageKey.chatMessageListHistory}${PetStore().defaultPetInfo.petId ?? ''}${logic.friendUserId}${logic.friendPetId}");
@@ -175,7 +176,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
         }
       }
       if (isHas) {
-        AppLog.d("缓存新数据====>${infoJ.latestMsg}");
+        AppLog.d('cached new data====>${infoJ.latestMsg}');
         chatList.add(infoJ);
       }
     }
@@ -292,7 +293,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
       FTips.toast('The text cannot be empty');
       return;
     }
-    AppLog.d('发送');
+    AppLog.d('send');
     chatInfo = ChatInfo(
         sender: ChatUser(
             userid: SessionStore().userToken.userid,

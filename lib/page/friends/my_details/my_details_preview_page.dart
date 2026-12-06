@@ -298,7 +298,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
         pagination: buildSwiperPagination(),
         //点击事件
         onTap: (index) {
-          AppLog.d(" 点击 $index");
+          AppLog.d('tap $index');
         },
         // 相邻子条目视窗比例
         viewportFraction: 1,

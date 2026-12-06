@@ -40,10 +40,10 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
   initState() {
     eventBus.fire(UpdateCollarListEvent());
     eventBus.fire(UpdateCollarEvent());
-    AppLog.d("默认猫是：${PetStore().defaultPetInfo.petId}");
+    AppLog.d('default pet: ${PetStore().defaultPetInfo.petId}');
     AppLog.d(
         "默认猫没有绑定项圈: ${PetStore().notCollarPetInfoList.contains(PetStore().defaultPetInfo)}");
-    AppLog.d("未绑定项圈的数量: ${PetStore().notCollarPetInfoList.length}");
+    AppLog.d('pets without collar: ${PetStore().notCollarPetInfoList.length}');
     bind(eventBus.on<SwitchPetChatEvent>(), (event) async {
       if (PetStore().collarList.isNotEmpty) {
         if (PetStore()
