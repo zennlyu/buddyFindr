@@ -1,3 +1,4 @@
+import 'package:followcat/data/app_state.dart';
 import 'dart:convert';
 
 import 'package:flutter/gestures.dart';
@@ -188,7 +189,7 @@ class _PairPage extends State<PairPage> {
               color: FColor.colorBlue6C8AF4,
               onTap: () async {
                 AppLog.d("sd");
-                Get.appUpdate();
+                AppState().notifyAppChanged();
                 FLoading.show();
                 switch (currentKey) {
                   case BlufiKey.scanResult:

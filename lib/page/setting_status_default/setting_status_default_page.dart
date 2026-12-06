@@ -1,3 +1,4 @@
+import 'package:followcat/data/app_state.dart';
 import 'dart:async';
 import 'package:event_bus/event_bus.dart';
 import 'package:followcat/base_widget/f_image.dart';
@@ -204,7 +205,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
         logic.percent = event.battery;
         AppLog.d("Place Page: ${logic.percent}");
       });
-      Get.appUpdate();
+      AppState().notifyAppChanged();
     });
   }
 
@@ -223,7 +224,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
           backgroundColor: FColor.white,
           body: RefreshIndicator(
             onRefresh: () async {
-              Get.appUpdate();
+              AppState().notifyAppChanged();
             },
             child: PetStore().collarList.isEmpty
                 ? SingleChildScrollView(

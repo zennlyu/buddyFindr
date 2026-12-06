@@ -304,7 +304,7 @@ class GetPage {
 }
 
 /// Thin MaterialApp wrapper: wires the global navigator key, converts
-/// getPages to onGenerateRoute, and supports Get.appUpdate/updateLocale.
+/// getPages to onGenerateRoute, and supports locale switching.
 class GetMaterialApp extends StatefulWidget {
   final bool debugShowCheckedModeBanner;
   final String title;
@@ -397,7 +397,7 @@ class _GetMaterialAppState extends State<GetMaterialApp> {
 // `Get.x` lookup to resolve. Backed by Nav (global navigator key) + registry.
 // ---------------------------------------------------------------------------
 
-/// Holds a reference to the root GetMaterialApp state (for appUpdate / updateLocale).
+/// Holds a reference to the root GetMaterialApp state (for updateLocale).
 _GetMaterialAppState? _appState;
 
 // ---- dependency registry ----
@@ -466,9 +466,6 @@ void snackbar(String title, String message,
 
 // ---- app-level utilities ----
 
-/// Rebuild the whole app (root setState).
-void appUpdate() => _appState?.rebuild();
-
 /// Change the app locale and rebuild.
 void updateLocale(Locale locale) {
   AppTranslations.locale = locale;
@@ -502,7 +499,6 @@ Future<T?> _dialogDelegate<T>(Widget child, {bool barrierDismissible = true}) =>
 void _snackbarDelegate(String title, String message,
         {Color? backgroundColor}) =>
     snackbar(title, message, backgroundColor: backgroundColor);
-void _appUpdateDelegate() => appUpdate();
 void _updateLocaleDelegate(Locale locale) => updateLocale(locale);
 double get _widthDelegate => width;
 
@@ -547,7 +543,6 @@ class Get {
           {Color? backgroundColor, Widget? icon}) =>
       _snackbarDelegate(title, message, backgroundColor: backgroundColor);
 
-  static void appUpdate() => _appUpdateDelegate();
   static void updateLocale(Locale locale) => _updateLocaleDelegate(locale);
 
   static double get width => _widthDelegate;

@@ -1,3 +1,4 @@
+import 'package:followcat/data/app_state.dart';
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/model/pet_info.dart';
@@ -184,7 +185,7 @@ class SettingStatusDefaultLogic extends GetxController
   @override
   void onInit() async {
     bind(eventBus.on<SwitchPetChatEvent>(), (event) async {
-      Get.appUpdate();
+      AppState().notifyAppChanged();
     });
     bind(eventBus.on<UpdateFrequencyEvent>(), (event) async {
       AppLog.d("UpdateFrequencyEvent called");
@@ -196,7 +197,7 @@ class SettingStatusDefaultLogic extends GetxController
     bind(eventBus.on<UpdateBatteryPercent>(), (event) async {
       percent = event.battery;
       AppLog.d("Place Page: $percent");
-      Get.appUpdate();
+      AppState().notifyAppChanged();
     });
     bind(eventBus.on<UpdateCollarListEvent>(), (event) async {
       update();

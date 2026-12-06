@@ -1,3 +1,4 @@
+import 'package:followcat/data/app_state.dart';
 import 'package:followcat/common/pet_labels.dart';
 import 'dart:async';
 
@@ -56,7 +57,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
       //   logic.percent = event.battery;
       //   AppLog.d("Place Page: ${logic.percent}");
       // });
-      Get.appUpdate();
+      AppState().notifyAppChanged();
     }));
   }
 

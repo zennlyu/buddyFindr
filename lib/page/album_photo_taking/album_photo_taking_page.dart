@@ -1,3 +1,4 @@
+import 'package:followcat/data/app_state.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/pulse_loading.dart';
@@ -97,7 +98,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                             onTap: () {
                               // logic.snapshot(flash: 0);
                               logic.onPhotoTap = !logic.onPhotoTap;
-                              Get.appUpdate();
+                              AppState().notifyAppChanged();
                               logic.snapshot(flash: flash1);
                               Timer(const Duration(seconds: 10), () {
                                 eventBus.fire(UpdateAlbumPics());
@@ -132,7 +133,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                         onTap: () {
                           // _showPhotoingToast();
                           flash1 = 0;
-                          Get.appUpdate();
+                          AppState().notifyAppChanged();
                           // logic.snapshot(flash: 0);
                         },
                         child: FSvgImage(
@@ -146,7 +147,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                       onTap: () {
                         // _showPhotoingToast();
                         flash1 = 1;
-                        Get.appUpdate();
+                        AppState().notifyAppChanged();
                         // logic.snapshot(flash: 0);
                       },
                       child: FSvgImage(
@@ -160,7 +161,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                       onTap: () {
                         // _showPhotoingToast();
                         flash1 = 2;
-                        Get.appUpdate();
+                        AppState().notifyAppChanged();
                         // logic.snapshot(flash: 0);
                       },
                       child: FSvgImage(

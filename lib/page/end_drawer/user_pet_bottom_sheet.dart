@@ -87,7 +87,6 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
           // setState(() {
           //   widget.petId = petInfo.petId;
           // });
-          // Get.appUpdate();
         },
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

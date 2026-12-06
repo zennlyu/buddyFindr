@@ -1,3 +1,4 @@
+import 'package:followcat/data/app_state.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -74,7 +75,7 @@ class _MessagePage extends State<MessagePage> with SubscriptionTracker {
       //   logic.percent = event.battery;
       //   AppLog.d("Message Page: ${logic.percent}");
       // });
-      Get.appUpdate();
+      AppState().notifyAppChanged();
     });
   }
 
@@ -210,7 +211,7 @@ class _MessagePage extends State<MessagePage> with SubscriptionTracker {
         }
       }
     }
-    Get.appUpdate();
+    AppState().notifyAppChanged();
   }
 
   @override

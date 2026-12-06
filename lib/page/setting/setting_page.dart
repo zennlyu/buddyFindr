@@ -1,3 +1,4 @@
+import 'package:followcat/data/app_state.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/f_tips.dart';
@@ -175,7 +176,7 @@ class _SettingPage extends State<SettingPage> {
                         SettingStatusDefaultLogic().update();
                         FindLogic().update();
                         // AppLog.d("EventBus = $index");
-                        Get.appUpdate();
+                        AppState().notifyAppChanged();
                         Get.back();
                       },
                       child: Row(
@@ -259,7 +260,7 @@ class _SettingPage extends State<SettingPage> {
                             AppLog.d("EventBus = $index");
                             SettingStatusDefaultLogic().update();
                             FindLogic().update();
-                            Get.appUpdate();
+                            AppState().notifyAppChanged();
                             Get.back();
                           },
                           child: Row(
@@ -348,7 +349,7 @@ class _SettingPage extends State<SettingPage> {
                             _showToast("${PetStore().petInfoList[index].name}");
                             SettingStatusDefaultLogic().update();
                             FindLogic().update();
-                            Get.appUpdate();
+                            AppState().notifyAppChanged();
                             Get.back();
                           },
                           child: Row(

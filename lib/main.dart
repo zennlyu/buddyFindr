@@ -13,6 +13,7 @@ import 'package:oktoast/oktoast.dart';
 import 'common/language.dart';
 import 'common/storage_manager.dart';
 import 'common/theme.dart';
+import 'data/app_state.dart';
 import 'data/breed_catalog.dart';
 import 'data/auth_controller.dart';
 import 'model/breed_info.dart';
@@ -62,15 +63,17 @@ main() async {
     ScreenUtilInit(
         designSize: const Size(390, 844),
         builder: (context, child) => OKToast(
-                child: GetMaterialApp(
-              debugShowCheckedModeBanner: false,
-              title: 'FOLLOWCAT',
-              theme: amsTheme,
-              translations: Language(),
-              locale: Language.getLocale(),
-              initialRoute: FRoute.splash,
-              getPages: FRoute.getPages,
-              builder: EasyLoading.init(),
-            ))),
+            child: AnimatedBuilder(
+                animation: AppState(),
+                builder: (context, _) => GetMaterialApp(
+                      debugShowCheckedModeBanner: false,
+                      title: 'FOLLOWCAT',
+                      theme: amsTheme,
+                      translations: Language(),
+                      locale: Language.getLocale(),
+                      initialRoute: FRoute.splash,
+                      getPages: FRoute.getPages,
+                      builder: EasyLoading.init(),
+                    )))),
   );
 }
