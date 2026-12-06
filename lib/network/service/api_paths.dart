@@ -15,7 +15,7 @@ class ApiPaths {
   // ---- auth / account ----
   static const checkEmail = '/v1/check_email';
   static const checkUser = '/v1/check_user';
-  static const checkPhone = '/v1/check_phone'; // TODO(API-03): no Go route
+  static const checkPhone = '/v1/check_phone';
   static const register = '/v1/register';
   static const loginPassword = '/v1/login';
   static const loginVCode = '/v1/login/vcode';
