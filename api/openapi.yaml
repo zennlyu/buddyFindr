@@ -486,7 +486,10 @@ paths:
       tags:
       - 用户管理
       summary: 发送验证码到邮箱（Web 端）
-      description: 'Web 端发送邮箱验证码接口（无需 access_token）。pid 为浏览器唯一标识。
+      description: '**未实现**：Go 后端没有对应路由（Java 时代的吊牌/邮箱契约）。去留待产品决策，见 docs/TASK_POOL.md `API-01`。
+
+
+        Web 端发送邮箱验证码接口（无需 access_token）。pid 为浏览器唯一标识。
 
         > 已引入 Redis 限流：同邮箱 60s 内仅 1 次、每天上限 10 次、同 IP 每天上限 100 次。
 
@@ -526,12 +529,13 @@ paths:
         schema:
           type: string
         description: 请求体签名 hex(hmac_md5(secret_key, body))
+      deprecated: true
   /v1/email/login:
     post:
       tags:
       - 用户管理
       summary: 邮箱验证登录（Web 端）
-      description: Web 端邮箱验证码登录（无需 access_token）。与 `/v1/login/vcode` 语义相同。
+      description: "**未实现**：Go 后端没有对应路由（Java 时代的吊牌/邮箱契约）。去留待产品决策，见 docs/TASK_POOL.md `API-01`。\n\nWeb 端邮箱验证码登录（无需 access_token）。与 `/v1/login/vcode` 语义相同。"
       security: []
       requestBody:
         required: true
@@ -567,6 +571,7 @@ paths:
         schema:
           type: string
         description: 请求体签名 hex(hmac_md5(secret_key, body))
+      deprecated: true
   /v1/user/{userid}:
     parameters:
     - $ref: '#/components/parameters/UserIdPath'
@@ -1053,7 +1058,7 @@ paths:
       tags:
       - 用户管理
       summary: 解绑设备发送验证码
-      description: 解绑设备时向邮箱/手机发送验证码（需要 access_token）。cid 为需解绑的设备ID。
+      description: "**未实现**：Go 后端没有对应路由（Java 时代的吊牌/邮箱契约）。去留待产品决策，见 docs/TASK_POOL.md `API-01`。\n\n解绑设备时向邮箱/手机发送验证码（需要 access_token）。cid 为需解绑的设备ID。"
       requestBody:
         required: true
         content:
@@ -1096,6 +1101,7 @@ paths:
         schema:
           type: string
         description: Bearer access_token, e.g. 'Bearer eyJ...'
+      deprecated: true
   /v1/fcm_token:
     put:
       tags:
@@ -2984,7 +2990,7 @@ paths:
       tags:
       - 吊牌
       summary: 绑定吊牌信息
-      description: 绑定吊牌信息（需要 access_token）。color 为吊牌颜色。
+      description: "**未实现**：Go 后端没有对应路由（Java 时代的吊牌/邮箱契约）。去留待产品决策，见 docs/TASK_POOL.md `API-01`。\n\n绑定吊牌信息（需要 access_token）。color 为吊牌颜色。"
       requestBody:
         required: true
         content:
@@ -3025,11 +3031,12 @@ paths:
         schema:
           type: string
         description: Bearer access_token, e.g. 'Bearer eyJ...'
+      deprecated: true
     get:
       tags:
       - 吊牌
       summary: 获取吊牌信息
-      description: 获取吊牌信息。lo、la 为手机定位经纬度。
+      description: "**未实现**：Go 后端没有对应路由（Java 时代的吊牌/邮箱契约）。去留待产品决策，见 docs/TASK_POOL.md `API-01`。\n\n获取吊牌信息。lo、la 为手机定位经纬度。"
       parameters:
       - $ref: '#/components/parameters/LongitudeQuery'
       - $ref: '#/components/parameters/LatitudeQuery'
@@ -3058,11 +3065,12 @@ paths:
         '500':
           $ref: '#/components/responses/InternalError'
       operationId: get_tagTagId
+      deprecated: true
     delete:
       tags:
       - 吊牌
       summary: 解绑吊牌信息
-      description: 解绑吊牌信息（需要 access_token）。
+      description: "**未实现**：Go 后端没有对应路由（Java 时代的吊牌/邮箱契约）。去留待产品决策，见 docs/TASK_POOL.md `API-01`。\n\n解绑吊牌信息（需要 access_token）。"
       responses:
         '200':
           description: 解绑结果
@@ -3087,6 +3095,7 @@ paths:
         schema:
           type: string
         description: Bearer access_token, e.g. 'Bearer eyJ...'
+      deprecated: true
   /v1/tag/{tag_id}/color:
     parameters:
     - $ref: '#/components/parameters/TagIdPath'
@@ -3134,6 +3143,8 @@ paths:
         schema:
           type: string
         description: Bearer access_token, e.g. 'Bearer eyJ...'
+      deprecated: true
+      description: "**未实现**：Go 后端没有对应路由（Java 时代的吊牌/邮箱契约）。去留待产品决策，见 docs/TASK_POOL.md `API-01`。\n\n"
   /v1/tag/{tag_id}/is_lost:
     parameters:
     - $ref: '#/components/parameters/TagIdPath'
@@ -3141,7 +3152,7 @@ paths:
       tags:
       - 吊牌
       summary: 打开吊牌丢失开关
-      description: is_lost：0=关闭；1=打开。
+      description: "**未实现**：Go 后端没有对应路由（Java 时代的吊牌/邮箱契约）。去留待产品决策，见 docs/TASK_POOL.md `API-01`。\n\nis_lost：0=关闭；1=打开。"
       requestBody:
         required: true
         content:
@@ -3182,12 +3193,13 @@ paths:
         schema:
           type: string
         description: Bearer access_token, e.g. 'Bearer eyJ...'
+      deprecated: true
   /v1/tags:
     get:
       tags:
       - 吊牌
       summary: 获取用户绑定的所有吊牌信息
-      description: 返回当前用户绑定的所有吊牌（需要 access_token）。
+      description: "**未实现**：Go 后端没有对应路由（Java 时代的吊牌/邮箱契约）。去留待产品决策，见 docs/TASK_POOL.md `API-01`。\n\n返回当前用户绑定的所有吊牌（需要 access_token）。"
       responses:
         '200':
           description: 吊牌列表
@@ -3212,6 +3224,7 @@ paths:
         schema:
           type: string
         description: Bearer access_token, e.g. 'Bearer eyJ...'
+      deprecated: true
   /v1/lost/{tag_id}:
     parameters:
     - $ref: '#/components/parameters/TagIdPath'
@@ -3219,7 +3232,7 @@ paths:
       tags:
       - 吊牌
       summary: 发布吊牌丢失信息
-      description: 为吊牌发布丢失信息。reward 为悬赏金额。lost_ts 为丢失时间戳。
+      description: "**未实现**：Go 后端没有对应路由（Java 时代的吊牌/邮箱契约）。去留待产品决策，见 docs/TASK_POOL.md `API-01`。\n\n为吊牌发布丢失信息。reward 为悬赏金额。lost_ts 为丢失时间戳。"
       requestBody:
         required: true
         content:
@@ -3260,11 +3273,15 @@ paths:
         schema:
           type: string
         description: Bearer access_token, e.g. 'Bearer eyJ...'
+      deprecated: true
     get:
       tags:
       - 吊牌
       summary: 获取吊牌丢失信息
-      description: '获取吊牌丢失信息。scan：0=否；1=是否通过扫码获取。lo、la 为手机定位经纬度。
+      description: '**未实现**：Go 后端没有对应路由（Java 时代的吊牌/邮箱契约）。去留待产品决策，见 docs/TASK_POOL.md `API-01`。
+
+
+        获取吊牌丢失信息。scan：0=否；1=是否通过扫码获取。lo、la 为手机定位经纬度。
 
         '
       parameters:
@@ -3302,6 +3319,7 @@ paths:
         '500':
           $ref: '#/components/responses/InternalError'
       operationId: get_lostTagId
+      deprecated: true
   /v1/sn/{tag_id}:
     parameters:
     - $ref: '#/components/parameters/TagIdPath'
