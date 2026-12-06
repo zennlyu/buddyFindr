@@ -34,6 +34,7 @@ import 'marker_info.dart';
 import 'seek_help_marker.dart';
 import '../../model/lost_pet_gps_info.dart';
 import 'package:followcat/core/subscriptions.dart';
+import 'package:followcat/data/social_store.dart';
 
 class PlaceLogic extends GetxController with SubscriptionTracker {
   //地图相关
@@ -860,11 +861,11 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   }
 
   getUserFollowStatus(String id) {
-    followPetStatus.value = UserData().followingList.contains(id);
+    followPetStatus.value = SocialStore().followingPetIds.contains(id);
   }
 
   getUserLostFollowStatus(String id) {
-    collectionLostStatus.value = UserData().collectionLostPetInfo.contains(id);
+    collectionLostStatus.value = SocialStore().savedLostPetIds.contains(id);
   }
 
   focusChatPet() async {
@@ -882,7 +883,9 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
                 FService.deleteFollow(selectedPetInfo.value.petId),
                 FRequestCallback(onSuccess: (d) {
                   followPetStatus.value = false;
-                  UserData().followingList.remove(selectedPetInfo.value.petId);
+                  SocialStore()
+                      .followingPetIds
+                      .remove(selectedPetInfo.value.petId);
                 }, parse: (data) {
                   return data;
                 }));
@@ -893,7 +896,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
           FService.follow(selectedPetInfo.value.petId),
           FRequestCallback(onSuccess: (d) {
             followPetStatus.value = true;
-            UserData().followingList.add(selectedPetInfo.value.petId!);
+            SocialStore().followingPetIds.add(selectedPetInfo.value.petId!);
           }, parse: (data) {
             return data;
           }));
@@ -909,9 +912,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
           FService.cancelCollection(selectedPetInfo.value.petId!),
           FRequestCallback(onSuccess: (d) {
             collectionLostStatus.value = false;
-            UserData()
-                .collectionLostPetInfo
-                .remove(selectedPetInfo.value.petId);
+            SocialStore().savedLostPetIds.remove(selectedPetInfo.value.petId);
           }, parse: (data) {
             return data;
           }));
@@ -920,7 +921,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
           FService.collectLost(selectedPetInfo.value.petId!),
           FRequestCallback(onSuccess: (d) {
             collectionLostStatus.value = true;
-            UserData().collectionLostPetInfo.add(selectedPetInfo.value.petId!);
+            SocialStore().savedLostPetIds.add(selectedPetInfo.value.petId!);
           }, parse: (data) {
             return data;
           }));

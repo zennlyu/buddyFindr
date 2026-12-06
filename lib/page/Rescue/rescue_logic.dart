@@ -10,6 +10,7 @@ import '../../util/event_bus_action.dart';
 import '../../util/f_util.dart';
 import 'package:followcat/core/subscriptions.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/social_store.dart';
 
 class RescueLogic extends GetxController with SubscriptionTracker {
   @override
@@ -99,7 +100,7 @@ class RescueLogic extends GetxController with SubscriptionTracker {
         FService.cancelCollection(petId),
         FRequestCallback(onSuccess: (d) {
           getSaveList();
-          UserData().collectionLostPetInfo.remove(petId);
+          SocialStore().savedLostPetIds.remove(petId);
         }, parse: (data) {
           return data;
         }));

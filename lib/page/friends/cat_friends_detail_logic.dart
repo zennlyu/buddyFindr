@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/gps_info.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:followcat/compat/getx_shim.dart';
@@ -11,6 +10,7 @@ import '../../network/composer/f_composer.dart';
 import '../../network/composer/f_request_callback.dart';
 import '../../network/service/f_service.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/social_store.dart';
 
 class CatFriendsDetailLogic extends GetxController {
   var petInfo = PetInfo().obs;
@@ -65,7 +65,7 @@ class CatFriendsDetailLogic extends GetxController {
             PetInfo();
     addressGeocoder(friendPetId.value);
 
-    if (UserData().followingList.contains(friendPetId.value)) {
+    if (SocialStore().followingPetIds.contains(friendPetId.value)) {
       isFollow.value = true;
     }
     FLoading.dismiss();
@@ -84,7 +84,7 @@ class CatFriendsDetailLogic extends GetxController {
           FService.deleteFollow(friendPetId.value),
           FRequestCallback(onSuccess: (d) {
             isFollow.value = false;
-            UserData().followingList.remove(friendPetId.value);
+            SocialStore().followingPetIds.remove(friendPetId.value);
             update();
           }, parse: (data) {
             return data;
@@ -94,7 +94,7 @@ class CatFriendsDetailLogic extends GetxController {
           FService.follow(friendPetId.value),
           FRequestCallback(onSuccess: (d) {
             isFollow.value = true;
-            UserData().followingList.add(friendPetId.value);
+            SocialStore().followingPetIds.add(friendPetId.value);
             update();
           }, parse: (data) {
             return data;

@@ -22,18 +22,15 @@ import 'package:followcat/core/event_bus.dart';
 
 import 'package:geolocator/geolocator.dart';
 
-import '../model/lost_pet_gps_info.dart';
-import '../model/user_pet.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/app_ui_state.dart';
+import 'package:followcat/data/social_store.dart';
 
 //全局数据 使用方式 UserData().
 class UserData {
   static final UserData _instance = UserData._();
   List<PetInfo> petInfoList = []; //用户名下猫列表
   List<CollarInfo> collarList = []; //用户名下项圈数据
-  List<String> followingList = []; //用户名下关注
-  List<String> collectionLostPetInfo = []; //用户名下收藏丢失信息
   bool isLogin = false; //是否登陆
   late UserToken userToken; //用户登陆后token相关数
   UserInfo userInfo = UserInfo(); //登陆用户数据
@@ -151,25 +148,6 @@ class UserData {
     confInfo = v;
   }
 
-  getFollowList(petId) async {
-    List<UserPet> followList = await FComposer.compose<List<UserPet>>(
-            FService.followList(petId: petId), FRequestCallback(parse: (data) {
-          return UserPet.listFromJson(data['list']);
-        })) ??
-        [];
-    followingList = followList.map((e) => e.petId ?? '').toList();
-  }
-
-  getUserLostSaveList() async {
-    List<LostPetGpsInfo> lostPet =
-        await FComposer.compose<List<LostPetGpsInfo>>(
-                FService.getLostCollection(), FRequestCallback(parse: (data) {
-              return LostPetGpsInfo.listFromJson(data['list']);
-            })) ??
-            [];
-    collectionLostPetInfo = lostPet.map((e) => e.petId ?? '').toList();
-  }
-
   //初始化默认猫
   void initDefaultPetInfo() {
     //获取本地存储的默认猫
@@ -188,8 +166,7 @@ class UserData {
         json.encode(defaultPetInfo.toJson()));
 
     AppLog.d('defaultPetInfo  = ${defaultPetInfo.toJson()}');
-    getFollowList(defaultPetInfo.petId);
-    getUserLostSaveList();
+    SocialStore().refresh(defaultPetInfo.petId);
   }
 
   //获取默认猫项圈 和默认猫
@@ -226,8 +203,7 @@ class UserData {
     eventBus.fire(UpdateDefaultPetEvent());
     AppUiState().needRefresh();
 
-    getFollowList(petInfo.petId);
-    getUserLostSaveList();
+    SocialStore().refresh(petInfo.petId);
   }
 
   //获取我的猫项圈数据
