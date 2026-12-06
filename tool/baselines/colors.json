@@ -40,7 +40,7 @@
   "lib/page/end_drawer/logout_bottom_sheet.dart": 3,
   "lib/page/end_drawer/user_pet_bottom_sheet.dart": 3,
   "lib/page/find/cat_info.dart": 2,
-  "lib/page/find/find_page.dart": 3,
+  "lib/page/find/find_page.dart": 2,
   "lib/page/find/hotspot_cat_info.dart": 1,
   "lib/page/find/voice_cat_info.dart": 4,
   "lib/page/forgot_password/forgot_password_page.dart": 1,
