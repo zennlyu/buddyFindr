@@ -163,3 +163,21 @@
 | `d8b708c` | logout/pet/user_pet sheet 归位到 feature；arch 规则允许清单清空 | **arch 违规 0**（起点 12） |
 
 **Round 3 结束基线**：后端 16 个测试包全绿；App 214 文件、`dart analyze` 0 errors / 198 warnings / 2,256 infos；`arch_check` **0 容忍违规**；`ui_rules` 642/360 基线；`format` 通过。App CI 现在执行 format + analyze + arch + ui_rules + test。
+
+---
+
+## Round 4 — 2026-12-06 · 契约信封 + 上传链路修复 + toast 归一
+
+| 提交（root） | 内容 | 验证 |
+|---|---|---|
+| `b336428` | OpenAPI 的 77 条 200 响应改为 `allOf(StandardResponse, {data: payload})`；错误响应共用同一信封；删除重复的 `ErrorResponse`（其 `metadata` 字段服务端从未返回）；`contract_lint` 强制 200 必须带信封 | lint OK（72/82/120）；parity 测试通过；故意改坏一条可让 lint 失败 |
+| `8dac576` | 多部分上传改为 independent Bearer-only 组（FC-Sign 无法对客户端 multipart 字节复现）；三个上传 operation 声明 `security: [bearerAuth]` | 16 包通过 |
+| `ce6c9cf` | 新增真实 multipart + 无 FC-Sign 的集成测试，锁定 ADR-0006 | `TestUploadAvatar_BearerOnly` 通过 |
+| `6a4124a` | ADR-0006 + 架构/任务池文档更新 | 文档一致 |
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `261329a` | 丢失宠物上传修复：共享客户端（Bearer）、`/{uuid}` 路径、解包 `envelope.data.path`、`String?` 失败安全；删除无调用方的 `updateAvt`；`getPics` 改传 user id | analyze 0 errors |
+| `7c8edc0` | FTips 成为唯一 toast（新增 `FTips.widget`），删除 fluttertoast 依赖与未初始化 `FToast`；移除未用 `path` | analyze 0 errors；ui_rules/arch OK |
+
+**Round 4 结束基线**：后端 16 包全绿；OpenAPI 72 paths / 82 ops / 120 schemas，信封与路由双 lint；App 0 errors / 197 warnings / 2,248 infos，arch 0 违规。

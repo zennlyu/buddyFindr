@@ -49,7 +49,7 @@
 | APP-05 | done | 修复 `UserInfo` 序列化 key 不一致（`wifi` vs `wifis`）并加 round-trip 测试 | `model/user_info.dart` | 测试通过  **完成证据**：`UserInfo.toJson` 的 `wifi` → `wifis`；`UserToken` 兼容 snake_case。 |
 | APP-06 | done | 删除 27 个零引用 Dart 文件（约 3500 LOC）与死路由 | `page/place/map.dart` 等 | `dart analyze` 无新增；引用图无入边  **完成证据**：删除 27+6 个零引用文件（约 4.4k LOC）。 |
 | APP-07 | done | 清理 pubspec：移除 7 个未用依赖、4 个 codegen 依赖；`blufi_plugin` 固定版本；二选一 toast/storage/carousel | `pubspec.yaml` | `flutter pub get` 通过；无 unused 依赖  **完成证据**：删除 17 个未用依赖，补声明 http/path/path_provider，锁定 blufi_plugin。 |
-| APP-08 | doing | 设计系统收敛：裸色值/字号/间距迁到 token；统一 dialog/toast/loading | `f_color.dart`、`f_tips.dart` 等 | **已完成**：`tool/ui_rules.dart` 对裸色值/硬编码 CJK 做棘轮；FTips 收敛为唯一 toast API。**待做**：dialog/loading 去重与 token 迁移 |
+| APP-08 | doing | 设计系统收敛：裸色值/字号/间距迁到 token；统一 dialog/loading | `f_color.dart` 等 | **已完成**：ui_rules 棘轮；FTips 成为唯一 toast（fluttertoast 已删）。**待做**：dialog/loading 去重与 token 迁移 |
 | APP-09 | doing | i18n：CJK 硬编码 + 用户可见拼写错误 | `lib/` | **已完成**：CI 棘轮禁止新增（642 处基线）。**待做**：逐文件迁入 language.dart 并修正拼写 |
 | APP-10 | done | 修复 3 处泄漏的 `eventBus` 订阅（home_page 每次 build 重复订阅） | `home_page.dart:50-59` | 导航往返测试监听器数量不增长 |
 | APP-11 | todo | 拆分上帝对象 `UserData`/`BaseData` → `SessionStore/PetStore/CollarStore/AppEventBus` | 478 引用 / 76 文件 | 逐 store 迁移，最终删除旧类 |
@@ -108,3 +108,7 @@
 | DONE-26 | chat/collar/logout/pet/user_pet sheet 归位；删除死 collar sheet | followcat `e070493`、`d8b708c` |
 | DONE-27 | network 层与 UI 解耦（注入回调 + media_saver）；修复反转的邮箱校验 | followcat `b904758` |
 | DONE-28 | model 变纯数据（体重/性别/isMine）；arch 规则 0 容忍违规 | followcat `915ff66`、`d8b708c` |
+| DONE-29 | OpenAPI 信封建模：77 条 200 响应 allOf StandardResponse；删除 ErrorResponse；lint 强制 | root `b336428` |
+| DONE-30 | 上传改为 Bearer-only（ADR-0006）；App 上传修复（uuid/信封/共享客户端/null 安全） | root `8dac576`、`ce6c9cf`；followcat `261329a` |
+| DONE-31 | App 单一 toast 实现，移除 fluttertoast 与未用 path 依赖 | followcat `7c8edc0` |
+| DONE-32 | `/v1/pics/{userid}` 路径修正（原传 pet id，后端会 403） | followcat `261329a` |
