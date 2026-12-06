@@ -1320,3 +1320,13 @@
 - shim 73→71；Obx 21 不变；analyze 0。
 
 **APP-01 仍 active**：剩余 21 个 Obx。
+
+---
+
+## Round 108 — 2026-12-06 · APP-01 album 去 Rx
+
+- `AlbumLogic` 改 `AppController`，`picList`/`index` 改 `ValueNotifier`；
+- 页面 `Obx` → `AnimatedBuilder`，去 shim；
+- shim 71→69；Obx 21→20；analyze 0。
+
+**APP-01 仍 active**：剩余 20 个 Obx。
