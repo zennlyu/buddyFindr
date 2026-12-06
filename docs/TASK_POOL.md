@@ -148,3 +148,4 @@
 | DONE-62 | 6 份重复的 60s 重发倒计时收敛为 `util/countdown.dart`，修复 dispose 崩溃 | followcat `fc0f09a` |
 | DONE-63 | 合并 94% 重复的 pairFirst 页面到 PairPage（nextRoute 参数），删除重复页+logic+路由 | followcat `a45ced4` |
 | DONE-64 | 4 个底部弹窗的 kumi popup chrome 统一到 `PopupWindow.showSheet` | followcat `6775478` |
+| DONE-65 | 白/黑/品牌蓝等重复色值收敛到 FColor token；裸色值 338→123 | followcat `3403ad3` |
