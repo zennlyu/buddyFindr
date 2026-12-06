@@ -43,17 +43,17 @@ class FPickers {
         StorageManager.sharedPreferences.getString(FStorageKey.language);
 
     DatePicker.showDatePicker(context,
-        // 是否展示顶部操作按钮
+        // show top action bar
         showTitleActions: true,
-        // 最小时间
+        // min time
         minTime: DateTime(1900, 1, 1),
-        // 最大时间
+        // max time
         maxTime: DateTime(2099, 6, 7),
-        // 确定事件
+        // confirm callback
         onConfirm: (DateTime date) {
       selectedTime(DateTimeUtil.getFormatTime(date));
     },
-        // 当前时间
+        // current time
         currentTime: DateTime.now(),
         locale: language == 'zh_CN' ? LocaleType.zh : LocaleType.en);
   }
@@ -79,7 +79,7 @@ class FPickers {
                 color: FColor.textHint,
               ),
             )), onConfirm: (p, position) async {
-      onResult?.call(position == 0 ? 'Enlgish' : '简体中文');
+      onResult?.call(position == 0 ? 'Enlgish' : 'Simplified Chinese'.tr);
       if (position == 0) {
         StorageManager.sharedPreferences
             .setString(FStorageKey.language, 'en_US');

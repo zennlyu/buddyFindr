@@ -116,10 +116,10 @@ class _LoginWelcomePageState extends State<LoginWelcomePage> {
                               ..onTap = () {
                                 Navigator.of(context).push(
                                     CupertinoPageRoute(builder: (context) {
-                                  return const WebPage(
+                                  return WebPage(
                                     initialUrl:
                                         'http://www.bgwxc.com/module/article/article.php?tid=5&aid=2',
-                                    title: '用户协议',
+                                    title: 'User Agreement'.tr,
                                   );
                                 }));
                               }),
@@ -135,10 +135,10 @@ class _LoginWelcomePageState extends State<LoginWelcomePage> {
                               ..onTap = () {
                                 Navigator.of(context).push(
                                     CupertinoPageRoute(builder: (context) {
-                                  return const WebPage(
+                                  return WebPage(
                                     initialUrl:
                                         'http://www.bgwxc.com/module/article/article.php?tid=5&aid=2',
-                                    title: '用户协议',
+                                    title: 'User Agreement'.tr,
                                   );
                                 }));
                               }),

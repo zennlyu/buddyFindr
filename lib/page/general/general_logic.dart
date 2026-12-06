@@ -74,7 +74,7 @@ class GeneralLogic extends GetxController {
     lang.value =
         StorageManager.sharedPreferences.getString(FStorageKey.language) ==
                 'zh_CN'
-            ? '简体中文'
+            ? 'Simplified Chinese'.tr
             : 'English';
     unit.value =
         SessionStore().confInfo.measure == 0 ? 'Imperial'.tr : 'Metric'.tr;

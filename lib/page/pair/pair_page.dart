@@ -26,13 +26,14 @@ class _PairPage extends State<PairPage> {
   final logic = Get.put(PairLogic());
   Map<String, dynamic> scanResult = <String, dynamic>{};
   String deviceId = '';
-  String currentKey = BlufiKey.scanResult; //当前进行到开始扫码；
+  String currentKey = BlufiKey.scanResult; // current step: scan result
   bool initStop = false;
   bool isCloseStop = false;
   TapGestureRecognizer recognizer = TapGestureRecognizer();
 
-  bool initScan = true; //初次扫描，安卓要先点一次，第二点击才能开始扫到。
-  bool haveBlufi = false; //判断是否打开蓝牙并且能扫到项圈
+  bool initScan =
+      true; // first scan: Android needs a second tap before results appear.
+  bool haveBlufi = false; // bluetooth is on and a collar was found
   Object? pairInfo;
 
   @override
@@ -66,12 +67,13 @@ class _PairPage extends State<PairPage> {
                 initScan = false;
                 AppLog.d("initscan：$initScan");
               } else {
-                haveBlufi = true; //能进来说明蓝牙开启，并且能扫到项圈
+                haveBlufi =
+                    true; // reaching here means bluetooth is on and a collar is visible
                 Map<String, dynamic> peripheral = mapData['value'];
                 String address = peripheral['address'];
                 String name = peripheral['name'];
                 scanResult[address] = name;
-                //扫码得到结果，停止扫码
+                // scan result received; stop scanning
                 AppLog.d('Blufi scan success: name = $name');
                 BlufiPlugin.instance.stopScan();
               }
@@ -91,9 +93,9 @@ class _PairPage extends State<PairPage> {
                 });
                 initStop = false;
               } else {
-                //停止扫码后，开始链接
+                // after scanning, start connecting
                 if (info.value?.toString() == '1') {
-                  currentKey = BlufiKey.scanResult; //当前进行到停止扫码；
+                  currentKey = BlufiKey.scanResult; // current step: stop scan
                   AppLog.d(
                       'Blufi stop scan success = ${scanResult.keys.first}');
                   BlufiPlugin.instance.connectPeripheral(
@@ -106,21 +108,22 @@ class _PairPage extends State<PairPage> {
               break;
             case BlufiKey.peripheralConnect:
               if (info.value.toString() == '1') {
-                // AppLog.d('Blufi 链接成功');
+                // AppLog.d('Blufi connected');
                 Future.delayed(const Duration(seconds: 3), () {
-                  currentKey = BlufiKey.peripheralConnect; // 当前进行到链接成功；
-                  // 链接成功后 发送激活数据
+                  currentKey =
+                      BlufiKey.peripheralConnect; // current step: connected
+                  // send activation data after connecting
                   _sendData();
                 });
               } else {
                 _fail();
               }
               break;
-            case BlufiKey.postCustomData: // 发送激活后，硬件返回，解析返回结果
+            case BlufiKey.postCustomData: // hardware response to activation
               if (info.value.toString() == '1') {
                 AppLog.d('Blufi send custom data success');
               } else {
-                _fail(message: 'Blufi 发送自定义数据失败');
+                _fail(message: 'Failed to send Blufi custom data'.tr);
               }
               break;
             case BlufiKey.receiveDeviceCustomData:
@@ -146,7 +149,7 @@ class _PairPage extends State<PairPage> {
     super.initState();
   }
 
-  //发送激活命令
+  // send activation command
   _sendData() {
     String command = 'FC000100';
     AppLog.d('Blufi start sending custom data');
@@ -197,7 +200,7 @@ class _PairPage extends State<PairPage> {
                   case BlufiKey.peripheralConnect:
                     _sendData();
                     break;
-                  case BlufiKey.receiveDeviceCustomData: //激活成功接口失败
+                  case BlufiKey.receiveDeviceCustomData: // activation result
                     FLoading.show();
                     final args = Get.arguments;
                     final nextRoute = args is Map && args['nextRoute'] != null
@@ -248,7 +251,7 @@ class _PairPage extends State<PairPage> {
                 )),
             Center(
               child: Text(
-                '配对状态：$pairInfo',
+                '${'Pairing status'.tr}: $pairInfo',
                 style: FStyle.getBTS(12),
               ),
             )

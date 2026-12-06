@@ -34,16 +34,14 @@ class _FSmartRefresherState extends State<FSmartRefresher> {
           if (mode == LoadStatus.idle) {
             body = Text('Pull up to load more'.tr);
           } else if (mode == LoadStatus.loading) {
-            body = const Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  SizedBox(
-                      width: 25,
-                      height: 25,
-                      child: CircularProgressIndicator(strokeWidth: 3)),
-                  SizedBox(width: 5),
-                  Text('正在加载...')
-                ]);
+            body = Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              const SizedBox(
+                  width: 25,
+                  height: 25,
+                  child: CircularProgressIndicator(strokeWidth: 3)),
+              const SizedBox(width: 5),
+              Text('Loading...'.tr)
+            ]);
           } else if (mode == LoadStatus.canLoading) {
             body = Container();
           } else {

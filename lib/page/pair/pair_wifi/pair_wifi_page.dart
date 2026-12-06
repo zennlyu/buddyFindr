@@ -57,7 +57,7 @@ class _PairWifiPage extends State<PairWifiPage> {
       petId = Get.arguments['pet_id'];
       deviceId = Get.arguments['device_id'];
       AppLog.d(
-          "从 pairPage 传来的 $cid $petId $deviceId ${SessionStore().userToken.userid}");
+          "from pairPage: $cid $petId $deviceId ${SessionStore().userToken.userid}");
     }
     _connectivitySubscription =
         _connectivity.onConnectivityChanged.listen(_updateConnectionStatus);
@@ -324,7 +324,7 @@ class _PairWifiPage extends State<PairWifiPage> {
   }
 
   void _goTo() async {
-    //更新项圈数据
+    // refresh collar data
     if (FUtil.isNotEmptyList(SessionStore().userInfo.wifis ?? [])) {
       if ((SessionStore().userInfo.wifis ?? [])
           .map((e) => e.name)
@@ -337,9 +337,9 @@ class _PairWifiPage extends State<PairWifiPage> {
     }
     await PetStore().loadCollars();
     eventBus.fire(UpdateCollarListEvent());
-    //设置完成跳转
+    // navigate after setup
     if (Get.arguments != null && Get.arguments['form'] == FRoute.pairWifi) {
-      //来自修改
+      // from edit flow
       Get.back();
       Get.back();
     } else {

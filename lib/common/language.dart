@@ -191,6 +191,13 @@ class Language extends Translations {
           'Not connected': 'Not connected',
           'User Agreement and Privacy Policy':
               'User Agreement and Privacy Policy',
+          'Simplified Chinese': 'Simplified Chinese',
+          'Feature not available yet': 'Feature not available yet',
+          'User Agreement': 'User Agreement',
+          'Feedback': 'Feedback',
+          'Pairing status': 'Pairing status',
+          'Failed to send Blufi custom data':
+              'Failed to send Blufi custom data',
           'Cat Info': 'Cat Info'
         },
         'zh_CN': {
@@ -334,6 +341,12 @@ class Language extends Translations {
           'Reset failed': '复位失败',
           'Not connected': '未连接',
           'User Agreement and Privacy Policy': '用户协议及隐私政策',
+          'Simplified Chinese': '简体中文',
+          'Feature not available yet': '该功能暂未开放',
+          'User Agreement': '用户协议',
+          'Feedback': '意见反馈',
+          'Pairing status': '配对状态',
+          'Failed to send Blufi custom data': '蓝牙发送数据失败',
           'Cat Info': '信息',
         }
       };

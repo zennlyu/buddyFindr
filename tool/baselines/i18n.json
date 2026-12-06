@@ -1,15 +1,1 @@
-{
-  "lib/base_widget/f_pickers.dart": 4,
-  "lib/base_widget/f_smart_refresher.dart": 4,
-  "lib/page/general/general_logic.dart": 4,
-  "lib/page/help/help_page.dart": 4,
-  "lib/page/login/login_logic.dart": 4,
-  "lib/page/login/login_page.dart": 4,
-  "lib/page/login/login_welcome_page.dart": 8,
-  "lib/page/pair/pair_page.dart": 13,
-  "lib/page/pair/pair_wifi/pair_wifi_page.dart": 4,
-  "lib/page/pair/pair_wifi_first/pair_wifi_first_page.dart": 4,
-  "lib/page/register/account/account_logic.dart": 6,
-  "lib/page/register/register_logic.dart": 12,
-  "lib/page/setting_status_default/setting_status_default_page.dart": 9
-}
+{}

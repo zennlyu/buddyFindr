@@ -25,7 +25,7 @@ class RegisterLogic extends GetxController {
     lang.value =
         StorageManager.sharedPreferences.getString(FStorageKey.language) ==
                 'zh_CN'
-            ? '简体中文'
+            ? 'Simplified Chinese'.tr
             : 'English';
     zoneList.value = await FComposer.compose<List<ZoneInfo>>(FService.zones(),
             FRequestCallback(parse: (data) {
@@ -36,10 +36,10 @@ class RegisterLogic extends GetxController {
     super.onInit();
   }
 
-  //类型切换
+  // type switch
   selectType(RegisterType v) {}
 
-  //输入框
+  // input field
   input(v) {
     if (registerType.value == RegisterType.phone) {
       phoneText.value = v;
@@ -53,13 +53,13 @@ class RegisterLogic extends GetxController {
   }
 
   sign() async {
-    //发送短信
+    // send SMS
     if (registerType.value == RegisterType.phone) {
       if (FUtil.isEmptyString(phoneText.value)) {
         FTips.toast('Please Input Phone Number'.tr);
         return;
       }
-      FTips.toast('接口暂未开放完成');
+      FTips.toast('Feature not available yet'.tr);
       FRoute.push(FRoute.registerCode,
           arguments: {'zone': selectZone.value, 'phone': phoneText.value},
           result: (r) {

@@ -44,7 +44,7 @@ class LoginLogic extends GetxController {
     lang.value =
         StorageManager.sharedPreferences.getString(FStorageKey.language) ==
                 'zh_CN'
-            ? '简体中文'
+            ? 'Simplified Chinese'.tr
             : 'English';
     zoneList.value = await FComposer.compose<List<ZoneInfo>>(FService.zones(),
             FRequestCallback(parse: (data) {
@@ -55,7 +55,7 @@ class LoginLogic extends GetxController {
     super.onInit();
   }
 
-  //输入框
+  // input field
   inputAccount(v) {
     account.value = v;
   }
@@ -73,7 +73,7 @@ class LoginLogic extends GetxController {
   //   code.value = v;
   // }
 
-  //协议勾选
+  // agreement checkbox
   clickAgree() {
     agree.value = !(agree.value);
   }

@@ -31,7 +31,7 @@ class HelpPage extends StatelessWidget {
                   SizedBox(height: 360.w),
                   GestureDetector(
                     onTap: () {
-                      FTips.toast('意见反馈');
+                      FTips.toast('Feedback'.tr);
                     },
                     child: Padding(
                         padding: EdgeInsets.only(left: 33.w),

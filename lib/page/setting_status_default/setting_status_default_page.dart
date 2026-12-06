@@ -17,7 +17,7 @@ import 'package:followcat/core/subscriptions.dart';
 
 EventBus eventBusCollarIndex = EventBus();
 
-//自己的猫，可以编辑
+// own cat: editable
 class SettingStatusDefaultPage extends StatefulWidget {
   final Function openEndDrawer;
   const SettingStatusDefaultPage(this.openEndDrawer, {super.key});
@@ -42,7 +42,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
     eventBus.fire(UpdateCollarEvent());
     AppLog.d('default pet: ${PetStore().defaultPetInfo.petId}');
     AppLog.d(
-        "默认猫没有绑定项圈: ${PetStore().notCollarPetInfoList.contains(PetStore().defaultPetInfo)}");
+        "default cat has no collar: ${PetStore().notCollarPetInfoList.contains(PetStore().defaultPetInfo)}");
     AppLog.d('pets without collar: ${PetStore().notCollarPetInfoList.length}');
     bind(eventBus.on<SwitchPetChatEvent>(), (event) async {
       if (PetStore().collarList.isNotEmpty) {
@@ -210,7 +210,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
 
   @override
   dispose() {
-    eventDiscript?.cancel(); // State销毁时，清理注册
+    eventDiscript?.cancel(); // clean up on dispose
     cancelAll();
     super.dispose();
   }
@@ -250,7 +250,8 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
                                       width: 35.w,
                                       height: 35.w,
                                       decoration: BoxDecoration(
-                                        color: FColor.colorGrayD9D9D9, // 背景色
+                                        color: FColor
+                                            .colorGrayD9D9D9, // background
                                         borderRadius:
                                             BorderRadius.circular((18)),
                                       ),
@@ -309,7 +310,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
                                 width: 150,
                                 height: 150,
                                 decoration: BoxDecoration(
-                                    color: FColor.white, // 背景色
+                                    color: FColor.white, // background
                                     borderRadius: BorderRadius.circular((18)),
                                     boxShadow: <BoxShadow>[
                                       BoxShadow(
@@ -355,7 +356,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
                     ],
                   ))
                 : PetStore().isNotCollarPet(PetStore().defaultPetInfo.petId)
-                    // 未绑定
+                    // unbound
                     ? SingleChildScrollView(
                         child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -382,8 +383,8 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
                                           width: 35.w,
                                           height: 35.w,
                                           decoration: BoxDecoration(
-                                            color:
-                                                FColor.colorGrayD9D9D9, // 背景色
+                                            color: FColor
+                                                .colorGrayD9D9D9, // background
                                             borderRadius:
                                                 BorderRadius.circular((18)),
                                           ),
@@ -445,7 +446,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
                                     width: 150,
                                     height: 150,
                                     decoration: BoxDecoration(
-                                        color: FColor.white, // 背景色
+                                        color: FColor.white, // background
                                         borderRadius:
                                             BorderRadius.circular((18)),
                                         boxShadow: <BoxShadow>[
@@ -493,7 +494,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
                         ],
                       ))
                     : PetStore().defaultCollarInfo.online == false
-                        // 离线
+                        // offline
                         ? SingleChildScrollView(
                             child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -521,7 +522,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
                                               height: 35.w,
                                               decoration: BoxDecoration(
                                                 color: FColor
-                                                    .colorGrayD9D9D9, // 背景色
+                                                    .colorGrayD9D9D9, // background
                                                 borderRadius:
                                                     BorderRadius.circular((18)),
                                               ),
@@ -585,7 +586,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
-                                          color: FColor.white, // 背景色
+                                          color: FColor.white, // background
                                           borderRadius:
                                               BorderRadius.circular((18)),
                                           boxShadow: <BoxShadow>[
@@ -641,7 +642,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
                                         width: 150,
                                         height: 150,
                                         decoration: BoxDecoration(
-                                            color: FColor.white, // 背景色
+                                            color: FColor.white, // background
                                             borderRadius:
                                                 BorderRadius.circular((18)),
                                             boxShadow: <BoxShadow>[
@@ -689,7 +690,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
                               ),
                             ],
                           ))
-                        // 在线
+                        // online
                         : SingleChildScrollView(
                             child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -717,7 +718,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
                                               height: 35.w,
                                               decoration: BoxDecoration(
                                                 color: FColor
-                                                    .colorGrayD9D9D9, // 背景色
+                                                    .colorGrayD9D9D9, // background
                                                 borderRadius:
                                                     BorderRadius.circular((18)),
                                               ),
@@ -790,7 +791,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
-                                          color: FColor.white, // 背景色
+                                          color: FColor.white, // background
                                           borderRadius:
                                               BorderRadius.circular((18)),
                                           boxShadow: <BoxShadow>[
@@ -846,7 +847,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
-                                          color: FColor.white, // 背景色
+                                          color: FColor.white, // background
                                           borderRadius:
                                               BorderRadius.circular((18)),
                                           boxShadow: <BoxShadow>[
@@ -957,7 +958,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
-                                          color: FColor.white, // 背景色
+                                          color: FColor.white, // background
                                           borderRadius:
                                               BorderRadius.circular((18)),
                                           boxShadow: <BoxShadow>[
@@ -1020,7 +1021,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
-                                          color: FColor.white, // 背景色
+                                          color: FColor.white, // background
                                           borderRadius:
                                               BorderRadius.circular((18)),
                                           boxShadow: <BoxShadow>[

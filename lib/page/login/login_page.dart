@@ -30,10 +30,10 @@ class _LoginPage extends State<LoginPage> {
   void initState() {
     recognizerHelp.onTap = () {
       Navigator.of(context).push(CupertinoPageRoute(builder: (context) {
-        return const WebPage(
+        return WebPage(
           initialUrl:
               'http://www.bgwxc.com/module/article/article.php?tid=5&aid=2',
-          title: '用户协议',
+          title: 'User Agreement'.tr,
         );
       }));
     };
@@ -80,10 +80,10 @@ class _LoginPage extends State<LoginPage> {
   //     String pid = await DeviceId.platformUid;
   //     AppLog.d('pid  =$pid');
   //     logic.otherLogin({
-  //       "third_access_token": googleAuth.idToken, //第三方登录access_token
-  //       "channel": 2, //登录渠道，1：FB；2：GOOGLE
-  //       "avt": user.photoURL, //第三方头像base64编码
-  //       "pid": pid //手机唯一标识
+  //       "third_access_token": googleAuth.idToken, // third-party access token
+  //       "channel": 2, // login channel, 1=FB, 2=GOOGLE
+  //       "avt": user.photoURL, // third-party avatar (base64)
+  //       "pid": pid // device id
   //     });
   //   } catch (e) {
   //     AppLog.d('lzh $e');
@@ -142,13 +142,13 @@ class _LoginPage extends State<LoginPage> {
           //                                 .platformUid;
           //                             logic.otherLogin({
           //                               "third_access_token": token,
-          //                               //第三方登录access_token
+          //                               // third-party access token
           //                               "channel": 1,
-          //                               //登录渠道，1：FB；2：GOOGLE
+          //                               // login channel, 1=FB, 2=GOOGLE
           //                               "avt": avt,
-          //                               //第三方头像base64编码
+          //                               // third-party avatar (base64)
           //                               "pid": pid
-          //                               //手机唯一标识
+          //                               // device id
           //                             });
           //                           });
           //                     },
