@@ -15,7 +15,6 @@
   "lib/page/cat_lost_main/cat_lost_detail_page.dart": 1,
   "lib/page/cat_lost_publish/cat_lost_location_selected_page.dart": 2,
   "lib/page/cat_lost_publish/cat_lost_publish_page.dart": 6,
-  "lib/page/change_hotspot/change_hotspot_page.dart": 1,
   "lib/page/change_wifi/change_wifi_page.dart": 1,
   "lib/page/chat/chat_page.dart": 1,
   "lib/page/chat/official_chat_page.dart": 4,
@@ -40,7 +39,6 @@
   "lib/page/setting/setting_page.dart": 7,
   "lib/page/setting_cellular/round_check_box.dart": 4,
   "lib/page/setting_cellular/setting_cellular_page.dart": 2,
-  "lib/page/setting_pace/setting_pace_page.dart": 2,
   "lib/page/setting_pop_up/setting_pop_up_page.dart": 1,
   "lib/page/setting_status_default/setting_status_default_page.dart": 8
 }

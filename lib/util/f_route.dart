@@ -7,7 +7,6 @@ import 'package:followcat/page/cat_detail/cat_detail_page.dart';
 import 'package:followcat/page/cat_detail/other_cat_detail/other_cat_detail_page.dart';
 import 'package:followcat/page/cat_info/cat_info_page.dart';
 import 'package:followcat/page/cat_register/cat_register_page.dart';
-import 'package:followcat/page/change_hotspot/change_hotspot_page.dart';
 import 'package:followcat/page/change_wifi/change_wifi_page.dart';
 import 'package:followcat/page/chat/chat_page.dart';
 import 'package:followcat/page/dash_board/dash_board.dart';
@@ -27,9 +26,7 @@ import 'package:followcat/page/register/register_page.dart';
 import 'package:followcat/page/reset_password/reset_password_page.dart';
 import 'package:followcat/page/setting/setting_page.dart';
 import 'package:followcat/page/setting_collar/setting_collar_page.dart';
-import 'package:followcat/page/setting_pace/setting_pace_page.dart';
 import 'package:followcat/page/splash_page.dart';
-import 'package:followcat/page/cat_lost_item/cat_lost_item_page.dart';
 import 'package:followcat/page/cat_lost_publish/cat_lost_publish_page.dart';
 import 'package:followcat/page/setting_cellular/setting_cellular_page.dart';
 import 'package:followcat/page/device_rename/device_rename.dart';
@@ -72,9 +69,7 @@ class FRoute {
   static const String pairWifi = '/pairWifi';
   static const String pairWifiFirst = '/pairWifiFirst';
   static const String changeWifi = '/changeWifi';
-  static const String changeHotspot = '/changeHotspot';
   static const String catLostPublish = '/catLostPublish';
-  static const String catLostItem = '/catLostItem';
   static const String catLostMain = '/catLostMain';
 
   static const String locationSelected = '/LocationSelectedPage';
@@ -83,7 +78,6 @@ class FRoute {
 
   static const String settingCellular = '/setting_cellular';
   static const String settingCollar = '/setting_collar';
-  static const String settingPace = '/setting_pace';
   static const String dashBoard = '/dashBoard';
   static const String deviceRename = '/device_rename';
   static const String deviceSoftwareVersion = '/device_software_version';
@@ -129,7 +123,6 @@ class FRoute {
     GetPage(name: pairWifiFirst, page: () => const PairWifiFirstPage()),
     GetPage(name: light, page: () => LightPage()),
     GetPage(name: changeWifi, page: () => const ChangeWifiPage()),
-    GetPage(name: changeHotspot, page: () => const ChangeHotspotPage()),
     GetPage(name: catRegister, page: () => const CatRegisterPage()),
     GetPage(name: catUserRegister, page: () => const UserCatRegisterPage()),
     GetPage(name: account, page: () => AccountPage()),
@@ -140,7 +133,6 @@ class FRoute {
     GetPage(name: otherAllCatInfo, page: () => OtherAllCatInfoPage()),
     GetPage(name: setting, page: () => SettingPage(() => {})),
     GetPage(name: settingCellular, page: () => const SettingCellularPage()),
-    GetPage(name: settingPace, page: () => const SettingPacePage()),
     GetPage(name: dashBoard, page: () => const DashBoard()),
     GetPage(name: deviceRename, page: () => const DeviceRenamePage()),
     GetPage(
@@ -151,10 +143,6 @@ class FRoute {
     GetPage(name: help, page: () => HelpPage()),
     GetPage(name: accountSecurity, page: () => AccountSecurityPage()),
     GetPage(name: bindEmail, page: () => const BindEmailPage()),
-    GetPage(
-      name: catLostItem,
-      page: () => const CatLostItemPage(),
-    ),
     GetPage(
       name: catLostPublish,
       page: () => const CatLostPublishPage(),
