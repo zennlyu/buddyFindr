@@ -983,3 +983,14 @@
 - 页面不再 import shim；Get.put 45→44，shim importers 109→108；analyze 0。
 
 **APP-01 仍 active**：下一步 chat/device 其余页面。
+
+---
+
+## Round 77 — 2026-12-06 · APP-01 chat 切片
+
+- `ChatPageLogic` 只是把 `Get.arguments` 拷贝到字段，无状态；
+- `ChatPage` 直接解析参数，`OfficialChatPage` 删除未使用的实例；
+- 删除 `chat_page_logic.dart`；
+- App 文件 195→194；shim importers 108→106；Get.put 44→42；analyze 0。
+
+**APP-01 仍 active**：下一步 device/change_wifi、message。
