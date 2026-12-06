@@ -8,7 +8,7 @@ import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -111,40 +111,42 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() => Scaffold(
-        backgroundColor: FColor.white,
-        appBar: const FAppBar(
-          title: "Publish Lost",
-        ),
-        body: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.only(left: 25.0, right: 25.0),
-                children: [
-                  ...contactsItem(),
-                  ...lostedpetsItem(),
-                  ...lostDescItem(),
-                  ...lostDateItem(),
-                  ...rewardsItem(),
-                  const SizedBox(height: 40),
-                  ButtonWidget(
-                    title: 'Save'.tr,
-                    margin: const EdgeInsets.symmetric(vertical: 23),
-                    // color: FColor.colorBlue4D5DFA,
-                    radius: 30,
-                    color: FColor.colorBlue6C8AF4,
-                    onTap: () {
-                      publishLostData();
-                      // FRoute.push(FRoute.catLostMain);
-                    },
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
+            backgroundColor: FColor.white,
+            appBar: const FAppBar(
+              title: "Publish Lost",
+            ),
+            body: Column(
+              children: [
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.only(left: 25.0, right: 25.0),
+                    children: [
+                      ...contactsItem(),
+                      ...lostedpetsItem(),
+                      ...lostDescItem(),
+                      ...lostDateItem(),
+                      ...rewardsItem(),
+                      const SizedBox(height: 40),
+                      ButtonWidget(
+                        title: 'Save'.tr,
+                        margin: const EdgeInsets.symmetric(vertical: 23),
+                        // color: FColor.colorBlue4D5DFA,
+                        radius: 30,
+                        color: FColor.colorBlue6C8AF4,
+                        onTap: () {
+                          publishLostData();
+                          // FRoute.push(FRoute.catLostMain);
+                        },
+                      ),
+                      const SizedBox(height: 80),
+                    ],
                   ),
-                  const SizedBox(height: 80),
-                ],
-              ),
-            )
-          ],
-        )));
+                )
+              ],
+            )));
   }
 
   List<Widget> contactsItem() {
@@ -600,12 +602,13 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                                 onTap: () {
                                   FPickers.show(
                                       context,
-                                      logic.zoneList
+                                      logic.zoneList.value
                                           .map((element) => element.toString())
                                           .toList(),
                                       logic.selectZone.value.zone!, (s) {
-                                    logic.changeZone(logic.zoneList.firstWhere(
-                                        (element) => element.toString() == s));
+                                    logic.changeZone(logic.zoneList.value
+                                        .firstWhere((element) =>
+                                            element.toString() == s));
                                   });
                                 },
                                 child: Row(
