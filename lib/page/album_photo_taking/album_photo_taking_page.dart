@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'package:flutter/cupertino.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 
 import 'package:flutter/material.dart';
@@ -47,7 +46,6 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
   int pngTimerNum = 0;
   var flash1 = 2;
   var flash_color;
-  late FToast fToast;
   var timeout = const Duration(seconds: 4);
   final albumLogic = Get.put(AlbumLogic());
 
@@ -291,10 +289,6 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
           )),
     );
 
-    fToast.showToast(
-      child: toast,
-      gravity: ToastGravity.BOTTOM,
-      toastDuration: Duration(milliseconds: 1500),
-    );
+    FTips.widget(toast, durationMs: 1500);
   }
 }

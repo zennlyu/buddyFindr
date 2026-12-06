@@ -24,6 +24,16 @@ class FTips {
     );
   }
 
+  /// Shows a custom toast widget (replaces the direct fluttertoast usage).
+  static void widget(Widget child,
+      {int durationMs = 1500, bool atBottom = true}) {
+    showToastWidget(
+      child,
+      duration: Duration(milliseconds: durationMs),
+      position: atBottom ? ToastPosition.bottom : ToastPosition.center,
+    );
+  }
+
   static void snackBar(String title, String message) {
     Get.snackbar(
       title ?? '',

@@ -14,7 +14,6 @@ dependencies:
 
   dio: ^5.4.0
   http: ^1.6.0
-  path: ^1.9.1
   path_provider: ^2.1.6
   # GetX removed (author abandoned). All 66 GetxControllers / 303 .obs / 45 Obx
   # now resolve through the self-owned zero-dependency compat shim at
@@ -24,7 +23,6 @@ dependencies:
   # logger & logger_flutter: logger_flutter 0.7.1 has no null safety and was unused (only logger used).
   # logger upgraded 0.7.0 -> ^2.0.2 (null-safe). Logger().d() API still works.
   logger: ^2.0.2+1
-  fluttertoast: ^8.2.4
   # device_info removed — uses V1 Android embedding (Registrar), removed from
   # modern Flutter engine. Replaced with device_info_plus.
   pull_to_refresh: ^2.0.0

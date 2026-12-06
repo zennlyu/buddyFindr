@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/base_widget/image_draw.dart';
@@ -58,7 +57,6 @@ class FindLogic extends GetxController {
   final info = NetworkInfo();
   bool areWeInOfflineMode = false;
   int portIListenOn = 8081; //0 is random
-  late FToast fToast;
   String wifi_name = "";
   String wifi_ip = "";
   String wifi_ipv6 = "";

@@ -1,4 +1,3 @@
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/f_tips.dart';
@@ -28,7 +27,6 @@ class SettingPage extends StatefulWidget {
 
 class _SettingPage extends State<SettingPage> {
   late Function openEndDrawer;
-  late FToast fToast;
   late String toast;
   final logic = Get.put(SettingLogic());
   TapGestureRecognizer recognizerLogin = TapGestureRecognizer();
@@ -43,8 +41,6 @@ class _SettingPage extends State<SettingPage> {
       Get.back();
     };
     super.initState();
-    fToast = FToast();
-    fToast.init(context);
   }
 
   @override
@@ -74,11 +70,7 @@ class _SettingPage extends State<SettingPage> {
           )),
     );
 
-    fToast.showToast(
-      child: toast,
-      gravity: ToastGravity.BOTTOM,
-      toastDuration: Duration(milliseconds: 2000),
-    );
+    FTips.widget(toast, durationMs: 2000);
   }
 
   @override

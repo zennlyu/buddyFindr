@@ -2,7 +2,7 @@ import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
+import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'help_logic.dart';
@@ -29,7 +29,7 @@ class HelpPage extends StatelessWidget {
                   SizedBox(height: 360.w),
                   GestureDetector(
                     onTap: () {
-                      Fluttertoast.showToast(msg: '意见反馈');
+                      FTips.toast('意见反馈');
                     },
                     child: Padding(
                         padding: EdgeInsets.only(left: 33.w),
