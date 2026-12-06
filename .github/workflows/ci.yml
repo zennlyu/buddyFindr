@@ -56,8 +56,8 @@ jobs:
       - name: Format check
         run: dart format --output=none --set-exit-if-changed lib test
 
-      - name: Analyze (errors and warnings fatal)
-        run: flutter analyze --no-fatal-infos
+      - name: Analyze (zero diagnostics policy)
+        run: flutter analyze --fatal-infos
 
       - name: Test
         run: flutter test
