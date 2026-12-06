@@ -994,3 +994,13 @@
 - App 文件 195→194；shim importers 108→106；Get.put 44→42；analyze 0。
 
 **APP-01 仍 active**：下一步 device/change_wifi、message。
+
+---
+
+## Round 78 — 2026-12-06 · APP-01 message 切片
+
+- `MessagePage` 自持 `MessageLogic`，`start()`/`close()` 生命周期；
+- `GetBuilder` 改 `AnimatedBuilder`，`ctrl.percent` 改 `logic.percent`；
+- 页面不再 import shim；shim importers 106→105；Get.put 42→41；analyze 0。
+
+**APP-01 仍 active**：下一步 `change_wifi`，然后剩余页面。
