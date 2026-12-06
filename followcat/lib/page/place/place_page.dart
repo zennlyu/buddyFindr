@@ -73,7 +73,6 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
     for (final subscription in _subscriptions) {
       subscription.cancel();
     }
-    Get.delete<PlaceLogic>();
     super.dispose();
   }
 

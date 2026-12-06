@@ -15,17 +15,25 @@ class PetProfilePickerPage extends StatefulWidget {
 }
 
 class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
+  final PetProfilePickerLogic logic = PetProfilePickerLogic();
+
+  @override
+  void initState() {
+    super.initState();
+    logic.start();
+  }
+
   @override
   void dispose() {
-    Get.delete<PetProfilePickerLogic>();
+    logic.close();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<PetProfilePickerLogic>(
-        init: PetProfilePickerLogic(),
-        builder: (ctrl) => Obx(() => Scaffold(
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Obx(() => Scaffold(
             appBar: const FAppBar(title: "Pick a profile"),
             backgroundColor: FColor.white,
             body: Column(
@@ -46,7 +54,7 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                             style: FStyle.getHTS(12, color: FColor.white),
                             title: 'Pick',
                             onTap: () {
-                              Navigator.of(context).pop(ctrl.imagesUrl.value);
+                              Navigator.of(context).pop(logic.imagesUrl.value);
                             },
                           ),
                         )
@@ -55,7 +63,7 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                 Center(
                   child: FImage(
                     'assets/icons_v2.1/maomao.png',
-                    url: ctrl.imagesUrl.value,
+                    url: logic.imagesUrl.value,
                     radius: 0,
                     width: 160,
                     height: 160,
@@ -81,14 +89,14 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                             ),
                             GestureDetector(
                               onTap: () {
-                                ctrl.getPetAvatars(1);
+                                logic.getPetAvatars(1);
                               },
                               child: SizedBox(
                                 width: 50,
                                 height: 50,
                                 child: FSvgImage(
-                                  ctrl.imgArray[0],
-                                  color: ctrl.iconIndex.value == 1
+                                  logic.imgArray[0],
+                                  color: logic.iconIndex.value == 1
                                       ? FColor.brandBlue
                                       : FColor.colorGray808080,
                                 ),
@@ -96,14 +104,14 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                             ),
                             GestureDetector(
                               onTap: () {
-                                ctrl.getPetAvatars(2);
+                                logic.getPetAvatars(2);
                               },
                               child: SizedBox(
                                 width: 50,
                                 height: 50,
                                 child: FSvgImage(
-                                  ctrl.imgArray[1],
-                                  color: ctrl.iconIndex.value == 2
+                                  logic.imgArray[1],
+                                  color: logic.iconIndex.value == 2
                                       ? FColor.brandBlue
                                       : FColor.colorGray808080,
                                 ),
@@ -111,14 +119,14 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                             ),
                             GestureDetector(
                               onTap: () {
-                                ctrl.getPetAvatars(3);
+                                logic.getPetAvatars(3);
                               },
                               child: SizedBox(
                                 width: 50,
                                 height: 50,
                                 child: FSvgImage(
-                                  ctrl.imgArray[2],
-                                  color: ctrl.iconIndex.value == 3
+                                  logic.imgArray[2],
+                                  color: logic.iconIndex.value == 3
                                       ? FColor.brandBlue
                                       : FColor.colorGray808080,
                                 ),
@@ -126,14 +134,14 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                             ),
                             GestureDetector(
                               onTap: () {
-                                ctrl.getPetAvatars(4);
+                                logic.getPetAvatars(4);
                               },
                               child: SizedBox(
                                 width: 50,
                                 height: 50,
                                 child: FSvgImage(
-                                  ctrl.imgArray[3],
-                                  color: ctrl.iconIndex.value == 4
+                                  logic.imgArray[3],
+                                  color: logic.iconIndex.value == 4
                                       ? FColor.brandBlue
                                       : FColor.colorGray808080,
                                 ),
@@ -141,14 +149,14 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                             ),
                             GestureDetector(
                               onTap: () {
-                                ctrl.getPetAvatars(5);
+                                logic.getPetAvatars(5);
                               },
                               child: SizedBox(
                                 width: 50,
                                 height: 50,
                                 child: FSvgImage(
-                                  ctrl.imgArray[4],
-                                  color: ctrl.iconIndex.value == 5
+                                  logic.imgArray[4],
+                                  color: logic.iconIndex.value == 5
                                       ? FColor.brandBlue
                                       : FColor.colorGray808080,
                                 ),
@@ -171,19 +179,19 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                   child: GridView.builder(
                       padding: EdgeInsets.zero,
                       shrinkWrap: true,
-                      itemCount: ctrl.images.length,
+                      itemCount: logic.images.length,
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: ctrl.images.length == 18 ? 3 : 4,
+                          crossAxisCount: logic.images.length == 18 ? 3 : 4,
                           mainAxisSpacing: 15,
                           crossAxisSpacing: 15),
                       itemBuilder: (context, index) {
                         return GestureDetector(
                           onTap: () {
-                            ctrl.imagesUrl.value = ctrl.images[index];
+                            logic.imagesUrl.value = logic.images[index];
                           },
                           child: FImage(
                             "",
-                            url: ctrl.images[index],
+                            url: logic.images[index],
                           ),
                         );
                       }),

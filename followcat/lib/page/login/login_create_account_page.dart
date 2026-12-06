@@ -19,9 +19,9 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<CreateAccountLogic>(
-      init: CreateAccountLogic(),
-      builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+      animation: logic,
+      builder: (context, _) => Scaffold(
           backgroundColor: FColor.white,
           appBar: const FAppBar(),
           body: Stack(

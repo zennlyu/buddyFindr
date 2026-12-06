@@ -20,12 +20,24 @@ class RescuePage extends StatefulWidget {
 }
 
 class _RescuePageState extends State<RescuePage> {
+  final RescueLogic logic = RescueLogic();
+  @override
+  void initState() {
+    super.initState();
+    logic.start();
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<RescueLogic>(
-        tag: "${DateTime.now().millisecondsSinceEpoch}RescueLogic",
-        init: RescueLogic(),
-        builder: (ctrl) => Obx(() => Scaffold(
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Obx(() => Scaffold(
             appBar: const FAppBar(
               title: "Rescue",
             ),
@@ -44,7 +56,7 @@ class _RescuePageState extends State<RescuePage> {
                       children: [
                         InkWell(
                           onTap: () {
-                            ctrl.setType(RescueType.mine);
+                            logic.setType(RescueType.mine);
                           },
                           child: Container(
                             width: 80,
@@ -52,25 +64,26 @@ class _RescuePageState extends State<RescuePage> {
                             margin: const EdgeInsets.only(right: 5),
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: ctrl.currentType.value == RescueType.mine
+                              color: logic.currentType.value == RescueType.mine
                                   ? FColor.colorYellowFFB40C
                                   : Colors.transparent,
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: Text(
-                              "${ctrl.mineList.length} Mine",
+                              "${logic.mineList.length} Mine",
                               style: FStyle.getHTS(
                                 12,
-                                color: ctrl.currentType.value == RescueType.mine
-                                    ? FColor.white
-                                    : FColor.colorGrayB2B2B2,
+                                color:
+                                    logic.currentType.value == RescueType.mine
+                                        ? FColor.white
+                                        : FColor.colorGrayB2B2B2,
                               ),
                             ),
                           ),
                         ),
                         InkWell(
                           onTap: () {
-                            ctrl.setType(RescueType.saved);
+                            logic.setType(RescueType.saved);
                           },
                           child: Container(
                             width: 80,
@@ -78,17 +91,17 @@ class _RescuePageState extends State<RescuePage> {
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
                                 color:
-                                    ctrl.currentType.value == RescueType.saved
+                                    logic.currentType.value == RescueType.saved
                                         ? FColor.colorYellowFFB40C
                                         : Colors.transparent,
                                 borderRadius: BorderRadius.circular(16)),
                             child: Text(
-                              "${ctrl.saveList.length}  Rescuing ",
+                              "${logic.saveList.length}  Rescuing ",
                               style: FStyle.getHTS(12,
-                                  color:
-                                      ctrl.currentType.value == RescueType.saved
-                                          ? FColor.white
-                                          : FColor.colorGrayB2B2B2),
+                                  color: logic.currentType.value ==
+                                          RescueType.saved
+                                      ? FColor.white
+                                      : FColor.colorGrayB2B2B2),
                             ),
                           ),
                         ),
@@ -99,16 +112,16 @@ class _RescuePageState extends State<RescuePage> {
                         context: context,
                         removeTop: true,
                         child: ListView.builder(
-                            itemCount: FUtil.lengthOfList(ctrl.petList),
+                            itemCount: FUtil.lengthOfList(logic.petList),
                             itemBuilder: (context, index) {
                               return RemoveItem(
-                                ctrl.currentType.value == RescueType.mine
-                                    ? _mineItem(ctrl.petList[index], ctrl)
-                                    : _saveItem(ctrl.petList[index], ctrl),
+                                logic.currentType.value == RescueType.mine
+                                    ? _mineItem(logic.petList[index], logic)
+                                    : _saveItem(logic.petList[index], logic),
                                 index,
                                 remove: (v) {
-                                  LostPetGpsInfo info = ctrl.petList[v];
-                                  ctrl.deletedLostInfo(info.petId);
+                                  LostPetGpsInfo info = logic.petList[v];
+                                  logic.deletedLostInfo(info.petId);
                                 },
                               );
                             })))
@@ -116,7 +129,7 @@ class _RescuePageState extends State<RescuePage> {
             ))));
   }
 
-  Widget _mineItem(LostPetGpsInfo info, RescueLogic ctrl) {
+  Widget _mineItem(LostPetGpsInfo info, RescueLogic logic) {
     return GestureDetector(
       onTap: () {
         FRoute.push(FRoute.catLostMain, arguments: {"petId": info.petId});
@@ -163,7 +176,7 @@ class _RescuePageState extends State<RescuePage> {
               children: [
                 GestureDetector(
                   onTap: () {
-                    ctrl.changeItemStatus(
+                    logic.changeItemStatus(
                         info.petId!, info.isLost == 1 ? 0 : 1);
                   },
                   child: SizedBox(
@@ -192,7 +205,7 @@ class _RescuePageState extends State<RescuePage> {
     );
   }
 
-  Widget _saveItem(LostPetGpsInfo info, RescueLogic ctrl) {
+  Widget _saveItem(LostPetGpsInfo info, RescueLogic logic) {
     return GestureDetector(
       onTap: () {
         FRoute.push(FRoute.catLostMain, arguments: {"petId": info.petId});
@@ -264,7 +277,7 @@ class _RescuePageState extends State<RescuePage> {
                           maxWidth: 60,
                         ),
                         child: Text(
-                            "${ctrl.getDistance(info.la!, info.lo!)} away",
+                            "${logic.getDistance(info.la!, info.lo!)} away",
                             overflow: TextOverflow.ellipsis,
                             maxLines: 1,
                             style: FStyle.getHTS(11)),
@@ -290,7 +303,7 @@ class _RescuePageState extends State<RescuePage> {
                       content: 'Your Saved will disappear from the list',
                       onOK: () {
                         // logic.following(item.petId);
-                        ctrl.focusLostInfo(info.petId!);
+                        logic.focusLostInfo(info.petId!);
                       },
                       title: 'Unfollow?');
                 },

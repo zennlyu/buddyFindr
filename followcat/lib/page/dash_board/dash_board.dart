@@ -1,6 +1,5 @@
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/page/dash_board/dash_logic.dart';
-import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/common/f_color.dart';
@@ -29,10 +28,24 @@ class DashBoard extends StatefulWidget {
 }
 
 class _DashBoardState extends State<DashBoard> {
+  final DashBoardLogic logic = DashBoardLogic();
+
   @override
-  Widget build(BuildContext context) => GetBuilder<DashBoardLogic>(
-        init: DashBoardLogic(),
-        builder: (ctrl) => Scaffold(
+  void initState() {
+    super.initState();
+    logic.start();
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
           appBar: const FAppBar(title: "Track Setting"),
           body: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -42,13 +55,13 @@ class _DashBoardState extends State<DashBoard> {
                 height: 20,
               ),
               Stack(alignment: AlignmentDirectional.center, children: [
-                ctrl.item.mode == 0
+                logic.item.mode == 0
                     ? const FImage(
                         "assets/icons/watch_light1.png",
                         width: 300,
                         height: 300,
                       )
-                    : ctrl.item.mode == 1
+                    : logic.item.mode == 1
                         ? const FImage(
                             "assets/icons/watch_middle.png",
                             width: 300,
@@ -61,7 +74,7 @@ class _DashBoardState extends State<DashBoard> {
                           ),
               ]),
               Text(
-                "Tracking updates: every ${ctrl.item.mode == 0 ? "1 day" : ctrl.item.mode == 1 ? "1 hour" : "5 seconds"}",
+                "Tracking updates: every ${logic.item.mode == 0 ? "1 day" : logic.item.mode == 1 ? "1 hour" : "5 seconds"}",
                 style: FStyle.getPTS(20),
                 softWrap: true,
                 maxLines: 2,
@@ -71,7 +84,7 @@ class _DashBoardState extends State<DashBoard> {
                 height: 8,
               ),
               Text(
-                "Battery life estimate: ${ctrl.item.mode == 0 ? "30 days" : ctrl.item.mode == 1 ? "7 days" : "2 days"}",
+                "Battery life estimate: ${logic.item.mode == 0 ? "30 days" : logic.item.mode == 1 ? "7 days" : "2 days"}",
                 style: FStyle.getPTS(20),
                 softWrap: true,
                 maxLines: 2,
@@ -99,9 +112,10 @@ class _DashBoardState extends State<DashBoard> {
                         child: const Icon(Icons.remove),
                         onTap: () {
                           setState(() {
-                            if (ctrl.item.mode! <= 2 && ctrl.item.mode! >= 1) {
-                              ctrl.item.mode = ctrl.item.mode! - 1;
-                              ctrl.setMode(ctrl.item, ctrl.item.mode!);
+                            if (logic.item.mode! <= 2 &&
+                                logic.item.mode! >= 1) {
+                              logic.item.mode = logic.item.mode! - 1;
+                              logic.setMode(logic.item, logic.item.mode!);
                             }
                           });
                           eventBus.fire(UpdateFrequencyEvent());
@@ -112,10 +126,11 @@ class _DashBoardState extends State<DashBoard> {
                         child: const Icon(Icons.add),
                         onTap: () {
                           setState(() {
-                            if (ctrl.item.mode! <= 1 && ctrl.item.mode! >= 0) {
-                              ctrl.item.mode = ctrl.item.mode! + 1;
+                            if (logic.item.mode! <= 1 &&
+                                logic.item.mode! >= 0) {
+                              logic.item.mode = logic.item.mode! + 1;
                             }
-                            ctrl.setMode(ctrl.item, ctrl.item.mode!);
+                            logic.setMode(logic.item, logic.item.mode!);
                             eventBus.fire(UpdateFrequencyEvent());
                             AppLog.d("eventBusUpdateFrequencyEvent started");
                           });

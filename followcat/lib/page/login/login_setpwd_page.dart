@@ -21,9 +21,9 @@ class _CreateAccountSetPwdPageState extends State<CreateAccountSetPwdPage> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<LoginSetPwdLogic>(
-      init: LoginSetPwdLogic(),
-      builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+      animation: logic,
+      builder: (context, _) => Scaffold(
           backgroundColor: FColor.white,
           appBar: const FAppBar(),
           body: Stack(

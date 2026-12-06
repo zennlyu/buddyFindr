@@ -25,20 +25,32 @@ class CatLostDetailPage extends StatefulWidget {
 }
 
 class _CatLostDetailPageState extends State<CatLostDetailPage> {
+  final CatLostDetailLogic logic = CatLostDetailLogic();
+  @override
+  void initState() {
+    super.initState();
+    logic.start();
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<CatLostDetailLogic>(
-        tag: "${DateTime.now().millisecondsSinceEpoch}CatLostDetailLogic",
-        init: CatLostDetailLogic(),
-        builder: (ctrl) => Obx(() => Scaffold(
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Obx(() => Scaffold(
             appBar: FAppBar(
-              title: ctrl.lostPetInfo.value.title ?? "",
+              title: logic.lostPetInfo.value.title ?? "",
               actions: [
                 Visibility(
                     visible: PetStore()
                             .petInfoList
                             .where((element) =>
-                                element.petId == ctrl.lostPetInfo.value.petId)
+                                element.petId == logic.lostPetInfo.value.petId)
                             .toList()
                             .length ==
                         1,
@@ -54,7 +66,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                         color: FColor.white,
                         onPressed: () {
                           FRoute.push(FRoute.catLostPublish,
-                              arguments: {"lost": ctrl.lostPetInfo.value});
+                              arguments: {"lost": logic.lostPetInfo.value});
                         },
                       ),
                     ))
@@ -68,21 +80,21 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                         context: context,
                         child: ListView(
                           children: [
-                            (ctrl.lostPetInfo.value.photos).isEmpty
+                            (logic.lostPetInfo.value.photos).isEmpty
                                 ? const SizedBox()
                                 : buildSwiperItem(
-                                    ctrl.lostPetInfo.value.photos),
+                                    logic.lostPetInfo.value.photos),
                             const SizedBox(
                               height: 5,
                             ),
-                            _lostContentItem(ctrl),
+                            _lostContentItem(logic),
                           ],
                         )))
               ],
             ))));
   }
 
-  Widget _lostContentItem(ctrl) {
+  Widget _lostContentItem(logic) {
     return Container(
       margin: const EdgeInsets.fromLTRB(20, 10, 20, 35),
       padding: const EdgeInsets.only(left: 15, right: 15, top: 15, bottom: 30),
@@ -97,7 +109,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
           ]),
       child: Column(
         children: [
-          _topItem(ctrl),
+          _topItem(logic),
           const SizedBox(
             height: 20,
           ),
@@ -108,8 +120,8 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                 onTap: () {
                   PopupWindow.show(
                       context,
-                      _emailItem(ctrl.lostPetInfo.value.owner ?? "",
-                          ctrl.lostPetInfo.value.email));
+                      _emailItem(logic.lostPetInfo.value.owner ?? "",
+                          logic.lostPetInfo.value.email));
                 },
                 child: Container(
                   decoration: BoxDecoration(
@@ -128,8 +140,8 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                 onTap: () {
                   PopupWindow.show(
                       context,
-                      _callItem(ctrl.lostPetInfo.value.owner ?? "",
-                          "+${ctrl.lostPetInfo.value.zone} ${ctrl.lostPetInfo.value.phone}"));
+                      _callItem(logic.lostPetInfo.value.owner ?? "",
+                          "+${logic.lostPetInfo.value.zone} ${logic.lostPetInfo.value.phone}"));
                 },
                 child: Container(
                   decoration: BoxDecoration(
@@ -153,7 +165,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                " ${ctrl.lostPetInfo.value.title ?? ""}",
+                " ${logic.lostPetInfo.value.title ?? ""}",
                 style: FStyle.getBTS(18,
                     color: FColor.black, fontWeight: FontWeight.bold),
               ),
@@ -168,7 +180,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
             margin: const EdgeInsets.only(top: 10, bottom: 10),
             padding: const EdgeInsets.only(left: 5, right: 5),
             child: Text(
-              "${ctrl.lostPetInfo.value.info ?? ""}",
+              "${logic.lostPetInfo.value.info ?? ""}",
               style: FStyle.getHTS(14, color: FColor.colorBlack4D4D4D),
             ),
           ),
@@ -185,16 +197,16 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                     mapType: MapType.normal,
                     style: FStyle.mapStyle,
                     //  camera position
-                    initialCameraPosition: ctrl.cameraPosition,
+                    initialCameraPosition: logic.cameraPosition,
                     onMapCreated: (GoogleMapController controller) {
-                      ctrl.gMapCtrl.complete(controller);
+                      logic.gMapCtrl.complete(controller);
                       // _controller.complete(controller);
                     },
                   ),
                   Align(
                     child: FImage(
                       "",
-                      url: ctrl.lostPetInfo.value.avt,
+                      url: logic.lostPetInfo.value.avt,
                       width: 40,
                       height: 40,
                       radius: 40,
@@ -205,7 +217,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                     right: 10,
                     left: 10,
                     child: Text(
-                      ctrl.place.value,
+                      logic.place.value,
                       textAlign: TextAlign.center,
                       style: FStyle.getBTS(12, color: FColor.colorGray808080),
                     ),
@@ -217,7 +229,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
     );
   }
 
-  Widget _topItem(ctrl) {
+  Widget _topItem(logic) {
     return Stack(
       children: [
         Row(
@@ -233,14 +245,14 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                       // margin: EdgeInsets.only(top: 39.w, bottom: 20),
                       color: FColor.borderBg,
                       alignment: Alignment.center,
-                      child: ctrl.lostPetInfo.value.avt == null
+                      child: logic.lostPetInfo.value.avt == null
                           ? const SizedBox(
                               width: 100,
                               height: 100,
                             )
                           : FImage(
                               "",
-                              url: ctrl.lostPetInfo.value.avt ?? "",
+                              url: logic.lostPetInfo.value.avt ?? "",
                               width: 80,
                               height: 80,
                               fit: BoxFit.fill,
@@ -259,7 +271,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    ctrl.lostPetInfo.value.name ?? "",
+                    logic.lostPetInfo.value.name ?? "",
                     style: FStyle.getHTS(18,
                         color: FColor.black, fontWeight: FontWeight.bold),
                   ),
@@ -277,7 +289,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                       Text(
                           DateTimeUtil.timeShowEnStr(
                               DateTime.fromMicrosecondsSinceEpoch(
-                                  ctrl.lostPetInfoLostTs.value)),
+                                  logic.lostPetInfoLostTs.value)),
                           style: FStyle.getHTS(12)),
                     ],
                   ),
@@ -296,7 +308,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                             maxWidth: 100,
                           ),
                           child: Text(
-                              "${getDistance(double.parse(ctrl.lostPetInfo.value.la ?? "0.0"), double.parse(ctrl.lostPetInfo.value.lo ?? "0.0"))} away",
+                              "${getDistance(double.parse(logic.lostPetInfo.value.la ?? "0.0"), double.parse(logic.lostPetInfo.value.lo ?? "0.0"))} away",
                               overflow: TextOverflow.ellipsis,
                               maxLines: 1,
                               style: FStyle.getHTS(12))),
@@ -306,7 +318,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                     height: 5,
                   ),
                   Text(
-                    "\$ ${FUtil.rewardShow(ctrl.lostPetInfo.value.reward)}",
+                    "\$ ${FUtil.rewardShow(logic.lostPetInfo.value.reward)}",
                     style: FStyle.getHTS(18,
                         color: FColor.colorYellowFFB40C,
                         fontWeight: FontWeight.bold),

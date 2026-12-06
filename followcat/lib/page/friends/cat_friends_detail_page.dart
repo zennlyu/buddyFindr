@@ -19,13 +19,25 @@ class CatFriendsDetailPage extends StatefulWidget {
 }
 
 class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
+  final CatFriendsDetailLogic logic = CatFriendsDetailLogic();
+  @override
+  void initState() {
+    super.initState();
+    logic.start();
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<CatFriendsDetailLogic>(
-        tag: "${DateTime.now().millisecondsSinceEpoch}CatFriendsDetailLogic",
-        init: CatFriendsDetailLogic(),
-        builder: (ctrl) => Scaffold(
-            appBar: FAppBar(title: ctrl.petInfo.value.name),
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
+            appBar: FAppBar(title: logic.petInfo.value.name),
             backgroundColor: FColor.white,
             body: Obx(
               () => SingleChildScrollView(
@@ -52,8 +64,8 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
                                 topLeft: Radius.circular(15),
                               )),
                           child: Text(
-                            ((ctrl.petInfo.value.status ?? "").isNotEmpty
-                                ? ctrl.petInfo.value.status ?? ""
+                            ((logic.petInfo.value.status ?? "").isNotEmpty
+                                ? logic.petInfo.value.status ?? ""
                                 : "Hello"),
                             style: FStyle.getBTS(14),
                           ),
@@ -63,14 +75,14 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
                   ),
                   Container(
                     margin: const EdgeInsets.only(left: 34, right: 34),
-                    child: _contentItem(ctrl),
+                    child: _contentItem(logic),
                   ),
                   Container(
                     margin:
                         const EdgeInsets.only(left: 34, right: 34, bottom: 20),
-                    child: _infoCardItem(ctrl),
+                    child: _infoCardItem(logic),
                   ),
-                  (ctrl.petInfo.value.photos ?? []).isEmpty
+                  (logic.petInfo.value.photos ?? []).isEmpty
                       ? Padding(
                           padding: EdgeInsets.fromLTRB(20, 0, 20, 390.0.h),
                           child: Row(
@@ -93,13 +105,13 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
                             ],
                           ),
                         )
-                      : buildSwiperItem(ctrl),
+                      : buildSwiperItem(logic),
                 ],
               )),
             )));
   }
 
-  _infoCardItem(CatFriendsDetailLogic ctrl) {
+  _infoCardItem(CatFriendsDetailLogic logic) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -107,28 +119,28 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
           height: 20,
         ),
         Text(
-          ctrl.petInfo.value.name ?? "",
+          logic.petInfo.value.name ?? "",
           style: FStyle.getBTS(16),
         ),
         const SizedBox(
           height: 5,
         ),
         Text(
-          "${(ctrl.petInfo.value.birthday ?? "").isEmpty ? "0" : FUtil.getAgeByBri(DateTime.parse(ctrl.petInfo.value.birthday ?? "2022-10-10"))} years old,${FUtil.getPetWeightUnit(double.parse(ctrl.petInfo.value.weight ?? '0'))}",
+          "${(logic.petInfo.value.birthday ?? "").isEmpty ? "0" : FUtil.getAgeByBri(DateTime.parse(logic.petInfo.value.birthday ?? "2022-10-10"))} years old,${FUtil.getPetWeightUnit(double.parse(logic.petInfo.value.weight ?? '0'))}",
           style: FStyle.getHTS(12),
         ),
         const SizedBox(
           height: 5,
         ),
         Text(
-          "${ctrl.petInfo.value.breed}, ${PetLabels.gender(ctrl.petInfo.value)}",
+          "${logic.petInfo.value.breed}, ${PetLabels.gender(logic.petInfo.value)}",
           style: FStyle.getHTS(12),
         ),
         const SizedBox(
           height: 5,
         ),
         Text(
-          ctrl.selectedPetInfoAddress.value,
+          logic.selectedPetInfoAddress.value,
           style: FStyle.getHTS(12),
         ),
         const SizedBox(
@@ -139,7 +151,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
           children: [
             GestureDetector(
               onTap: () {
-                ctrl.follow();
+                logic.follow();
               },
               child: Container(
                 decoration: BoxDecoration(
@@ -151,7 +163,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
                   width: 15,
                   height: 14,
                   child: FSvgImage(
-                    (ctrl.isFollow.value
+                    (logic.isFollow.value
                         ? 'assets/icons_v2.1/map_heart.svg'
                         : 'assets/icons_v2.1/start_blue.svg'),
                   ),
@@ -160,7 +172,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
             ),
             GestureDetector(
               onTap: () {
-                ctrl.itemChatClick(context);
+                logic.itemChatClick(context);
               },
               child: Container(
                 decoration: BoxDecoration(
@@ -183,7 +195,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
     );
   }
 
-  _contentItem(CatFriendsDetailLogic ctrl) {
+  _contentItem(CatFriendsDetailLogic logic) {
     return Row(
       children: [
         Container(
@@ -195,7 +207,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
               borderRadius: BorderRadius.circular(200),
               child: FImage(
                 '',
-                url: ctrl.petInfo.value.avt,
+                url: logic.petInfo.value.avt,
                 width: 70,
                 height: 70,
               ),
@@ -204,12 +216,12 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
         GestureDetector(
           onTap: () {
             FRoute.push(FRoute.catFriendsPage,
-                arguments: {"catId": ctrl.petInfo.value.petId});
+                arguments: {"catId": logic.petInfo.value.petId});
           },
           child: Column(
             children: [
               Text(
-                '${ctrl.petInfo.value.following}',
+                '${logic.petInfo.value.following}',
                 style: FStyle.getBTS(12),
               ),
               Text(
@@ -225,12 +237,12 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
         GestureDetector(
           onTap: () {
             FRoute.push(FRoute.catFriendsPage,
-                arguments: {"catId": ctrl.petInfo.value.petId});
+                arguments: {"catId": logic.petInfo.value.petId});
           },
           child: Column(
             children: [
               Text(
-                '${ctrl.petInfo.value.follower}',
+                '${logic.petInfo.value.follower}',
                 style: FStyle.getBTS(12),
               ),
               Text(
@@ -268,7 +280,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
   }
 
   //banner 图
-  Widget buildSwiperItem(CatFriendsDetailLogic ctrl) {
+  Widget buildSwiperItem(CatFriendsDetailLogic logic) {
     return SizedBox(
       height: MediaQuery.of(context).size.width,
       child: Swiper(
@@ -279,12 +291,12 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
           return FImage(
             "",
             width: MediaQuery.of(context).size.width,
-            url: ctrl.petInfo.value.photos?[index] ?? '',
+            url: logic.petInfo.value.photos?[index] ?? '',
             fit: BoxFit.fitWidth,
           );
         },
         //条目个数
-        itemCount: ctrl.petInfo.value.photos?.length ?? 0,
+        itemCount: logic.petInfo.value.photos?.length ?? 0,
         // 自动翻页
         autoplay: true,
         // 分页指示

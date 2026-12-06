@@ -186,9 +186,9 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AlbumPhotoTakingLogic>(
-        init: AlbumPhotoTakingLogic(),
-        builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+        animation: Listenable.merge([logic, albumLogic]),
+        builder: (context, _) => Scaffold(
               backgroundColor: FColor.black,
               appBar: AppBar(
                 title: Text(

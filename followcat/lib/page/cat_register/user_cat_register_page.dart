@@ -17,10 +17,12 @@ class UserCatRegisterPage extends StatefulWidget {
 }
 
 class _UserCatRegisterPage extends State<UserCatRegisterPage> {
+  final CatRegisterLogic logic = CatRegisterLogic();
   TapGestureRecognizer recognizerSkip = TapGestureRecognizer();
 
   @override
   void initState() {
+    logic.start();
     recognizerSkip.onTap = () {
       FRoute.push(FRoute.home);
     };
@@ -29,9 +31,9 @@ class _UserCatRegisterPage extends State<UserCatRegisterPage> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<CatRegisterLogic>(
-        init: CatRegisterLogic(),
-        builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
               appBar: const FAppBar(title: "Add Pet"),
               body: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -48,14 +50,14 @@ class _UserCatRegisterPage extends State<UserCatRegisterPage> {
                   ),
                   GestureDetector(
                       onTap: () {
-                        ctrl.changPetType();
+                        logic.changPetType();
                       },
                       child: Center(
                           child: Obx(
                         () => Text(
                           'Cat'.tr,
                           style: FStyle.getBTS(96.sp,
-                              color: ctrl.petCatType.value
+                              color: logic.petCatType.value
                                   ? FColor.textClick
                                   : FColor.colorGrayEBECFA),
                         ),
@@ -70,14 +72,14 @@ class _UserCatRegisterPage extends State<UserCatRegisterPage> {
                   ),
                   GestureDetector(
                       onTap: () {
-                        ctrl.changPetType();
+                        logic.changPetType();
                       },
                       child: Center(
                           child: Obx(
                         () => Text(
                           'Dog'.tr,
                           style: FStyle.getBTS(96.sp,
-                              color: ctrl.petCatType.value
+                              color: logic.petCatType.value
                                   ? FColor.colorGrayEBECFA
                                   : FColor.textClick),
                         ),
@@ -92,7 +94,7 @@ class _UserCatRegisterPage extends State<UserCatRegisterPage> {
                     onTap: () {
                       FRoute.offAndToNamed(FRoute.catInfo, arguments: {
                         'petType':
-                            ctrl.petCatType.value ? PetType.cat : PetType.dog
+                            logic.petCatType.value ? PetType.cat : PetType.dog
                       });
                     },
                   ),
