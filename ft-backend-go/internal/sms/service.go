@@ -14,11 +14,14 @@ import (
 	"errors"
 	"fmt"
 	"math/big"
+	"net/http"
 	"net/mail"
 	"strings"
 	"time"
 
 	"github.com/redis/go-redis/v9"
+
+	"github.com/FurTrax/ft-backend-go/pkg/httpserver"
 	"log/slog"
 )
 
@@ -227,13 +230,17 @@ func (s *RedisCodeStore) CheckAndConsume(ctx context.Context, target, code strin
 	return nil
 }
 
-// Errors.
+// Errors. HTTP-ready sentinels: the handler no longer guesses 429 for every
+// failure (a missing email sender used to surface as rate limiting).
 var (
-	ErrCooldown           = errors.New("verification code sent too recently; wait 60s")
-	ErrDailyLimit         = errors.New("daily verification code limit reached for this target")
-	ErrIPLimit            = errors.New("daily verification code limit reached for this IP")
-	ErrInvalidVCode       = errors.New("invalid verification code")
-	ErrInvalidTarget      = errors.New("invalid verification code target")
-	ErrEmailSenderMissing = errors.New("email sender not configured")
-	ErrSMSSenderMissing   = errors.New("sms sender not configured")
+	ErrCooldown      = httpserver.NewAppError(http.StatusTooManyRequests, "RATE_LIMITED", "verification code sent too recently; wait 60s", nil)
+	ErrDailyLimit    = httpserver.NewAppError(http.StatusTooManyRequests, "RATE_LIMITED", "daily verification code limit reached for this target", nil)
+	ErrIPLimit       = httpserver.NewAppError(http.StatusTooManyRequests, "RATE_LIMITED", "daily verification code limit reached for this IP", nil)
+	ErrInvalidVCode  = httpserver.NewAppError(http.StatusBadRequest, "INVALID_VCODE", "invalid verification code", nil)
+	ErrInvalidTarget = httpserver.NewAppError(
+		http.StatusBadRequest, "INVALID_TARGET", "invalid verification code target", nil)
+	ErrEmailSenderMissing = httpserver.NewAppError(
+		http.StatusServiceUnavailable, "EMAIL_UNAVAILABLE", "email delivery is not configured", nil)
+	ErrSMSSenderMissing = httpserver.NewAppError(
+		http.StatusServiceUnavailable, "SMS_UNAVAILABLE", "sms delivery is not configured", nil)
 )

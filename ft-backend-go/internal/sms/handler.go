@@ -62,8 +62,7 @@ func (h *Handler) sendSMSCode(w http.ResponseWriter, r *http.Request) {
 	target := req.Zone + req.Phone
 	ip := clientIP(r)
 	if err := h.svc.SendVCode(r.Context(), target, ip); err != nil {
-		httpserver.RespondError(w, r, h.logger,
-			httpserver.NewAppError(http.StatusTooManyRequests, "RATE_LIMITED", err.Error(), err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
@@ -89,8 +88,7 @@ func (h *Handler) sendEmail(w http.ResponseWriter, r *http.Request) {
 	}
 	ip := clientIP(r)
 	if err := h.svc.SendVCode(r.Context(), req.Email, ip); err != nil {
-		httpserver.RespondError(w, r, h.logger,
-			httpserver.NewAppError(http.StatusTooManyRequests, "RATE_LIMITED", err.Error(), err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
