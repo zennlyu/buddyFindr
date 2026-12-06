@@ -329,3 +329,14 @@
 | `8cb660a` | `isLogin` / `userToken` / `userInfo` / `confInfo` 迁入 `data/session_store.dart`；约 87 处引用、20 个文件迁移；UserData 只保留登录/登出编排与 pet/collar 状态，并写穿 SessionStore；清理 11 个未用 import | analyze 0 errors；warnings 177；arch/ui/api_path OK |
 
 **Round 17 结束基线**：App 220 文件、0 errors / 177 warnings / 1,969 infos。UserData 已剥离 social/position/session 三段，剩余 pet/collar。
+
+---
+
+## Round 18 — 2026-12-06 · 完成 UserData 拆分并更名 AuthController
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `90b5093` | pet/collar/默认选择迁入 `data/pet_store.dart`（约 257 处引用）；UserData 363→153 行；删除死方法 `initDefaultCollarInfo`、未用局部变量、46 个未用 import | analyze 0 errors；warnings 177→172 |
+| `38482e2` | `UserData` → `AuthController`（文件/类/15 处调用 + 测试）；注释指向历史对象 | analyze 0 errors；arch/ui/api_path OK |
+
+**Round 18 结束基线**：App 221 文件、0 errors / **172 warnings** / 1,968 infos。原 `UserData`（447 处引用）已完全拆解，仅剩登录编排。
