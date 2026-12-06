@@ -1564,3 +1564,11 @@ SEC-07 的代码侧准备完成；实际数据库回填仍需运维执行。
 - `Enlgish` → `English`；
 - `Change the Email Adress` → `Change the Email Address`（英文 key + 中文表）；
 - i18n 191 key 全覆盖，analyze 0。
+
+---
+
+## Round 130 — 2026-12-06 · APP-08 颜色 token
+
+- `FColor` 新增 `black87` / `black54` / `black12`；
+- 页面不再直接使用 `Colors.white/black*`，统一走 `FColor`；
+- ui_rules 颜色基线 103→102；analyze 0。
