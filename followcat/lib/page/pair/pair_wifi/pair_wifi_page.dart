@@ -34,7 +34,7 @@ class PairWifiPage extends StatefulWidget {
 }
 
 class _PairWifiPage extends State<PairWifiPage> {
-  final logic = Get.put(PairWifiLogic());
+  final PairWifiLogic logic = PairWifiLogic();
   final NetworkInfo info = NetworkInfo();
   final Connectivity _connectivity = Connectivity();
   late StreamSubscription<ConnectivityResult> _connectivitySubscription;
@@ -51,6 +51,7 @@ class _PairWifiPage extends State<PairWifiPage> {
 
   @override
   void initState() {
+    logic.start();
     initConnectivity();
     if (Get.arguments != null) {
       cid = Get.arguments['cid'];
@@ -113,6 +114,7 @@ class _PairWifiPage extends State<PairWifiPage> {
 
   @override
   void dispose() {
+    logic.close();
     _connectivitySubscription.cancel();
     super.dispose();
   }
@@ -149,9 +151,9 @@ class _PairWifiPage extends State<PairWifiPage> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<PairWifiLogic>(
-        init: PairWifiLogic(),
-        builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
               body: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -182,7 +184,7 @@ class _PairWifiPage extends State<PairWifiPage> {
                         color: FColor.borderBg),
                     child: TextFormField(
                       textAlign: TextAlign.left,
-                      // initialValue: ctrl.wifi2.value,
+                      // initialValue: logic.wifi2.value,
                       decoration: InputDecoration(
                           border: InputBorder.none,
                           focusedBorder: InputBorder.none,
@@ -206,7 +208,7 @@ class _PairWifiPage extends State<PairWifiPage> {
                         color: FColor.borderBg),
                     child: TextFormField(
                       textAlign: TextAlign.left,
-                      // initialValue: ctrl.wifi2.value,
+                      // initialValue: logic.wifi2.value,
                       decoration: InputDecoration(
                           border: InputBorder.none,
                           focusedBorder: InputBorder.none,
@@ -239,7 +241,7 @@ class _PairWifiPage extends State<PairWifiPage> {
                         color: FColor.borderBg),
                     child: TextFormField(
                       textAlign: TextAlign.left,
-                      // initialValue: ctrl.wifi2.value,
+                      // initialValue: logic.wifi2.value,
                       decoration: InputDecoration(
                           border: InputBorder.none,
                           focusedBorder: InputBorder.none,
@@ -263,7 +265,7 @@ class _PairWifiPage extends State<PairWifiPage> {
                         color: FColor.borderBg),
                     child: TextFormField(
                       textAlign: TextAlign.left,
-                      // initialValue: ctrl.wifi2.value,
+                      // initialValue: logic.wifi2.value,
                       decoration: InputDecoration(
                           border: InputBorder.none,
                           focusedBorder: InputBorder.none,
@@ -295,7 +297,7 @@ class _PairWifiPage extends State<PairWifiPage> {
                     margin: EdgeInsets.symmetric(horizontal: 26.w),
                     title: 'Connect'.tr,
                     onTap: () async {
-                      if (FUtil.isNotEmptyString(ctrl.password.value)) {
+                      if (FUtil.isNotEmptyString(logic.password.value)) {
                         final bound = await logic.bindCollar(deviceId, petId);
                         if (bound) {
                           FTips.toast('blufi_success'.tr);

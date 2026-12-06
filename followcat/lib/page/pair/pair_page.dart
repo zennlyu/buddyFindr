@@ -13,7 +13,6 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../base_widget/f_appbar.dart';
-import 'pair_logic.dart';
 import 'package:followcat/core/app_log.dart';
 
 class PairPage extends StatefulWidget {
@@ -24,7 +23,7 @@ class PairPage extends StatefulWidget {
 }
 
 class _PairPage extends State<PairPage> {
-  final logic = Get.put(PairLogic());
+  late String petId;
   Map<String, dynamic> scanResult = <String, dynamic>{};
   String deviceId = '';
   String currentKey = BlufiKey.scanResult; // current step: scan result
@@ -51,6 +50,7 @@ class _PairPage extends State<PairPage> {
 
   @override
   void initState() {
+    petId = Get.arguments?['petId'] ?? '';
     recognizer.onTap = () {
       FRoute.offAndToNamed(FRoute.home);
     };
@@ -208,7 +208,7 @@ class _PairPage extends State<PairPage> {
                         ? args['nextRoute'] as String
                         : FRoute.pairWifi;
                     FRoute.push(nextRoute, arguments: {
-                      "pet_id": logic.petId,
+                      "pet_id": petId,
                       "device_id": deviceId,
                     });
                 }

@@ -35,7 +35,7 @@ class PairWifiFirstPage extends StatefulWidget {
 }
 
 class _PairWifiFirstPage extends State<PairWifiFirstPage> {
-  final logic = Get.put(PairWifiFirstLogic());
+  final PairWifiFirstLogic logic = PairWifiFirstLogic();
   final NetworkInfo info = NetworkInfo();
   final Connectivity _connectivity = Connectivity();
   late StreamSubscription<ConnectivityResult> _connectivitySubscription;
@@ -52,6 +52,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
 
   @override
   void initState() {
+    logic.start();
     initConnectivity();
     if (Get.arguments != null) {
       cid = Get.arguments['cid'];
@@ -114,6 +115,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
 
   @override
   void dispose() {
+    logic.close();
     _connectivitySubscription.cancel();
     super.dispose();
   }
@@ -150,9 +152,9 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<PairWifiFirstLogic>(
-        init: PairWifiFirstLogic(),
-        builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
               body: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -186,7 +188,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
                         ),
                         child: TextFormField(
                           textAlign: TextAlign.center,
-                          obscureText: ctrl.eye.value,
+                          obscureText: logic.eye.value,
                           decoration: InputDecoration(
                               border: InputBorder.none,
                               focusedBorder: InputBorder.none,
@@ -201,7 +203,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
                                       EdgeInsets.symmetric(horizontal: 10)),
                               suffixIcon: GestureDetector(
                                 onTap: () {
-                                  ctrl.clickEye();
+                                  logic.clickEye();
                                 },
                                 child: Padding(
                                     padding: const EdgeInsets.symmetric(
@@ -211,7 +213,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
                                       height: 20,
                                       child: FSvgImage(
                                         'assets/icons_v2.1/pwd_eyes.svg',
-                                        color: ctrl.eye.value
+                                        color: logic.eye.value
                                             ? FColor.color9
                                             : FColor.textClick,
                                       ),
@@ -229,7 +231,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
                     margin: EdgeInsets.symmetric(horizontal: 26.w),
                     title: 'Connect'.tr,
                     onTap: () async {
-                      if (FUtil.isNotEmptyString(ctrl.password.value)) {
+                      if (FUtil.isNotEmptyString(logic.password.value)) {
                         final bound = await logic.bindCollar(deviceId, petId);
                         if (bound) {
                           FTips.toast('blufi_success'.tr);
