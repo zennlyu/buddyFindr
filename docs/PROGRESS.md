@@ -1636,3 +1636,13 @@ SEC-07 的代码侧准备完成；实际数据库回填仍需运维执行。
 - 合并前 `main` 的未提交改动保存在 `stash@{0}`，备份 tag：`backup/pre-governance-merge-20261206`；
 - 旧独立 `followcat/`、`followcat_web/` 工作树移动到 `.harness-tmp/` 保留；
 - 合并后验证：App 15 测试全绿、analyze 0、route 46、ui 102；后端 19 包全绿、契约 72/80/73。
+
+---
+
+## Round 139 — 2026-12-06 · 推送到远程 main
+
+- 先以 `-s ours` 合并 `origin/main` 的两个旧 Java/README 提交（活动树已由 Go/Flutter 重写取代）；
+- 首次 push 被 GitHub secret scanning 拦截：`archived/followcat_web` 中残留 Mapbox token（历史提交 `0961c964`）；
+- 用 `git filter-repo --replace-text` 重写 `main` 历史，将 token 替换为 `pk.REDACTED`；本地备份 tag `backup/pre-secret-rewrite-20261206`；
+- 强制推送成功：`origin/main` → `3399b60`；
+- 旧独立 Web 站需要真正轮换该 Mapbox token（SEC-02），历史重写只是止血。
