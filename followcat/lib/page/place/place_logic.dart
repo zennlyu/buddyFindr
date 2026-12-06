@@ -151,6 +151,45 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     return percent;
   }
 
+  /// Every observable the page reads; Obx tracked these individually, the page
+  /// now listens to this merged list instead.
+  late final Listenable listenable = Listenable.merge(<Listenable>[
+    catInfo,
+    markersChat,
+    markersHelp,
+    polylines,
+    hospital,
+    chat,
+    help,
+    focusing,
+    petList,
+    gpsInfo,
+    lostGpsInfo,
+    allGpsInfo,
+    allHelpGpsInfo,
+    selectId,
+    infoList,
+    polyGpsList,
+    openSearch,
+    animalType,
+    id,
+    showSelectedInfo,
+    openFindLoveMode,
+    selectedPetInfo,
+    selectedPetInfoAddress,
+    lostPetInfoLostTs,
+    mapDisplayModeIndex,
+    dateOfIndex,
+    stepNum,
+    genderStr,
+    timerDate,
+    followPetStatus,
+    collectionLostStatus,
+    isTouchMySelf,
+    markersMain,
+    generatedMapMarkers
+  ]);
+
   @override
   onInit() async {
     super.onInit();

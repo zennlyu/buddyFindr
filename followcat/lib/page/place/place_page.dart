@@ -13,7 +13,7 @@ import '../../util/event_bus_action.dart';
 import '../../util/f_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:followcat/compat/getx_shim.dart';
+
 import 'package:google_maps_flutter/google_maps_flutter.dart'
     hide Cluster, ClusterManager;
 import '../../util/f_route.dart';
@@ -137,467 +137,494 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
         animation: logic,
         builder: (context, _) => Builder(builder: (context) {
               return Scaffold(
-                body: Obx(() => Stack(
-                      children: [
-                        ...logic.infoList,
-                        RepaintBoundary(
-                          key: rootWidgetKey,
-                          child: GoogleMap(
-                            mapType: MapType.normal,
-                            style: FStyle.mapStyle,
-                            // myLocationEnabled: true,
-                            myLocationButtonEnabled: false,
-                            initialCameraPosition: logic.mapCenter,
-                            compassEnabled: false,
-                            zoomControlsEnabled: false,
-                            tiltGesturesEnabled: false,
-                            mapToolbarEnabled: false,
-                            markers: Set<Marker>.of(logic.markersMain.values),
-                            onMapCreated: (GoogleMapController controller) {
-                              if (logic.gMapCtrl.isCompleted) {
-                                logic.gMapCtrl.complete(controller);
-                              }
-                              logic.manager.setMapId(controller);
-                            },
-                            onCameraMove: (CameraPosition position) {
-                              logic.showSelectedInfo.value = false;
-                              logic.manager.onCameraMove(position);
-                            },
-                            onCameraIdle: logic.manager.updateMap,
-                            polylines: Set<Polyline>.of(logic.polylines.values),
-                            onTap: (LatLng location) {
-                              logic.showSelectedInfo.value = false;
-                              logic.openFindLoveMode.value = 0;
-                              // setState(() {
-                              //   logic.pinPillPosition.value = -200;
-                              // });
-                            },
-                          ),
+                body: AnimatedBuilder(
+                    animation: logic.listenable,
+                    builder: (context, _) => Stack(
+                          children: [
+                            ...logic.infoList,
+                            RepaintBoundary(
+                              key: rootWidgetKey,
+                              child: GoogleMap(
+                                mapType: MapType.normal,
+                                style: FStyle.mapStyle,
+                                // myLocationEnabled: true,
+                                myLocationButtonEnabled: false,
+                                initialCameraPosition: logic.mapCenter,
+                                compassEnabled: false,
+                                zoomControlsEnabled: false,
+                                tiltGesturesEnabled: false,
+                                mapToolbarEnabled: false,
+                                markers:
+                                    Set<Marker>.of(logic.markersMain.values),
+                                onMapCreated: (GoogleMapController controller) {
+                                  if (logic.gMapCtrl.isCompleted) {
+                                    logic.gMapCtrl.complete(controller);
+                                  }
+                                  logic.manager.setMapId(controller);
+                                },
+                                onCameraMove: (CameraPosition position) {
+                                  logic.showSelectedInfo.value = false;
+                                  logic.manager.onCameraMove(position);
+                                },
+                                onCameraIdle: logic.manager.updateMap,
+                                polylines:
+                                    Set<Polyline>.of(logic.polylines.values),
+                                onTap: (LatLng location) {
+                                  logic.showSelectedInfo.value = false;
+                                  logic.openFindLoveMode.value = 0;
+                                  // setState(() {
+                                  //   logic.pinPillPosition.value = -200;
+                                  // });
+                                },
+                              ),
 
-                          // GoogleMap(
-                          //   mapType: MapType.normal,
-                          //   compassEnabled: false,
-                          //   zoomControlsEnabled: false,
-                          //   tiltGesturesEnabled: false,
-                          //   initialCameraPosition: logic.mapCenter,
-                          //   onMapCreated: logic.onMapCreated,
-                          //   onCameraMove: logic.onCameraMove,
-                          //   onCameraIdle: logic.onCameraIdle,
-                          //   markers: Set<Marker>.of(logic.generatedMapMarkers.values),
-                          //
-                          //
-                          //   // logic.mapDisplayModeIndex.value==0
-                          //   //     ? Set<Marker>.of(logic.markers_chat.values) : logic.mapDisplayModeIndex.value==1
-                          //   //     ? Set<Marker>.of(logic.markers_help.values) : logic.mapDisplayModeIndex.value==2
-                          //   //     ? Set<Marker>():Set<Marker>(),
-                          //   polylines: Set<Polyline>.of(
-                          //       logic.polylines.values),
-                          //   onTap: (LatLng location) {
-                          //
-                          //     logic.showSelectedInfo.value = false;
-                          //     // setState(() {
-                          //     //   logic.pinPillPosition.value = -200;
-                          //     // });
-                          //   },
-                          // ),
-                        ),
-                        Positioned(
-                            top: 35.h,
-                            child: Stack(
-                              children: [
-                                Container(
-                                  margin: const EdgeInsets.all(10.0),
-                                  width: 210,
-                                  height: 40,
-                                  child: const FSvgImage(
-                                    'assets/icons_v2.1/topBar.svg',
-                                    height: 210,
-                                    width: 40,
-                                  ),
-                                ),
-                                Container(
-                                    margin: const EdgeInsets.all(10.0),
-                                    width: 210,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(50.w),
-                                    ),
-                                    child: Stack(
-                                      children: [
-                                        AnimatedContainer(
-                                          duration:
-                                              const Duration(milliseconds: 230),
-                                          margin: logic.mapDisplayModeIndex
-                                                      .value ==
-                                                  0
-                                              ? const EdgeInsets.only(left: 5)
-                                              : logic.mapDisplayModeIndex
-                                                          .value ==
-                                                      1
-                                                  ? const EdgeInsets.only(
-                                                      left: 75)
-                                                  : const EdgeInsets.only(
-                                                      left: 145),
-                                          child: Container(
-                                            margin:
-                                                const EdgeInsets.only(top: 5),
-                                            width: 60,
-                                            height: 30,
-                                            decoration: BoxDecoration(
-                                              color: const Color(0xFF404040),
-                                              borderRadius:
-                                                  BorderRadius.circular(20),
-                                            ),
-                                          ),
-                                        ),
-                                        Align(
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.start,
-                                            children: [
-                                              GestureDetector(
-                                                  onTap: () {
-                                                    // chatInit();
-                                                    logic
-                                                        .openMapModeTapIndex(0);
-                                                  },
-                                                  child: Container(
-                                                    margin:
-                                                        const EdgeInsets.only(
-                                                            top: 7.5, left: 5),
-                                                    width: 60,
-                                                    height: 25,
-                                                    child: FSvgImage(
-                                                      items[0],
-                                                      height: 19,
-                                                      width: 20,
-                                                    ),
-                                                  )),
-                                              GestureDetector(
-                                                  onTap: () {
-                                                    // chatInit();
-                                                    logic
-                                                        .openMapModeTapIndex(1);
-                                                  },
-                                                  child: Container(
-                                                    margin:
-                                                        const EdgeInsets.only(
-                                                            top: 7.5, left: 10),
-                                                    width: 60,
-                                                    height: 25,
-                                                    // color: Colors.yellow,
-                                                    child: FSvgImage(
-                                                      items[1],
-                                                      height: 19.7,
-                                                      width: 16,
-                                                    ),
-                                                  )),
-                                              GestureDetector(
-                                                  onTap: () {
-                                                    // lineInit();
-                                                    logic
-                                                        .openMapModeTapIndex(2);
-                                                  },
-                                                  child: Container(
-                                                    margin:
-                                                        const EdgeInsets.only(
-                                                            top: 7.5, left: 10),
-                                                    width: 60,
-                                                    height: 25,
-                                                    // color: Colors.green,
-                                                    child: FSvgImage(
-                                                      items[2],
-                                                      height: 18,
-                                                      width: 18,
-                                                    ),
-                                                  )),
-                                            ],
-                                          ),
-                                        )
-                                      ],
-                                    ))
-
-                                // SizedBox(
-                                //   height: 40,
-                                //   child:ListView.builder(
-                                //       physics:
-                                //           const BouncingScrollPhysics(),
-                                //       itemCount: items.length,
-                                //       scrollDirection: Axis.horizontal,
-                                //       itemBuilder: (ctx, index) {
-                                //         return GestureDetector(
-                                //           onTap: () {
-                                //             setState(() {
-                                //               logic.openMapModeTapIndex(
-                                //                   index);
-                                //             });
-                                //           },
-                                //           child: AnimatedContainer(
-                                //             duration: const Duration(
-                                //                 milliseconds: 200),
-                                //             margin: EdgeInsets.all(5),
-                                //             width: 60,
-                                //             height: 25,
-                                //             decoration: BoxDecoration(
-                                //                 color:
-                                //                     logic.mapDisplayModeIndex
-                                //                                 .value ==
-                                //                             index
-                                //                         ? FColor
-                                //                             .colorBlack4D4D4D
-                                //                         : Colors
-                                //                             .transparent,
-                                //                  borderRadius:
-                                //                     BorderRadius.circular(
-                                //                         25)),
-                                //             child: Center(
-                                //                 child:),
-                                //           ),
-                                //         );
-                                //       }),
-                                // )),
-                              ],
-                            )),
-                        Positioned(
-                          top: 35.h,
-                          bottom: 40.h,
-                          right: 34.w,
-                          child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                const SizedBox(height: 10),
-                                _headItem(logic),
-                                SizedBox(
-                                    height: logic.mapDisplayModeIndex.value == 0
-                                        ? 40.h
-                                        : 348.h),
-                                _firstOptionItem(
-                                    logic.mapDisplayModeIndex.value),
-                                SizedBox(height: 20.h),
-                                _secondOptionItem(
-                                    logic.mapDisplayModeIndex.value),
-                                // SizedBox(height: 200.h),
-                                const Expanded(child: SizedBox()),
-                                GestureDetector(
-                                    onTap: logic.clickFocusing,
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(20)),
-                                          boxShadow: <BoxShadow>[
-                                            BoxShadow(
-                                                blurRadius: 10,
-                                                offset: Offset.zero,
-                                                color: const Color(0xFF6C7AF4)
-                                                    .withValues(alpha: 0.5))
-                                          ]),
-                                      child: Image.asset(
-                                        'assets/icons_v2.1/map_gps.png',
+                              // GoogleMap(
+                              //   mapType: MapType.normal,
+                              //   compassEnabled: false,
+                              //   zoomControlsEnabled: false,
+                              //   tiltGesturesEnabled: false,
+                              //   initialCameraPosition: logic.mapCenter,
+                              //   onMapCreated: logic.onMapCreated,
+                              //   onCameraMove: logic.onCameraMove,
+                              //   onCameraIdle: logic.onCameraIdle,
+                              //   markers: Set<Marker>.of(logic.generatedMapMarkers.values),
+                              //
+                              //
+                              //   // logic.mapDisplayModeIndex.value==0
+                              //   //     ? Set<Marker>.of(logic.markers_chat.values) : logic.mapDisplayModeIndex.value==1
+                              //   //     ? Set<Marker>.of(logic.markers_help.values) : logic.mapDisplayModeIndex.value==2
+                              //   //     ? Set<Marker>():Set<Marker>(),
+                              //   polylines: Set<Polyline>.of(
+                              //       logic.polylines.values),
+                              //   onTap: (LatLng location) {
+                              //
+                              //     logic.showSelectedInfo.value = false;
+                              //     // setState(() {
+                              //     //   logic.pinPillPosition.value = -200;
+                              //     // });
+                              //   },
+                              // ),
+                            ),
+                            Positioned(
+                                top: 35.h,
+                                child: Stack(
+                                  children: [
+                                    Container(
+                                      margin: const EdgeInsets.all(10.0),
+                                      width: 210,
+                                      height: 40,
+                                      child: const FSvgImage(
+                                        'assets/icons_v2.1/topBar.svg',
+                                        height: 210,
                                         width: 40,
                                       ),
-                                    ))
-                              ]),
-                        ),
-                        Visibility(
-                          visible: logic.mapDisplayModeIndex.value == 2
-                              ? true
-                              : false,
-                          child: Positioned(
-                            bottom: 30,
-                            left: 10,
-                            child: Container(
-                              height: 35,
-                              // width: 270,
-                              decoration: BoxDecoration(
-                                  color: const Color.fromRGBO(0, 0, 0, 0.1),
-                                  borderRadius: BorderRadius.circular(100.w)),
-                              padding: const EdgeInsets.all(4),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceAround,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  GestureDetector(
-                                      onTap: () {
-                                        logic.dateOfIndex.value = 0;
-                                        logic.addPolyDayline();
-                                      },
-                                      child: Container(
-                                        width: 80,
-                                        height: 26,
-                                        alignment: Alignment.center,
+                                    ),
+                                    Container(
+                                        margin: const EdgeInsets.all(10.0),
+                                        width: 210,
                                         decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(20),
-                                            color: logic.dateOfIndex.value == 0
-                                                ? FColor.colorBlue5864CE
-                                                : Colors.transparent),
-                                        child: const Text(
-                                          "Last Day",
-                                          textAlign: TextAlign.center,
-                                          style: TextStyle(
-                                              fontSize: 12,
-                                              color: FColor.white),
+                                          borderRadius:
+                                              BorderRadius.circular(50.w),
                                         ),
-                                      )),
-                                  const SizedBox(
-                                    width: 10,
+                                        child: Stack(
+                                          children: [
+                                            AnimatedContainer(
+                                              duration: const Duration(
+                                                  milliseconds: 230),
+                                              margin: logic.mapDisplayModeIndex
+                                                          .value ==
+                                                      0
+                                                  ? const EdgeInsets.only(
+                                                      left: 5)
+                                                  : logic.mapDisplayModeIndex
+                                                              .value ==
+                                                          1
+                                                      ? const EdgeInsets.only(
+                                                          left: 75)
+                                                      : const EdgeInsets.only(
+                                                          left: 145),
+                                              child: Container(
+                                                margin: const EdgeInsets.only(
+                                                    top: 5),
+                                                width: 60,
+                                                height: 30,
+                                                decoration: BoxDecoration(
+                                                  color:
+                                                      const Color(0xFF404040),
+                                                  borderRadius:
+                                                      BorderRadius.circular(20),
+                                                ),
+                                              ),
+                                            ),
+                                            Align(
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.start,
+                                                children: [
+                                                  GestureDetector(
+                                                      onTap: () {
+                                                        // chatInit();
+                                                        logic
+                                                            .openMapModeTapIndex(
+                                                                0);
+                                                      },
+                                                      child: Container(
+                                                        margin: const EdgeInsets
+                                                            .only(
+                                                            top: 7.5, left: 5),
+                                                        width: 60,
+                                                        height: 25,
+                                                        child: FSvgImage(
+                                                          items[0],
+                                                          height: 19,
+                                                          width: 20,
+                                                        ),
+                                                      )),
+                                                  GestureDetector(
+                                                      onTap: () {
+                                                        // chatInit();
+                                                        logic
+                                                            .openMapModeTapIndex(
+                                                                1);
+                                                      },
+                                                      child: Container(
+                                                        margin: const EdgeInsets
+                                                            .only(
+                                                            top: 7.5, left: 10),
+                                                        width: 60,
+                                                        height: 25,
+                                                        // color: Colors.yellow,
+                                                        child: FSvgImage(
+                                                          items[1],
+                                                          height: 19.7,
+                                                          width: 16,
+                                                        ),
+                                                      )),
+                                                  GestureDetector(
+                                                      onTap: () {
+                                                        // lineInit();
+                                                        logic
+                                                            .openMapModeTapIndex(
+                                                                2);
+                                                      },
+                                                      child: Container(
+                                                        margin: const EdgeInsets
+                                                            .only(
+                                                            top: 7.5, left: 10),
+                                                        width: 60,
+                                                        height: 25,
+                                                        // color: Colors.green,
+                                                        child: FSvgImage(
+                                                          items[2],
+                                                          height: 18,
+                                                          width: 18,
+                                                        ),
+                                                      )),
+                                                ],
+                                              ),
+                                            )
+                                          ],
+                                        ))
+
+                                    // SizedBox(
+                                    //   height: 40,
+                                    //   child:ListView.builder(
+                                    //       physics:
+                                    //           const BouncingScrollPhysics(),
+                                    //       itemCount: items.length,
+                                    //       scrollDirection: Axis.horizontal,
+                                    //       itemBuilder: (ctx, index) {
+                                    //         return GestureDetector(
+                                    //           onTap: () {
+                                    //             setState(() {
+                                    //               logic.openMapModeTapIndex(
+                                    //                   index);
+                                    //             });
+                                    //           },
+                                    //           child: AnimatedContainer(
+                                    //             duration: const Duration(
+                                    //                 milliseconds: 200),
+                                    //             margin: EdgeInsets.all(5),
+                                    //             width: 60,
+                                    //             height: 25,
+                                    //             decoration: BoxDecoration(
+                                    //                 color:
+                                    //                     logic.mapDisplayModeIndex
+                                    //                                 .value ==
+                                    //                             index
+                                    //                         ? FColor
+                                    //                             .colorBlack4D4D4D
+                                    //                         : Colors
+                                    //                             .transparent,
+                                    //                  borderRadius:
+                                    //                     BorderRadius.circular(
+                                    //                         25)),
+                                    //             child: Center(
+                                    //                 child:),
+                                    //           ),
+                                    //         );
+                                    //       }),
+                                    // )),
+                                  ],
+                                )),
+                            Positioned(
+                              top: 35.h,
+                              bottom: 40.h,
+                              right: 34.w,
+                              child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    const SizedBox(height: 10),
+                                    _headItem(logic),
+                                    SizedBox(
+                                        height:
+                                            logic.mapDisplayModeIndex.value == 0
+                                                ? 40.h
+                                                : 348.h),
+                                    _firstOptionItem(
+                                        logic.mapDisplayModeIndex.value),
+                                    SizedBox(height: 20.h),
+                                    _secondOptionItem(
+                                        logic.mapDisplayModeIndex.value),
+                                    // SizedBox(height: 200.h),
+                                    const Expanded(child: SizedBox()),
+                                    GestureDetector(
+                                        onTap: logic.clickFocusing,
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                              borderRadius:
+                                                  const BorderRadius.all(
+                                                      Radius.circular(20)),
+                                              boxShadow: <BoxShadow>[
+                                                BoxShadow(
+                                                    blurRadius: 10,
+                                                    offset: Offset.zero,
+                                                    color:
+                                                        const Color(0xFF6C7AF4)
+                                                            .withValues(
+                                                                alpha: 0.5))
+                                              ]),
+                                          child: Image.asset(
+                                            'assets/icons_v2.1/map_gps.png',
+                                            width: 40,
+                                          ),
+                                        ))
+                                  ]),
+                            ),
+                            Visibility(
+                              visible: logic.mapDisplayModeIndex.value == 2
+                                  ? true
+                                  : false,
+                              child: Positioned(
+                                bottom: 30,
+                                left: 10,
+                                child: Container(
+                                  height: 35,
+                                  // width: 270,
+                                  decoration: BoxDecoration(
+                                      color: const Color.fromRGBO(0, 0, 0, 0.1),
+                                      borderRadius:
+                                          BorderRadius.circular(100.w)),
+                                  padding: const EdgeInsets.all(4),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceAround,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      GestureDetector(
+                                          onTap: () {
+                                            logic.dateOfIndex.value = 0;
+                                            logic.addPolyDayline();
+                                          },
+                                          child: Container(
+                                            width: 80,
+                                            height: 26,
+                                            alignment: Alignment.center,
+                                            decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(20),
+                                                color:
+                                                    logic.dateOfIndex.value == 0
+                                                        ? FColor.colorBlue5864CE
+                                                        : Colors.transparent),
+                                            child: const Text(
+                                              "Last Day",
+                                              textAlign: TextAlign.center,
+                                              style: TextStyle(
+                                                  fontSize: 12,
+                                                  color: FColor.white),
+                                            ),
+                                          )),
+                                      const SizedBox(
+                                        width: 10,
+                                      ),
+                                      GestureDetector(
+                                          onTap: () {
+                                            logic.dateOfIndex.value = 1;
+                                            logic.addPolyWeekline();
+                                          },
+                                          child: Container(
+                                            width: 80,
+                                            height: 26,
+                                            alignment: Alignment.center,
+                                            decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(20),
+                                                color:
+                                                    logic.dateOfIndex.value == 1
+                                                        ? FColor.colorBlue5864CE
+                                                        : Colors.transparent),
+                                            child: const Text(
+                                              "Last Week",
+                                              textAlign: TextAlign.center,
+                                              style: TextStyle(
+                                                  fontSize: 12,
+                                                  color: FColor.white),
+                                            ),
+                                          )),
+                                      const SizedBox(
+                                        width: 10,
+                                      ),
+                                      GestureDetector(
+                                          onTap: () {
+                                            logic.dateOfIndex.value = 2;
+                                            logic.addPolyMonthline();
+                                          },
+                                          child: Container(
+                                            width: 80,
+                                            height: 26,
+                                            alignment: Alignment.center,
+                                            decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(20),
+                                                color:
+                                                    logic.dateOfIndex.value == 2
+                                                        ? FColor.colorBlue5864CE
+                                                        : Colors.transparent),
+                                            child: const Text(
+                                              "Last Month",
+                                              textAlign: TextAlign.center,
+                                              style: TextStyle(
+                                                  fontSize: 12,
+                                                  color: FColor.white),
+                                            ),
+                                          )),
+                                    ],
                                   ),
-                                  GestureDetector(
-                                      onTap: () {
-                                        logic.dateOfIndex.value = 1;
-                                        logic.addPolyWeekline();
-                                      },
-                                      child: Container(
-                                        width: 80,
-                                        height: 26,
-                                        alignment: Alignment.center,
-                                        decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(20),
-                                            color: logic.dateOfIndex.value == 1
-                                                ? FColor.colorBlue5864CE
-                                                : Colors.transparent),
-                                        child: const Text(
-                                          "Last Week",
-                                          textAlign: TextAlign.center,
-                                          style: TextStyle(
-                                              fontSize: 12,
-                                              color: FColor.white),
-                                        ),
-                                      )),
-                                  const SizedBox(
-                                    width: 10,
-                                  ),
-                                  GestureDetector(
-                                      onTap: () {
-                                        logic.dateOfIndex.value = 2;
-                                        logic.addPolyMonthline();
-                                      },
-                                      child: Container(
-                                        width: 80,
-                                        height: 26,
-                                        alignment: Alignment.center,
-                                        decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(20),
-                                            color: logic.dateOfIndex.value == 2
-                                                ? FColor.colorBlue5864CE
-                                                : Colors.transparent),
-                                        child: const Text(
-                                          "Last Month",
-                                          textAlign: TextAlign.center,
-                                          style: TextStyle(
-                                              fontSize: 12,
-                                              color: FColor.white),
-                                        ),
-                                      )),
-                                ],
+                                ),
                               ),
                             ),
-                          ),
-                        ),
-                        Visibility(
-                          visible: logic.showSelectedInfo.value,
-                          child: Positioned(
-                              bottom: 30, child: _dataCardItem(logic)),
-                        ),
-                        Visibility(
-                            visible: logic.mapDisplayModeIndex.value == 0 &&
-                                logic.openFindLoveMode.value == 2,
-                            child: Align(
-                              child:
-                                  Stack(alignment: Alignment.center, children: [
-                                Container(
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFF96D64)
-                                        .withValues(alpha: 0.2),
-                                    borderRadius: BorderRadius.circular(100),
-                                  ),
-                                  width: 200,
-                                  height: 200,
-                                ),
-                                Container(
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFF96D64)
-                                        .withValues(alpha: 0.2),
-                                    borderRadius: BorderRadius.circular(50),
-                                  ),
-                                  width: 100,
-                                  height: 100,
-                                ),
-                                Container(
-                                  decoration: BoxDecoration(
-                                    color: FColor.white,
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
-                                  width: 40,
-                                  height: 40,
-                                  child: FImage(
-                                    '',
-                                    url: logic.selectedPetInfo.value.avt,
-                                    width: 30,
-                                    height: 30,
-                                    radius: 15,
-                                  ),
-                                )
-                              ]),
-                            )),
-                        Visibility(
-                            visible: logic.mapDisplayModeIndex.value == 0 &&
-                                logic.openFindLoveMode.value == 1,
-                            child: Align(
-                              child:
-                                  Stack(alignment: Alignment.center, children: [
-                                Container(
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFD264F9)
-                                        .withValues(alpha: 0.2),
-                                    borderRadius: BorderRadius.circular(100),
-                                  ),
-                                  width: 200,
-                                  height: 200,
-                                ),
-                                Container(
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFFD681B)
-                                        .withValues(alpha: 0.2),
-                                    borderRadius: BorderRadius.circular(50),
-                                  ),
-                                  width: 100,
-                                  height: 100,
-                                ),
-                                Text(
-                                  "Mating...",
-                                  style: FStyle.getHTS(35,
-                                      color: FColor.white,
-                                      fontWeight: FontWeight.w800),
-                                )
-                              ]),
-                            )),
-                        Visibility(
-                            visible: logic.mapDisplayModeIndex.value == 2,
-                            child: Positioned(
-                              left: 30,
-                              right: 30,
-                              bottom: 120,
-                              child: RichText(
-                                textAlign: TextAlign.center,
-                                text: TextSpan(
-                                    text: logic.stepNum.value,
-                                    style: FStyle.getBTS(64,
-                                        color: const Color(0xFF0000A4)),
-                                    children: <TextSpan>[
-                                      TextSpan(
-                                        text: 'Steps',
-                                        style: FStyle.getBTS(16,
+                            Visibility(
+                              visible: logic.showSelectedInfo.value,
+                              child: Positioned(
+                                  bottom: 30, child: _dataCardItem(logic)),
+                            ),
+                            Visibility(
+                                visible: logic.mapDisplayModeIndex.value == 0 &&
+                                    logic.openFindLoveMode.value == 2,
+                                child: Align(
+                                  child: Stack(
+                                      alignment: Alignment.center,
+                                      children: [
+                                        Container(
+                                          decoration: BoxDecoration(
+                                            color: const Color(0xFFF96D64)
+                                                .withValues(alpha: 0.2),
+                                            borderRadius:
+                                                BorderRadius.circular(100),
+                                          ),
+                                          width: 200,
+                                          height: 200,
+                                        ),
+                                        Container(
+                                          decoration: BoxDecoration(
+                                            color: const Color(0xFFF96D64)
+                                                .withValues(alpha: 0.2),
+                                            borderRadius:
+                                                BorderRadius.circular(50),
+                                          ),
+                                          width: 100,
+                                          height: 100,
+                                        ),
+                                        Container(
+                                          decoration: BoxDecoration(
+                                            color: FColor.white,
+                                            borderRadius:
+                                                BorderRadius.circular(20),
+                                          ),
+                                          width: 40,
+                                          height: 40,
+                                          child: FImage(
+                                            '',
+                                            url:
+                                                logic.selectedPetInfo.value.avt,
+                                            width: 30,
+                                            height: 30,
+                                            radius: 15,
+                                          ),
+                                        )
+                                      ]),
+                                )),
+                            Visibility(
+                                visible: logic.mapDisplayModeIndex.value == 0 &&
+                                    logic.openFindLoveMode.value == 1,
+                                child: Align(
+                                  child: Stack(
+                                      alignment: Alignment.center,
+                                      children: [
+                                        Container(
+                                          decoration: BoxDecoration(
+                                            color: const Color(0xFFD264F9)
+                                                .withValues(alpha: 0.2),
+                                            borderRadius:
+                                                BorderRadius.circular(100),
+                                          ),
+                                          width: 200,
+                                          height: 200,
+                                        ),
+                                        Container(
+                                          decoration: BoxDecoration(
+                                            color: const Color(0xFFFD681B)
+                                                .withValues(alpha: 0.2),
+                                            borderRadius:
+                                                BorderRadius.circular(50),
+                                          ),
+                                          width: 100,
+                                          height: 100,
+                                        ),
+                                        Text(
+                                          "Mating...",
+                                          style: FStyle.getHTS(35,
+                                              color: FColor.white,
+                                              fontWeight: FontWeight.w800),
+                                        )
+                                      ]),
+                                )),
+                            Visibility(
+                                visible: logic.mapDisplayModeIndex.value == 2,
+                                child: Positioned(
+                                  left: 30,
+                                  right: 30,
+                                  bottom: 120,
+                                  child: RichText(
+                                    textAlign: TextAlign.center,
+                                    text: TextSpan(
+                                        text: logic.stepNum.value,
+                                        style: FStyle.getBTS(64,
                                             color: const Color(0xFF0000A4)),
-                                      ),
-                                    ]),
-                              ),
-                            ))
-                      ],
-                    )),
+                                        children: <TextSpan>[
+                                          TextSpan(
+                                            text: 'Steps',
+                                            style: FStyle.getBTS(16,
+                                                color: const Color(0xFF0000A4)),
+                                          ),
+                                        ]),
+                                  ),
+                                ))
+                          ],
+                        )),
               );
             }));
   }
