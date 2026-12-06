@@ -57,7 +57,8 @@ String normalize(String from, String uri) {
 }
 
 String? ruleFor(String file, String target) {
-  if (file.startsWith('lib/base_widget/') && target.startsWith('lib/network/')) {
+  if (file.startsWith('lib/base_widget/') &&
+      target.startsWith('lib/network/')) {
     return 'base_widget->network';
   }
   if (file.startsWith('lib/base_widget/') && target.startsWith('lib/data/')) {
@@ -70,7 +71,8 @@ String? ruleFor(String file, String target) {
     return 'model->ui-or-data';
   }
   if (file.startsWith('lib/network/') &&
-      (target.startsWith('lib/base_widget/') || target.startsWith('lib/page/'))) {
+      (target.startsWith('lib/base_widget/') ||
+          target.startsWith('lib/page/'))) {
     return 'network->ui';
   }
   if (file != 'lib/main.dart' && target == 'lib/main.dart') {
@@ -80,8 +82,7 @@ String? ruleFor(String file, String target) {
   return null;
 }
 
-final importRe = RegExp(
-    r'''^\s*(?:import|export|part)\s+['"]([^'"]+)['"]''',
+final importRe = RegExp(r'''^\s*(?:import|export|part)\s+['"]([^'"]+)['"]''',
     multiLine: true);
 
 void main() {
@@ -123,7 +124,8 @@ void main() {
   for (final p in problems) {
     stderr.writeln('  $p');
   }
-  stderr.writeln('\nRules: base_widget/ and model/ must not depend on network/ or '
+  stderr.writeln(
+      '\nRules: base_widget/ and model/ must not depend on network/ or '
       'data/; network/ must not depend on UI; nothing may import main.dart.');
   exit(1);
 }

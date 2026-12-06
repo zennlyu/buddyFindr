@@ -5,6 +5,8 @@
 # Gate policy (baseline 2026-12):
 #   analyze  — errors are fatal; warnings/infos are reported, not fatal yet
 #              (legacy baseline, ratcheted down batch by batch)
+#   ratchets — arch_check.dart (layer edges) + ui_rules.dart (hardcoded CJK
+#              strings and raw colors) must not regress
 #   test     — must pass
 #   format   — enforced (one-time normalization applied in the governance batch)
 # ============================================================================
@@ -38,6 +40,9 @@ jobs:
 
       - name: Architecture boundaries
         run: dart run tool/arch_check.dart
+
+      - name: UI text and color ratchets
+        run: dart run tool/ui_rules.dart
 
       - name: Format check
         run: dart format --output=none --set-exit-if-changed lib test
