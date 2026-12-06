@@ -1627,3 +1627,12 @@ SEC-07 的代码侧准备完成；实际数据库回填仍需运维执行。
 - 本地与 CI 均启用 race、shuffle、randomized test order；
 - 代码侧高价值治理已收敛：shim 删除、19 包全绿、15 个 App 测试、deadcode/contract/route/UI 门禁齐全；
 - 剩余仅为外部运维与设备冒烟，记录于 CONVERGENCE §7。
+
+---
+
+## Round 138 — 2026-12-06 · 合并到 main
+
+- `main` 已 fast-forward 到 `refactor/architecture-governance`（`6ba5891`）；
+- 合并前 `main` 的未提交改动保存在 `stash@{0}`，备份 tag：`backup/pre-governance-merge-20261206`；
+- 旧独立 `followcat/`、`followcat_web/` 工作树移动到 `.harness-tmp/` 保留；
+- 合并后验证：App 15 测试全绿、analyze 0、route 46、ui 102；后端 19 包全绿、契约 72/80/73。

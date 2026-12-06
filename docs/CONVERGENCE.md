@@ -8,7 +8,7 @@
 | 维度 | 状态 |
 |---|---|
 | 仓库拓扑 | **monorepo**：根仓库包含 Go 后端、OpenAPI、`followcat/` Flutter App、归档 Java 与只读 Web 快照 |
-| 治理分支 | `refactor/architecture-governance`（根与 followcat 各一个隔离 worktree） |
+| 治理分支 | **已合并到 main**（fast-forward 至 `6ba5891`）；备份 tag `backup/pre-governance-merge-20261206` |
 | 后端 | Go 1.25（CI 跟随 go.mod），19 个测试包全绿；`gofmt`/`go vet`/deadcode 零问题 |
 | 契约 | OpenAPI 72 paths / 80 ops / 73 schemas；路由↔契约双向 parity；`contract_lint.py` 通过 |
 | App | 193 个 Dart 文件；**0 errors / 0 warnings / 0 infos**；15 个测试全绿；format/arch/reachable/route/ui/api_path 全部 CI 强制 |
