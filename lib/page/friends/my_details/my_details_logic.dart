@@ -124,8 +124,8 @@ class MyDetailPageLogic extends GetxController {
 
     if (index.isNotEmpty) {
       for (int index in index) {
-        String url = await FService.updateLostPet(photos[index].path);
-        photos[index] = url;
+        final url = await FService.updateLostPet(photos[index].path);
+        if (url != null) photos[index] = url;
       }
     }
 

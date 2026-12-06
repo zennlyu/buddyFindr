@@ -819,15 +819,15 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
 
     if (index.isNotEmpty) {
       for (int index in index) {
-        String url = await FService.updateLostPet(photos[index].path);
-        photos[index] = url;
+        final url = await FService.updateLostPet(photos[index].path);
+        if (url != null) photos[index] = url;
       }
     }
     if (images.isNotEmpty) {
       for (var file in images) {
         if (file is XFile) {
-          String url = await FService.updateLostPet(file.path);
-          photos.add(url);
+          final url = await FService.updateLostPet(file.path);
+          if (url != null) photos.add(url);
         }
       }
     }

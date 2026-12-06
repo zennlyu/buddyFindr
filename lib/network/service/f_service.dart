@@ -158,60 +158,21 @@ abstract class FService {
         data: {'vcode': vcode, 'zone': zone, 'phone': phone});
   }
 
-  /* 上传头像*/
-  static Future<String> updateAvt(String path, {String? uuid}) async {
-    var name = path.substring(path.lastIndexOf("/") + 1, path.length);
-    var image = await MultipartFile.fromFile(
-      path,
-      filename: name,
-    );
-    print('name := $name');
-    FormData formData = FormData.fromMap({
-      "file": image,
-    });
-    BaseOptions options =
-        BaseOptions(baseUrl: FServiceConfig().baseUrl, headers: {
-      "Authorization": 'Bearer ${UserData().userToken.accessToken}',
-    });
-    options.contentType = "multipart/form-data";
-    print('updateAvt = ${options.headers}');
-
-    Response response =
-        await Dio(options).post('/v1/upload/avt', data: formData);
-    print(
-        'response statusCode = ${response.statusCode} data = ${response.data} extra = ${response.extra}');
-    if (response.data != null) {
-      Map data = json.decode(response.data);
-      return data['path'];
+  /* 上传丢失宠物头像 */
+  static Future<String?> updateLostPet(String path, {String? uuid}) async {
+    final name = path.substring(path.lastIndexOf('/') + 1);
+    final image = await MultipartFile.fromFile(path, filename: name);
+    final id = uuid ?? await DeviceId.platformUid;
+    final response = await FServiceClient().dio.post('/v1/upload/lostpet/$id',
+        data: FormData.fromMap({'file': image}));
+    final envelope = response.data;
+    if (envelope is Map && envelope['code'] == 0) {
+      final payload = envelope['data'];
+      if (payload is Map && payload['path'] is String) {
+        return payload['path'] as String;
+      }
     }
-    return null!;
-  }
-
-  /* 上传丢失宠物头像*/
-  static Future<String> updateLostPet(String path) async {
-    var name = path.substring(path.lastIndexOf("/") + 1, path.length);
-    var image = await MultipartFile.fromFile(
-      path,
-      filename: name,
-    );
-    print('name := $name');
-    FormData formData = FormData.fromMap({"file": image});
-    BaseOptions options =
-        BaseOptions(baseUrl: FServiceConfig().baseUrl, headers: {
-      "Authorization": 'Bearer ${UserData().userToken.accessToken}',
-    });
-    options.contentType = "multipart/form-data";
-    print('updateAvt = ${options.headers}');
-
-    Response response =
-        await Dio(options).post('/v1/upload/lostpet', data: formData);
-    print(
-        'response statusCode = ${response.statusCode} data = ${response.data} extra = ${response.extra}');
-    if (response.data != null) {
-      Map data = json.decode(response.data);
-      return data['path'];
-    }
-    return null!;
+    return null;
   }
 
   /* 刷新token*/
@@ -373,8 +334,8 @@ abstract class FService {
 
   //6获取用户图库
   static Future<Response> getPics() async {
-    return get('/v1/pics/${UserData().defaultPetInfo.petId}');
-    // return get('/v1/pics/${UserData().userInfo.userid}');
+    // The backend expects the owner's user id and enforces requester == path id.
+    return get('/v1/pics/${UserData().userToken.userid}');
   }
 
   // 删除图片
