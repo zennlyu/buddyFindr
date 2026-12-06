@@ -631,3 +631,13 @@
 | `46d89a0` | `pubspec.yaml` 声明的 `extended_image` 无任何 import（裁剪实际用 `image_cropper`）；移除后 lock 同步删除 `extended_image`、`extended_image_library`、`http_client_helper` | 离线 `pub get` 成功解析；analyze 0 diagnostics；arch/reachable/ui 全绿 |
 
 **Round 45 结束基线**：App 204 文件、0/0/0；arch 0；reachable 204/204；shim 123/123；ui 213/110/0；后端 18 包全绿。
+
+---
+
+## Round 46 — 2026-12-06 · 限流端到端测试
+
+| 提交（root） | 内容 | 验证 |
+|---|---|---|
+| `fb435d2` | `test/api` harness 支持注入 `RateLimiter`；新增两个真实路由测试：限流耗尽时未签名请求也在 FC-Sign 之前返回 429 RATE_LIMITED；`AUTH_RATE_LIMIT_PER_MINUTE=0` 时关闭限流 | 后端 18 包全绿；gofmt/vet 0 |
+
+**Round 46 结束基线**：后端 18 包全绿；App 204 文件、0/0/0；arch 0；reachable 204/204；shim 123/123；ui 213/110/0。
