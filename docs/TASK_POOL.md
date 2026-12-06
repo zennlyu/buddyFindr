@@ -59,7 +59,7 @@
 | APP-06 | done | 删除 27 个零引用 Dart 文件（约 3500 LOC）与死路由 | `page/place/map.dart` 等 | `dart analyze` 无新增；引用图无入边  **完成证据**：删除 27+6 个零引用文件（约 4.4k LOC）。 |
 | APP-07 | done | 清理 pubspec：移除 7 个未用依赖、4 个 codegen 依赖；`blufi_plugin` 固定版本；二选一 toast/storage/carousel | `pubspec.yaml` | `flutter pub get` 通过；无 unused 依赖  **完成证据**：删除 17 个未用依赖，补声明 http/path/path_provider，锁定 blufi_plugin。 |
 | APP-08 | doing | 设计系统收敛：裸色值/字号/间距迁到 token；统一 dialog/loading | `f_color.dart` 等 | **已完成**：ui_rules 棘轮；FTips 成为唯一 toast（fluttertoast 已删）。**待做**：dialog/loading 去重与 token 迁移 |
-| APP-09 | doing | i18n：CJK 硬编码 + 用户可见拼写错误 | `lib/` | **已完成**：CI 棘轮禁止新增（642 处基线）。**待做**：逐文件迁入 language.dart 并修正拼写 |
+| APP-09 | done | i18n：CJK 硬编码 + 用户可见拼写错误 | — | **完成证据**：CJK 0 处；191 个 key 全覆盖；`Enlgish`/`Adress` 已修正；CI i18n_check 强制 |
 | APP-10 | done | 修复 3 处泄漏的 `eventBus` 订阅（home_page 每次 build 重复订阅） | `home_page.dart:50-59` | 导航往返测试监听器数量不增长 |
 | APP-11 | done | 拆分上帝对象 `UserData`/`BaseData` | — | **完成证据**：拆为 `BreedCatalog`/`AppUiState`/`SocialStore`/`LocationService`/`SessionStore`/`PetStore`；UserData 缩为 153 行后更名 `AuthController` |
 | APP-12 | done | 架构规则脚本 `tool/arch_check.dart`（禁止 base_widget→network、model→data、main.dart 反向依赖） | — | 接入 app CI  **完成证据**：`tool/arch_check.dart` 棘轮（12 条已知违规），已接入 App CI。 |
@@ -81,7 +81,7 @@
 | ID | 状态 | 事项 | 完成标准 |
 |---|---|---|---|
 | GOV-01 | done | Go 架构测试：禁止跨领域 import（白名单 secpass）、禁止 repo 引入 httpserver | `go test ./internal/arch`  **完成证据**：`internal/arch/arch_test.go` 四条规则；pkg 不得依赖 internal；repo 不得依赖 HTTP；handler 不得用 pgx。 |
-| GOV-02 | todo | Go deadcode 门禁（`golang.org/x/tools/cmd/deadcode`） | CI 无新增死代码 |
+| GOV-02 | doing | Go deadcode 门禁 | CI 无新增死代码 | **已执行**：用 Go 1.25 构建 deadcode，删除 `pkg/ws/conn.go`、device/user 冗余构造函数与未用测试 helper；剩余报告均为测试 harness 接口适配器，暂不加入 CI |
 | GOV-03 | done | App analyzer 基线棘轮 | — | **完成证据**：`flutter analyze --fatal-infos` 无问题；12 个测试全绿；arch/reachable/route/ui/i18n/api/format 全绿 |
 | GOV-04 | todo | 文档数量上限：ARCHITECTURE/PROGRESS/TASK_POOL/ADR/history + 产品文档；禁止新增会话日志到根目录 | 根目录仅 README + LICENSE |
 

@@ -1572,3 +1572,11 @@ SEC-07 的代码侧准备完成；实际数据库回填仍需运维执行。
 - `FColor` 新增 `black87` / `black54` / `black12`；
 - 页面不再直接使用 `Colors.white/black*`，统一走 `FColor`；
 - ui_rules 颜色基线 103→102；analyze 0。
+
+---
+
+## Round 131 — 2026-12-06 · CI Go 版本对齐 + deadcode 清理
+
+- 发现 backend CI 固定 Go 1.22，而 `go.mod` 要求 1.25；改为 `go-version-file`，避免再次漂移；
+- 用 Go 1.25 构建 deadcode 并清理：删除 `pkg/ws/conn.go`（整个文件不可达）、device `NewService`、user `NewServiceWithHasher`、chat 测试未用 helper；
+- 后端 19 包仍全绿。
