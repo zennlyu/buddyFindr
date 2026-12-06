@@ -44,8 +44,8 @@ jobs:
       - name: Route table consistency
         run: dart run tool/route_check.dart
 
-      - name: GetX shim may only shrink
-        run: dart run tool/shim_ratchet.dart
+      - name: Legacy shim removed
+        run: test ! -e lib/compat/getx_shim.dart
 
       - name: UI text and color ratchets
         run: dart run tool/ui_rules.dart
