@@ -39,7 +39,7 @@
 | BE-08 | done | `/healthz` 增加 Postgres/Redis readiness 探针（区分 liveness/readiness） | `main.go` 常量 `{"status":"ok"}` | 依赖不可用时 readiness 503 |
 | BE-09 | done | `config` 包改名（用户配置）避免与 `configapp` 混淆；同时统一 zone/breed/avatar 的薄读取模式 | — | 名称不歧义；模式一致 |
 | BE-10 | done | 真实 SMS/FCM SDK 接入或明确标注 stub（当前 stub 在真实链路中静默成功） | `platform/aliyun_sms.go`、`internal/notify/fcm.go` | 生产环境启动即报错或以 feature flag 显式禁用 |
-| BE-11 | blocked | `config` 用户不存在返回 500；契约未声明 404 | `config/repo_pg.go`、OpenAPI `/v1/conf/{userid}` | 先决定契约是否补 404，再统一错误 |
+| BE-11 | done | `config` 用户不存在返回 500 | `userconfig/errors.go`、OpenAPI `/v1/conf/{userid}` | **完成证据**：AppError 404；契约补 404；user 同步为 404 |
 
 ## P1 — App（可自主执行的部分）
 
@@ -117,3 +117,6 @@
 | DONE-34 | social self-target 真正改为 400（修正 round-2 未生效的改动）；新增 social 单测 | root `929a348` |
 | DONE-35 | 删除 userconfig 纯转发 service；类型移至 types.go | root `1bcb08d` |
 | DONE-36 | 访问日志/错误日志携带 request_id | root `198c4ed` |
+| DONE-37 | App API 路径 SSOT：`ApiPaths` + `tool/api_path_check.dart`（禁止其他文件出现 /v1 字面量） | followcat `644c608` |
+| DONE-38 | 上传路径拒绝 400、缺失身份 401（原全部 500） | root `7b42163` |
+| DONE-39 | user/config not-found 返回 404，契约补 404 | root `9d90d02` |

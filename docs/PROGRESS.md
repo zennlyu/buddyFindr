@@ -194,3 +194,18 @@
 | `198c4ed` | access log / error log 加入 request_id，与响应头可关联 | 单测通过 |
 
 **Round 5 结束基线**：后端 17 个测试包全绿；OpenAPI 72 paths / 82 ops / 120 schemas（信封 + 413 已建模）；App 仍为 0 errors / 197 warnings / arch 0 违规。
+
+---
+
+## Round 6 — 2026-12-06 · App 端点 SSOT + 后端错误状态补齐
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `644c608` | 新增 `lib/network/service/api_paths.dart`：68 个 `/v1` 字面量全部收敛到纯字符串构造器（不读 UserData）；demo mock 与 refresh 拦截器同步；已知无后端实现的路径在**一个地方**标 `TODO(API-03)`；`tool/api_path_check.dart` 禁止其他文件重新引入 `/v1` 字面量，已接入 CI | analyze 0 errors；arch 0；api_path_check OK |
+
+| 提交（root） | 内容 | 验证 |
+|---|---|---|
+| `7b42163` | 上传的客户端错误不再 500：非法路径 400、缺身份 401、缺 uuid 400；`upload.ErrInvalidPath` 哨兵 | 17 包通过 |
+| `9d90d02` | `user.ErrNotFound`/`userconfig.ErrNotFound` 改为 AppError 404（哨兵放在非 repo 文件，架构测试要求 repo 不依赖 HTTP）；OpenAPI 为 8 个 user/conf 操作补 404 | 17 包通过；contract lint OK |
+
+**Round 6 结束基线**：后端 17 包全绿；OpenAPI 72/82/120；App 215 文件、0 errors / 197 warnings、arch 0、ui_rules 642/360、格式通过。
