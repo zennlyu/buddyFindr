@@ -126,11 +126,6 @@ func NewService(repo Repository) Service {
 	return &service{repo: repo, hasher: secpass.New()}
 }
 
-// NewServiceWithHasher constructs a user Service with a custom hasher (tests).
-func NewServiceWithHasher(repo Repository, hasher secpass.Hasher) Service {
-	return &service{repo: repo, hasher: hasher}
-}
-
 // NewServiceWithVCode constructs a user Service wired with a VCodeChecker so
 // DeleteAccount can verify the verification code before deletion.
 func NewServiceWithVCode(repo Repository, vcode VCodeChecker) Service {

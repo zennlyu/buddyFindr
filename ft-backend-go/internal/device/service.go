@@ -99,11 +99,6 @@ type service struct {
 	lookup UserLookup
 }
 
-// NewService constructs a device Service.
-func NewService(repo Repository) Service {
-	return &service{repo: repo}
-}
-
 // NewServiceWithVCode constructs a device Service wired with a VCodeChecker
 // and UserLookup so Unbind can verify the vcode against the caller's
 // email/phone before deleting the collar (修复问题1).
