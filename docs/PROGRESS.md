@@ -641,3 +641,13 @@
 | `fb435d2` | `test/api` harness 支持注入 `RateLimiter`；新增两个真实路由测试：限流耗尽时未签名请求也在 FC-Sign 之前返回 429 RATE_LIMITED；`AUTH_RATE_LIMIT_PER_MINUTE=0` 时关闭限流 | 后端 18 包全绿；gofmt/vet 0 |
 
 **Round 46 结束基线**：后端 18 包全绿；App 204 文件、0/0/0；arch 0；reachable 204/204；shim 123/123；ui 213/110/0。
+
+---
+
+## Round 47 — 2026-12-06 · 受保护路由回归测试
+
+| 提交（root） | 内容 | 验证 |
+|---|---|---|
+| `3d352cf` | 表驱动测试覆盖 15 个受保护端点（pets/user/gps/lost/social/conf/pic/collar/upload/两个 WS），无 token 必须 401。若路由被误挂到公开组会直接失败 | 后端 18 包全绿；gofmt/vet 0 |
+
+**Round 47 结束基线**：后端 18 包全绿；App 204 文件、0/0/0；arch 0；reachable 204/204；shim 123/123；ui 213/110/0。

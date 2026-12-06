@@ -180,3 +180,4 @@
 | DONE-91 | 全部 AppLog 日志改为英文，硬编码 CJK 462→213 | followcat `4f6c154` |
 | DONE-92 | 删除未使用的 extended_image 直接依赖及 2 个传递依赖 | followcat `46d89a0` |
 | DONE-93 | 集成测试覆盖公共写限流 429 与 `AUTH_RATE_LIMIT_PER_MINUTE=0` 关闭 | root `fb435d2` |
+| DONE-94 | 15 个受保护端点的 401 回归测试，防止路由被误挂到公开组 | root `3d352cf` |
