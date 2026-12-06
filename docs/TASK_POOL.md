@@ -176,3 +176,4 @@
 | DONE-87 | isEmpty/字符串插值/枚举命名/局部下划线归一，infos 75→49 | followcat `c55a7ae` |
 | DONE-88 | 22 个 createState 公开类型、9 个多余 Container、死字段/类型/lint 清零：**0 diagnostics** | followcat `ec2dc01` |
 | DONE-89 | CI 改为 `flutter analyze --fatal-infos`，锁定零诊断 | followcat `8185b8d` |
+| DONE-90 | message/setting_status/album/find 的 eventBus 订阅纳入 lifecycle 取消 | followcat `ae70f37` |

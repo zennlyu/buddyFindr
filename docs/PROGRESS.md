@@ -601,3 +601,13 @@
 | `8185b8d` | CI 从 warnings-fatal 升级为 `flutter analyze --fatal-infos` | 锁定零诊断 |
 
 **Round 42 结束基线**：App 204 文件、**0 errors / 0 warnings / 0 infos**；arch 0；reachable 204/204；shim 123/123；ui 462/110/0；后端 18 包全绿。
+
+---
+
+## Round 43 — 2026-12-06 · 事件订阅泄漏修复
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `ae70f37` | `message_page`、`setting_status_default` page/logic、`album_photo_taking_logic`、`find_logic` 的全局 eventBus 订阅原先未保存、页面销毁后仍会响应事件；改用 `SubscriptionTracker.bind/cancelAll`（或已有 subscription 列表）。其余 listen 已确认有取消路径 | analyze 仍为 **0 errors / 0 warnings / 0 infos**；arch/reachable/shim/ui/api_path 全绿 |
+
+**Round 43 结束基线**：App 204 文件、0/0/0；arch 0；reachable 204/204；shim 123/123；ui 462/110/0；后端 18 包全绿。
