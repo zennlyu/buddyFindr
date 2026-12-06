@@ -11,7 +11,6 @@ import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_time.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:followcat/util/websocket_manager.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/compat/getx_shim.dart';

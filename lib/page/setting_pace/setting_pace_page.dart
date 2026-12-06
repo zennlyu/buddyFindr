@@ -18,7 +18,7 @@ class SettingPacePage extends StatefulWidget {
 class _SettingPacePage extends State<SettingPacePage> {
   List<String> items = ["Day", "Week", "Month"];
   int current = 0;
-  List<double> _values = <double>[
+  final List<double> _values = <double>[
     30 * 4 + Random().nextDouble() * 30 * 9,
     30 * 4 + Random().nextDouble() * 30 * 9,
     30 * 4 + Random().nextDouble() * 30 * 9,
@@ -47,7 +47,7 @@ class _SettingPacePage extends State<SettingPacePage> {
 
   double targetMax = 100;
   double targetMin = 90;
-  bool _showValues = true;
+  final bool _showValues = true;
   int minItems = 7;
 
   void _updateValues() {

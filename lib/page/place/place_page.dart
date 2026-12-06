@@ -105,7 +105,6 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
           }
           icon = img;
         }
-        ;
 
         return Marker(
             markerId: MarkerId(cluster.getId()),
@@ -122,7 +121,9 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                 }
               }
               AppLog.d('cluster---- $cluster');
-              cluster.items.forEach((p) => AppLog.d(p));
+              for (var p in cluster.items) {
+                AppLog.d(p);
+              }
             },
             icon: icon);
       };
@@ -636,7 +637,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
             onTap: () {
               // logic.openFindLoveModeShow();
             },
-            child: SizedBox(
+            child: const SizedBox(
               height: 40,
               width: 40,
             ));

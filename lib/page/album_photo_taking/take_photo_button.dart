@@ -22,7 +22,7 @@ class _CameraButtonState extends State<CameraButton>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late double _scale;
-  Duration _duration = const Duration(milliseconds: 100);
+  final Duration _duration = const Duration(milliseconds: 100);
 
   @override
   void initState() {

@@ -114,7 +114,6 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                 strength = 6;
               }
             }
-            ;
           } else {}
         }
       }
@@ -185,7 +184,6 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
               strength = 6;
             }
           }
-          ;
         } else {}
       }
     }

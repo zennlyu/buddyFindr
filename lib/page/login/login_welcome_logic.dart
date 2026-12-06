@@ -11,13 +11,13 @@ import '../../util/facebook_util.dart';
 import 'package:followcat/core/app_log.dart';
 
 class LoginWelcomeLogic extends GetxController {
-  GoogleSignIn _googleSignIn = GoogleSignIn(
+  final GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: <String>[
       'email',
       'https://www.googleapis.com/auth/contacts.readonly',
     ],
   );
-  FirebaseAuth _auth = FirebaseAuth.instance;
+  final FirebaseAuth _auth = FirebaseAuth.instance;
 
   void signInWithGoogle() async {
     try {

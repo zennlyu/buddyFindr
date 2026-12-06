@@ -81,7 +81,7 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
                   return Scaffold(
                     key: _scaffoldKey,
                     endDrawerEnableOpenDragGesture: true,
-                    endDrawer: EndDrawerPage(),
+                    endDrawer: const EndDrawerPage(),
                     body: TabBarView(
                       controller: tabController,
                       physics: const NeverScrollableScrollPhysics(),

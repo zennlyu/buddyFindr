@@ -67,7 +67,7 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
               alignment: Alignment.center,
               child: Text(
                 widget.title!,
-                textScaleFactor: 1,
+                textScaler: const TextScaler.linear(1),
                 style: FStyle.getBTS(20.sp),
               )),
           Container(
@@ -79,7 +79,7 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
             ),
             child: Text(
               widget.content,
-              textScaleFactor: 1,
+              textScaler: const TextScaler.linear(1),
               style: const TextStyle(fontSize: 14),
             ),
           ),
@@ -109,7 +109,7 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
                           width: double.infinity,
                           child: Text(
                             widget.okButtonString ?? 'Yes',
-                            textScaleFactor: 1,
+                            textScaler: const TextScaler.linear(1),
                             style:
                                 FStyle.getBTS(20.sp, color: FColor.textClick),
                           ),
@@ -155,7 +155,7 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
                     width: double.infinity,
                     child: Text(
                       widget.okButtonString ?? 'Yes',
-                      textScaleFactor: 1,
+                      textScaler: const TextScaler.linear(1),
                       style: FStyle.getBTS(20.sp, color: FColor.textClick),
                     ),
                   ),

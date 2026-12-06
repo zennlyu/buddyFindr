@@ -33,14 +33,16 @@ class _FSmartRefresherState extends State<FSmartRefresher> {
           if (mode == LoadStatus.idle) {
             body = const Text("上拉加载更多");
           } else if (mode == LoadStatus.loading) {
-            body = Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              SizedBox(
-                  width: 25,
-                  height: 25,
-                  child: const CircularProgressIndicator(strokeWidth: 3)),
-              const SizedBox(width: 5),
-              const Text('正在加载...')
-            ]);
+            body = const Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SizedBox(
+                      width: 25,
+                      height: 25,
+                      child: CircularProgressIndicator(strokeWidth: 3)),
+                  SizedBox(width: 5),
+                  Text('正在加载...')
+                ]);
           } else if (mode == LoadStatus.canLoading) {
             body = Container();
           } else {
@@ -69,10 +71,10 @@ class _FSmartRefresherState extends State<FSmartRefresher> {
               alignment: Alignment.center,
               child:
                   Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                SizedBox(
+                const SizedBox(
                     width: 25,
                     height: 25,
-                    child: const CircularProgressIndicator(strokeWidth: 3)),
+                    child: CircularProgressIndicator(strokeWidth: 3)),
                 const SizedBox(width: 5),
                 body
               ]));

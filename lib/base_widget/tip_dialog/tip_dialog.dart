@@ -44,7 +44,7 @@ class TipDialog extends StatelessWidget {
                   width: double.infinity,
                   child: Text(
                     'Ok',
-                    textScaleFactor: 1,
+                    textScaler: const TextScaler.linear(1),
                     style: FStyle.getBTS(20.sp, color: FColor.textClick),
                   ),
                 ),
@@ -99,7 +99,7 @@ class TipBatteryDialog extends StatelessWidget {
                   width: double.infinity,
                   child: Text(
                     'Low Power Mode',
-                    textScaleFactor: 1,
+                    textScaler: const TextScaler.linear(1),
                     style: FStyle.getBTS(20.sp, color: FColor.textClick),
                   ),
                 ),

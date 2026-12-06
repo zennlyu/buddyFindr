@@ -344,7 +344,7 @@ class FindLogic extends GetxController {
             );
 
             addMarker(latLng, PetStore().defaultCollarInfo.petId ?? '',
-                BitmapDescriptor.fromBytes(img));
+                BitmapDescriptor.bytes(img));
           })
     ];
     update();
@@ -364,7 +364,7 @@ class FindLogic extends GetxController {
             );
 
             addMarker(latLng, PetStore().defaultCollarInfo.petId ?? '',
-                BitmapDescriptor.fromBytes(img));
+                BitmapDescriptor.bytes(img));
           })
     ];
     update();
@@ -384,7 +384,7 @@ class FindLogic extends GetxController {
             );
 
             addMarker(latLng, PetStore().defaultCollarInfo.petId ?? '',
-                BitmapDescriptor.fromBytes(img));
+                BitmapDescriptor.bytes(img));
           })
     ];
     update();
@@ -413,8 +413,7 @@ class FindLogic extends GetxController {
     );
     var bd = await rootBundle.load("assets/icons/my_location.png");
 
-    BitmapDescriptor userIcon =
-        BitmapDescriptor.fromBytes(bd.buffer.asUint8List());
+    BitmapDescriptor userIcon = BitmapDescriptor.bytes(bd.buffer.asUint8List());
     addMarker(latLng, userMapId, userIcon);
   }
 

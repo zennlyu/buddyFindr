@@ -99,7 +99,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
 
   List<Place> items = [];
   CameraPosition parisCameraPosition =
-      CameraPosition(target: LatLng(48.856613, 2.352222), zoom: 12.0);
+      const CameraPosition(target: LatLng(48.856613, 2.352222), zoom: 12.0);
 
   var generatedMapMarkers = <MarkerId, Marker>{}.obs;
 
@@ -113,9 +113,9 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
 
   String get selectAnimalType {
     String t = '';
-    animalType.forEach((element) {
+    for (var element in animalType) {
       t = element.name!;
-    });
+    }
     return t;
   }
 
@@ -189,9 +189,9 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
 
   void updateMarkers(Set<Marker> markers) {
     markers_main.clear();
-    markers.forEach((element) {
+    for (var element in markers) {
       markers_main[element.markerId] = element;
-    });
+    }
     update();
   }
 
@@ -384,8 +384,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             isChat: chat.value,
             isSelect: (selectedPetInfo.value.petId ?? "") == element.pet?.petId,
             getBitmapImage: (img) {
-              iconMap[element.pet?.petId ?? ''] =
-                  BitmapDescriptor.fromBytes(img);
+              iconMap[element.pet?.petId ?? ''] = BitmapDescriptor.bytes(img);
             }))
         .toList();
 
@@ -403,7 +402,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             info: element,
             getBitmapImage: (img) {
               // 添加头像 markers
-              iconLostMap[element.petId!] = BitmapDescriptor.fromBytes(img);
+              iconLostMap[element.petId!] = BitmapDescriptor.bytes(img);
             }))
         .toList();
     update();
@@ -647,7 +646,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             date: DateTimeUtil.timeShowLocationStr(dateTime1),
             image: "",
             getBitmapImage: (img) {
-              iconLocationMap["888"] = BitmapDescriptor.fromBytes(img);
+              iconLocationMap["888"] = BitmapDescriptor.bytes(img);
             }),
         StartMark(
             key: Key(
@@ -655,7 +654,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             date: DateTimeUtil.timeShowLocationStr(dateTime),
             image: PetStore().defaultPetInfo.avt,
             getBitmapImage: (img) {
-              iconLocationMap["999"] = BitmapDescriptor.fromBytes(img);
+              iconLocationMap["999"] = BitmapDescriptor.bytes(img);
             })
       ];
       manager.setItems(<Place>[
@@ -705,7 +704,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             date: DateTimeUtil.timeShowLocationStr(dateTime1),
             image: "",
             getBitmapImage: (img) {
-              iconLocationMap["18888"] = BitmapDescriptor.fromBytes(img);
+              iconLocationMap["18888"] = BitmapDescriptor.bytes(img);
             }),
         StartMark(
             key: Key(
@@ -713,7 +712,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             date: DateTimeUtil.timeShowLocationStr(dateTime),
             image: PetStore().defaultPetInfo.avt,
             getBitmapImage: (img) {
-              iconLocationMap["19999"] = BitmapDescriptor.fromBytes(img);
+              iconLocationMap["19999"] = BitmapDescriptor.bytes(img);
             })
       ];
       // await Future.delayed(Duration(milliseconds: 500));
@@ -763,7 +762,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             date: DateTimeUtil.timeShowLocationStr(dateTime1),
             image: "",
             getBitmapImage: (img) {
-              iconLocationMap["8888"] = BitmapDescriptor.fromBytes(img);
+              iconLocationMap["8888"] = BitmapDescriptor.bytes(img);
             }),
         StartMark(
             key: Key(
@@ -771,7 +770,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             date: DateTimeUtil.timeShowLocationStr(dateTime),
             image: PetStore().defaultPetInfo.avt,
             getBitmapImage: (img) {
-              iconLocationMap["9999"] = BitmapDescriptor.fromBytes(img);
+              iconLocationMap["9999"] = BitmapDescriptor.bytes(img);
             })
       ];
 
@@ -812,7 +811,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     double minLng = list[0].longitude;
     double maxLat = list[0].latitude;
     double maxLng = list[0].longitude;
-    list.forEach((element) {
+    for (var element in list) {
       if (minLat > element.latitude) {
         minLat = element.latitude;
       }
@@ -825,7 +824,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
       if (maxLng < element.longitude) {
         maxLng = element.longitude;
       }
-    });
+    }
     LatLngBounds bounds = LatLngBounds(
       southwest: LatLng(minLat, minLng),
       northeast: LatLng(maxLat, maxLng),

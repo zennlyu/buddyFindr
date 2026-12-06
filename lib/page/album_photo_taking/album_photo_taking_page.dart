@@ -1,5 +1,3 @@
-import 'package:flutter/cupertino.dart';
-
 import 'package:flutter/material.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/pulse_loading.dart';
@@ -11,7 +9,6 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'album_photo_taking_logic.dart';
 import 'take_photo_button.dart';
-import 'package:flutter/services.dart';
 import 'dart:async';
 
 import 'package:followcat/model/pic_info.dart';
@@ -40,7 +37,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
   final albumLogic = Get.put(AlbumLogic());
 
   late AnimationController _controller;
-  Tween<double> _tween = Tween(begin: 1, end: 0.7);
+  final Tween<double> _tween = Tween(begin: 1, end: 0.7);
 
   @override
   void initState() {

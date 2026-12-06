@@ -630,9 +630,9 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                                     // var a= "${DateTime.parse(logic.lostDate.value).microsecondsSinceEpoch}";
                                   });
                                 },
-                                child: SizedBox(
+                                child: const SizedBox(
                                   width: 40,
-                                  child: const FSvgImage(
+                                  child: FSvgImage(
                                     'assets/icons_v2.1/calendar.svg',
                                     width: 13,
                                     height: 15,

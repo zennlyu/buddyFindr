@@ -37,7 +37,9 @@ class FSvgImage extends StatelessWidget {
                 : SvgPicture.asset(name,
                     width: width,
                     height: height,
-                    color: color,
+                    colorFilter: color == null
+                        ? null
+                        : ColorFilter.mode(color!, BlendMode.srcIn),
                     fit: BoxFit.fill)));
   }
 }
@@ -110,7 +112,8 @@ Widget NetSvgImgView(String url,
     url,
     width: width,
     height: height,
-    color: color,
+    colorFilter:
+        color == null ? null : ColorFilter.mode(color, BlendMode.srcIn),
     placeholderBuilder: (BuildContext context) => Image.asset(placeholderImg,
         width: width, height: height, fit: BoxFit.cover),
   );

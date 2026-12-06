@@ -47,7 +47,6 @@ class MyDetailPageLogic extends GetxController {
       } else {
         AppLog.d("No images selected");
       }
-      ;
     }
   }
 
@@ -88,13 +87,13 @@ class MyDetailPageLogic extends GetxController {
 
   pushPageImagePath() {
     List path = [];
-    petPhotos.forEach((element) {
+    for (var element in petPhotos) {
       if (element is XFile) {
         path.add(element.path);
       } else {
         path.add(element);
       }
-    });
+    }
     return path;
   }
 

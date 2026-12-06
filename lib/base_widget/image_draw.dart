@@ -26,8 +26,7 @@ class ImageDraw {
         .endRecording()
         .toImage(size.width.toInt(), size.height.toInt());
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
-    return BitmapDescriptor.fromBytes(
-        data?.buffer.asUint8List() ?? Uint8List(0));
+    return BitmapDescriptor.bytes(data?.buffer.asUint8List() ?? Uint8List(0));
   }
 
   //聚合状态
@@ -70,8 +69,7 @@ class ImageDraw {
     }
     final img = await pictureRecorder.endRecording().toImage(size, size);
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
-    return BitmapDescriptor.fromBytes(
-        data?.buffer.asUint8List() ?? Uint8List(0));
+    return BitmapDescriptor.bytes(data?.buffer.asUint8List() ?? Uint8List(0));
   }
 
   static Future<BitmapDescriptor> getMarkerIcon(ui.Image image, Size size,
@@ -113,8 +111,7 @@ class ImageDraw {
         .endRecording()
         .toImage(size.width.toInt(), size.height.toInt());
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
-    return BitmapDescriptor.fromBytes(
-        data?.buffer.asUint8List() ?? Uint8List(0));
+    return BitmapDescriptor.bytes(data?.buffer.asUint8List() ?? Uint8List(0));
   }
 
   static Future<ui.Image> getImageFromPath(String url,
@@ -133,7 +130,7 @@ class ImageDraw {
   }
 
   static Future<Uint8List> getHttpMarker(url, {String? iconUrl}) async {
-    var byteData;
+    Uint8List byteData;
     if (url != null) {
       http.Response response = await http.get(Uri.parse(url));
       byteData = response.bodyBytes;
@@ -142,7 +139,7 @@ class ImageDraw {
       var uint8List = bd.buffer.asUint8List(bd.offsetInBytes, bd.lengthInBytes);
       return Uint8List.fromList(uint8List.map((uint) => uint.toInt()).toList());
     }
-    return byteData!.buffer.asUint8List();
+    return byteData.buffer.asUint8List();
   }
 
   static Future<BitmapDescriptor> getMarkerFullIcon(
@@ -206,7 +203,7 @@ class ImageDraw {
         await markerAsImage.toByteData(format: ui.ImageByteFormat.png);
     final Uint8List uint8List = byteData!.buffer.asUint8List();
 
-    return BitmapDescriptor.fromBytes(uint8List);
+    return BitmapDescriptor.bytes(uint8List);
   }
 
   static Future<BitmapDescriptor> getMarkerLostPetIcon(
@@ -284,7 +281,7 @@ class ImageDraw {
         await markerAsImage.toByteData(format: ui.ImageByteFormat.png);
     final Uint8List uint8List = byteData!.buffer.asUint8List();
 
-    return BitmapDescriptor.fromBytes(uint8List);
+    return BitmapDescriptor.bytes(uint8List);
   }
 
   static Future<BitmapDescriptor> getMarkerMyCatIcon(
@@ -355,7 +352,7 @@ class ImageDraw {
         await markerAsImage.toByteData(format: ui.ImageByteFormat.png);
     final Uint8List uint8List = byteData!.buffer.asUint8List();
 
-    return BitmapDescriptor.fromBytes(uint8List);
+    return BitmapDescriptor.bytes(uint8List);
   }
 
   static Future<Uint8List> getUint8List(GlobalKey markerKey) async {

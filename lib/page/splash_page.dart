@@ -73,6 +73,6 @@ class _SplashPageState extends State<SplashPage> {
 
   void newHomePage() {
     Navigator.of(context).pushReplacement(CupertinoPageRoute(
-        builder: (BuildContext context) => LoginWelcomePage()));
+        builder: (BuildContext context) => const LoginWelcomePage()));
   }
 }

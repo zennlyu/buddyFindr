@@ -446,7 +446,7 @@ class _SettingPage extends State<SettingPage> {
   }
 
   Widget _spaceTaker() {
-    return GestureDetector(child: SizedBox(width: 60, height: 60));
+    return GestureDetector(child: const SizedBox(width: 60, height: 60));
   }
 
   Widget _cellulaData() {
@@ -524,11 +524,9 @@ class _SettingPage extends State<SettingPage> {
               strength = 6;
             }
           }
-          ;
         }
       }
     }
-    ;
     return Container(
       decoration: BoxDecoration(
           color: const Color.fromRGBO(242, 242, 242, 0.5),
