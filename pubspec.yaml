@@ -76,9 +76,7 @@ dependencies:
   # flutter_datetime_picker_plus: local fork replaced with flutter_datetime_picker_plus (null-safe, same API)
   flutter_datetime_picker_plus: ^2.2.0
 #  blufi_plugin: ^1.0.4
-  #图片剪裁
-  extended_image: ^8.2.0
-  # image_editor ^0.1.2 removed — no null safety, was unused (project uses extended_image's editor)
+  # image_editor ^0.1.2 removed — no null safety, was unused.
   firebase_analytics: ^10.7.4
   firebase_crashlytics: ^3.4.9
   #分享
