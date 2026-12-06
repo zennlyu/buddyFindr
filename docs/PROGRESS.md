@@ -1580,3 +1580,10 @@ SEC-07 的代码侧准备完成；实际数据库回填仍需运维执行。
 - 发现 backend CI 固定 Go 1.22，而 `go.mod` 要求 1.25；改为 `go-version-file`，避免再次漂移；
 - 用 Go 1.25 构建 deadcode 并清理：删除 `pkg/ws/conn.go`（整个文件不可达）、device `NewService`、user `NewServiceWithHasher`、chat 测试未用 helper；
 - 后端 19 包仍全绿。
+
+---
+
+## Round 132 — 2026-12-06 · locale 测试
+
+- 新增 `translations_test.dart`：`AppTranslations.updateLocale` 切换 en→zh 并通知 AppState；
+- 全套 **13 个测试全绿**。
