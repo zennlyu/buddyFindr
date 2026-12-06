@@ -847,3 +847,14 @@
 - 效果：硬编码 CJK **213→163**；shim importers **118→117**；analyze 0 diagnostics；全部门禁绿。
 
 **Round 64 结束基线**：App 199 文件、0/0/0；ui 163/107/0；shim 117；后端 18 包全绿。
+
+---
+
+## Round 65 — 2026-12-06 · i18n 第二批：高频页面与网络层
+
+- `FComposer.defaultNetworkErrorToast` 改为可注入的英文默认值，网络层不再持有中文/UI 依赖。
+- `f_util` 生日校验、`setting_logic` 复位提示、`web_page` 标题改用 `.tr` key。
+- `find_logic` 移除 UDP 调试 toast，中文日志/注释改英文，网络类型「未联接」改用 key。
+- 新增 4 组 en/zh key；CJK 基线 **163→80**；analyze 0；shim 117 不变。
+
+**Round 65 结束基线**：App 199 文件、0/0/0；ui 80/107/0；后端 18 包全绿；契约 72/80/73。

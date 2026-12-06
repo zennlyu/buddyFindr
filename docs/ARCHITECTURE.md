@@ -117,7 +117,7 @@ main.dart（入口；eventBus 在 core/event_bus.dart）
 
 - 颜色 token 在 `common/f_color.dart`（38 个 token）；裸 `Color(0x..)`/`Colors.*` 仅剩 **114 处**，
   `tool/ui_rules.dart` 基线只允许下降。
-- 文本样式/间距/圆角仍有大量内联；硬编码 CJK 字符串 163 处，基线只允许下降。
+- 文本样式/间距/圆角仍有大量内联；硬编码 CJK 字符串 80 处，基线只允许下降。
 - 弹窗统一走 `PopupWindow.showSheet`；toast 统一 `FTips`/OKToast；loading 统一 `FLoading`。
   禁止新增并行实现。
 
