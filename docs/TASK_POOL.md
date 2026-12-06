@@ -220,3 +220,4 @@
 | DONE-129 | CatRegisterPage 自持 controller + go_router 导航 | followcat `d45e5e6` |
 | DONE-130 | AlbumPage 自持 controller + go_router 导航 | followcat `363ee48` |
 | DONE-131 | AlbumPhotoTakingPage 自持两个 controller | followcat `6c9f901` |
+| DONE-132 | CatLostPublish/EndDrawer 自持 controller | followcat `97625b9` |

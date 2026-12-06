@@ -1135,3 +1135,13 @@
 - Get.put 24→22；shim 102；analyze 0；全部门禁绿。
 
 **APP-01 仍 active**：剩余 find/place/friends/pair/cat-lost。
+
+---
+
+## Round 91 — 2026-12-06 · APP-01 cat-lost/end-drawer 切片
+
+- `CatLostPublishPage`、`EndDrawerPage` 自持 controller；
+- `GetBuilder` → `AnimatedBuilder`；EndDrawer 去 shim，`Get.width`→`MediaQuery`；
+- Get.put 22→21；shim 102→101；analyze 0。
+
+**APP-01 仍 active**：剩余 find/place/friends/pair。
