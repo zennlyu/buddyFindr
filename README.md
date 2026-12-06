@@ -10,7 +10,8 @@
 |---|---|---|---|
 | `.` | Go 后端、OpenAPI、归档 Java、文档 | `zennlyu/FurTrax` | ✅ 活跃 |
 | `followcat/` | Flutter App | `zennlyu/followcat-backup`（独立 `.git`） | ✅ 活跃，**不被根仓库跟踪** |
-| `followcat_web/` | Vue 2 吊牌网页 | `zennlyu/followcat_web`（独立 `.git`） | ⛔ legacy，建议归档（ADR-0005） |
+| `followcat_web/` | Vue 2 吊牌网页源仓库 | `zennlyu/followcat_web`（独立 `.git`） | ⛔ 可删除（已归档） |
+| `archived/followcat_web/` | Vue 2 吊牌网页只读快照 | 根仓库 | 📦 归档，不构建（ADR-0005） |
 
 因此：**上层 `git clone` 不包含 App**；App 的 CI 在 `followcat/.github/workflows/ci.yml`。
 拓扑统一的决策见 [`docs/adr/0001-repository-topology.md`](docs/adr/0001-repository-topology.md)（待拍板）。

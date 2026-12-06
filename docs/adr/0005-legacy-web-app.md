@@ -1,6 +1,6 @@
 # ADR-0005 · legacy Vue Web 应用处置
 
-- 状态：**accepted**（2026-12-06 批准归档，执行中）
+- 状态：**accepted / implemented**（2026-12-06 归档到 `archived/followcat_web`）
 - 日期：2026-12-06
 
 ## 背景
@@ -19,6 +19,13 @@ token 字段名（`accessToken` vs `access_token`）与契约不符；3 套 UI �
 
 若未来仍需要“扫码找宠”页面：新建一个公开、免登录的小服务（基于 `/v1/sn/{tag_id}` +
 `/v1/lost/{pet_id}`），而不是复活本仓库。
+
+## 实施记录
+
+- 已用 `git archive 556e4ea` 生成只读快照到根仓库 `archived/followcat_web/`；
+- 保留单个 lockfile，密钥替换为 `REDACTED`；
+- 新增强制说明 `ARCHIVED.md`，不参与构建/CI；
+- 源独立仓库可由所有者删除。
 
 ## 后果
 

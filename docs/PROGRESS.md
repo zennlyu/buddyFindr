@@ -1015,3 +1015,15 @@
 - Get.put 41→40；shim 105 不变；analyze 0。
 
 **APP-01 仍 active**：剩余页面（setting、register 等）。
+
+---
+
+## Round 80 — 2026-12-06 · WEB-01 归档旧 Vue 站
+
+- 用 `git archive 556e4ea` 从独立 `followcat_web` 仓库生成只读快照；
+- 放到根仓库 `archived/followcat_web/`（3.0MB），不含 `.git`、构建产物或重复 lockfile；
+- 归档副本中的 FC-Sign 密钥/散列替换为 `REDACTED`；
+- 新增 `ARCHIVED.md`（来源提交、只读、安全说明、ADR-0005）；
+- README 拓扑表标注归档；源独立仓库可由所有者删除。
+
+**WEB-01 完成**。

@@ -31,7 +31,7 @@
 | APP-I18N-01 | done | 翻译覆盖与硬编码 CJK | `lib/common/language.dart` | **完成证据**：`.tr` key 缺失 0；硬编码 CJK **0**；新增 `tool/i18n_check.dart` CI 门禁（en/zh key 一致 + 所有字面 `.tr` 有翻译） |
 | APP-LOC-01 | done | 位置权限逻辑反转 | `lib/data/location_service.dart` | **完成证据**：登录改为 best-effort 申请定位、绝不阻塞；定位关闭仅提示不阻断导航；`currentPosition` 改为可空 + 安全 getter；commit `33a5e1c` |
 | APP-02 | done | 重复页面去重 | `my_details` 两套、`setting_status_default*` 三套、`pair`≡`pairFirst` | **完成证据**：三个注销/复位流程保留独立文案与动作，共享 `CodeConfirmForm`（验证码输入/重发/确认/取消）；`sendText` 改 `ValueNotifier`，不新增 shim 依赖 |
-| WEB-01 | doing | `followcat_web` 处置 | 9/18 端点后端已不存在；签名写死 `'666'`；2023 年后无提交 | **决策：归档只读**到 `archived/followcat_web`，不构建；README 标注；随后删除 |
+| WEB-01 | done | `followcat_web` 处置 | 9/18 端点后端已不存在；签名写死 `'666'`；2023 年后无提交 | **完成证据**：`git archive 556e4ea` → `archived/followcat_web/`，密钥 REDACTED，单 lockfile，`ARCHIVED.md`；源仓库可删除 |
 
 ## P1 — 后端（可自主执行）
 
@@ -209,3 +209,4 @@
 | DONE-118 | chat 参数控制器删除（argument holder） | followcat `b5a0341` |
 | DONE-119 | MessagePage 自持 controller，去 shim | followcat `229dc9e` |
 | DONE-120 | ChangeWifiPage 自持 controller | followcat `f5154a2` |
+| DONE-121 | 归档 followcat_web 只读快照（WEB-01） | root `0961c96` |
