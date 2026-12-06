@@ -7,6 +7,7 @@ abstract class FColor {
   static const Color black = Color(0xFF000000);
   static const Color white = Color(0xFFFFFFFF);
   static const Color brandBlue = Color(0xFF6C7EF4);
+  static const Color danger = Color(0xFFF44336);
   static const Color textHint = Color(0xFF929292);
   static const Color dividerGray = Color(0xFFE2E5E7);
   static const Color border = Color(0xff505050); //边框色

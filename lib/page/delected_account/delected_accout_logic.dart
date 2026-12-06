@@ -9,7 +9,7 @@ import 'package:followcat/util/countdown.dart';
 class DelectedAccountLogic extends GetxController {
   var pageController = PageController();
   var textController = TextEditingController();
-  var sendText = 'Send'.obs;
+  final sendText = ValueNotifier<String>('Send'.tr);
   bool canSendCode = true;
   var code = ''.obs;
 
@@ -67,6 +67,7 @@ class DelectedAccountLogic extends GetxController {
   @override
   void dispose() {
     _countdown.cancel();
+    sendText.dispose();
     super.dispose();
   }
 }

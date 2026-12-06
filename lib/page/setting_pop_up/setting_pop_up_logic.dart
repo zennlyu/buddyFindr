@@ -10,7 +10,7 @@ import 'package:followcat/util/countdown.dart';
 
 class DetachCollarLogic extends GetxController {
   var pageController = PageController();
-  var sendText = 'Send'.tr.obs;
+  final sendText = ValueNotifier<String>('Send'.tr);
   bool canSendCode = true;
   var textController = TextEditingController();
   var code = ''.obs;
@@ -89,6 +89,7 @@ class DetachCollarLogic extends GetxController {
   @override
   void dispose() {
     _countdown.cancel();
+    sendText.dispose();
     super.dispose();
   }
 }

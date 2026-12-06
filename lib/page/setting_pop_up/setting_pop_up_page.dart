@@ -1,10 +1,9 @@
 import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/base_widget/code_confirm_form.dart';
 
-import '../../base_widget/border_widget.dart';
 import '../../data/auth_controller.dart';
 import 'setting_pop_up_logic.dart';
 import '../../base_widget/popup_window.dart';
@@ -105,114 +104,21 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
   }
 
   Widget stepPage2() {
-    return Container(
-        margin: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 15),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Text(
-                "We’ve sent a confirmation code to your email, please enter it",
-                textAlign: TextAlign.center,
-                style: FStyle.getBTS(14, color: FColor.colorGray808080)),
-            Container(
-                height: 40,
-                margin: const EdgeInsets.only(top: 15),
-                child: BorderWidget(
-                    margin: EdgeInsets.only(left: 20.w, right: 20.w),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        color: FColor.colorGrayF2F2F2),
-                    child: Row(
-                      children: [
-                        Expanded(
-                            child: TextField(
-                          keyboardType: TextInputType.number,
-                          onSubmitted: (v) {
-                            logic.detachDevice(collarId);
-                          },
-                          onChanged: (v) {
-                            logic.code.value = v;
-                          },
-                          // controller: TextEditingController(),
-                          controller: logic.textController,
-                          textAlign: TextAlign.left,
-                          style: FStyle.getBTS(14.sp),
-                          decoration: InputDecoration(
-                            border: InputBorder.none,
-                            focusedBorder: InputBorder.none,
-                            enabledBorder: InputBorder.none,
-                            contentPadding:
-                                const EdgeInsets.only(bottom: 10, left: 15),
-                            hintStyle: FStyle.getHTS(14.sp),
-                            hintText: 'Code',
-                          ),
-                        )),
-                        GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: () {
-                            logic.sendCode();
-                          },
-                          child: Container(
-                            padding: const EdgeInsets.only(left: 20, right: 10),
-                            width: 70,
-                            alignment: Alignment.center,
-                            child: Text(logic.sendText.value,
-                                style: FStyle.getBTS(14.sp,
-                                    color: logic.sendText.value == "Send"
-                                        ? FColor.colorBlue4D5DFA
-                                        : FColor.colorGrayB2B2B2)),
-                          ),
-                        )
-                      ],
-                    ))),
-            const SizedBox(
-              height: 15,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Expanded(
-                    child: ButtonWidget(
-                        onTap: () async {
-                          // logic.accountCancellation();
-                          logic.resetCollar(collarId);
-                          Get.back();
-                          Get.back();
-                        },
-                        radius: 30,
-                        margin: EdgeInsets.zero,
-                        color: FColor.colorBlueE9ECFF,
-                        showShadow: false,
-                        child: Container(
-                          alignment: Alignment.center,
-                          height: 30,
-                          child: Text("Remove",
-                              style: FStyle.getBTS(12, color: Colors.red)),
-                        ))),
-                const SizedBox(
-                  width: 20,
-                ),
-                Expanded(
-                  child: ButtonWidget(
-                      onTap: () {
-                        logic.popPage(context);
-                      },
-                      radius: 30,
-                      margin: EdgeInsets.zero,
-                      color: FColor.colorBlue6C8AF4,
-                      child: Container(
-                          alignment: Alignment.center,
-                          height: 30,
-                          child: Text(
-                            "Back",
-                            style: FStyle.getBTS(12, color: FColor.white),
-                          ))),
-                )
-              ],
-            )
-          ],
-        ));
+    return CodeConfirmForm(
+      message: "We’ve sent a confirmation code to your email, please enter it",
+      controller: logic.textController,
+      sendText: logic.sendText,
+      canSendCode: () => logic.canSendCode,
+      onCodeChanged: (v) => logic.code.value = v,
+      onSubmitted: () => logic.detachDevice(collarId),
+      onSendCode: logic.sendCode,
+      onConfirm: () {
+        logic.resetCollar(collarId);
+        Get.back();
+        Get.back();
+      },
+      onCancel: () => logic.popPage(context),
+    );
   }
 
   Widget stepPage3() {

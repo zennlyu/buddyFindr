@@ -19,8 +19,7 @@
   "lib/page/chat/chat_page.dart": 1,
   "lib/page/chat/official_chat_page.dart": 4,
   "lib/page/dash_board/dash_board.dart": 1,
-  "lib/page/delect_cat/delected_pet_page.dart": 2,
-  "lib/page/delected_account/delected_accout_page.dart": 1,
+  "lib/page/delect_cat/delected_pet_page.dart": 1,
   "lib/page/end_drawer/logout_bottom_sheet.dart": 1,
   "lib/page/end_drawer/user_pet_bottom_sheet.dart": 2,
   "lib/page/find/cat_info.dart": 2,
@@ -39,6 +38,5 @@
   "lib/page/setting/setting_page.dart": 7,
   "lib/page/setting_cellular/round_check_box.dart": 4,
   "lib/page/setting_cellular/setting_cellular_page.dart": 2,
-  "lib/page/setting_pop_up/setting_pop_up_page.dart": 1,
   "lib/page/setting_status_default/setting_status_default_page.dart": 8
 }
