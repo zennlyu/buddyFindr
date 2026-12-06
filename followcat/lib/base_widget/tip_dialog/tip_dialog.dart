@@ -1,7 +1,7 @@
 import 'package:followcat/common/f_color.dart';
 
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TipDialog extends StatelessWidget {
@@ -33,7 +33,7 @@ class TipDialog extends StatelessWidget {
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () {
-                Get.back();
+                Navigator.of(context).pop();
               },
               child: Container(
                 alignment: Alignment.center,
@@ -85,7 +85,7 @@ class TipBatteryDialog extends StatelessWidget {
             GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () {
-                Get.back();
+                Navigator.of(context).pop();
               },
               child: Container(
                 alignment: Alignment.center,

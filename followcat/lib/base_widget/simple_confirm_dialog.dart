@@ -2,7 +2,6 @@ import 'package:followcat/common/f_color.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:followcat/compat/getx_shim.dart';
 
 class SimpleConfirmDialog extends StatefulWidget {
   final double? width;
@@ -100,7 +99,7 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
                       child: GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: () {
-                          Get.back();
+                          Navigator.of(context).pop();
                           widget.onOK?.call();
                         },
                         child: Container(
@@ -126,7 +125,7 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
                       child: GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: () {
-                          Get.back();
+                          Navigator.of(context).pop();
                           widget.onCancel?.call();
                         },
                         child: Container(
@@ -146,7 +145,7 @@ class _SimpleConfirmState extends State<SimpleConfirmDialog> {
               : GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () {
-                    Get.back();
+                    Navigator.of(context).pop();
                     widget.onOK?.call();
                   },
                   child: Container(

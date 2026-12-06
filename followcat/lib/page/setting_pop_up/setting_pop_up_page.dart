@@ -1,7 +1,6 @@
 import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/base_widget/code_confirm_form.dart';
 
 import '../../data/auth_controller.dart';
@@ -121,8 +120,8 @@ class _DetachCollarPageState extends State<DetachCollarPage> {
       onSendCode: logic.sendCode,
       onConfirm: () {
         logic.resetCollar(collarId);
-        Get.back();
-        Get.back();
+        Navigator.of(context).pop();
+        Navigator.of(context).pop();
       },
       onCancel: () => logic.popPage(context),
     );

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:followcat/compat/getx_shim.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:followcat/common/f_color.dart';
+import 'package:followcat/common/language.dart';
 
 class FTips {
   static void toast(String title,
@@ -32,21 +32,6 @@ class FTips {
       child,
       duration: Duration(milliseconds: durationMs),
       position: atBottom ? ToastPosition.bottom : ToastPosition.center,
-    );
-  }
-
-  static void snackBar(String title, String message) {
-    Get.snackbar(
-      title,
-      message,
-      icon: const Padding(
-        padding: EdgeInsets.only(left: 12),
-        child: Icon(
-          Icons.error,
-          color: Colors.red,
-        ),
-      ),
-      backgroundColor: FColor.black,
     );
   }
 }
