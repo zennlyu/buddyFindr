@@ -18,6 +18,8 @@ class _CounterController extends GetxController {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('global singletons are constructed and stable', () {
     expect(identical(AuthController(), AuthController()), isTrue);
     expect(identical(BreedCatalog(), BreedCatalog()), isTrue);
