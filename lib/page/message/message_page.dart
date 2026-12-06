@@ -14,7 +14,6 @@ import 'package:followcat/util/f_util.dart';
 import 'package:followcat/util/websocket_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:followcat/compat/getx_shim.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
@@ -38,7 +37,7 @@ class MessagePage extends StatefulWidget {
 }
 
 class _MessagePage extends State<MessagePage> with SubscriptionTracker {
-  final logic = Get.put(MessageLogic());
+  final MessageLogic logic = MessageLogic();
   late StreamSubscription getMsgList;
   late StreamSubscription getMsgEventSubscription;
   late RefreshController refreshController;
@@ -48,6 +47,7 @@ class _MessagePage extends State<MessagePage> with SubscriptionTracker {
 
   @override
   void initState() {
+    logic.start();
     refreshController = RefreshController();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       _getMsg();
@@ -81,7 +81,7 @@ class _MessagePage extends State<MessagePage> with SubscriptionTracker {
 
   @override
   void dispose() {
-    Get.delete<MessageLogic>();
+    logic.close();
     getMsgList.cancel();
     getMsgEventSubscription.cancel();
     cancelAll();
@@ -216,99 +216,100 @@ class _MessagePage extends State<MessagePage> with SubscriptionTracker {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<MessageLogic>(
-      init: MessageLogic(),
-      builder: (ctrl) => Scaffold(
-          body: Column(
-        children: [
-          Container(
-              margin: EdgeInsets.only(left: 28.w, top: 56, right: 28.w),
-              child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Feed",
-                      style: FStyle.getBTS(32),
-                    ),
-                    Row(
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            FRoute.push(FRoute.catFriendsPage,
-                                arguments: {"catId": ""});
-                          },
-                          child: const SizedBox(
-                            width: 40,
-                            height: 40,
-                            child: FSvgImage(
-                              'assets/icons_v2.1/collect.svg',
-                            ),
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
+                body: Column(
+              children: [
+                Container(
+                    margin: EdgeInsets.only(left: 28.w, top: 56, right: 28.w),
+                    child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Feed",
+                            style: FStyle.getBTS(32),
                           ),
-                        ),
-                        const SizedBox(
-                          width: 16,
-                        ),
-                        GestureDetector(
-                            onTap: () {
-                              widget.openEndDrawer.call();
-                            },
-                            child: Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                CircularPercentIndicator(
-                                  radius: 28.0,
-                                  lineWidth: 5.0,
-                                  animation: true,
-                                  percent:
-                                      PetStore().defaultCollarInfo.online !=
-                                              false
-                                          ? ctrl.percent * 0.01
-                                          : 0,
-                                  circularStrokeCap: CircularStrokeCap.round,
-                                  progressColor: FColor.colorGreenBattery,
+                          Row(
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  FRoute.push(FRoute.catFriendsPage,
+                                      arguments: {"catId": ""});
+                                },
+                                child: const SizedBox(
+                                  width: 40,
+                                  height: 40,
+                                  child: FSvgImage(
+                                    'assets/icons_v2.1/collect.svg',
+                                  ),
                                 ),
-                                GestureDetector(
+                              ),
+                              const SizedBox(
+                                width: 16,
+                              ),
+                              GestureDetector(
                                   onTap: () {
                                     widget.openEndDrawer.call();
                                   },
-                                  child: FImage('assets/icons/cat.png',
-                                      width: 42.w,
-                                      height: 42.w,
-                                      url: PetStore().defaultPetInfo.avt,
-                                      radius: 100),
-                                ),
-                              ],
-                            ))
-                      ],
-                    )
-                  ])),
-          const SizedBox(
-            height: 10,
-          ),
-          Expanded(
-              child: FSmartRefresher(
-                  onLoading: () {
-                    page += 1;
-                    _getMsg();
-                    refreshController.loadComplete();
-                    setState(() {});
-                  },
-                  controller: refreshController,
-                  onRefresh: () {
-                    page = 1;
-                    _getMsg();
-                    refreshController.refreshCompleted();
-                    setState(() {});
-                  },
-                  child: ListView.builder(
-                      itemCount: chatList.length + 1,
-                      itemBuilder: (context, index) {
-                        if (index == 0) return _officialItem();
-                        return _item(chatList[index - 1], index - 1);
-                      })))
-        ],
-      )),
-    );
+                                  child: Stack(
+                                    alignment: Alignment.center,
+                                    children: [
+                                      CircularPercentIndicator(
+                                        radius: 28.0,
+                                        lineWidth: 5.0,
+                                        animation: true,
+                                        percent: PetStore()
+                                                    .defaultCollarInfo
+                                                    .online !=
+                                                false
+                                            ? logic.percent * 0.01
+                                            : 0,
+                                        circularStrokeCap:
+                                            CircularStrokeCap.round,
+                                        progressColor: FColor.colorGreenBattery,
+                                      ),
+                                      GestureDetector(
+                                        onTap: () {
+                                          widget.openEndDrawer.call();
+                                        },
+                                        child: FImage('assets/icons/cat.png',
+                                            width: 42.w,
+                                            height: 42.w,
+                                            url: PetStore().defaultPetInfo.avt,
+                                            radius: 100),
+                                      ),
+                                    ],
+                                  ))
+                            ],
+                          )
+                        ])),
+                const SizedBox(
+                  height: 10,
+                ),
+                Expanded(
+                    child: FSmartRefresher(
+                        onLoading: () {
+                          page += 1;
+                          _getMsg();
+                          refreshController.loadComplete();
+                          setState(() {});
+                        },
+                        controller: refreshController,
+                        onRefresh: () {
+                          page = 1;
+                          _getMsg();
+                          refreshController.refreshCompleted();
+                          setState(() {});
+                        },
+                        child: ListView.builder(
+                            itemCount: chatList.length + 1,
+                            itemBuilder: (context, index) {
+                              if (index == 0) return _officialItem();
+                              return _item(chatList[index - 1], index - 1);
+                            })))
+              ],
+            )));
   }
 
   Widget _officialItem() {
