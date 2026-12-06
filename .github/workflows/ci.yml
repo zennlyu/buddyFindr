@@ -41,6 +41,9 @@ jobs:
       - name: Architecture boundaries
         run: dart run tool/arch_check.dart
 
+      - name: Reachability from main.dart
+        run: dart run tool/reachable_check.dart
+
       - name: UI text and color ratchets
         run: dart run tool/ui_rules.dart
 
