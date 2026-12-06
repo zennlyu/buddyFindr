@@ -18,7 +18,7 @@ class HomeLogic extends GetxController {
   Map<MarkerId, Marker> markers = <MarkerId, Marker>{}.obs;
 
   changeTabIndex(v) {
-    if (v == 0 && PetStore().defaultCollarInfo == null) {
+    if (v == 0 && PetStore().collarList.isEmpty) {
       uploadPetLocation();
     }
     if (v == tabIndex.value) return;
