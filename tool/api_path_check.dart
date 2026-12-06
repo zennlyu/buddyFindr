@@ -8,6 +8,7 @@
 import 'dart:io';
 
 final _pathLiteral = RegExp(r'''['"]/v1/''');
+final _apiMember = RegExp(r'static (?:const )?String (\w+)');
 
 void main() {
   final violations = <String>[];
@@ -24,8 +25,27 @@ void main() {
       }
     }
   }
+  // Every ApiPaths member must have a caller; dead builders hide stale API.
+  final apiSource =
+      File('lib/network/service/api_paths.dart').readAsStringSync();
+  final members =
+      _apiMember.allMatches(apiSource).map((m) => m.group(1)!).toSet();
+  final callerSource = StringBuffer();
+  for (final file in files) {
+    callerSource.write(file.readAsStringSync());
+    callerSource.write('\n');
+  }
+  final callers = callerSource.toString();
+  for (final member in members) {
+    final ref = RegExp(r'ApiPaths\.' + RegExp.escape(member) + r'\b');
+    if (!ref.hasMatch(callers)) {
+      violations.add('unused ApiPaths.$member');
+    }
+  }
+
   if (violations.isEmpty) {
-    stdout.writeln('api_path_check: OK (all /v1 paths live in ApiPaths)');
+    stdout.writeln(
+        'api_path_check: OK (${members.length} paths, all live in ApiPaths)');
     return;
   }
   stderr.writeln('api_path_check: ${violations.length} hardcoded path(s)');
