@@ -1435,3 +1435,14 @@
 - shim 51→49；Obx 7→6；analyze 0。
 
 **APP-01 仍 active**：剩余 6 个 Obx。
+
+---
+
+## Round 119 — 2026-12-06 · APP-01 my-details-preview 去 Rx
+
+- `MyDetailPreviewPageLogic` 改 `AppController`，Rx 字段改 `ValueNotifier`；
+- `Get.arguments` → `Nav.arguments`；
+- 页面 Obx → AnimatedBuilder，去 shim；
+- shim 49→47；Obx 6→5；analyze 0。
+
+**APP-01 仍 active**：剩余 5 个 Obx。
