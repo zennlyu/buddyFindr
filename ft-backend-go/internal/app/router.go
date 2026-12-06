@@ -22,11 +22,12 @@ type Mounter interface {
 // (main or the test harness) so repositories can be swapped without changing
 // the route topology.
 type Deps struct {
-	Logger       *slog.Logger
-	SignSecret   string
-	CORSOrigins  []string
-	AuthVerifier httpserver.TokenVerifier
-	UploadDir    string
+	Logger             *slog.Logger
+	SignSecret         string
+	SignSecretPrevious string
+	CORSOrigins        []string
+	AuthVerifier       httpserver.TokenVerifier
+	UploadDir          string
 
 	// PublicWrites are mounted with FC-Sign (writes) but no auth: login,
 	// register, vcode, sms.
@@ -67,7 +68,7 @@ func NewRouter(d Deps) chi.Router {
 					return "auth:" + httpserver.ClientIP(req, d.TrustProxy) + ":" + req.URL.Path
 				}, d.AuthRateLimit, time.Minute, d.Logger))
 		}
-		r.Use(httpserver.SignMiddleware(d.SignSecret, d.Logger))
+		r.Use(httpserver.SignMiddlewareWithPrevious(d.SignSecret, d.SignSecretPrevious, d.Logger))
 		for _, m := range d.PublicWrites {
 			m.Mount(r)
 		}
@@ -80,7 +81,7 @@ func NewRouter(d Deps) chi.Router {
 
 	// Authenticated routes — signature + Bearer.
 	r.Group(func(r chi.Router) {
-		r.Use(httpserver.SignMiddleware(d.SignSecret, d.Logger))
+		r.Use(httpserver.SignMiddlewareWithPrevious(d.SignSecret, d.SignSecretPrevious, d.Logger))
 		r.Use(httpserver.AuthMiddleware(d.AuthVerifier, d.Logger))
 		for _, m := range d.Authenticated {
 			m.Mount(r)

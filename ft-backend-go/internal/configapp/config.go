@@ -28,8 +28,9 @@ type Config struct {
 	JWTAccessTTL  time.Duration `env:"JWT_ACCESS_TTL" envDefault:"2h"`
 	JWTRefreshTTL time.Duration `env:"JWT_REFRESH_TTL" envDefault:"720h"`
 
-	// FC-Sign (问题4: 绝不硬编码)
-	SignSecret string `env:"SIGN_SECRET" envDefault:""`
+	// FC-Sign (问题4: 绝不硬编码). SignSecretPrevious enables a rotation window.
+	SignSecret         string `env:"SIGN_SECRET" envDefault:""`
+	SignSecretPrevious string `env:"SIGN_SECRET_PREVIOUS" envDefault:""`
 
 	// DB / Redis
 	DBDSN      string `env:"DB_DSN" envDefault:"postgres://furtrax:furtrax@localhost:5432/furtrax?sslmode=disable"`

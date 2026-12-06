@@ -84,6 +84,13 @@ func AuthMiddleware(verifier TokenVerifier, logger *slog.Logger) func(http.Handl
 // 客户端改为向服务端换取短期签名，或由后端代签。
 // ----------------------------------------------------------------------------
 func SignMiddleware(secret string, logger *slog.Logger) func(http.Handler) http.Handler {
+	return SignMiddlewareWithPrevious(secret, "", logger)
+}
+
+// SignMiddlewareWithPrevious also accepts signatures made with previous for the
+// duration of a key-rotation window (SEC-01).
+func SignMiddlewareWithPrevious(secret, previous string,
+	logger *slog.Logger) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			// Only verify signature for write methods (POST/PUT/DELETE/PATCH).
@@ -118,7 +125,13 @@ func SignMiddleware(secret string, logger *slog.Logger) func(http.Handler) http.
 			mac := hmac.New(md5.New, []byte(secret))
 			mac.Write(body)
 			expected := hex.EncodeToString(mac.Sum(nil))
-			if !hmac.Equal([]byte(clientSign), []byte(expected)) {
+			valid := hmac.Equal([]byte(clientSign), []byte(expected))
+			if !valid && previous != "" {
+				old := hmac.New(md5.New, []byte(previous))
+				old.Write(body)
+				valid = hmac.Equal([]byte(clientSign), []byte(hex.EncodeToString(old.Sum(nil))))
+			}
+			if !valid {
 				RespondError(w, r, logger, NewAppError(
 					http.StatusUnauthorized, "SIGN_INVALID",
 					"invalid signature", nil))

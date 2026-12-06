@@ -102,3 +102,36 @@ func TestSignMiddlewareMissingSecret(t *testing.T) {
 		t.Fatalf("status = %d, want 500", rec.Code)
 	}
 }
+
+func TestSignMiddlewareAcceptsPreviousSecretDuringRotation(t *testing.T) {
+	body := []byte(`{"a":1}`)
+	oldSig := signBodyWithSecret(body, "old-secret")
+
+	mw := SignMiddlewareWithPrevious("new-secret", "old-secret", discardLogger())
+	req := httptest.NewRequest(http.MethodPost, "/v1/pets", strings.NewReader(string(body)))
+	req.Header.Set("FC-Sign", oldSig)
+	rec := httptest.NewRecorder()
+	mw(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusNoContent)
+	})).ServeHTTP(rec, req)
+	if rec.Code != http.StatusNoContent {
+		t.Fatalf("previous secret rejected: status = %d", rec.Code)
+	}
+
+	closed := SignMiddleware("new-secret", discardLogger())
+	req = httptest.NewRequest(http.MethodPost, "/v1/pets", strings.NewReader(string(body)))
+	req.Header.Set("FC-Sign", oldSig)
+	rec = httptest.NewRecorder()
+	closed(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {
+		t.Fatal("next must not run after rotation window closes")
+	})).ServeHTTP(rec, req)
+	if rec.Code != http.StatusUnauthorized {
+		t.Fatalf("closed window accepted old signature: status = %d", rec.Code)
+	}
+}
+
+func signBodyWithSecret(body []byte, secret string) string {
+	mac := hmac.New(md5.New, []byte(secret))
+	mac.Write(body)
+	return hex.EncodeToString(mac.Sum(nil))
+}
