@@ -661,3 +661,13 @@
 | `6d6e782` | `AuthMiddleware`：缺失/畸形 Authorization、verifier 报错、userID 注入；`SignMiddleware`：正确签名 + body 还原、缺失/错误/篡改签名、GET 放行、未配置密钥 500 | 后端 18 包全绿；pkg/httpserver 覆盖新增 9 个测试 |
 
 **Round 48 结束基线**：后端 18 包全绿；App 204 文件、0/0/0；arch 0；reachable 204/204；shim 123/123；ui 213/110/0。
+
+---
+
+## Round 49 — 2026-12-06 · 模板 TODO 清理
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `052075b` | 删除 11 处 IDE 生成的 `TODO: implement …` 注释；删除 4 个仅调用 `super.*()` 的空 override；真实 `TODO(API-03)` 标记保留 | analyze 仍 0 diagnostics；arch/reachable/shim/ui/api_path 全绿 |
+
+**Round 49 结束基线**：App 204 文件、0/0/0；arch 0；reachable 204/204；shim 123/123；ui 213/110/0；后端 18 包全绿。

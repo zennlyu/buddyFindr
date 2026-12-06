@@ -182,3 +182,4 @@
 | DONE-93 | 集成测试覆盖公共写限流 429 与 `AUTH_RATE_LIMIT_PER_MINUTE=0` 关闭 | root `fb435d2` |
 | DONE-94 | 15 个受保护端点的 401 回归测试，防止路由被误挂到公开组 | root `3d352cf` |
 | DONE-95 | Auth/Sign 中间件 9 个单测（缺失/伪造/篡改/body 还原/GET 放行/密钥缺失） | root `6d6e782` |
+| DONE-96 | 删除 IDE 模板 TODO 与 4 个空 lifecycle override | followcat `052075b` |
