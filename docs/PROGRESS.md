@@ -1373,3 +1373,13 @@
 - shim 63→61；Obx 17→16；analyze 0。
 
 **APP-01 仍 active**：剩余 16 个 Obx。
+
+---
+
+## Round 113 — 2026-12-06 · APP-01 register 去 Rx
+
+- `RegisterLogic` 改 `AppController`，全部 Rx 字段改 `ValueNotifier`；
+- 页面两个 Obx → AnimatedBuilder，`Get.back` → `Navigator.pop`；
+- shim 61→59；Obx 16→14；analyze 0。
+
+**APP-01 仍 active**：剩余 14 个 Obx。
