@@ -23,26 +23,27 @@ class OtherCatDetailPage extends StatefulWidget {
 }
 
 class _OtherCatDetailPageState extends State<OtherCatDetailPage> {
-  final logic = Get.put(OtherCatDetailLogic());
+  final OtherCatDetailLogic logic = OtherCatDetailLogic();
 
   @override
   void initState() {
+    logic.start();
     super.initState();
     logic.initData();
   }
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<OtherCatDetailLogic>(
-        init: OtherCatDetailLogic(),
-        builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
               backgroundColor: FColor.white,
-              appBar: FAppBar(title: ctrl.petInfo.value.name ?? '', actions: [
+              appBar: FAppBar(title: logic.petInfo.value.name ?? '', actions: [
                 IconButton(
                     onPressed: () {
-                      ctrl.follow();
+                      logic.follow();
                     },
-                    icon: ctrl.isFollow.value
+                    icon: logic.isFollow.value
                         ? const FSvgImage('assets/icons/favorite.svg')
                         : const FSvgImage('assets/icons/favorite_border.svg'))
               ]),
@@ -56,46 +57,46 @@ class _OtherCatDetailPageState extends State<OtherCatDetailPage> {
                             margin: EdgeInsets.only(
                                 left:
                                     MediaQuery.of(context).size.width / 2 - 65),
-                            child: Bubble(ctrl.petInfo.value.status ?? '',
+                            child: Bubble(logic.petInfo.value.status ?? '',
                                 fBubbleType: FBubbleType.bottom)),
                         FImage('',
                             width: 90.w,
                             height: 90.w,
-                            url: ctrl.petInfo.value.avt,
+                            url: logic.petInfo.value.avt,
                             radius: 100),
                         GestureDetector(
                           onTap: () {
                             FRoute.offAndToNamed(FRoute.otherAllCatInfo,
-                                arguments: ctrl.userId.value);
+                                arguments: logic.userId.value);
                           },
                           child: Container(
                             padding: const EdgeInsets.only(top: 10, bottom: 30),
                             alignment: Alignment.center,
-                            child: Text(ctrl.userId.value,
+                            child: Text(logic.userId.value,
                                 style: FStyle.getHTS(12.sp,
                                     decoration: TextDecoration.underline)),
                           ),
                         ),
                         _inputItem('Gender'.tr,
-                            PetLabels.gender(ctrl.petInfo.value), context),
-                        _inputItem('Birthday'.tr, ctrl.petInfo.value.birthday!,
+                            PetLabels.gender(logic.petInfo.value), context),
+                        _inputItem('Birthday'.tr, logic.petInfo.value.birthday!,
                             context),
                         _inputItem(
-                            'Breeds'.tr, ctrl.petInfo.value.breed!, context),
+                            'Breeds'.tr, logic.petInfo.value.breed!, context),
                         _inputItem(
                             'Weight'.tr,
-                            '${ctrl.petInfo.value.weight} ${SessionStore().confInfo.weightCompany}',
+                            '${logic.petInfo.value.weight} ${SessionStore().confInfo.weightCompany}',
                             context),
                         SizedBox(height: 44.w),
                         IconButton(
                             onPressed: () {
                               ChatBottomSheet.show(
                                   context,
-                                  ctrl.friendPetId.value,
-                                  ctrl.userId.value,
-                                  ctrl.petInfo.value.avt!,
-                                  ctrl.petInfo.value.name!,
-                                  updateFollow: ctrl.updateFollow);
+                                  logic.friendPetId.value,
+                                  logic.userId.value,
+                                  logic.petInfo.value.avt!,
+                                  logic.petInfo.value.name!,
+                                  updateFollow: logic.updateFollow);
                             },
                             icon: const Icon(Icons.message_sharp))
                       ],

@@ -16,13 +16,25 @@ class BindEmailPage extends StatefulWidget {
 }
 
 class _BindEmailPage extends State<BindEmailPage> {
-  final logic = Get.put(BindEmailLogic());
+  final BindEmailLogic logic = BindEmailLogic();
+
+  @override
+  void initState() {
+    super.initState();
+    logic.start();
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<BindEmailLogic>(
-        init: BindEmailLogic(),
-        builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
               appBar: FAppBar(
                 title: 'Bind email'.tr,
               ),
@@ -34,7 +46,7 @@ class _BindEmailPage extends State<BindEmailPage> {
                         EdgeInsets.only(left: 36.w, right: 36.w, bottom: 18.w),
                     child: TextFormField(
                         textAlign: TextAlign.center,
-                        initialValue: ctrl.email.value,
+                        initialValue: logic.email.value,
                         decoration: InputDecoration(
                             border: InputBorder.none,
                             focusedBorder: InputBorder.none,
@@ -67,13 +79,13 @@ class _BindEmailPage extends State<BindEmailPage> {
                       GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: (){
-                          ctrl.sendCode();
+                          logic.sendCode();
                         },
                         child: Container(
                           padding: EdgeInsets.only(left: 20,right: 10),
                           width: 60,
                           alignment: Alignment.center,
-                          child: Text(ctrl.sendText.value,style: FStyle.getBTS(14.sp)),
+                          child: Text(logic.sendText.value,style: FStyle.getBTS(14.sp)),
                         ),
                       )
                     ],
@@ -85,7 +97,7 @@ class _BindEmailPage extends State<BindEmailPage> {
                     margin: EdgeInsets.symmetric(horizontal: 26.w),
                     title: 'Go'.tr,
                     onTap: () {
-                      ctrl.bind();
+                      logic.bind();
                     },
                   ),
                   const SizedBox(height: 50)

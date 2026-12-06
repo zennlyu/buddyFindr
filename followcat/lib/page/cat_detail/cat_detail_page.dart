@@ -25,13 +25,25 @@ class CatDetailPage extends StatefulWidget {
 }
 
 class _CatDetailPageState extends State<CatDetailPage> {
-  final logic = Get.put(CatDetailLogic());
+  final CatDetailLogic logic = CatDetailLogic();
+
+  @override
+  void initState() {
+    super.initState();
+    logic.start();
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<CatDetailLogic>(
-        init: CatDetailLogic(),
-        builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
               backgroundColor: FColor.white,
               appBar: const FAppBar(
                 title: "Cat Information",
@@ -65,7 +77,7 @@ class _CatDetailPageState extends State<CatDetailPage> {
                                             "family": logic.petInfo.family
                                           }, result: (v) {
                                         if (v != null) {
-                                          ctrl.inputEvent(DetailType.url, v);
+                                          logic.inputEvent(DetailType.url, v);
                                         }
                                       });
                                     },
@@ -79,7 +91,7 @@ class _CatDetailPageState extends State<CatDetailPage> {
                                               height: 100,
                                               color: FColor.borderBg,
                                               alignment: Alignment.center,
-                                              child: ctrl.url.value.isEmpty
+                                              child: logic.url.value.isEmpty
                                                   ? const SizedBox(
                                                       width: 100,
                                                       height: 100,
@@ -107,11 +119,11 @@ class _CatDetailPageState extends State<CatDetailPage> {
                         SizedBox(
                           height: 20.w,
                         ),
-                        _inputItem(DetailType.name, ctrl, context),
-                        _inputItem(DetailType.gender, ctrl, context),
-                        _inputItem(DetailType.breeds, ctrl, context),
-                        _inputItem(DetailType.birthday, ctrl, context),
-                        _inputItem(DetailType.weight, ctrl, context),
+                        _inputItem(DetailType.name, logic, context),
+                        _inputItem(DetailType.gender, logic, context),
+                        _inputItem(DetailType.breeds, logic, context),
+                        _inputItem(DetailType.birthday, logic, context),
+                        _inputItem(DetailType.weight, logic, context),
                         // _photoItem(ctrl),
                         SizedBox(height: 44.w),
                         ButtonWidget(
@@ -120,7 +132,7 @@ class _CatDetailPageState extends State<CatDetailPage> {
                           radius: 30,
                           onTap: () {
                             FocusScope.of(context).requestFocus(FocusNode());
-                            ctrl.ok();
+                            logic.ok();
                           },
                         ),
                         SizedBox(height: 100.h),
@@ -281,11 +293,11 @@ class _CatDetailPageState extends State<CatDetailPage> {
     String title, value;
     switch (type) {
       case DetailType.name:
-        value = ctrl.name.value;
+        value = logic.name.value;
         title = 'Name'.tr;
         break;
       case DetailType.birthday:
-        value = ctrl.birthday.value;
+        value = logic.birthday.value;
         title = 'Birthday'.tr;
         break;
       case DetailType.gender:
@@ -293,19 +305,19 @@ class _CatDetailPageState extends State<CatDetailPage> {
         title = 'Gender'.tr;
         break;
       case DetailType.breeds:
-        value = ctrl.breeds.value;
+        value = logic.breeds.value;
         title = 'Breeds'.tr;
         break;
       case DetailType.weight:
-        value = '${ctrl.weight.value} ${ctrl.weightCompany.value}';
+        value = '${logic.weight.value} ${logic.weightCompany.value}';
         title = 'Weight'.tr;
         break;
       case DetailType.status:
-        value = ctrl.status.value;
+        value = logic.status.value;
         title = 'Status'.tr;
         break;
       case DetailType.url:
-        value = ctrl.url.value;
+        value = logic.url.value;
         title = 'Avatar'.tr;
         break;
     }
@@ -337,8 +349,8 @@ class _CatDetailPageState extends State<CatDetailPage> {
                         if (type == DetailType.name)
                           Expanded(
                               child: TextField(
-                            onChanged: (v) => ctrl.inputEvent(type, v),
-                            controller: ctrl.controller,
+                            onChanged: (v) => logic.inputEvent(type, v),
+                            controller: logic.controller,
                             textAlign: TextAlign.left,
                             style: FStyle.getBTS(14.sp),
                             decoration: InputDecoration(
@@ -352,7 +364,7 @@ class _CatDetailPageState extends State<CatDetailPage> {
                               ),
                               hintText: 'Please Enter'.tr,
                               suffixIcon: GestureDetector(
-                                onTap: ctrl.cleanName,
+                                onTap: logic.cleanName,
                                 behavior: HitTestBehavior.opaque,
                                 child: Container(
                                   padding:
@@ -379,28 +391,28 @@ class _CatDetailPageState extends State<CatDetailPage> {
                                 case DetailType.birthday:
                                   FPickers.showDate(
                                       context,
-                                      ctrl.birthday.value,
-                                      (v) => ctrl.inputEvent(type, v));
+                                      logic.birthday.value,
+                                      (v) => logic.inputEvent(type, v));
 
                                   break;
                                 case DetailType.breeds:
                                   FPickers.show(
                                       context,
-                                      ctrl.breedList,
-                                      ctrl.breeds.value,
-                                      (v) => ctrl.inputEvent(type, v));
+                                      logic.breedList,
+                                      logic.breeds.value,
+                                      (v) => logic.inputEvent(type, v));
 
                                   break;
                                 case DetailType.weight:
                                   FPickers.show(
                                       context,
-                                      ctrl.weightList,
-                                      ctrl.weight.value,
-                                      (String v) => ctrl.inputEvent(
+                                      logic.weightList,
+                                      logic.weight.value,
+                                      (String v) => logic.inputEvent(
                                           type,
                                           v
                                               .replaceAll(
-                                                  ctrl.weightCompany.value, '')
+                                                  logic.weightCompany.value, '')
                                               .trim()));
                                   break;
                                 case DetailType.gender:
