@@ -1383,3 +1383,14 @@
 - shim 61→59；Obx 16→14；analyze 0。
 
 **APP-01 仍 active**：剩余 14 个 Obx。
+
+---
+
+## Round 114 — 2026-12-06 · APP-01 change-wifi 去 Rx
+
+- `ChangeWifiLogic` 改 `AppController`，8 个 Rx 字段改 `ValueNotifier`；
+- `Get.back`/`Get.arguments` → `Nav.back`/`Nav.arguments`；
+- 页面 4 个 Obx → AnimatedBuilder，去 shim；
+- shim 59→57；Obx 14→10；analyze 0。
+
+**APP-01 仍 active**：剩余 10 个 Obx。
