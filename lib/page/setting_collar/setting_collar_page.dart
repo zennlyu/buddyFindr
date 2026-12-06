@@ -42,8 +42,8 @@ class SettingCollarPage extends StatelessWidget {
                 // ),
                 _itemNoTap('Model Name'.tr, 'Followcat'.tr, () {}),
                 _itemNoTap('Model Color'.tr, 'Silver'.tr, () {}),
-                _itemNoTap('Serial Number'.tr, '${item.cid}'.tr, () {}),
-                _item('Software Version'.tr, '${item.version}'.tr, () {
+                _itemNoTap('Serial Number'.tr, '${item.cid}', () {}),
+                _item('Software Version'.tr, '${item.version}', () {
                   FRoute.push(FRoute.deviceSoftwareVersion, arguments: item);
                 }),
                 _item('FollowCare+'.tr, 'Expires: 2022/4/8'.tr, () {}),
