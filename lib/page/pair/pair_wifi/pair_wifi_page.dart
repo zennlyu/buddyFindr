@@ -7,9 +7,6 @@ import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/model/blufi_result_info.dart';
 import 'package:followcat/model/wifi_info.dart';
-import 'package:followcat/network/composer/f_composer.dart';
-import 'package:followcat/network/composer/f_request_callback.dart';
-import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
@@ -77,24 +74,9 @@ class _PairWifiPage extends State<PairWifiPage> {
                 FTips.toast('blufi_fail_wifi'.tr);
               } else {
                 FTips.toast('blufi_success_wifi'.tr);
-                try {
-                  await FComposer.compose(
-                      FService.setCollarHotspot([
-                        WifiInfo(
-                            name: wifiName,
-                            ssid: wifiName,
-                            pwd: logic.password.value)
-                      ], 1, cid),
-                      FRequestCallback(onSuccess: (data) async {
-                        FLoading.dismiss();
-                        _goTo();
-                      }, parse: (data) {
-                        return data;
-                      }));
-                } catch (e) {
-                  FLoading.dismiss();
-                  _goTo();
-                }
+                await logic.setCollarWifi(cid, wifiName, logic.password.value);
+                FLoading.dismiss();
+                _goTo();
               }
               break;
           }
@@ -183,22 +165,6 @@ class _PairWifiPage extends State<PairWifiPage> {
       AppLog.d('wifiName = $wifiName wifiBSSID = $wifiBSSID');
       setState(() {});
     }
-  }
-
-  bindCollar(cid) async {
-    await FComposer.compose(
-        FService.collar({
-          'cid': device_id,
-          'pet_id': pet_id,
-          "userid": SessionStore().userToken.userid
-        }),
-        FRequestCallback(onSuccess: (data) async {
-          FTips.toast('blufi_success'.tr);
-          await PetStore().refreshCollars();
-        }, parse: (data) {
-          return data;
-        }));
-    FLoading.dismiss();
   }
 
   @override
@@ -350,44 +316,15 @@ class _PairWifiPage extends State<PairWifiPage> {
                     title: 'Connect'.tr,
                     onTap: () async {
                       if (FUtil.isNotEmptyString(ctrl.password.value)) {
-                        await FComposer.compose(
-                            FService.collar({
-                              'cid': device_id,
-                              'pet_id': pet_id,
-                              "userid": SessionStore().userToken.userid
-                            }),
-                            FRequestCallback(onSuccess: (data) async {
-                              FTips.toast('blufi_success'.tr);
-                              await PetStore().refreshCollars();
-                              await FComposer.compose(
-                                  FService.setCollarHotspot([
-                                    WifiInfo(
-                                        name: logic.wifi.value,
-                                        ssid: logic.wifi.value,
-                                        pwd: logic.password.value)
-                                  ], 1, cid),
-                                  FRequestCallback(onSuccess: (data) async {
-                                    AppLog.d(
-                                        "设置 wifi 成功：${logic.wifi.value} + ${logic.password.value}");
-                                  }, parse: (data) {
-                                    return data;
-                                  }));
-                              await FComposer.compose(
-                                  FService.setCollarHotspot([
-                                    WifiInfo(
-                                        name: logic.hotspot.value,
-                                        ssid: logic.hotspot.value,
-                                        pwd: logic.hotspotPassword.value)
-                                  ], 2, cid),
-                                  FRequestCallback(onSuccess: (data) async {
-                                    AppLog.d(
-                                        "设置热点成功：${logic.hotspot.value} + ${logic.hotspotPassword.value}");
-                                  }, parse: (data) {
-                                    return data;
-                                  }));
-                            }, parse: (data) {
-                              return data;
-                            }));
+                        final bound = await logic.bindCollar(device_id, pet_id);
+                        if (bound) {
+                          FTips.toast('blufi_success'.tr);
+                          await PetStore().refreshCollars();
+                          await logic.setCollarWifi(
+                              cid, logic.wifi.value, logic.password.value);
+                          await logic.setCollarHotspot(cid, logic.hotspot.value,
+                              logic.hotspotPassword.value);
+                        }
                         set();
                       }
                       Get.back();

@@ -61,24 +61,6 @@ class SettingCollarPage extends StatelessWidget {
                                 color: FColor.colorBlue4D5DFA)),
                       ),
                     ),
-                    Container(
-                      padding: EdgeInsets.only(left: 20.w, right: 20.w),
-                      // child: TextButton(
-                      //   onPressed: () async {
-                      //     await FComposer.compose(
-                      //         FService.reset(item.cid),
-                      //         FRequestCallback(parse: (data) {
-                      //           return data;
-                      //         })
-                      //     );
-                      //     eventBus.fire(UpdateCollarListEvent());
-                      //     Get.back();
-                      //   },
-                      //   child: Text("Reset暂时",
-                      //       style: FStyle.getBTS(12,
-                      //           color: FColor.colorBlue4D5DFA)),
-                      // ),
-                    )
                   ],
                 )
               ],

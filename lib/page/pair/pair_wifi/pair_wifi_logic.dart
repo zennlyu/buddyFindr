@@ -1,6 +1,7 @@
 import 'package:followcat/compat/getx_shim.dart';
+import '../pairing_actions.dart';
 
-class PairWifiLogic extends GetxController {
+class PairWifiLogic extends GetxController with PairingActions {
   var account = ''.obs;
   var password = ''.obs;
   var eye = true.obs;
