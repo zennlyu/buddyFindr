@@ -46,6 +46,7 @@ import (
 	"github.com/FurTrax/ft-backend-go/internal/user"
 	"github.com/FurTrax/ft-backend-go/internal/userconfig"
 	"github.com/FurTrax/ft-backend-go/internal/zone"
+	"github.com/FurTrax/ft-backend-go/pkg/httpserver"
 	"github.com/FurTrax/ft-backend-go/pkg/ws"
 )
 
@@ -107,6 +108,11 @@ type Harness struct {
 // New constructs a Harness wired with in-memory stubs and starts an
 // httptest.Server. Call h.Close() when the test finishes.
 func New(t *testing.T) *Harness {
+	return newHarness(t, 1000, stubLimiter{})
+}
+
+// newHarness allows tests to inject a denying/limited RateLimiter.
+func newHarness(t *testing.T, authRateLimit int, limiter httpserver.RateLimiter) *Harness {
 	t.Helper()
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 
@@ -167,8 +173,8 @@ func New(t *testing.T) *Harness {
 		SignSecret:    SignSecret,
 		AuthVerifier:  authVerifierAdapter{svc: h.AuthSvc},
 		UploadDir:     "./uploads",
-		RateLimiter:   stubLimiter{},
-		AuthRateLimit: 1000,
+		RateLimiter:   limiter,
+		AuthRateLimit: authRateLimit,
 		PublicWrites: []app.Mounter{
 			auth.NewHandler(h.AuthSvc, logger, stubLimiter{}, auth.DefaultLoginPolicy),
 			sms.NewHandler(h.SmsSvc, logger, false),
