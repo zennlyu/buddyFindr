@@ -1211,3 +1211,15 @@
 - shim importers 100→99；analyze 0；全部门禁绿。
 
 **APP-01 仍 active**：下一阶段清剩余 GetBuilder/Obx/导航 API。
+
+---
+
+## Round 98 — 2026-12-06 · APP-01 里程碑：GetBuilder 清零
+
+- 收尾六个页面：CatLostDetail、Rescue、UserCatRegister、CatFriendsDetail、DashBoard、PetProfilePicker；
+- 全部改为自持 controller + `AnimatedBuilder`；
+- **App 内 GetBuilder / Get.delete = 0**；
+- 剩余 35 个 `Obx`、52 处 `Get.arguments`、32 处 `Get.back`；
+- shim importers 99→98；analyze 0；全部门禁绿。
+
+**APP-01 仍 active**：下一阶段清 Obx/导航 API。
