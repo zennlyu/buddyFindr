@@ -961,3 +961,14 @@
 - App 文件 196→195；shim importers 110→109；analyze 0；全部门禁绿。
 
 **APP-01 仍 active**：下一步 pet 列表/详情页。
+
+---
+
+## Round 75 — 2026-12-06 · APP-01 pet 切片（CatInfo）
+
+- `CatInfoPage` 改为 `StatefulWidget`，自持 `CatInfoLogic`；
+- `initState` 调 `start()`，`dispose` 调 `close()`；
+- 移除 `Get.put`/`GetBuilder`，改用 `AnimatedBuilder` + `Obx`；
+- 页面不再有 GetX 注册表依赖；analyze 0；全部门禁绿。
+
+**APP-01 仍 active**：下一步 pet 列表/`setting_status_default`。
