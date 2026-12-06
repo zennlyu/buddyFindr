@@ -1093,3 +1093,13 @@
 - Get.put 30→27；shim 103→102；analyze 0。
 
 **APP-01 仍 active**：剩余 find/place/friends/pair/album/cat-register。
+
+---
+
+## Round 87 — 2026-12-06 · APP-01 forgot/other-cat 切片
+
+- `ForgotPasswordPage`、`OtherAllCatInfoPage` 自持 controller；
+- `GetBuilder` → `AnimatedBuilder`，补 `start()`/`close()`；
+- Get.put 27→25；shim 102；analyze 0。
+
+**APP-01 仍 active**：剩余 find/place/friends/pair/album/cat-register/cat-lost。
