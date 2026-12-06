@@ -1,16 +1,19 @@
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:flutter/foundation.dart';
+import 'package:followcat/data/app_controller.dart';
+import 'package:followcat/util/nav.dart';
 
 import '../../base_widget/f_tips.dart';
 import '../../network/composer/f_composer.dart';
 import '../../network/composer/f_request_callback.dart';
 import '../../network/service/f_service.dart';
 
-class PetProfilePickerLogic extends GetxController {
+class PetProfilePickerLogic extends AppController {
   late String petId;
-  var images = [].obs;
+  final ValueNotifier<List<dynamic>> images =
+      ValueNotifier<List<dynamic>>(<dynamic>[]);
   late int family;
-  var iconIndex = 1.obs;
-  var imagesUrl = "".obs;
+  final ValueNotifier<int> iconIndex = ValueNotifier<int>(1);
+  final ValueNotifier<String> imagesUrl = ValueNotifier<String>('');
 
   List<String> get imgArray {
     return family == 1
@@ -66,15 +69,24 @@ class PetProfilePickerLogic extends GetxController {
     }
 
     if (imagesUrl.value.isEmpty) {
-      imagesUrl.value = images.first;
+      imagesUrl.value = images.value.first;
     }
 
     FLoading.dismiss();
   }
 
   @override
+  void dispose() {
+    images.dispose();
+    iconIndex.dispose();
+    imagesUrl.dispose();
+    super.dispose();
+  }
+
+  @override
   void onInit() {
-    family = Get.arguments['family'];
+    final args = Nav.arguments;
+    family = args is Map ? (args['family'] as int? ?? 0) : 0;
     getPetAvatars(1);
     super.onInit();
   }
