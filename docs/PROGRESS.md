@@ -1071,3 +1071,14 @@
 - App 文件 194→193；shim 105→104；Get.put 36→34；analyze 0。
 
 **APP-01 仍 active**：剩余 find/place/friends/pair 等页面。
+
+---
+
+## Round 85 — 2026-12-06 · APP-01 login/about 收尾
+
+- `AboutPage` 的 `AboutLogic` 为空：删除 controller 与 GetBuilder；
+- `LoginWelcomePage`、`CreateAccountSetPwdPage`、`CreateAccountPage` 自持 controller；
+- 三个 login 子页面 `GetBuilder` → `AnimatedBuilder`；
+- App 文件 193→192；shim 104→103；Get.put 34→30；analyze 0。
+
+**APP-01 仍 active**：剩余 find/place/friends/pair/album 等页面。
