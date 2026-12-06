@@ -941,3 +941,13 @@
 - home 页面/logic 不再 import shim：shim importers **113→111**，Get.put **46→45**，analyze 0。
 
 **APP-01 仍 active**：下一步 pet/device 页面。
+
+---
+
+## Round 73 — 2026-12-06 · APP-01 device 切片
+
+- `SettingCollarPage` 的 `GetBuilder<SettingCollarLogic>` 中控制器从未被使用；
+- 删除包装与整个 `setting_collar_logic.dart`；
+- App 文件 197→196；shim importers 111→110；analyze 0；全部门禁绿。
+
+**APP-01 仍 active**：下一步 pet 列表/详情页。
