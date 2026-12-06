@@ -54,9 +54,9 @@ class FindLogic extends GetxController {
   final info = NetworkInfo();
   bool areWeInOfflineMode = false;
   int portIListenOn = 8081; //0 is random
-  String wifi_name = "";
-  String wifi_ip = "";
-  String wifi_ipv6 = "";
+  String wifiName = "";
+  String wifiIp = "";
+  String wifiIpv6 = "";
   late String _netType;
   late int caller;
 
@@ -132,7 +132,7 @@ class FindLogic extends GetxController {
     }
   }
 
-  void UDPToP() async {
+  void udpToP() async {
     RawDatagramSocket.bind(InternetAddress.anyIPv4, portIListenOn)
         .then((RawDatagramSocket udpSocket) {
       udpSocket.broadcastEnabled = true;

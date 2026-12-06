@@ -73,8 +73,8 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                               color: FColor.borderBg),
                           child: TextFormField(
                             textAlign: TextAlign.center,
-                            initialValue: ctrl.pswd_hotspot1.value,
-                            obscureText: ctrl.eys_hotspot1.value,
+                            initialValue: ctrl.pswdHotspot1.value,
+                            obscureText: ctrl.eyesHotspot1.value,
                             decoration: InputDecoration(
                                 border: InputBorder.none,
                                 focusedBorder: InputBorder.none,
@@ -99,7 +99,7 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                                         height: 20,
                                         child: FSvgImage(
                                           'assets/icons_v2.1/pwd_eyes.svg',
-                                          color: ctrl.eys_hotspot1.value
+                                          color: ctrl.eyesHotspot1.value
                                               ? FColor.color9
                                               : FColor.textClick,
                                         ),
@@ -148,8 +148,8 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                               color: FColor.borderBg),
                           child: TextFormField(
                             textAlign: TextAlign.center,
-                            initialValue: ctrl.pswd_hotspot2.value,
-                            obscureText: ctrl.eys_hotspot2.value,
+                            initialValue: ctrl.pswdHotspot2.value,
+                            obscureText: ctrl.eyesHotspot2.value,
                             decoration: InputDecoration(
                                 border: InputBorder.none,
                                 focusedBorder: InputBorder.none,
@@ -174,7 +174,7 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                                         height: 20,
                                         child: FSvgImage(
                                           'assets/icons_v2.1/pwd_eyes.svg',
-                                          color: ctrl.eys_hotspot2.value
+                                          color: ctrl.eyesHotspot2.value
                                               ? FColor.color9
                                               : FColor.textClick,
                                         ),
@@ -222,8 +222,8 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                               color: FColor.borderBg),
                           child: TextFormField(
                             textAlign: TextAlign.center,
-                            initialValue: ctrl.pswd_hotspot3.value,
-                            obscureText: ctrl.eys_hotspot3.value,
+                            initialValue: ctrl.pswdHotspot3.value,
+                            obscureText: ctrl.eyesHotspot3.value,
                             decoration: InputDecoration(
                                 border: InputBorder.none,
                                 focusedBorder: InputBorder.none,
@@ -248,7 +248,7 @@ class _ChangeHotspotPage extends State<ChangeHotspotPage> {
                                         height: 20,
                                         child: FSvgImage(
                                           'assets/icons_v2.1/pwd_eyes.svg',
-                                          color: ctrl.eys_hotspot3.value
+                                          color: ctrl.eyesHotspot3.value
                                               ? FColor.color9
                                               : FColor.textClick,
                                         ),

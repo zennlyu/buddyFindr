@@ -376,7 +376,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                       color: FColor.borderBg),
                   child: TextFormField(
                     textAlign: TextAlign.left,
-                    initialValue: ctrl.pswd_hotspot1.value,
+                    initialValue: ctrl.pswdHotspot1.value,
                     decoration: InputDecoration(
                       border: InputBorder.none,
                       focusedBorder: InputBorder.none,
@@ -440,7 +440,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                       color: FColor.borderBg),
                   child: TextFormField(
                     textAlign: TextAlign.left,
-                    initialValue: ctrl.pswd_hotspot2.value,
+                    initialValue: ctrl.pswdHotspot2.value,
                     decoration: InputDecoration(
                       border: InputBorder.none,
                       focusedBorder: InputBorder.none,

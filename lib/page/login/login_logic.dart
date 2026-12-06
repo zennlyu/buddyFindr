@@ -171,7 +171,7 @@ class LoginLogic extends GetxController {
 
   showLogin(BuildContext context) {
     // loginStatusTip = true;
-    // PopupWindow.show(context, LoadingFrameItem(), clickBackDismiss: false);
+    // PopupWindow.show(context, loadingFrameItem(), clickBackDismiss: false);
   }
 
   hideLogin(BuildContext context) {
@@ -181,7 +181,7 @@ class LoginLogic extends GetxController {
     // }
   }
 
-  Widget LoadingFrameItem() {
+  Widget loadingFrameItem() {
     return Container(
         margin: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
         child: Column(

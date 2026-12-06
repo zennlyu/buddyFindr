@@ -937,7 +937,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                                           ?.type ==
                                                       2
                                                   ? Text(
-                                                      "${PetStore().defaultCollarInfo.networkInfo?.cellularInfo?.cell_id}",
+                                                      "${PetStore().defaultCollarInfo.networkInfo?.cellularInfo?.cellId}",
                                                       style: FStyle.getHTS(12),
                                                     )
                                                   : Text(

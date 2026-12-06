@@ -41,8 +41,8 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
   late StreamSubscription<ConnectivityResult> _connectivitySubscription;
   late String wifiName;
   String cid = "";
-  String pet_id = "";
-  String device_id = "";
+  String petId = "";
+  String deviceId = "";
   Map<String, dynamic> p = Get.arguments;
   // FRoute.push(FRoute.pairWifi, arguments: p);
 
@@ -55,10 +55,10 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
     initConnectivity();
     if (Get.arguments != null) {
       cid = Get.arguments['cid'];
-      pet_id = Get.arguments['pet_id'];
-      device_id = Get.arguments['device_id'];
+      petId = Get.arguments['pet_id'];
+      deviceId = Get.arguments['device_id'];
       AppLog.d(
-          "从 pairPage 传来的 $cid $pet_id $device_id ${SessionStore().userToken.userid}");
+          "从 pairPage 传来的 $cid $petId $deviceId ${SessionStore().userToken.userid}");
     }
     _connectivitySubscription =
         _connectivity.onConnectivityChanged.listen(_updateConnectionStatus);
@@ -230,7 +230,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
                     title: 'Connect'.tr,
                     onTap: () async {
                       if (FUtil.isNotEmptyString(ctrl.password.value)) {
-                        final bound = await logic.bindCollar(device_id, pet_id);
+                        final bound = await logic.bindCollar(deviceId, petId);
                         if (bound) {
                           FTips.toast('blufi_success'.tr);
                           await logic.setCollarWifi(

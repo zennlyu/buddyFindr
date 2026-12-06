@@ -140,7 +140,7 @@ class SettingStatusDefaultLogic extends GetxController {
         birthday: birthday.value,
         gender: genderList.indexOf(gender.value) + 1,
         avt: url.value,
-        breed_id: BreedCatalog().breedId(petInfo.isDog, breeds.value),
+        breedId: BreedCatalog().breedId(petInfo.isDog, breeds.value),
         cert: petInfo.cert,
         status: status.value);
     if (status.value != petInfo.status) {

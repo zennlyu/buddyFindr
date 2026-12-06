@@ -150,7 +150,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                             zoomControlsEnabled: false,
                             tiltGesturesEnabled: false,
                             mapToolbarEnabled: false,
-                            markers: Set<Marker>.of(ctrl.markers_main.values),
+                            markers: Set<Marker>.of(ctrl.markersMain.values),
                             onMapCreated: (GoogleMapController controller) {
                               if (ctrl.gMapCtrl.isCompleted) {
                                 ctrl.gMapCtrl.complete(controller);

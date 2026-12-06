@@ -12,7 +12,7 @@ class LostPetGpsInfo {
   int? reward;
   double? lo;
   double? la;
-  int? is_lost;
+  int? isLost;
   double? distance;
 
   LostPetGpsInfo({
@@ -29,7 +29,7 @@ class LostPetGpsInfo {
     this.distance,
     this.title,
     this.userId,
-    this.is_lost,
+    this.isLost,
     this.lostTs,
   });
 
@@ -47,7 +47,7 @@ class LostPetGpsInfo {
     distance = double.parse(json['distance'].toString());
     breed = json['breed'].toString();
     gender = json['gender'];
-    is_lost = json['isLost'];
+    isLost = json['isLost'];
     lostTs = json['lostTs'];
     // gps = json['gps'] != null ? new Gps.fromJson(json['gps']) : null;
   }

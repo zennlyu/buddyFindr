@@ -165,19 +165,19 @@ class CollarWifiInfo {
 }
 
 class CellularInfo {
-  String? cell_id;
+  String? cellId;
   int? rsrp;
 
-  CellularInfo({this.cell_id, this.rsrp});
+  CellularInfo({this.cellId, this.rsrp});
 
   CellularInfo.fromJson(Map<String, dynamic> json) {
-    cell_id = json['cell_id'];
+    cellId = json['cell_id'];
     rsrp = json['rsrp'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['cell_id'] = cell_id;
+    data['cell_id'] = cellId;
     data['rsrp'] = rsrp;
     return data;
   }

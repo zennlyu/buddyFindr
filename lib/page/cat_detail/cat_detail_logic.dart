@@ -155,7 +155,7 @@ class CatDetailLogic extends GetxController {
         birthday: birthday.value,
         gender: postGender,
         avt: url.value,
-        breed_id: BreedCatalog().breedId(petInfo.isDog, breeds.value),
+        breedId: BreedCatalog().breedId(petInfo.isDog, breeds.value),
         cert: petInfo.cert,
         photos: photos,
         status: status.value);

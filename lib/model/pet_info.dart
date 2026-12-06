@@ -12,7 +12,7 @@ class PetInfo {
   String? status;
   List? photos;
   int? reward;
-  int? breed_id;
+  int? breedId;
   int? family; //种类，1:猫；2:狗
   String? userId;
   String? lostTs;
@@ -38,7 +38,7 @@ class PetInfo {
     this.family,
     this.reward,
     this.userId,
-    this.breed_id,
+    this.breedId,
     this.lostTs,
     this.follower,
     this.following,
@@ -60,7 +60,7 @@ class PetInfo {
     status = json['status'] ?? "";
     family = json['family'];
     photos = json['photos'];
-    breed_id = json['breedId'];
+    breedId = json['breedId'];
     follower = json['follower'];
     following = json['following'];
     busi = json['busi'];
@@ -87,7 +87,7 @@ class PetInfo {
     data['status'] = status;
     data['family'] = family;
     data['photos'] = photos;
-    data['breedId'] = breed_id;
+    data['breedId'] = breedId;
     data['busi'] = busi;
     return data;
   }
@@ -98,7 +98,7 @@ class PetInfo {
     data['avt'] = avt;
     data['birthday'] = birthday;
     data['gender'] = gender;
-    data['breed_id'] = breed_id;
+    data['breed_id'] = breedId;
     data['weight'] = weight;
     data['cert'] = cert;
     data['family'] = family;

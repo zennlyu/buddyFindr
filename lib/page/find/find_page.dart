@@ -323,7 +323,7 @@ class _FindPage extends State<FindPage> {
                           ? ctrl.selectType(FindType.focusing, context)
                           : ctrl.selectType(type, context),
                       ctrl.areWeInOfflineMode = !ctrl.areWeInOfflineMode,
-                      ctrl.UDPToP(),
+                      ctrl.udpToP(),
                     }
                   : () {},
             });

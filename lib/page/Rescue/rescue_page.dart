@@ -164,12 +164,12 @@ class _RescuePageState extends State<RescuePage> {
                 GestureDetector(
                   onTap: () {
                     ctrl.changeItemStatus(
-                        info.petId!, info.is_lost == 1 ? 0 : 1);
+                        info.petId!, info.isLost == 1 ? 0 : 1);
                   },
                   child: SizedBox(
                     width: 57,
                     height: 43,
-                    child: info.is_lost == 1
+                    child: info.isLost == 1
                         ? Image.asset(
                             'assets/icons_v2.1/switch_no.png',
                           )
@@ -181,7 +181,7 @@ class _RescuePageState extends State<RescuePage> {
                   // switch_off
                 ),
                 Text(
-                  info.is_lost == 1 ? "Lost" : "Safe",
+                  info.isLost == 1 ? "Lost" : "Safe",
                   style: FStyle.getHTS(10),
                 )
               ],

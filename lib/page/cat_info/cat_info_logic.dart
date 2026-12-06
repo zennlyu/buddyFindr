@@ -108,7 +108,7 @@ class CatInfoLogic extends GetxController {
         birthday: birthday.value,
         gender: postGender,
         avt: url.value,
-        breed_id: BreedCatalog().breedId(petType != PetType.cat, breeds.value),
+        breedId: BreedCatalog().breedId(petType != PetType.cat, breeds.value),
         family: petType == PetType.cat ? 1 : 2);
     await FComposer.compose(
         FService.addPets(petInfo.toUpdateJson()),

@@ -42,8 +42,8 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   // var pinPillPosition = (-300.0).obs;
   var catInfo = <Widget>[].obs;
 
-  var markers_chat = <MarkerId, Marker>{}.obs;
-  var markers_help = <MarkerId, Marker>{}.obs;
+  var markersChat = <MarkerId, Marker>{}.obs;
+  var markersHelp = <MarkerId, Marker>{}.obs;
   var polylines = <PolylineId, Polyline>{}.obs;
   var hospital = false.obs;
   var chat = true.obs;
@@ -95,7 +95,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
 
   late ClusterManager manager;
   Set<Marker> markers = {};
-  var markers_main = <MarkerId, Marker>{}.obs;
+  var markersMain = <MarkerId, Marker>{}.obs;
 
   List<Place> items = [];
   CameraPosition parisCameraPosition =
@@ -188,9 +188,9 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   }
 
   void updateMarkers(Set<Marker> markers) {
-    markers_main.clear();
+    markersMain.clear();
     for (var element in markers) {
-      markers_main[element.markerId] = element;
+      markersMain[element.markerId] = element;
     }
     update();
   }
@@ -258,7 +258,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
       'lo': _petLo,
       'la': _petLa,
       'family': petInfo.family,
-      'breed_id': petInfo.breed_id,
+      'breed_id': petInfo.breedId,
       'gender': petInfo.gender == 1 ? 0 : 1,
     };
 

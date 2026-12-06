@@ -9,29 +9,29 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/app_log.dart';
 
 class ChangeHotspotLogic extends GetxController {
-  var pswd_hotspot1 = ''.obs;
-  var eys_hotspot1 = true.obs;
+  var pswdHotspot1 = ''.obs;
+  var eyesHotspot1 = true.obs;
   var hotspot = ''.obs;
 
-  var pswd_hotspot2 = ''.obs;
-  var eys_hotspot2 = true.obs;
+  var pswdHotspot2 = ''.obs;
+  var eyesHotspot2 = true.obs;
   var hotspot2 = ''.obs;
 
-  var pswd_hotspot3 = ''.obs;
-  var eys_hotspot3 = true.obs;
+  var pswdHotspot3 = ''.obs;
+  var eyesHotspot3 = true.obs;
   var hotspot3 = ''.obs;
   late CollarInfo collarInfo;
 
   inputHotspotPassword(v, type) {
     switch (type) {
       case 1:
-        pswd_hotspot1.value = v;
+        pswdHotspot1.value = v;
         break;
       case 2:
-        pswd_hotspot2.value = v;
+        pswdHotspot2.value = v;
         break;
       case 3:
-        pswd_hotspot3.value = v;
+        pswdHotspot3.value = v;
         break;
     }
   }
@@ -53,34 +53,34 @@ class ChangeHotspotLogic extends GetxController {
   clickHotspotEye(type) {
     switch (type) {
       case 1:
-        eys_hotspot1.value = !eys_hotspot1.value;
+        eyesHotspot1.value = !eyesHotspot1.value;
         break;
       case 2:
-        eys_hotspot2.value = !eys_hotspot2.value;
+        eyesHotspot2.value = !eyesHotspot2.value;
         break;
       case 3:
-        eys_hotspot3.value = !eys_hotspot3.value;
+        eyesHotspot3.value = !eyesHotspot3.value;
 
         break;
     }
   }
 
   okHotspot() async {
-    AppLog.d('w = ${hotspot.value} p = ${pswd_hotspot1.value}');
+    AppLog.d('w = ${hotspot.value} p = ${pswdHotspot1.value}');
     if (FUtil.isEmptyString(hotspot.value) ||
-        FUtil.isEmptyString(pswd_hotspot1.value)) {
-      FTips.toast('Please enter the first WiFi and pswd_hotspot1'.tr);
+        FUtil.isEmptyString(pswdHotspot1.value)) {
+      FTips.toast('Please enter the first WiFi and pswdHotspot1'.tr);
       return;
     }
     List<WifiInfo> hotspotList = [];
-    hotspotList.add(WifiInfo(ssid: hotspot.value, pwd: pswd_hotspot1.value));
+    hotspotList.add(WifiInfo(ssid: hotspot.value, pwd: pswdHotspot1.value));
     if (FUtil.isNotEmptyString(hotspot2.value) &&
-        FUtil.isNotEmptyString(pswd_hotspot2.value)) {
-      hotspotList.add(WifiInfo(ssid: hotspot2.value, pwd: pswd_hotspot2.value));
+        FUtil.isNotEmptyString(pswdHotspot2.value)) {
+      hotspotList.add(WifiInfo(ssid: hotspot2.value, pwd: pswdHotspot2.value));
     }
     if (FUtil.isNotEmptyString(hotspot3.value) &&
-        FUtil.isNotEmptyString(pswd_hotspot3.value)) {
-      hotspotList.add(WifiInfo(ssid: hotspot3.value, pwd: pswd_hotspot3.value));
+        FUtil.isNotEmptyString(pswdHotspot3.value)) {
+      hotspotList.add(WifiInfo(ssid: hotspot3.value, pwd: pswdHotspot3.value));
     }
     try {
       FLoading.show();
@@ -108,14 +108,14 @@ class ChangeHotspotLogic extends GetxController {
     collarInfo = Get.arguments;
     if (FUtil.lengthOfList(collarInfo.hotspots!) > 0) {
       hotspot.value = collarInfo.hotspots?[0].ssid ?? '';
-      pswd_hotspot1.value = collarInfo.hotspots?[0].pwd ?? '';
+      pswdHotspot1.value = collarInfo.hotspots?[0].pwd ?? '';
       if (FUtil.lengthOfList(collarInfo.hotspots!) > 1) {
         hotspot2.value = collarInfo.hotspots?[1].ssid ?? '';
-        pswd_hotspot2.value = collarInfo.hotspots?[1].pwd ?? '';
+        pswdHotspot2.value = collarInfo.hotspots?[1].pwd ?? '';
       }
       if (FUtil.lengthOfList(collarInfo.hotspots!) > 2) {
         hotspot3.value = collarInfo.hotspots?[2].ssid ?? '';
-        pswd_hotspot3.value = collarInfo.hotspots?[2].pwd ?? '';
+        pswdHotspot3.value = collarInfo.hotspots?[2].pwd ?? '';
       }
     }
 

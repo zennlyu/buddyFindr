@@ -14,10 +14,10 @@ class ChangeWifiLogic extends GetxController {
   var password2 = ''.obs;
   var wifi2 = ''.obs;
 
-  var pswd_hotspot1 = ''.obs;
+  var pswdHotspot1 = ''.obs;
   var hotspot = ''.obs;
 
-  var pswd_hotspot2 = ''.obs;
+  var pswdHotspot2 = ''.obs;
   var hotspot2 = ''.obs;
 
   late CollarInfo collarInfo;
@@ -36,10 +36,10 @@ class ChangeWifiLogic extends GetxController {
   inputHotspotPassword(v, type) {
     switch (type) {
       case 1:
-        pswd_hotspot1.value = v;
+        pswdHotspot1.value = v;
         break;
       case 2:
-        pswd_hotspot2.value = v;
+        pswdHotspot2.value = v;
         break;
     }
   }
@@ -102,15 +102,15 @@ class ChangeWifiLogic extends GetxController {
 
   okHotspot() async {
     if (FUtil.isEmptyString(hotspot.value) ||
-        FUtil.isEmptyString(pswd_hotspot1.value)) {
-      FTips.toast('Please enter the first WiFi and pswd_hotspot1'.tr);
+        FUtil.isEmptyString(pswdHotspot1.value)) {
+      FTips.toast('Please enter the first WiFi and pswdHotspot1'.tr);
       return;
     }
     List<WifiInfo> hotspotList = [];
-    hotspotList.add(WifiInfo(ssid: hotspot.value, pwd: pswd_hotspot1.value));
+    hotspotList.add(WifiInfo(ssid: hotspot.value, pwd: pswdHotspot1.value));
     if (FUtil.isNotEmptyString(hotspot2.value) &&
-        FUtil.isNotEmptyString(pswd_hotspot2.value)) {
-      hotspotList.add(WifiInfo(ssid: hotspot2.value, pwd: pswd_hotspot2.value));
+        FUtil.isNotEmptyString(pswdHotspot2.value)) {
+      hotspotList.add(WifiInfo(ssid: hotspot2.value, pwd: pswdHotspot2.value));
     }
     try {
       FLoading.show();
@@ -146,10 +146,10 @@ class ChangeWifiLogic extends GetxController {
     }
     if (FUtil.lengthOfList(collarInfo.hotspots ?? []) > 0) {
       hotspot.value = collarInfo.hotspots![0].ssid ?? '';
-      pswd_hotspot1.value = collarInfo.hotspots![0].pwd ?? '';
+      pswdHotspot1.value = collarInfo.hotspots![0].pwd ?? '';
       if (FUtil.lengthOfList(collarInfo.hotspots ?? []) > 1) {
         hotspot2.value = collarInfo.hotspots![1].ssid ?? '';
-        pswd_hotspot2.value = collarInfo.hotspots![1].pwd ?? '';
+        pswdHotspot2.value = collarInfo.hotspots![1].pwd ?? '';
       }
     }
     super.onInit();
