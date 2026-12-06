@@ -36,7 +36,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
   final List<StreamSubscription<dynamic>> _subscriptions = [];
 
   bool get wantKeepAlive => true; //关键代码：重写get wantKeepAlive并设置为true
-  final logic = Get.put(PlaceLogic());
+  final PlaceLogic logic = PlaceLogic();
   GlobalKey rootWidgetKey = GlobalKey();
   List<String> items = [
     'assets/icons_v2.1/map_chat.svg',
@@ -46,6 +46,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
 
   @override
   void initState() {
+    logic.start();
     logic.manager = _initClusterManager();
     // eventBus.on<UpdateMapPetInfoEvent>().listen((event) async {
     //   logic.manager = _initClusterManager();
@@ -68,6 +69,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
 
   @override
   void dispose() {
+    logic.close();
     for (final subscription in _subscriptions) {
       subscription.cancel();
     }
@@ -132,13 +134,13 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     logic.setContext(context);
-    return GetBuilder<PlaceLogic>(
-        init: PlaceLogic(),
-        builder: (ctrl) => Builder(builder: (context) {
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Builder(builder: (context) {
               return Scaffold(
                 body: Obx(() => Stack(
                       children: [
-                        ...ctrl.infoList,
+                        ...logic.infoList,
                         RepaintBoundary(
                           key: rootWidgetKey,
                           child: GoogleMap(
@@ -146,29 +148,29 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                             style: FStyle.mapStyle,
                             // myLocationEnabled: true,
                             myLocationButtonEnabled: false,
-                            initialCameraPosition: ctrl.mapCenter,
+                            initialCameraPosition: logic.mapCenter,
                             compassEnabled: false,
                             zoomControlsEnabled: false,
                             tiltGesturesEnabled: false,
                             mapToolbarEnabled: false,
-                            markers: Set<Marker>.of(ctrl.markersMain.values),
+                            markers: Set<Marker>.of(logic.markersMain.values),
                             onMapCreated: (GoogleMapController controller) {
-                              if (ctrl.gMapCtrl.isCompleted) {
-                                ctrl.gMapCtrl.complete(controller);
+                              if (logic.gMapCtrl.isCompleted) {
+                                logic.gMapCtrl.complete(controller);
                               }
-                              ctrl.manager.setMapId(controller);
+                              logic.manager.setMapId(controller);
                             },
                             onCameraMove: (CameraPosition position) {
-                              ctrl.showSelectedInfo.value = false;
-                              ctrl.manager.onCameraMove(position);
+                              logic.showSelectedInfo.value = false;
+                              logic.manager.onCameraMove(position);
                             },
-                            onCameraIdle: ctrl.manager.updateMap,
-                            polylines: Set<Polyline>.of(ctrl.polylines.values),
+                            onCameraIdle: logic.manager.updateMap,
+                            polylines: Set<Polyline>.of(logic.polylines.values),
                             onTap: (LatLng location) {
-                              ctrl.showSelectedInfo.value = false;
-                              ctrl.openFindLoveMode.value = 0;
+                              logic.showSelectedInfo.value = false;
+                              logic.openFindLoveMode.value = 0;
                               // setState(() {
-                              //   ctrl.pinPillPosition.value = -200;
+                              //   logic.pinPillPosition.value = -200;
                               // });
                             },
                           ),
@@ -178,24 +180,24 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                           //   compassEnabled: false,
                           //   zoomControlsEnabled: false,
                           //   tiltGesturesEnabled: false,
-                          //   initialCameraPosition: ctrl.mapCenter,
-                          //   onMapCreated: ctrl.onMapCreated,
-                          //   onCameraMove: ctrl.onCameraMove,
-                          //   onCameraIdle: ctrl.onCameraIdle,
-                          //   markers: Set<Marker>.of(ctrl.generatedMapMarkers.values),
+                          //   initialCameraPosition: logic.mapCenter,
+                          //   onMapCreated: logic.onMapCreated,
+                          //   onCameraMove: logic.onCameraMove,
+                          //   onCameraIdle: logic.onCameraIdle,
+                          //   markers: Set<Marker>.of(logic.generatedMapMarkers.values),
                           //
                           //
-                          //   // ctrl.mapDisplayModeIndex.value==0
-                          //   //     ? Set<Marker>.of(ctrl.markers_chat.values) : ctrl.mapDisplayModeIndex.value==1
-                          //   //     ? Set<Marker>.of(ctrl.markers_help.values) : ctrl.mapDisplayModeIndex.value==2
+                          //   // logic.mapDisplayModeIndex.value==0
+                          //   //     ? Set<Marker>.of(logic.markers_chat.values) : logic.mapDisplayModeIndex.value==1
+                          //   //     ? Set<Marker>.of(logic.markers_help.values) : logic.mapDisplayModeIndex.value==2
                           //   //     ? Set<Marker>():Set<Marker>(),
                           //   polylines: Set<Polyline>.of(
-                          //       ctrl.polylines.values),
+                          //       logic.polylines.values),
                           //   onTap: (LatLng location) {
                           //
-                          //     ctrl.showSelectedInfo.value = false;
+                          //     logic.showSelectedInfo.value = false;
                           //     // setState(() {
-                          //     //   ctrl.pinPillPosition.value = -200;
+                          //     //   logic.pinPillPosition.value = -200;
                           //     // });
                           //   },
                           // ),
@@ -225,11 +227,11 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                         AnimatedContainer(
                                           duration:
                                               const Duration(milliseconds: 230),
-                                          margin: ctrl.mapDisplayModeIndex
+                                          margin: logic.mapDisplayModeIndex
                                                       .value ==
                                                   0
                                               ? const EdgeInsets.only(left: 5)
-                                              : ctrl.mapDisplayModeIndex
+                                              : logic.mapDisplayModeIndex
                                                           .value ==
                                                       1
                                                   ? const EdgeInsets.only(
@@ -256,7 +258,8 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                               GestureDetector(
                                                   onTap: () {
                                                     // chatInit();
-                                                    ctrl.openMapModeTapIndex(0);
+                                                    logic
+                                                        .openMapModeTapIndex(0);
                                                   },
                                                   child: Container(
                                                     margin:
@@ -273,7 +276,8 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                               GestureDetector(
                                                   onTap: () {
                                                     // chatInit();
-                                                    ctrl.openMapModeTapIndex(1);
+                                                    logic
+                                                        .openMapModeTapIndex(1);
                                                   },
                                                   child: Container(
                                                     margin:
@@ -291,7 +295,8 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                               GestureDetector(
                                                   onTap: () {
                                                     // lineInit();
-                                                    ctrl.openMapModeTapIndex(2);
+                                                    logic
+                                                        .openMapModeTapIndex(2);
                                                   },
                                                   child: Container(
                                                     margin:
@@ -323,7 +328,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                 //         return GestureDetector(
                                 //           onTap: () {
                                 //             setState(() {
-                                //               ctrl.openMapModeTapIndex(
+                                //               logic.openMapModeTapIndex(
                                 //                   index);
                                 //             });
                                 //           },
@@ -335,7 +340,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                 //             height: 25,
                                 //             decoration: BoxDecoration(
                                 //                 color:
-                                //                     ctrl.mapDisplayModeIndex
+                                //                     logic.mapDisplayModeIndex
                                 //                                 .value ==
                                 //                             index
                                 //                         ? FColor
@@ -362,20 +367,20 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
                                 const SizedBox(height: 10),
-                                _headItem(ctrl),
+                                _headItem(logic),
                                 SizedBox(
-                                    height: ctrl.mapDisplayModeIndex.value == 0
+                                    height: logic.mapDisplayModeIndex.value == 0
                                         ? 40.h
                                         : 348.h),
                                 _firstOptionItem(
-                                    ctrl.mapDisplayModeIndex.value),
+                                    logic.mapDisplayModeIndex.value),
                                 SizedBox(height: 20.h),
                                 _secondOptionItem(
-                                    ctrl.mapDisplayModeIndex.value),
+                                    logic.mapDisplayModeIndex.value),
                                 // SizedBox(height: 200.h),
                                 const Expanded(child: SizedBox()),
                                 GestureDetector(
-                                    onTap: ctrl.clickFocusing,
+                                    onTap: logic.clickFocusing,
                                     child: Container(
                                       decoration: BoxDecoration(
                                           borderRadius: const BorderRadius.all(
@@ -395,7 +400,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                               ]),
                         ),
                         Visibility(
-                          visible: ctrl.mapDisplayModeIndex.value == 2
+                          visible: logic.mapDisplayModeIndex.value == 2
                               ? true
                               : false,
                           child: Positioned(
@@ -416,7 +421,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                   GestureDetector(
                                       onTap: () {
                                         logic.dateOfIndex.value = 0;
-                                        ctrl.addPolyDayline();
+                                        logic.addPolyDayline();
                                       },
                                       child: Container(
                                         width: 80,
@@ -442,7 +447,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                   GestureDetector(
                                       onTap: () {
                                         logic.dateOfIndex.value = 1;
-                                        ctrl.addPolyWeekline();
+                                        logic.addPolyWeekline();
                                       },
                                       child: Container(
                                         width: 80,
@@ -468,7 +473,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                   GestureDetector(
                                       onTap: () {
                                         logic.dateOfIndex.value = 2;
-                                        ctrl.addPolyMonthline();
+                                        logic.addPolyMonthline();
                                       },
                                       child: Container(
                                         width: 80,
@@ -494,13 +499,13 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                           ),
                         ),
                         Visibility(
-                          visible: ctrl.showSelectedInfo.value,
+                          visible: logic.showSelectedInfo.value,
                           child: Positioned(
-                              bottom: 30, child: _dataCardItem(ctrl)),
+                              bottom: 30, child: _dataCardItem(logic)),
                         ),
                         Visibility(
-                            visible: ctrl.mapDisplayModeIndex.value == 0 &&
-                                ctrl.openFindLoveMode.value == 2,
+                            visible: logic.mapDisplayModeIndex.value == 0 &&
+                                logic.openFindLoveMode.value == 2,
                             child: Align(
                               child:
                                   Stack(alignment: Alignment.center, children: [
@@ -540,8 +545,8 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                               ]),
                             )),
                         Visibility(
-                            visible: ctrl.mapDisplayModeIndex.value == 0 &&
-                                ctrl.openFindLoveMode.value == 1,
+                            visible: logic.mapDisplayModeIndex.value == 0 &&
+                                logic.openFindLoveMode.value == 1,
                             child: Align(
                               child:
                                   Stack(alignment: Alignment.center, children: [
@@ -671,7 +676,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
     return widget;
   }
 
-  Widget _headItem(ctrl) {
+  Widget _headItem(logic) {
     return Stack(
       alignment: Alignment.center,
       children: [
@@ -680,7 +685,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
           lineWidth: 5.0,
           animation: true,
           percent: PetStore().defaultCollarInfo.online != false
-              ? ctrl.percent * 0.01
+              ? logic.percent * 0.01
               : 0,
           circularStrokeCap: CircularStrokeCap.round,
           progressColor: FColor.colorGreenBattery,
@@ -699,12 +704,12 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
     );
   }
 
-  Widget _dataCardItem(PlaceLogic ctrl) {
+  Widget _dataCardItem(PlaceLogic logic) {
     return GestureDetector(
       onTap: () {
         FRoute.push(FRoute.catFriendsDetailPage, arguments: {
-          'petId': ctrl.selectedPetInfo.value.petId,
-          'userId': ctrl.selectedPetInfo.value.userId,
+          'petId': logic.selectedPetInfo.value.petId,
+          'userId': logic.selectedPetInfo.value.userId,
           'follow': logic.collectionLostStatus.value ? 1 : 0
         });
       },
@@ -736,7 +741,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                       width: 70,
                       child: FImage(
                         '',
-                        url: ctrl.selectedPetInfo.value.avt,
+                        url: logic.selectedPetInfo.value.avt,
                         height: 70,
                         width: 70,
                         radius: 35,
@@ -755,7 +760,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                             height: 5,
                           ),
                           Text(
-                            ctrl.selectedPetInfo.value.name ?? "",
+                            logic.selectedPetInfo.value.name ?? "",
                             style: FStyle.getHTS(18,
                                 color: FColor.black,
                                 fontWeight: FontWeight.bold),
@@ -764,7 +769,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                             height: 2,
                           ),
                           Text(
-                            "${ctrl.selectedPetInfo.value.breed ?? ""} ,${PetLabels.gender(ctrl.selectedPetInfo.value)}",
+                            "${logic.selectedPetInfo.value.breed ?? ""} ,${PetLabels.gender(logic.selectedPetInfo.value)}",
                             style: FStyle.getHTS(12, color: FColor.textHint),
                           ),
                           const SizedBox(
@@ -775,7 +780,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                             constraints: const BoxConstraints(
                                 maxWidth: 180, minHeight: 30),
                             child: Text(
-                              ctrl.selectedPetInfoAddress.value,
+                              logic.selectedPetInfoAddress.value,
                               overflow: TextOverflow.ellipsis,
                               maxLines: 2,
                               style: FStyle.getHTS(12, color: FColor.textHint),
@@ -794,7 +799,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                               maxWidth: 170,
                             ),
                             child: Text(
-                              ctrl.selectedPetInfo.value.name ?? "",
+                              logic.selectedPetInfo.value.name ?? "",
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: FStyle.getHTS(18,
@@ -865,7 +870,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                       GestureDetector(
                         onTap: () {
                           SetPetStateBottomSheet.show(context, (v) {
-                            ctrl.changeState(v);
+                            logic.changeState(v);
                           });
                         },
                         child: Container(
@@ -887,7 +892,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                       GestureDetector(
                         onTap: () {
                           FRoute.push(FRoute.myDetailPage, arguments: {
-                            "petId": ctrl.selectedPetInfo.value.petId
+                            "petId": logic.selectedPetInfo.value.petId
                           });
                         },
                         child: Container(
@@ -946,7 +951,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                       ),
                       GestureDetector(
                         onTap: () {
-                          ctrl.itemChatClick(ctrl.selectedPetInfo.value);
+                          logic.itemChatClick(logic.selectedPetInfo.value);
                         },
                         child: Container(
                           decoration: BoxDecoration(
