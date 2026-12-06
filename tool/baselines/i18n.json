@@ -1,5 +1,4 @@
 {
-  "lib/base_widget/chat_bottom_sheet.dart": 7,
   "lib/base_widget/f_pickers.dart": 4,
   "lib/base_widget/f_smart_refresher.dart": 31,
   "lib/base_widget/image_draw.dart": 5,
@@ -9,6 +8,7 @@
   "lib/page/album/album_logic.dart": 8,
   "lib/page/album_photo_taking/album_photo_taking_logic.dart": 11,
   "lib/page/cat_lost_main/cat_lost_detail_page.dart": 2,
+  "lib/page/chat/chat_bottom_sheet.dart": 7,
   "lib/page/chat/chat_page.dart": 12,
   "lib/page/find/find_logic.dart": 52,
   "lib/page/find/find_page.dart": 11,

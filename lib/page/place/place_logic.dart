@@ -6,7 +6,7 @@ import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart';
 import 'package:followcat/page/place/start_mark.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:followcat/compat/cluster_compat.dart';
-import '../../base_widget/chat_bottom_sheet.dart';
+import 'package:followcat/page/chat/chat_bottom_sheet.dart';
 import '../../base_widget/f_tips.dart';
 import '../../base_widget/simple_confirm_dialog.dart';
 import '../../common/f_color.dart';

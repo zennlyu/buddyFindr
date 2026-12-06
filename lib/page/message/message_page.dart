@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:followcat/base_widget/chat_bottom_sheet.dart';
+import 'package:followcat/page/chat/chat_bottom_sheet.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/f_smart_refresher.dart';
 import 'package:followcat/common/f_color.dart';

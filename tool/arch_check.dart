@@ -12,16 +12,8 @@ import 'dart:io';
 
 /// (rule id, file) pairs that are still tolerated. Keep this list shrinking.
 const Map<String, Set<String>> knownViolations = {
-  // Bottom sheets that call the network layer directly (APP-04).
-  'base_widget->network': {
-    'lib/base_widget/chat_bottom_sheet.dart',
-    'lib/base_widget/collar_bottom/collar_bottom_sheet.dart',
-    'lib/base_widget/collar_bottom/detach_device_bottom_sheet.dart',
-  },
   // Bottom sheets that read global stores directly (APP-11).
   'base_widget->data': {
-    'lib/base_widget/chat_bottom_sheet.dart',
-    'lib/base_widget/collar_bottom/detach_device_bottom_sheet.dart',
     'lib/base_widget/logout_bottom_sheet.dart',
     'lib/base_widget/pet_bottom_sheet.dart',
     'lib/base_widget/user_pet_bottom_sheet.dart',
@@ -105,7 +97,11 @@ void main() {
   }
 
   final problems = <String>[];
-  violations.forEach((rule, files) {
+  // Iterate over the union so that a rule whose last violation was fixed is
+  // still checked for stale allowlist entries.
+  final rules = <String>{...violations.keys, ...knownViolations.keys};
+  for (final rule in rules) {
+    final files = violations[rule] ?? const <String>{};
     final known = knownViolations[rule] ?? const <String>{};
     for (final f in files.difference(known)) {
       problems.add('NEW $rule: $f');
@@ -113,7 +109,7 @@ void main() {
     for (final f in known.difference(files)) {
       problems.add('STALE allowlist $rule: $f (violation is gone — delete it)');
     }
-  });
+  }
 
   if (problems.isEmpty) {
     stdout.writeln('arch_check: OK (${files.length} Dart files, '

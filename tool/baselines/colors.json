@@ -1,7 +1,6 @@
 {
   "lib/base_widget/bubble/bubble.dart": 5,
   "lib/base_widget/button_widget.dart": 1,
-  "lib/base_widget/chat_bottom_sheet.dart": 1,
   "lib/base_widget/dropdown_search/dropdown_search.dart": 1,
   "lib/base_widget/f_appbar.dart": 4,
   "lib/base_widget/f_tips.dart": 9,
@@ -31,6 +30,7 @@
   "lib/page/cat_lost_publish/cat_lost_publish_page.dart": 14,
   "lib/page/change_hotspot/change_hotspot_page.dart": 1,
   "lib/page/change_wifi/change_wifi_page.dart": 1,
+  "lib/page/chat/chat_bottom_sheet.dart": 1,
   "lib/page/chat/chat_page.dart": 5,
   "lib/page/chat/official_chat_page.dart": 6,
   "lib/page/dash_board/dash_board.dart": 11,

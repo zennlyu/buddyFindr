@@ -4,7 +4,7 @@ import 'package:followcat/model/gps_info.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:followcat/compat/getx_shim.dart';
 
-import '../../base_widget/chat_bottom_sheet.dart';
+import 'package:followcat/page/chat/chat_bottom_sheet.dart';
 import '../../base_widget/f_tips.dart';
 import '../../model/pet_info.dart';
 import '../../network/composer/f_composer.dart';

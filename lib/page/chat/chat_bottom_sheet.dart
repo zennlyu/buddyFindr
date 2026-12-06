@@ -19,8 +19,8 @@ import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/core/event_bus.dart';
-import '../util/f_route.dart';
-import 'bubble/bubble.dart';
+import '../../util/f_route.dart';
+import '../../base_widget/bubble/bubble.dart';
 
 class ChatBottomSheet extends StatefulWidget {
   final String friendPetId;
