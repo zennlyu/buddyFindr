@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: FurTrax API
   version: 1.0.0
-  description: "FurTrax (FollowCat / BuddyFindr) 后端 API 契约。\n\n本契约由以下两份原始文档反推生成，作为 Go 后端重构与 Flutter App 升级的并行开发起点：\n  - `followcat/references/API.md` —— App 端使用的完整 API 契约\n  - `followcat/references/webAPI.md` —— Web 端使用的精简 API 契约\n\n## 通用约定\n- 协议：测试环境 HTTP，正式环境 HTTPS；请求/响应均为 UTF-8 编码的 JSON。\n- 请求头 `Content-Type: application/json`（文件上传接口除外，使用 multipart/form-data）。\n- 认证：请求头 `Authorization: Bearer $access_token`。\n- 签名：所有 POST/PUT 请求需在请求头携带 `FC-Sign: $sign`，算法为 `hex(hmac_md5(secret_key, body))`。\n  > 注意：`PROJECT_REVIEW.md` 指出 secret_key 当前被硬编码在客户端源码中（P0 安全漏洞），本契约中\n  > 不写死密钥，仅描述签名机制。重构后密钥应由服务端按会话/设备下发，不得编译进客户端。\n- 错误响应统一格式：`{\"code\":401,\"reason\":\"UNAUTHORIZED\",\"message\":\"JWT token is missing\",\"metadata\":{}}`。\n- 静态资源（图片等）服务：`https://res.followcat.me`。\n\n## 已识别问题的新规范\n- `GET /v1/neighbours/lost_pets` 响应新增 `status` 字段（LOST/FOUND/RETURNED）以修复\"不过滤状态\"的 bug。\n- `GET /v1/user/{userid}` 新增 `403 Forbidden` 响应以修复\"用户信息接口无权限校验\"的 bug。\n- 验证码相关端点（`POST /v1/sms/send`、`POST /v1/vcode/*`、`POST /v1/sms/vcode`、`POST /v1/email/vcode`）新增\n  `429 Too Many Requests` 响应，说明已引入 Redis 限流（同号 60s/1 次、每天 10 次、同 IP 每天 100 次）。\n"
+  description: "FurTrax (FollowCat / BuddyFindr) 后端 API 契约。\n\n## 通用约定\n- 协议：测试环境 HTTP，正式环境 HTTPS；请求/响应均为 UTF-8 JSON。\n- 成功与错误统一使用 `StandardResponse {code, reason, message, data}`：成功 code=0；错误 code 复用 HTTP 状态码、data 省略。\n- 认证：`Authorization: Bearer $access_token`。\n- 签名：写请求携带 `FC-Sign: $sign`（`hex(hmac_md5(secret_key, rawBody))`）；multipart 上传仅使用 Bearer（ADR-0006）。\n- 静态资源：`https://res.followcat.me`。\n"
 externalDocs:
   description: 后端诊断报告（安全漏洞与已知 bug）
   url: https://github.com/zennlyu/FurTrax
@@ -390,13 +390,7 @@ paths:
       tags:
       - 用户管理
       summary: 第三方联合登录
-      description: '第三方联合登录（无需 access_token）。channel：1=FB；2=GOOGLE。
-
-        > 注意：`PROJECT_REVIEW.md` 指出当前实现用 token 前缀作为查找键，每次登录都创建新账号（P0 bug）。
-
-        > 重构后应调用第三方平台 API 验证 token 并获取用户唯一 ID（sub）作为查找键。
-
-        '
+      description: '第三方联合登录（无需 access_token）。channel：1=FB；2=GOOGLE。后端调用平台 API 校验 token，并以平台稳定用户 ID（sub）查找或创建账号。'
       security: []
       requestBody:
         required: true
@@ -562,13 +556,7 @@ paths:
       tags:
       - 用户管理
       summary: 更新个人信息
-      description: '更新当前用户资料。
-
-        > 注意：`PROJECT_REVIEW.md` 指出当前 `extractUserIdFromToken` 硬编码返回 1L，存在越权漏洞（P0）。
-
-        > 重构后应校验 path 中的 userid 与已认证用户一致。
-
-        '
+      description: '更新用户资料。路径 userid 必须与 access_token 中的用户一致，否则返回 403。'
       requestBody:
         required: true
         content:
@@ -617,13 +605,7 @@ paths:
       tags:
       - 用户管理
       summary: 获取个人信息
-      description: '获取指定用户的个人资料。
-
-        > 注意：`PROJECT_REVIEW.md` 指出当前任意已登录用户均可查任意用户 email/手机号/生日（P1 隐私泄露）。
-
-        > 重构后应校验 userid == 当前登录用户，否则返回 403；或仅返回公开字段。
-
-        '
+      description: '获取用户资料。本人返回完整字段；非本人仅返回公开字段（脱敏）。路径 userid 与未授权访问返回 403。'
       responses:
         '200':
           description: 用户资料
@@ -1409,11 +1391,7 @@ paths:
       tags:
       - 配置
       summary: 更新用户配置
-      description: '更新用户配置。measure：0=英制+磅；1=米+千克。recv_offical：0=不接受；1=接受官方推送。recv_chat：0=不接受；1=接受用户消息。
-
-        > 注意：`PROJECT_REVIEW.md` 指出当前 `extractUserIdFromToken` 硬编码返回 1L，存在越权漏洞（P0）。
-
-        '
+      description: '更新用户配置：measure 0=英制+磅 / 1=米+千克；recv_offical、recv_chat 0=不接受 / 1=接受。路径 userid 必须与认证用户一致。'
       requestBody:
         required: true
         content:
@@ -1488,6 +1466,7 @@ paths:
         schema:
           type: string
         description: Bearer access_token, e.g. 'Bearer eyJ...'
+      description: 获取用户配置。路径 userid 必须与认证用户一致，否则 403。
   /v1/upload/avt/{uuid}:
     parameters:
     - $ref: '#/components/parameters/UuidPath'
@@ -1642,11 +1621,7 @@ paths:
       tags:
       - 丢失/附近
       summary: 发布丢失信息
-      description: '发布宠物丢失信息。pet_id 从宠物列表选中的 pet_id 不为 0。reward 为悬赏金额。
-
-        > 注意：`PROJECT_REVIEW.md` 指出当前 `extractUserIdFromToken` 硬编码返回 1L，存在越权漏洞（P0）。
-
-        '
+      description: '发布宠物丢失信息。pet_id 必须属于当前用户；reward 为悬赏金额。'
       requestBody:
         required: true
         content:
@@ -1784,13 +1759,7 @@ paths:
       tags:
       - 丢失/附近
       summary: 获取附近丢失列表
-      description: '获取半径内丢失宠物列表。lo、la 为用户当前经纬度，radius 为半径（km）。
-
-        > 注意：`PROJECT_REVIEW.md` 指出当前实现不过滤状态，返回所有走失记录（P2 bug）。
-
-        > **新规范**：响应新增 `status` 字段（LOST/FOUND/RETURNED），后端查询时过滤 `status = ''LOST''`。
-
-        '
+      description: '获取半径内丢失宠物列表。lo/la 为用户当前经纬度，radius 为半径（km）。仅返回 status=LOST 的记录。'
       parameters:
       - $ref: '#/components/parameters/LongitudeQuery'
       - $ref: '#/components/parameters/LatitudeQuery'
@@ -1825,11 +1794,7 @@ paths:
       tags:
       - 丢失/附近
       summary: 收藏丢失信息
-      description: '收藏一条丢失宠物信息。
-
-        > 注意：`PROJECT_REVIEW.md` 指出当前 `extractUserIdFromToken` 硬编码返回 1L，存在越权漏洞（P0）。
-
-        '
+      description: '收藏一条丢失宠物信息。body userid 必须与认证用户一致。'
       requestBody:
         required: true
         content:
@@ -2651,11 +2616,7 @@ paths:
       tags:
       - 社交
       summary: 关注
-      description: '关注某只宠物。
-
-        > 注意：`PROJECT_REVIEW.md` 指出当前 `extractUserIdFromToken` 硬编码返回 1L，存在越权漏洞（P0）。
-
-        '
+      description: '关注某只宠物。pet_id 与 friend_pet_id 均来自宠物列表；自关注返回 400。'
       requestBody:
         required: true
         content:
@@ -2800,11 +2761,7 @@ paths:
       tags:
       - 社交
       summary: 拉黑
-      description: '拉黑某只宠物。
-
-        > 注意：`PROJECT_REVIEW.md` 指出当前 `extractUserIdFromToken` 硬编码返回 1L，存在越权漏洞（P0）。
-
-        '
+      description: '拉黑某只宠物。自拉黑返回 400。'
       requestBody:
         required: true
         content:
@@ -2881,19 +2838,7 @@ paths:
       tags:
       - 聊天
       summary: 聊天 WebSocket 建连
-      description: '聊天 WebSocket 端点：`wss://api.followcat.me/v1/chat/ws`。
-
-        采用 WebSocket 二进制帧通信，帧内数据为 JSON。
-
-        > 注意：`PROJECT_REVIEW.md` 指出当前 CORS 完全开放且 token 通过 URL 查询参数传递（P1）。
-
-        > 重构后应收紧 allowed origins，token 改走 `Sec-WebSocket-Protocol` 或自定义 header，
-
-        > 并在握手阶段校验 JWT。
-
-        > 另：当前 session 按 petId 映射，同宠物多设备会互相覆盖且无离线消息队列（P3），需改为多设备 + 离线存储。
-
-        '
+      description: '聊天 WebSocket：`wss://api.followcat.me/v1/chat/ws`。JWT 通过 `Authorization`（或 `Sec-WebSocket-Protocol`）头传递，不接受 URL query。Hub 按 userID 维护多设备连接；未投递消息在握手后推送。'
       responses:
         '101':
           description: 切换协议为 WebSocket
@@ -2912,13 +2857,7 @@ paths:
       tags:
       - 推送
       summary: 设备消息通知 WebSocket 建连
-      description: '设备消息通知 WebSocket 端点：`wss://api.followcat.me/v1/notify/ws`。
-
-        采用 WebSocket 二进制帧通信，帧内数据为 JSON。
-
-        > 注意：与聊天 WS 同样的安全注意事项（收紧 origins、token 走 header、握手校验 JWT）。
-
-        '
+      description: '设备通知 WebSocket：`wss://api.followcat.me/v1/notify/ws`。认证方式与聊天 WS 相同（Authorization header）。'
       responses:
         '101':
           description: 切换协议为 WebSocket
@@ -3388,18 +3327,7 @@ components:
       type: apiKey
       in: header
       name: FC-Sign
-      description: '请求体签名（非凭证）。所有 POST/PUT 请求需在请求头携带 `FC-Sign: $sign`，
-
-        算法为 `hex(hmac_md5(secret_key, body))`，其中 `body` 为请求体原始字节。
-
-
-        ⚠️ `PROJECT_REVIEW.md` 指出 secret_key 当前被硬编码在客户端源码中（P0 安全漏洞）。
-
-        本契约不写死密钥。重构后密钥应由服务端按会话/设备下发，客户端不得编译进二进制。
-
-        历史已泄露的密钥必须立即轮换。
-
-        '
+      description: '请求体签名（非凭证）：写请求携带 `FC-Sign: $sign`，算法 `hex(hmac_md5(secret_key, rawBody))`。multipart 上传仅用 Bearer（ADR-0006）。密钥只从环境变量读取；历史泄漏密钥必须轮换。'
   parameters:
     UserIdPath:
       name: userid
@@ -3503,10 +3431,8 @@ components:
       schema:
         type: string
         minLength: 1
-      description: |
-        请求体签名头（所有 POST/PUT 请求必须携带）。
-        算法 `hex(hmac_md5(secret_key, body))`，`body` 为请求体原始字节。
-        ⚠️ secret_key 不得编译进客户端；重构后由服务端按会话/设备下发。
+      description: |-
+        请求体签名（非凭证）：写请求需携带 `FC-Sign: $sign`，算法 `hex(hmac_md5(secret_key, rawBody))`。multipart 上传仅使用 Bearer（见 ADR-0006）。密钥只从环境变量读取；历史泄漏的密钥必须轮换。
     AuthorizationHeader:
       name: Authorization
       in: header
@@ -4463,13 +4389,7 @@ components:
           - LOST
           - FOUND
           - RETURNED
-          description: '走失状态（新规范）。
-
-            `PROJECT_REVIEW.md` 指出原实现不过滤状态，返回所有走失记录。
-
-            重构后新增该字段，查询时过滤 status = ''LOST''。
-
-            '
+          description: '走失状态；附近查询只返回 LOST。'
     NearbyLostPetListResponse:
       type: object
       properties:
@@ -5651,46 +5571,6 @@ components:
     # 分页组件
     # =========================================================================
 
-    Pagination:
-      type: object
-      description: |
-        通用分页信息。列表端点可在响应的 `data` 中携带该对象以表达分页元数据。
-        不同端点实际查询参数可能为 `page_num`/`page_size`（REST）或 `page`/`size`（WebSocket）。
-      properties:
-        page_num:
-          type: integer
-          description: 当前页码，从 1 开始
-          example: 1
-        page_size:
-          type: integer
-          description: 每页数量
-          example: 10
-        total:
-          type: integer
-          format: int64
-          description: 总记录数
-          example: 128
-        total_page:
-          type: integer
-          description: 总页数
-          example: 13
-
-    # =========================================================================
-    # 领域实体（基于 ft-backend-go/migrations/000001_init_schema.up.sql）
-    # 字段名/类型与 SQL 列严格对齐：
-    #   BIGSERIAL/BIGINT -> integer format:int64
-    #   TEXT             -> string
-    #   SMALLINT         -> integer
-    #   NUMERIC          -> number
-    #   JSONB            -> object
-    #   GEOGRAPHY(POINT) -> object {lat, lon}
-    #   TIMESTAMPTZ      -> string format:date-time
-    #   BOOLEAN          -> boolean
-    #   DATE             -> string format:date
-    #   UUID             -> string format:uuid
-    #   DOUBLE PRECISION -> number format:double
-    # =========================================================================
-
     GeoPoint:
       type: object
       description: PostGIS GEOGRAPHY(POINT, 4326) 点的 JSON 表示。
@@ -5882,7 +5762,7 @@ components:
           $ref: '#/components/schemas/GeoPoint'
         status:
           type: string
-          description: TEXT 走失状态 LOST/FOUND/RETURNED
+          description: 走失状态；附近查询只返回 LOST。
           default: LOST
         share_track:
           type: integer
