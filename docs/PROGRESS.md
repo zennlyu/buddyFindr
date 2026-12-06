@@ -1223,3 +1223,14 @@
 - shim importers 99→98；analyze 0；全部门禁绿。
 
 **APP-01 仍 active**：下一阶段清 Obx/导航 API。
+
+---
+
+## Round 99 — 2026-12-06 · APP-01 AppController 引入
+
+- 新增 `data/app_controller.dart`：`start/close/update/onInit/onClose` + ChangeNotifier，作为 `GetxController` 的非 shim 替代；
+- `LoginWelcomeLogic`、`EndDrawerLogic` 迁移到 AppController；
+- `CatRegisterLogic` 改用 `ValueNotifier<bool>`，两个注册页去 Obx；
+- Obx 35→31；shim 98→93；App 文件 191→192；analyze 0。
+
+**APP-01 仍 active**：继续迁移 Rx/Obx 到 ValueNotifier。
