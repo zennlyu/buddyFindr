@@ -8,7 +8,7 @@ import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'cat_info_logic.dart';
@@ -41,106 +41,111 @@ class _CatInfoPageState extends State<CatInfoPage> {
         animation: logic,
         builder: (context, _) => Scaffold(
               body: SingleChildScrollView(
-                child: Obx(() => Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const NavBackItem(),
-                        SizedBox(height: 25.h),
-                        Container(
-                          margin: EdgeInsets.only(left: 33.w),
-                          child: Text(
-                              logic.petType == PetType.cat
-                                  ? 'Cat Info'
-                                  : 'Dog Info',
-                              style: FStyle.getBTS(36,
-                                  fontWeight: FontWeight.w900),
-                              textAlign: TextAlign.left),
-                        ),
-                        Row(children: [
-                          Container(
-                            alignment: Alignment.centerLeft,
-                            padding: EdgeInsets.only(left: 34.w),
-                            margin: EdgeInsets.only(bottom: 18.w),
-                            width: 100.w,
-                            height: 40,
-                            child: Text("Profile".tr,
-                                style: FStyle.getHTS(14,
-                                    fontWeight: FontWeight.w600,
-                                    color: FColor.colorGrayB2B2B2)),
-                          ),
-                          SizedBox(
-                              width: MediaQuery.of(context).size.width - 100.w,
-                              child: Center(
-                                child: GestureDetector(
-                                    behavior: HitTestBehavior.opaque,
-                                    onTap: () async {
-                                      FRoute.push(FRoute.petProfilePickerPage,
-                                          arguments: {
-                                            "family":
-                                                logic.petType == PetType.cat
-                                                    ? 1
-                                                    : 2
-                                          }, result: (v) {
-                                        if (v != null) {
-                                          logic.inputEvent(InfoType.url, v);
-                                        }
-                                      });
-                                    },
-                                    child: Stack(
-                                      children: [
-                                        ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(200),
-                                          child: Container(
-                                              width: 100,
-                                              height: 100,
-                                              // margin: EdgeInsets.only(top: 39.w, bottom: 20),
-                                              color: FColor.borderBg,
-                                              alignment: Alignment.center,
-                                              child: logic.url.value.isEmpty
-                                                  ? const SizedBox(
-                                                      width: 100,
-                                                      height: 100,
-                                                    )
-                                                  : FImage(
-                                                      "",
-                                                      url: logic.url.value,
-                                                      width: 100,
-                                                      height: 100,
-                                                      fit: BoxFit.fitWidth,
-                                                    )),
-                                        ),
-                                        Positioned(
-                                            right: 5,
-                                            bottom: 0,
-                                            child: Image.asset(
-                                              "assets/icons_v2.1/cat_info_edit.png",
-                                              width: 24,
-                                              fit: BoxFit.fitWidth,
-                                            ))
-                                      ],
-                                    )),
-                              ))
-                        ]),
-                        const SizedBox(height: 20),
-                        _inputItem(InfoType.name, logic, context),
-                        _inputItem(InfoType.gender, logic, context),
-                        _inputItem(InfoType.breeds, logic, context),
-                        _inputItem(InfoType.birthday, logic, context),
-                        _inputItem(InfoType.weight, logic, context),
-                        SizedBox(height: 44.w),
-                        ButtonWidget(
-                          title: 'Continue'.tr,
-                          color: FColor.colorBlue6C8AF4,
-                          radius: 30,
-                          onTap: () {
-                            FocusScope.of(context).requestFocus(FocusNode());
-                            logic.next();
-                          },
-                        )
-                      ],
-                    )),
+                child: AnimatedBuilder(
+                    animation: logic,
+                    builder: (context, _) => Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const NavBackItem(),
+                            SizedBox(height: 25.h),
+                            Container(
+                              margin: EdgeInsets.only(left: 33.w),
+                              child: Text(
+                                  logic.petType == PetType.cat
+                                      ? 'Cat Info'
+                                      : 'Dog Info',
+                                  style: FStyle.getBTS(36,
+                                      fontWeight: FontWeight.w900),
+                                  textAlign: TextAlign.left),
+                            ),
+                            Row(children: [
+                              Container(
+                                alignment: Alignment.centerLeft,
+                                padding: EdgeInsets.only(left: 34.w),
+                                margin: EdgeInsets.only(bottom: 18.w),
+                                width: 100.w,
+                                height: 40,
+                                child: Text("Profile".tr,
+                                    style: FStyle.getHTS(14,
+                                        fontWeight: FontWeight.w600,
+                                        color: FColor.colorGrayB2B2B2)),
+                              ),
+                              SizedBox(
+                                  width:
+                                      MediaQuery.of(context).size.width - 100.w,
+                                  child: Center(
+                                    child: GestureDetector(
+                                        behavior: HitTestBehavior.opaque,
+                                        onTap: () async {
+                                          FRoute.push(
+                                              FRoute.petProfilePickerPage,
+                                              arguments: {
+                                                "family":
+                                                    logic.petType == PetType.cat
+                                                        ? 1
+                                                        : 2
+                                              }, result: (v) {
+                                            if (v != null) {
+                                              logic.inputEvent(InfoType.url, v);
+                                            }
+                                          });
+                                        },
+                                        child: Stack(
+                                          children: [
+                                            ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(200),
+                                              child: Container(
+                                                  width: 100,
+                                                  height: 100,
+                                                  // margin: EdgeInsets.only(top: 39.w, bottom: 20),
+                                                  color: FColor.borderBg,
+                                                  alignment: Alignment.center,
+                                                  child: logic.url.value.isEmpty
+                                                      ? const SizedBox(
+                                                          width: 100,
+                                                          height: 100,
+                                                        )
+                                                      : FImage(
+                                                          "",
+                                                          url: logic.url.value,
+                                                          width: 100,
+                                                          height: 100,
+                                                          fit: BoxFit.fitWidth,
+                                                        )),
+                                            ),
+                                            Positioned(
+                                                right: 5,
+                                                bottom: 0,
+                                                child: Image.asset(
+                                                  "assets/icons_v2.1/cat_info_edit.png",
+                                                  width: 24,
+                                                  fit: BoxFit.fitWidth,
+                                                ))
+                                          ],
+                                        )),
+                                  ))
+                            ]),
+                            const SizedBox(height: 20),
+                            _inputItem(InfoType.name, logic, context),
+                            _inputItem(InfoType.gender, logic, context),
+                            _inputItem(InfoType.breeds, logic, context),
+                            _inputItem(InfoType.birthday, logic, context),
+                            _inputItem(InfoType.weight, logic, context),
+                            SizedBox(height: 44.w),
+                            ButtonWidget(
+                              title: 'Continue'.tr,
+                              color: FColor.colorBlue6C8AF4,
+                              radius: 30,
+                              onTap: () {
+                                FocusScope.of(context)
+                                    .requestFocus(FocusNode());
+                                logic.next();
+                              },
+                            )
+                          ],
+                        )),
               ),
             ));
   }
@@ -259,7 +264,7 @@ class _CatInfoPageState extends State<CatInfoPage> {
                                 case InfoType.breeds:
                                   FPickers.show(
                                       context,
-                                      logic.breedList,
+                                      logic.breedList.value,
                                       logic.breeds.value,
                                       (v) => logic.inputEvent(type, v));
 
@@ -267,7 +272,7 @@ class _CatInfoPageState extends State<CatInfoPage> {
                                 case InfoType.weight:
                                   FPickers.show(
                                       context,
-                                      logic.weightList,
+                                      logic.weightList.value,
                                       logic.weight.value,
                                       (String v) => logic.inputEvent(
                                           type,

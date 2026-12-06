@@ -8,28 +8,32 @@ import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/data/app_controller.dart';
+import 'package:followcat/util/nav.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/breed_catalog.dart';
 import 'package:followcat/data/session_store.dart';
 import 'package:followcat/data/pet_store.dart';
 
-class CatInfoLogic extends GetxController {
-  var name = ''.obs;
-  var birthday = ''.obs;
+class CatInfoLogic extends AppController {
+  final ValueNotifier<String> name = ValueNotifier<String>('');
+  final ValueNotifier<String> birthday = ValueNotifier<String>('');
 
   // var gender = ''.obs;
-  var breeds = ''.obs;
-  var weight = ''.obs;
-  var url = ''.obs;
-  var weightCompany = ''.obs;
-  var genderInt = 0.obs;
-  var spayed = false.obs;
+  final ValueNotifier<String> breeds = ValueNotifier<String>('');
+  final ValueNotifier<String> weight = ValueNotifier<String>('');
+  final ValueNotifier<String> url = ValueNotifier<String>('');
+  final ValueNotifier<String> weightCompany = ValueNotifier<String>('');
+  final ValueNotifier<int> genderInt = ValueNotifier<int>(0);
+  final ValueNotifier<bool> spayed = ValueNotifier<bool>(false);
 
   List<String> genderList = ['male', 'female', 'spay'];
 
-  var breedList = <String>[].obs;
-  var weightList = <String>[].obs;
+  final ValueNotifier<List<String>> breedList =
+      ValueNotifier<List<String>>(<String>[]);
+  final ValueNotifier<List<String>> weightList =
+      ValueNotifier<List<String>>(<String>[]);
 
   TextEditingController controller = TextEditingController();
   TextEditingController weightController = TextEditingController();
@@ -116,8 +120,9 @@ class CatInfoLogic extends GetxController {
           petInfo.petId = data['petId'];
           await PetStore().loadPets();
           PetStore().setDefaultPetInfo(petInfo);
-          if (Get.arguments != null && Get.arguments['form'] == FRoute.home) {
-            Get.back();
+          final args = Nav.arguments;
+          if (args is Map && args['form'] == FRoute.home) {
+            Nav.back();
           } else {
             FRoute.offAndToNamed(FRoute.pair, arguments: {
               'petId': petInfo.petId,
@@ -139,10 +144,27 @@ class CatInfoLogic extends GetxController {
   }
 
   @override
+  @override
+  void dispose() {
+    name.dispose();
+    birthday.dispose();
+    breeds.dispose();
+    weight.dispose();
+    url.dispose();
+    weightCompany.dispose();
+    genderInt.dispose();
+    spayed.dispose();
+    breedList.dispose();
+    weightList.dispose();
+    super.dispose();
+  }
+
+  @override
   void onInit() async {
     weightCompany.value = SessionStore().confInfo.weightCompany;
-    if (Get.arguments != null) {
-      petType = Get.arguments['petType'] ?? PetType.cat;
+    final args = Nav.arguments;
+    if (args is Map) {
+      petType = args['petType'] ?? PetType.cat;
     }
     breedList.value = petType == PetType.cat
         ? (BreedCatalog().info.cat ?? <String>[])
