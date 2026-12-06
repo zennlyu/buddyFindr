@@ -25,7 +25,7 @@
 | API-03 | blocked | App-only 路径/缺失能力 | `followcat/lib/network/service/f_service.dart` | 已修复：上传（uuid + 信封）、`/v1/pics/{userid}`。**仍待决策**：`/v1/check_phone`、`/v1/vcode/{delete_pet,delete_user,update_email,update_user_account}`、`/v1/pet/{id}/gps`、`/v1/lost/{id}/is_lost` —— 补后端或删功能（`DELETE /v1/pic/{id}` 已补齐） |
 | APP-01 | blocked | 决定 Flutter 状态管理终局：shim → 单一 `AppState` + go_router | `provider`/`go_router` 已声明但零引用 | 见 [ADR-0004](adr/0004-app-state-and-routing.md)；建议先做 AppState 再删 registry |
 | APP-PET-01 | done | `defaultCollarInfo` 的「无默认项圈」表示 | `lib/data/pet_store.dart` | **完成证据**：解绑时使用空 `CollarInfo()` 哨兵替代 `null!`；home 改用 `collarList.isEmpty` 判断，无 `null!`/null 比较残留 |
-| APP-FLUTTER-01 | todo | 剩余 deprecated：`GoogleMapController.setMapStyle`（5 处）与 `WillPopScope`（1 处）需迁移到 `GoogleMap.style` / `PopScope` | `lib/page/place`、`lib/page/find`、`lib/page/home` | 迁移后 UI 行为不变 |
+| APP-FLUTTER-01 | done | Flutter deprecated API 迁移 | `lib/page/place`、`lib/page/find`、`lib/page/home` | **完成证据**：5 处 `setMapStyle` 改为 `GoogleMap.style`，`WillPopScope` 改为 `PopScope`；analyze 无 deprecated 使用 |
 | APP-DROPDOWN-01 | done | `dropdown_search` 的 `null!` 清除语义 | `lib/base_widget/dropdown_search` | **完成证据**：该组件从 main 不可达（无任何外部 import），3 个文件整体删除 |
 | APP-LOC-01 | blocked | 位置权限逻辑疑似反转：`_handlePermission` 在定位服务**开启**时返回 false（登录直接中止），`loginAfter` 在开启时弹出「请打开定位」 | `lib/data/location_service.dart` | 需产品确认「登录是否必须定位」后修正并补测试 |
 | APP-02 | blocked | 删除重复页面（114 对相似页面 / 22 簇） | `my_details` 两套、`setting_status_default*` 三套、`pair`≡`pairFirst` | 产品确认 canonical 页面后删除未路由副本 |
@@ -163,3 +163,4 @@
 | DONE-74 | 批量风格归一（337 处），infos 681→318 | followcat `df2a953` |
 | DONE-75 | 第二批安全风格修正 + State 返回类型公开化，infos 318→232 | followcat `b4cabf3` |
 | DONE-76 | 迁移 deprecated Flutter API + 65 处安全修正，infos 232→143 | followcat `414d4f7` |
+| DONE-77 | 最后 6 处 deprecated 清零（GoogleMap.style / PopScope），infos 143→137 | followcat `35d251b` |

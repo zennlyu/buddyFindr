@@ -506,3 +506,13 @@
 剩余 deprecated 仅 `setMapStyle`（5）与 `WillPopScope`（1），需要页面级迁移，已登记 `APP-FLUTTER-01`。
 
 **Round 33 结束基线**：App 204 文件、0 errors / 0 warnings / **143 infos**；arch 0；reachable 204/204；ui 462/114/0。
+
+---
+
+## Round 34 — 2026-12-06 · Flutter deprecated API 清零
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `35d251b` | 5 处 `GoogleMapController.setMapStyle` 改为构造时 `GoogleMap(style: FStyle.mapStyle)`；`home_page` 的 `WillPopScope` 改为 `PopScope(canPop: false)`，双 back 退出逻辑移入 `onPopInvokedWithResult` | 0 errors / 0 warnings；infos 143→**137**；**0 deprecated** |
+
+**Round 34 结束基线**：App 204 文件、0 errors / 0 warnings / 137 infos；arch 0；reachable 204/204；ui 462/114/0。
