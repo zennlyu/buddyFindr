@@ -44,7 +44,7 @@ class _RescuePageState extends State<RescuePage> {
                       children: [
                         InkWell(
                           onTap: () {
-                            ctrl.setType(RescueType.Mine);
+                            ctrl.setType(RescueType.mine);
                           },
                           child: Container(
                             width: 80,
@@ -52,7 +52,7 @@ class _RescuePageState extends State<RescuePage> {
                             margin: const EdgeInsets.only(right: 5),
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: ctrl.currentType.value == RescueType.Mine
+                              color: ctrl.currentType.value == RescueType.mine
                                   ? FColor.colorYellowFFB40C
                                   : Colors.transparent,
                               borderRadius: BorderRadius.circular(16),
@@ -61,7 +61,7 @@ class _RescuePageState extends State<RescuePage> {
                               "${ctrl.mineList.length} Mine",
                               style: FStyle.getHTS(
                                 12,
-                                color: ctrl.currentType.value == RescueType.Mine
+                                color: ctrl.currentType.value == RescueType.mine
                                     ? FColor.white
                                     : FColor.colorGrayB2B2B2,
                               ),
@@ -70,7 +70,7 @@ class _RescuePageState extends State<RescuePage> {
                         ),
                         InkWell(
                           onTap: () {
-                            ctrl.setType(RescueType.Saved);
+                            ctrl.setType(RescueType.saved);
                           },
                           child: Container(
                             width: 80,
@@ -78,7 +78,7 @@ class _RescuePageState extends State<RescuePage> {
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
                                 color:
-                                    ctrl.currentType.value == RescueType.Saved
+                                    ctrl.currentType.value == RescueType.saved
                                         ? FColor.colorYellowFFB40C
                                         : Colors.transparent,
                                 borderRadius: BorderRadius.circular(16)),
@@ -86,7 +86,7 @@ class _RescuePageState extends State<RescuePage> {
                               "${ctrl.saveList.length}  Rescuing ",
                               style: FStyle.getHTS(12,
                                   color:
-                                      ctrl.currentType.value == RescueType.Saved
+                                      ctrl.currentType.value == RescueType.saved
                                           ? FColor.white
                                           : FColor.colorGrayB2B2B2),
                             ),
@@ -102,7 +102,7 @@ class _RescuePageState extends State<RescuePage> {
                             itemCount: FUtil.lengthOfList(ctrl.petList),
                             itemBuilder: (context, index) {
                               return RemoveItem(
-                                ctrl.currentType.value == RescueType.Mine
+                                ctrl.currentType.value == RescueType.mine
                                     ? _mineItem(ctrl.petList[index], ctrl)
                                     : _saveItem(ctrl.petList[index], ctrl),
                                 index,

@@ -19,7 +19,7 @@ class RescueLogic extends GetxController with SubscriptionTracker {
     super.onClose();
   }
 
-  var currentType = RescueType.Mine.obs;
+  var currentType = RescueType.mine.obs;
 
   setType(RescueType type) {
     currentType.value = type;
@@ -29,7 +29,7 @@ class RescueLogic extends GetxController with SubscriptionTracker {
   var mineList = <LostPetGpsInfo>[].obs;
   var saveList = <LostPetGpsInfo>[].obs;
   List get petList =>
-      currentType.value == RescueType.Mine ? mineList : saveList;
+      currentType.value == RescueType.mine ? mineList : saveList;
 
   @override
   void onInit() async {
@@ -110,4 +110,4 @@ class RescueLogic extends GetxController with SubscriptionTracker {
   }
 }
 
-enum RescueType { Mine, Saved }
+enum RescueType { mine, saved }

@@ -54,14 +54,14 @@ class _CameraButtonState extends State<CameraButton>
       onTapCancel: _onTapCancel,
       child: SizedBox(
         key: ValueKey(
-            'cameraButton${widget.captureMode == CaptureModes.PHOTO ? 'Photo' : 'Video'}'),
+            'cameraButton${widget.captureMode == CaptureModes.photo ? 'Photo' : 'Video'}'),
         height: 80,
         width: 80,
         child: Transform.scale(
           scale: _scale,
           child: CustomPaint(
             painter: CameraButtonPainter(
-              widget.captureMode ?? CaptureModes.PHOTO,
+              widget.captureMode ?? CaptureModes.photo,
               isRecording: widget.isRecording,
             ),
           ),
@@ -106,7 +106,7 @@ class CameraButtonPainter extends CustomPainter {
     bgPainter.color = FColor.white.withValues(alpha: .5);
     canvas.drawCircle(center, radius, bgPainter);
 
-    if (captureMode == CaptureModes.VIDEO && isRecording == true) {
+    if (captureMode == CaptureModes.video && isRecording == true) {
       bgPainter.color = Colors.red;
       canvas.drawRRect(
           RRect.fromRectAndRadius(
@@ -120,7 +120,7 @@ class CameraButtonPainter extends CustomPainter {
           bgPainter);
     } else {
       bgPainter.color =
-          captureMode == CaptureModes.PHOTO ? FColor.white : Colors.red;
+          captureMode == CaptureModes.photo ? FColor.white : Colors.red;
       canvas.drawCircle(center, radius - 8, bgPainter);
     }
   }

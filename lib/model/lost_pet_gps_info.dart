@@ -53,7 +53,7 @@ class LostPetGpsInfo {
   }
 
   static List<LostPetGpsInfo> listFromJson(List jsonList) {
-    return (jsonList.length) == 0
+    return jsonList.isEmpty
         ? []
         : jsonList.map((e) => LostPetGpsInfo.fromJson(e)).toList();
   }

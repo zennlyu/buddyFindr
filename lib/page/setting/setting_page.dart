@@ -50,8 +50,8 @@ class _SettingPage extends State<SettingPage> {
     super.dispose();
   }
 
-  _showToast(String _toast) {
-    Widget toast = Container(
+  _showToast(String toast) {
+    Widget toastWidget = Container(
       padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 12.0),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(50.0), color: FColor.borderBg
@@ -64,14 +64,14 @@ class _SettingPage extends State<SettingPage> {
           child: Row(
             children: [
               Text(
-                "Switch to $_toast",
+                "Switch to $toast",
                 style: FStyle.getBTS(15),
               ),
             ],
           )),
     );
 
-    FTips.widget(toast, durationMs: 2000);
+    FTips.widget(toastWidget, durationMs: 2000);
   }
 
   @override

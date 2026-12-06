@@ -27,7 +27,7 @@ class TakePictureBottomSheet {
 
   Future openModalBottomSheet(
       {required BuildContext context, Function? result}) async {
-    final _picker = ImagePicker();
+    final picker = ImagePicker();
     return await showModalBottomSheet(
         context: context,
         builder: (BuildContext context) {
@@ -41,7 +41,7 @@ class TakePictureBottomSheet {
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Color(0xff979797))),
                   onTap: () async {
-                    XFile? image = await _picker.pickImage(
+                    XFile? image = await picker.pickImage(
                         source: ImageSource.camera,
                         maxHeight: 1920,
                         maxWidth: 1080);
@@ -57,7 +57,7 @@ class TakePictureBottomSheet {
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Color(0xff979797))),
                   onTap: () async {
-                    XFile? image = await _picker.pickImage(
+                    XFile? image = await picker.pickImage(
                         source: ImageSource.gallery,
                         maxHeight: 1920,
                         maxWidth: 1080);

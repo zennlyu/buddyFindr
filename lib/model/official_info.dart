@@ -30,7 +30,7 @@ class OfficialInfo {
   }
 
   static List<OfficialInfo> listFromJson(List jsonList) {
-    return (jsonList.length) == 0
+    return jsonList.isEmpty
         ? []
         : jsonList.map((e) => OfficialInfo.fromJson(e)).toList();
   }

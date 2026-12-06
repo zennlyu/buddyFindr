@@ -99,7 +99,7 @@ Widget netSvgImgView(String url,
   // 'assets/icons/pair.gif'gif
   if (url.contains("/res/avt/")) {
     List imageUrlArray = url.split("/res/");
-    String svgPath = "assets/" + imageUrlArray.last;
+    String svgPath = "assets/${imageUrlArray.last}";
     svgPath = svgPath.replaceAll(".svg", ".png");
 
     // AppLog.d("===========>"+svgPath);

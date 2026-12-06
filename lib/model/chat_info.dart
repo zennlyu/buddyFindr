@@ -26,7 +26,7 @@ class ChatInfo {
     ts = json['ts'];
   }
   static List<ChatInfo> listFromJson(List jsonList) {
-    return (jsonList.length) == 0
+    return jsonList.isEmpty
         ? []
         : jsonList.map((e) => ChatInfo.fromJson(e)).toList();
   }

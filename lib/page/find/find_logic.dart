@@ -103,11 +103,11 @@ class FindLogic extends GetxController {
     mapCtrl.dispose();
   }
 
-  onSocketEvent(RawSocketEvent e, RawDatagramSocket _bindSocket) {
+  onSocketEvent(RawSocketEvent e, RawDatagramSocket bindSocket) {
     switch (e) {
       case RawSocketEvent.read:
         {
-          Datagram dg = _bindSocket.receive()!;
+          Datagram dg = bindSocket.receive()!;
           var decoder = const Utf8Decoder();
           String msg = decoder.convert(dg.data); // 将UTF8数据解码
           AppLog.d(

@@ -17,7 +17,7 @@ class PicInfo {
   }
 
   static List<PicInfo> listFromJson(List jsonList) {
-    return (jsonList.length) == 0
+    return jsonList.isEmpty
         ? []
         : jsonList.map((e) => PicInfo.fromJson(e)).toList();
   }

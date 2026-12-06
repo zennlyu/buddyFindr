@@ -110,7 +110,7 @@ class CollarInfo {
   }
 
   static List<CollarInfo> listFromJson(List jsonList) {
-    return (jsonList.length) == 0
+    return jsonList.isEmpty
         ? []
         : jsonList.map((e) => CollarInfo.fromJson(e)).toList();
   }

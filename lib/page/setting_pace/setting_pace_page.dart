@@ -51,16 +51,16 @@ class _SettingPacePage extends State<SettingPacePage> {
   int minItems = 7;
 
   void _updateValues() {
-    final Random _rand = Random();
-    final double _difference = _rand.nextDouble() * 10;
+    final Random rand = Random();
+    final double difference = rand.nextDouble() * 10;
     targetMax = 5 +
-        ((_rand.nextDouble() * _difference * 0.75) - (_difference * 0.25))
+        ((rand.nextDouble() * difference * 0.75) - (difference * 0.25))
             .roundToDouble();
     _values.clear();
     _values.addAll(List.generate(minItems, (index) {
-      return targetMax * 4 + _rand.nextDouble() * targetMax * 90;
+      return targetMax * 4 + rand.nextDouble() * targetMax * 90;
     }));
-    targetMin = targetMax - ((_rand.nextDouble() * 3) + (targetMax * 0.2));
+    targetMin = targetMax - ((rand.nextDouble() * 3) + (targetMax * 0.2));
   }
 
   @override

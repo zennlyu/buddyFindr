@@ -100,7 +100,7 @@ class WebSocketManager {
   }
 
   void _onReceive(rData) {
-    AppLog.d("聊天：收到服务器数据:" + rData);
+    AppLog.d("聊天：收到服务器数据:$rData");
     if (rData == null) {
       return;
     }
@@ -306,7 +306,7 @@ class CollarWebSocketManager {
   }
 
   void _onReceive(rData) async {
-    AppLog.d("硬件：收到服务器数据:" + rData);
+    AppLog.d("硬件：收到服务器数据:$rData");
     if (rData == null) {
       return;
     }

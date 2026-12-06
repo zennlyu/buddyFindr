@@ -67,7 +67,7 @@ class PetInfo {
   }
 
   static List<PetInfo> listFromJson(List jsonList) {
-    return (jsonList.length) == 0
+    return jsonList.isEmpty
         ? []
         : jsonList.map((e) => PetInfo.fromJson(e)).toList();
   }

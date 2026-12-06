@@ -128,12 +128,8 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                 onTap: () {
                   PopupWindow.show(
                       context,
-                      _callItem(
-                          ctrl.lostPetInfo.value.owner ?? "",
-                          "+" +
-                              ctrl.lostPetInfo.value.zone +
-                              " " +
-                              ctrl.lostPetInfo.value.phone));
+                      _callItem(ctrl.lostPetInfo.value.owner ?? "",
+                          "+${ctrl.lostPetInfo.value.zone} ${ctrl.lostPetInfo.value.phone}"));
                 },
                 child: Container(
                   decoration: BoxDecoration(
