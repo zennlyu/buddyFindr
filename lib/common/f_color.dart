@@ -14,9 +14,7 @@ abstract class FColor {
 
   static const Color textClick = Color(0xff3250DC);
 
-  static const Color progress = Color(0xffE5E5E5);
   static const Color color9 = Color(0xff999999);
-  static const Color color6 = Color(0xff666666);
   static const Color colorC = Color(0xff3333CC);
 
   static const Color colorLaunch1 = Color(0xff98A0DF);
@@ -44,7 +42,6 @@ abstract class FColor {
   static const Color colorYellowFDBE1E = Color(0xffFDBE1E);
   static const Color colorBlue108 = Color.fromRGBO(108, 138, 244, 1);
   static const Color colorBlue6C8AF4Light = Color.fromRGBO(233, 238, 255, 1);
-  static const Color colorRed243 = Color.fromRGBO(243, 105, 62, 1);
   static const Color colorGreenBattery = Color.fromRGBO(186, 252, 5, 1);
 }
 

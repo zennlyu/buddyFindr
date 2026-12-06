@@ -75,41 +75,11 @@ class Nav {
     return route?.settings.arguments;
   }
 
-  /// Force a rebuild of the current route. Mirrors Nav.appUpdate (used by
-  /// logic classes that mutate state and need the UI to refresh). During the
-  /// migration this is a no-op fallback; pages should be converted to use
-  /// provider ChangeNotifier + Consumer/Selector for reactive rebuilds.
-  static void appUpdate() {
-    // Transitional no-op: GetX's Nav.appUpdate() rebuilt the entire app.
-    // Migrated pages use ChangeNotifier.notifyListeners() instead. This stub
-    // keeps legacy logic files compiling until they are converted.
-  }
-
   /// The screen width. Mirrors Nav.width.
   static double get width {
     final ctx = context;
     if (ctx == null) return 0;
     return MediaQuery.sizeOf(ctx).width;
-  }
-
-  /// Delete / dispose a controller. Mirrors Nav.delete<T>() — a no-op in the
-  /// provider world where ChangeNotifiers are disposed by the widget tree.
-  static void delete<T>() {
-    // Transitional no-op: provider-managed controllers are disposed via
-    // ChangeNotifierProvider.dispose or the widget tree.
-  }
-
-  /// Show a dialog. Mirrors Nav.dialog. Uses the global navigator context.
-  /// Returns a Future<T?> that completes with the value passed to Navigator.pop.
-  static Future<T?> dialog<T>(WidgetBuilder builder,
-      {bool barrierDismissible = true}) {
-    final ctx = context;
-    if (ctx == null) return Future.value(null);
-    return showDialog<T>(
-      context: ctx,
-      barrierDismissible: barrierDismissible,
-      builder: builder,
-    );
   }
 
   /// Show a snackbar. Mirrors Nav.snackbar. Uses the nearest ScaffoldMessenger.
@@ -124,18 +94,5 @@ class Nav {
         backgroundColor: backgroundColor,
       ),
     );
-  }
-
-  /// Update the app locale. Mirrors Nav.updateLocale. Since the app no longer
-  /// uses GetMaterialApp's locale mechanism, this updates the stored preference
-  /// and relies on the app to rebuild with the new locale (e.g. via provider).
-  /// Transitional: stores the locale; a full locale-management provider is a
-  /// later phase.
-  static void updateLocale(Locale locale) {
-    // Store the locale preference; the app's locale provider (to be wired in
-    // a later phase) reads this and rebuilds. For now this is a best-effort
-    // stub that at least persists the choice.
-    // See lib/common/language.dart Language.getLocale() which reads from
-    // StorageManager.sharedPreferences.
   }
 }
