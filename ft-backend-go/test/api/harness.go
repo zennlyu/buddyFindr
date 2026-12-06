@@ -51,7 +51,7 @@ import (
 
 // SignSecret is the shared HMAC-MD5 secret used by SignMiddleware in tests.
 // It mirrors the documented FC-Sign scheme: hex(hmac_md5(secret, body)).
-const SignSecret = "test-sign-secret-6haggb2ys1o216q7nojsptkzn1sasjtu"
+const SignSecret = "test-only-sign-secret-not-a-production-key"
 
 // JWTSecret is the HMAC secret used to issue/verify test JWTs.
 const JWTSecret = "test-jwt-secret"
@@ -159,15 +159,6 @@ func New(t *testing.T) *Harness {
 		PerTargetDaily:    1000,
 		PerIPDaily:        10000,
 	}, logger)
-
-	// Inject ctx→userID readers for chat + notify (otherwise WS handlers
-	// see an empty userID and reject the handshake).
-	chat.SetUserIDFunc(func(ctx context.Context) string {
-		return httpserver.UserIDFromContext(ctx)
-	})
-	notify.SetUserIDFunc(func(r *http.Request) string {
-		return httpserver.UserIDFromContext(r.Context())
-	})
 
 	// Build the chi router mirroring main.go's middleware chain.
 	r := chi.NewRouter()

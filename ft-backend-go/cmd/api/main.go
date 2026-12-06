@@ -103,14 +103,6 @@ func main() {
 	chatHub := ws.NewHub(logger, 30*time.Second, nil)
 	notifyHub := ws.NewHub(logger, 30*time.Second, nil)
 
-	// Inject ctx→userID readers for chat/notify handlers.
-	chat.SetUserIDFunc(func(ctx context.Context) string {
-		return httpserver.UserIDFromContext(ctx)
-	})
-	notify.SetUserIDFunc(func(r *http.Request) string {
-		return httpserver.UserIDFromContext(r.Context())
-	})
-
 	// 7) Domain services. L1-L2 modules use real pgx-backed repos; the
 	// remaining domains keep noop repos until their L3-L8 work lands.
 	userRepo := user.NewRepository(pool)

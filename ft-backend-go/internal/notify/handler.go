@@ -10,6 +10,8 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"nhooyr.io/websocket"
+
+	"github.com/FurTrax/ft-backend-go/pkg/httpserver"
 )
 
 // service implements Service.
@@ -83,9 +85,9 @@ func (h *Handler) Mount(r chi.Router) {
 // 修复问题5: token via header (validated by AuthMiddleware before this runs),
 // NOT via URL query param.
 func (h *Handler) serveWS(w http.ResponseWriter, r *http.Request) {
-	userID := userIDFromCtx(r)
+	userID := httpserver.UserIDFromContext(r.Context())
 	if userID == "" {
-		http.Error(w, "unauthorized", http.StatusUnauthorized)
+		httpserver.RespondError(w, r, h.logger, httpserver.ErrUnauthorized)
 		return
 	}
 	c, err := websocket.Accept(w, r, &websocket.AcceptOptions{
@@ -124,19 +126,10 @@ func (h *Handler) listPushMessages(w http.ResponseWriter, r *http.Request) {
 	}
 	list, err := h.svc.ListPushMessages(r.Context(), pid, page, size)
 	if err != nil {
-		http.Error(w, "internal error", http.StatusInternalServerError)
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
-	w.Header().Set("Content-Type", "application/json")
-	_ = json.NewEncoder(w).Encode(map[string]interface{}{"list": list})
-}
-
-// userIDFromCtx is injected by the wiring layer (see chat.SetUserIDFunc).
-var userIDFromCtx = func(r *http.Request) string { return "" }
-
-// SetUserIDFunc lets the wiring layer inject the real ctx→userID reader.
-func SetUserIDFunc(f func(r *http.Request) string) {
-	userIDFromCtx = f
+	httpserver.RespondOK(w, map[string]interface{}{"list": list})
 }
 
 // wsConn adapts nhooyr.io/websocket.Conn to the notify Conn interface.

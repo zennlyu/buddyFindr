@@ -9,6 +9,8 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"nhooyr.io/websocket"
+
+	"github.com/FurTrax/ft-backend-go/pkg/httpserver"
 )
 
 // Handler wires the chat WebSocket endpoint.
@@ -33,9 +35,9 @@ func (h *Handler) Mount(r chi.Router) {
 // serveWS upgrades the connection. The authenticated userID is read from ctx
 // (set by AuthMiddleware from the header-carried JWT — 修复问题5).
 func (h *Handler) serveWS(w http.ResponseWriter, r *http.Request) {
-	userID := userIDFromCtx(r)
+	userID := httpserver.UserIDFromContext(r.Context())
 	if userID == "" {
-		http.Error(w, "unauthorized", http.StatusUnauthorized)
+		httpserver.RespondError(w, r, h.logger, httpserver.ErrUnauthorized)
 		return
 	}
 	// nhooyr.io/websocket: accept with explicit allowed origins (问题5: not "*").
@@ -137,24 +139,6 @@ func (h *Handler) serveWS(w http.ResponseWriter, r *http.Request) {
 			_ = c.Write(r.Context(), websocket.MessageText, resp)
 		}
 	}
-}
-
-// userIDFromCtx returns the authenticated userID from ctx (set by AuthMiddleware).
-func userIDFromCtx(r *http.Request) string {
-	// Defined in pkg/httpserver; re-exported here to avoid import cycles in tests.
-	return ctxUserID(r.Context())
-}
-
-// ctxUserID is a thin shim to pkg/httpserver.UserIDFromContext. We avoid
-// importing the package directly here to keep the chat module decoupled for
-// testing; the adapter is injected at wiring time. For the skeleton we
-// delegate to httpserver via a package-level func var.
-var ctxUserID = func(ctx context.Context) string { return "" }
-
-// SetUserIDFunc lets the wiring layer inject the real ctx→userID reader
-// (pkg/httpserver.UserIDFromContext) without chat importing httpserver.
-func SetUserIDFunc(f func(ctx context.Context) string) {
-	ctxUserID = f
 }
 
 // wsConn adapts nhooyr.io/websocket.Conn to the chat Conn interface.
