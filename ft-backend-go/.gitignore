@@ -27,3 +27,7 @@ coverage.txt
 
 # Build / tmp
 /tmp/
+
+# Compiled server binary accidentally committed in the initial rewrite
+/api
+*.exe

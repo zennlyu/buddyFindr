@@ -1,67 +1,40 @@
-# Compiled class files
-*.class
+# ============================================================================
+# FurTrax umbrella repository
+# Only rules for content owned by THIS repository. The Go backend has its own
+# ft-backend-go/.gitignore; the Flutter app is a separate repository.
+# ============================================================================
 
-# Log file
-*.log
-
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
-*.jar
-*.war
-*.ear
-
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
-
-# Maven
-target/
-!.mvn/wrapper/maven-wrapper.jar
-
-# Gradle
-.gradle/
-build/
-
-# Eclipse
-.classpath
-.project
-.settings/
-
-# IDEA
-*.iml
-.idea/
-out/
-
-# NetBeans
-nbproject/private/
-build/
-dist/
-
-# VS Code
-.vscode/
-
-# OS generated files
+# OS / editor
 .DS_Store
 Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.swp
 
-# Sensitive files
-*.env
+# Secrets — never commit real credentials. Examples are allowed explicitly.
+.env
+.env.*
+!.env.example
 *.key
 *.pem
-*.crt
 *.p12
 *.jks
 
-# Local scripts and configs
-scripts/
+# Local scratch / logs
+/tmp/
+*.log
 
-# Exclude documentation and test folders
-documents/
-test/ 
+# Nested git repositories currently living in this working tree.
+# Ignoring them prevents accidentally committing a gitlink (which would
+# silently drop all files). See docs/architecture/README.md for the topology
+# decision and migration path.
+/followcat/
+/followcat_web/
 
-# Exclude .env file
-.env
+# Agent tool state (session scratch, not product source)
+.workbuddy/
+.zcode/
+
+# Archived Java backend build output (reference only)
+archived/ft-backend-java/target/
