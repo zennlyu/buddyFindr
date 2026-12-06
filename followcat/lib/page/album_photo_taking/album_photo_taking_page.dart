@@ -28,13 +28,13 @@ class AlbumPhotoTakingPage extends StatefulWidget {
 
 class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
     with SingleTickerProviderStateMixin {
-  final logic = Get.put(AlbumPhotoTakingLogic());
+  final AlbumPhotoTakingLogic logic = AlbumPhotoTakingLogic();
   var picInfo = PicInfo().obs; //抓拍图片
   late Timer pngTimer;
   int pngTimerNum = 0;
   var flash1 = 2;
   var timeout = const Duration(seconds: 4);
-  final albumLogic = Get.put(AlbumLogic());
+  final AlbumLogic albumLogic = AlbumLogic();
 
   late AnimationController _controller;
   final Tween<double> _tween = Tween(begin: 1, end: 0.7);
@@ -42,6 +42,8 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
   @override
   void initState() {
     super.initState();
+    logic.start();
+    albumLogic.start();
     _controller = AnimationController(
       duration: const Duration(milliseconds: 1000),
       vsync: this,
@@ -50,7 +52,8 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
 
   @override
   void dispose() {
-    logic.controller.dispose();
+    logic.close();
+    albumLogic.close();
     _controller.dispose();
     super.dispose();
   }
@@ -207,8 +210,8 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                               ? PhotoView(
                                   // backgroundDecoration: BoxDecoration(color: FColor.white),
                                   imageProvider: NetworkImage(
-                                      FUtil.getUrl(ctrl.picInfo.value.path!)),
-                                  // imageProvider: NetworkImage(FUtil.getUrl(ctrl.picList[ctrl.picList.length-1].path)),
+                                      FUtil.getUrl(logic.picInfo.value.path!)),
+                                  // imageProvider: NetworkImage(FUtil.getUrl(logic.picList[logic.picList.length-1].path)),
                                   enableRotation: false,
                                   maxScale:
                                       PhotoViewComputedScale.covered * 0.8,
@@ -224,7 +227,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                                       top: 0, left: 24, right: 24)
                                   : const EdgeInsets.only(
                                       top: 200, left: 24, right: 24),
-                              child: ctrl.picList.isEmpty
+                              child: logic.picList.isEmpty
                                   ? Text(
                                       logic.onPhotoTap == false
                                           ? "Start to take your first shot on Followcat"
@@ -236,11 +239,11 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                                   : PhotoView(
                                       // backgroundDecoration: BoxDecoration(color: FColor.white),
                                       imageProvider: NetworkImage(FUtil.getUrl(
-                                          ctrl.picList.reversed
+                                          logic.picList.reversed
                                                   .toList()[0]
                                                   .path ??
                                               '')),
-                                      // imageProvider: NetworkImage(FUtil.getUrl(ctrl.picList[ctrl.picList.length-1].path)),
+                                      // imageProvider: NetworkImage(FUtil.getUrl(logic.picList[logic.picList.length-1].path)),
                                       enableRotation: false,
                                       maxScale:
                                           PhotoViewComputedScale.covered * 0.8,
