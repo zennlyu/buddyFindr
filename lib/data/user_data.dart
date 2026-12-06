@@ -28,7 +28,7 @@ import '../model/user_pet.dart';
 
 //全局数据 使用方式 UserData().
 class UserData {
-  static late UserData _instance;
+  static final UserData _instance = UserData._();
   List<PetInfo> petInfoList = []; //用户名下猫列表
   List<CollarInfo> collarList = []; //用户名下项圈数据
   List<String> followingList = []; //用户名下关注

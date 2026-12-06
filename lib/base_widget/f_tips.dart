@@ -53,9 +53,8 @@ class FLoading{
       ..userInteractions = true
       ..dismissOnTap = false;
   }
-  static void show({String? msg}){
-return;
-    EasyLoading.show(status: 'Loading...'.tr);
+  static void show({String? msg}) {
+    EasyLoading.show(status: (msg ?? 'Loading...').tr);
   }
   static void dismiss(){
     EasyLoading.dismiss();

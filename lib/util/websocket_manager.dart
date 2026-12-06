@@ -21,7 +21,7 @@ String get _wsScheme => FServiceConfig.useHttps ? 'wss' : 'ws';
 
 //聊天
 class WebSocketManager {
-  static late WebSocketManager _singleton;
+  static final WebSocketManager _singleton = WebSocketManager._();
   static const String handshake = 'handshake';
   static const String sendMsg = 'send_msg';
   static const String pushMsg = 'push_msg';
@@ -33,7 +33,7 @@ class WebSocketManager {
 
   bool isOut = true;
 
-  late Timer timer;
+  Timer? timer;
   late WebSocketChannel webSocket;
 
   factory WebSocketManager() {
@@ -114,8 +114,8 @@ class WebSocketManager {
           //握手成功 切换宠物
           switchPet(UserData().defaultPetInfo.petId ?? '');
           getUnreadFlagMsg();
-          timer.cancel();
-          timer = null!;
+          timer?.cancel();
+          timer = null;
         }
         break;
       case sendMsg:
@@ -221,13 +221,12 @@ class WebSocketManager {
 
   void dispose() {
     socketStatusController.close();
-    socketStatusController = null!;
   }
 }
 
 //硬件
 class CollarWebSocketManager {
-  static late CollarWebSocketManager _singleton;
+  static final CollarWebSocketManager _singleton = CollarWebSocketManager._();
   static const String handshake = 'handshake';
   static const String sendMsg = 'send_msg';
   static const String pushMsg = 'push_msg';
@@ -253,7 +252,7 @@ class CollarWebSocketManager {
   static const String cmd7 = '7';
   bool isOut = true;
 
-  late Timer timer;
+  Timer? timer;
 
   late WebSocketChannel webSocket;
 
@@ -321,8 +320,8 @@ class CollarWebSocketManager {
           //服务端主动断链 需重连
           
         } else {
-          timer.cancel();
-          timer = null!;
+          timer?.cancel();
+          timer = null;
         }
         break;
       case sendMsg:
@@ -462,6 +461,5 @@ class CollarWebSocketManager {
 
   void dispose() {
     socketStatusController.close();
-    socketStatusController = null!;
   }
 }

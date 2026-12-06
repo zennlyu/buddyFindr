@@ -7,7 +7,7 @@ import 'package:followcat/core/config/demo_config.dart';
 import '../main.dart';
 
 class FirebaseUtil extends GetxService {
-  static late FirebaseUtil _instance;
+  static final FirebaseUtil _instance = FirebaseUtil._();
   factory FirebaseUtil() {
     return _instance;
   }

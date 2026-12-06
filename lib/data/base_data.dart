@@ -7,7 +7,7 @@ import 'package:followcat/util/event_bus_action.dart';
 import '../main.dart';
 
 class BaseData {
-  static late BaseData _instance;
+  static final BaseData _instance = BaseData._();
   late BreedInfo breedInfo;
   int homeTabIndex = 3;
 

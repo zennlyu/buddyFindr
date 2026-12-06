@@ -19,12 +19,7 @@ import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 
 abstract class FService {
-  static const String wechatAppId = 'wx72d46218bb2d9f17';
-  static const String wechatSecretId = 'b9d3697ee0ad298bb429da53ffbe8002';
-  static const String qqAppId = '1111486132';
-  static const String wbAppId = '3634159649';
-  static const String tempType = 'wap';
-  static Dio _dio = FServiceClient().dio;
+  static final Dio _dio = FServiceClient().dio;
 
   static addHeader(token) {
     removeHeader();

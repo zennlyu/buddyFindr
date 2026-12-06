@@ -528,6 +528,38 @@ double get height {
   return MediaQuery.sizeOf(ctx).height;
 }
 
+// Private top-level delegates. They exist because a static method named
+// `put` cannot call the top-level `put` of the same name (it would resolve to
+// itself and recurse). A top-level helper has no such shadowing.
+T _putDelegate<T>(T dependency, {String? tag}) => put(dependency, tag: tag);
+T _findDelegate<T>({String? tag}) => find<T>(tag: tag);
+void _deleteDelegate<T>({String? tag}) => delete<T>(tag: tag);
+Future<T?> _toNamedDelegate<T>(String name,
+        {Object? arguments, Object? result}) =>
+    toNamed<T>(name, arguments: arguments, result: result);
+Future<T?> _offNamedDelegate<T>(String name,
+        {Object? arguments, Object? result}) =>
+    offNamed<T>(name, arguments: arguments, result: result);
+Future<T?> _offAllNamedDelegate<T>(String name,
+        {Object? arguments, Object? result}) =>
+    offAllNamed<T>(name, arguments: arguments, result: result);
+Future<T?> _offAndToNamedDelegate<T>(String name,
+        {Object? arguments, Object? result}) =>
+    offAndToNamed<T>(name, arguments: arguments, result: result);
+void _backDelegate<T extends Object?>({Object? result}) =>
+    back<T>(result: result);
+Future<T?> _dialogDelegate<T>(Widget child,
+        {bool barrierDismissible = true}) =>
+    dialog<T>(child, barrierDismissible: barrierDismissible);
+void _snackbarDelegate(String title, String message,
+        {Color? backgroundColor, Widget? icon}) =>
+    snackbar(title, message, backgroundColor: backgroundColor);
+void _appUpdateDelegate() => appUpdate();
+void _updateLocaleDelegate(Locale locale) => updateLocale(locale);
+BuildContext get _contextDelegate => context;
+double get _widthDelegate => width;
+double get _heightDelegate => height;
+
 /// ---------------------------------------------------------------------------
 /// `Get` facade object (mirrors package:get's exported `Get` instance).
 /// ---------------------------------------------------------------------------
@@ -539,40 +571,41 @@ double get height {
 class Get {
   Get._();
 
-  static T put<T>(T dependency, {String? tag}) => put(dependency, tag: tag);
-  static T find<T>({String? tag}) => find<T>(tag: tag);
-  static void delete<T>({String? tag}) => delete<T>(tag: tag);
+  static T put<T>(T dependency, {String? tag}) =>
+      _putDelegate(dependency, tag: tag);
+  static T find<T>({String? tag}) => _findDelegate<T>(tag: tag);
+  static void delete<T>({String? tag}) => _deleteDelegate<T>(tag: tag);
 
   static dynamic get arguments => Nav.arguments;
 
   static Future<T?> toNamed<T>(String name,
           {Object? arguments, Object? result}) =>
-      toNamed<T>(name, arguments: arguments);
+      _toNamedDelegate<T>(name, arguments: arguments, result: result);
   static Future<T?> offNamed<T>(String name,
           {Object? arguments, Object? result}) =>
-      offNamed<T>(name, arguments: arguments);
+      _offNamedDelegate<T>(name, arguments: arguments, result: result);
   static Future<T?> offAllNamed<T>(String name,
           {Object? arguments, Object? result}) =>
-      offAllNamed<T>(name, arguments: arguments);
+      _offAllNamedDelegate<T>(name, arguments: arguments, result: result);
   static Future<T?> offAndToNamed<T>(String name,
           {Object? arguments, Object? result}) =>
-      offAndToNamed<T>(name, arguments: arguments);
+      _offAndToNamedDelegate<T>(name, arguments: arguments, result: result);
 
   static void back<T extends Object?>({Object? result}) =>
-      back<T>(result: result);
+      _backDelegate<T>(result: result);
 
   static Future<T?> dialog<T>(Widget child,
           {bool barrierDismissible = true}) =>
-      dialog<T>(child, barrierDismissible: barrierDismissible);
+      _dialogDelegate<T>(child, barrierDismissible: barrierDismissible);
 
   static void snackbar(String title, String message,
           {Color? backgroundColor, Widget? icon}) =>
-      snackbar(title, message, backgroundColor: backgroundColor);
+      _snackbarDelegate(title, message, backgroundColor: backgroundColor);
 
-  static void appUpdate() => appUpdate();
-  static void updateLocale(Locale locale) => updateLocale(locale);
+  static void appUpdate() => _appUpdateDelegate();
+  static void updateLocale(Locale locale) => _updateLocaleDelegate(locale);
 
-  static BuildContext get context => context;
-  static double get width => width;
-  static double get height => height;
+  static BuildContext get context => _contextDelegate;
+  static double get width => _widthDelegate;
+  static double get height => _heightDelegate;
 }

@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 
 class HotspotSocketManager{
-  static late HotspotSocketManager _instance;
+  static final HotspotSocketManager _instance = HotspotSocketManager._();
   factory HotspotSocketManager() {
     return _instance;
   }
