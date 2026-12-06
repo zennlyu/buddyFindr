@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/breed_catalog.dart';
+import 'package:followcat/data/session_store.dart';
 
 class CatInfoLogic extends GetxController {
   var name = ''.obs;
@@ -137,7 +138,7 @@ class CatInfoLogic extends GetxController {
 
   @override
   void onInit() async {
-    weightCompany.value = UserData().confInfo.weightCompany;
+    weightCompany.value = SessionStore().confInfo.weightCompany;
     if (Get.arguments != null)
       petType = Get.arguments['petType'] ?? PetType.cat;
     breedList.value = petType == PetType.cat

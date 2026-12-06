@@ -14,6 +14,7 @@ import 'package:followcat/core/event_bus.dart';
 import '../model/pet_info.dart';
 import 'event_bus_action.dart';
 import 'package:followcat/data/app_ui_state.dart';
+import 'package:followcat/data/session_store.dart';
 
 enum StatusEnum { connect, connecting, close, closing }
 
@@ -58,7 +59,7 @@ class WebSocketManager {
       AppLog.d('聊天：开始链接');
       isConnect = StatusEnum.connecting;
       socketStatusController.add(StatusEnum.connecting);
-      final token = UserData().userToken.accessToken ?? '';
+      final token = SessionStore().userToken.accessToken ?? '';
       final url = '$_wsScheme://${FServiceConfig.host}/v1/chat/ws';
       try {
         // 修复 PROJECT_REVIEW 问题5: token in Authorization header, not URL/body.
@@ -275,7 +276,7 @@ class CollarWebSocketManager {
       AppLog.d('硬件：开始链接');
       isConnect = StatusEnum.connecting;
       socketStatusController.add(StatusEnum.connecting);
-      final token = UserData().userToken.accessToken ?? '';
+      final token = SessionStore().userToken.accessToken ?? '';
       final url = '$_wsScheme://${FServiceConfig.host}/v1/notify/ws';
       try {
         // 修复 PROJECT_REVIEW 问题5: token in Authorization header, not URL/body.

@@ -7,7 +7,7 @@ import 'package:followcat/util/f_util.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 
-import '../../data/user_data.dart';
+import 'package:followcat/data/session_store.dart';
 
 class ResetPasswordLogic extends GetxController {
   var password1 = ''.obs;
@@ -27,7 +27,7 @@ class ResetPasswordLogic extends GetxController {
   }
 
   resetPassword() async {
-    if (UserData().userInfo.hasPwd ?? false) {
+    if (SessionStore().userInfo.hasPwd ?? false) {
       if (FUtil.isEmptyString(password1.value) ||
           FUtil.isEmptyString(password2.value) ||
           FUtil.isEmptyString(password3.value)) {
@@ -49,7 +49,7 @@ class ResetPasswordLogic extends GetxController {
 
     await FComposer.compose(
         //之前未设置过密码  无需传code1
-        (UserData().userInfo.hasPwd ?? false)
+        (SessionStore().userInfo.hasPwd ?? false)
             ? FService.resetUserPwd(password1.value, password2.value)
             : FService.resetUserPwd("", password2.value),
         FRequestCallback(onSuccess: (data) async {

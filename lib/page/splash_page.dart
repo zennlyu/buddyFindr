@@ -1,9 +1,9 @@
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/page/login/login_welcome_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:followcat/data/session_store.dart';
 
 class SplashPage extends StatefulWidget {
   @override
@@ -60,7 +60,7 @@ class _SplashPageState extends State<SplashPage> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    if (UserData().isLogin) countDown();
+    if (SessionStore().isLogin) countDown();
   }
 
   // 倒计时

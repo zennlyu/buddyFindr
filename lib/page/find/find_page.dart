@@ -11,6 +11,7 @@ import 'package:udp/udp.dart';
 
 import 'find_logic.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/session_store.dart';
 
 class FindPage extends StatefulWidget {
   // final Function changeSet;
@@ -168,7 +169,7 @@ class _FindPage extends State<FindPage> {
                               crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                // Text('${ctrl.distance}${UserData().confInfo.distanceCompany}',style: FStyle.getHTS(64.sp,color: FColor.colorC)),
+                                // Text('${ctrl.distance}${SessionStore().confInfo.distanceCompany}',style: FStyle.getHTS(64.sp,color: FColor.colorC)),
                                 // Text('${UserData().defaultPetInfo.name} is aournd,\nplease be pationt.'.tr,style: FStyle.getHTS(24.sp,color: FColor.colorC))
                               ],
                             ),
@@ -187,7 +188,7 @@ class _FindPage extends State<FindPage> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                    '${ctrl.distance}${UserData().confInfo.distanceCompany}',
+                                    '${ctrl.distance}${SessionStore().confInfo.distanceCompany}',
                                     style: FStyle.getHTS(64.sp,
                                         color: FColor.colorC)),
                                 Text(

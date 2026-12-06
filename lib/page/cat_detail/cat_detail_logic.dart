@@ -14,6 +14,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/breed_catalog.dart';
+import 'package:followcat/data/session_store.dart';
 
 class CatDetailLogic extends GetxController {
   var name = ''.obs;
@@ -182,7 +183,7 @@ class CatDetailLogic extends GetxController {
 
   @override
   void onInit() async {
-    weightCompany.value = UserData().confInfo.weightCompany;
+    weightCompany.value = SessionStore().confInfo.weightCompany;
     petInfo = await FComposer.compose<PetInfo>(FService.petInfo(petId),
             FRequestCallback(parse: (data) {
           return PetInfo.fromJson(data);

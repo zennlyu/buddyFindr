@@ -27,6 +27,7 @@ import '../../../base_widget/f_appbar.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'pair_wifi_logic.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/session_store.dart';
 
 class PairWifiPage extends StatefulWidget {
   @override
@@ -57,7 +58,7 @@ class _PairWifiPage extends State<PairWifiPage> {
       pet_id = Get.arguments['pet_id'];
       device_id = Get.arguments['device_id'];
       AppLog.d(
-          "从 pairPage 传来的 $cid $pet_id $device_id ${UserData().userToken.userid}");
+          "从 pairPage 传来的 $cid $pet_id $device_id ${SessionStore().userToken.userid}");
     }
     _connectivitySubscription =
         _connectivity.onConnectivityChanged.listen(_updateConnectionStatus);
@@ -189,7 +190,7 @@ class _PairWifiPage extends State<PairWifiPage> {
         FService.collar({
           'cid': device_id,
           'pet_id': pet_id,
-          "userid": UserData().userToken.userid
+          "userid": SessionStore().userToken.userid
         }),
         FRequestCallback(onSuccess: (data) async {
           FTips.toast('blufi_success'.tr);
@@ -353,7 +354,7 @@ class _PairWifiPage extends State<PairWifiPage> {
                             FService.collar({
                               'cid': device_id,
                               'pet_id': pet_id,
-                              "userid": UserData().userToken.userid
+                              "userid": SessionStore().userToken.userid
                             }),
                             FRequestCallback(onSuccess: (data) async {
                               FTips.toast('blufi_success'.tr);
@@ -407,11 +408,11 @@ class _PairWifiPage extends State<PairWifiPage> {
 
   void _goTo() async {
     //更新项圈数据
-    if (FUtil.isNotEmptyList(UserData().userInfo.wifis ?? [])) {
-      if ((UserData().userInfo.wifis ?? [])
+    if (FUtil.isNotEmptyList(SessionStore().userInfo.wifis ?? [])) {
+      if ((SessionStore().userInfo.wifis ?? [])
           .map((e) => e.name)
           .contains(wifiName)) {
-        UserData()
+        SessionStore()
             .userInfo
             .wifis
             ?.add(WifiInfo(name: wifiName, pwd: logic.password.value));

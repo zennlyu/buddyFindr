@@ -21,12 +21,12 @@ import '../../base_widget/f_tips.dart';
 import 'pet_bottom_sheet.dart';
 import '../../base_widget/popup_window.dart';
 import '../../base_widget/take_picture_bottom_sheet.dart';
-import '../../data/user_data.dart';
 import '../../model/Lost_pet_deatil_info.dart';
 import '../../util/event_bus_action.dart';
 import '../../util/f_util.dart';
 import 'cat_lost_publish_logic.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/session_store.dart';
 
 class CatLostPublishPage extends StatefulWidget {
   @override
@@ -158,9 +158,9 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
               Text("Contacts", style: FStyle.getBTS(18)),
               InkWell(
                   onTap: () {
-                    ownerController.text = UserData().userInfo.name!;
-                    mobileInputController.text = UserData().userInfo.phone!;
-                    emailInputController.text = UserData().userInfo.email!;
+                    ownerController.text = SessionStore().userInfo.name!;
+                    mobileInputController.text = SessionStore().userInfo.phone!;
+                    emailInputController.text = SessionStore().userInfo.email!;
                   },
                   child: Container(
                     alignment: Alignment.center,

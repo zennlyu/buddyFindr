@@ -1,11 +1,11 @@
 import 'dart:math';
 
 import 'package:common_utils/common_utils.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/network/service/f_service_config.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:followcat/data/session_store.dart';
 
 abstract class FUtil {
   static RegExp _ipRegExp = RegExp(
@@ -152,7 +152,7 @@ abstract class FUtil {
         asin(sqrt(pow(sin(a / 2), 2) +
             cos(radLat1) * cos(radLat2) * pow(sin(b / 2), 2)));
     num r = s * def;
-    if (UserData().confInfo.measure == 0) r = r * 3.281;
+    if (SessionStore().confInfo.measure == 0) r = r * 3.281;
     return r.roundToDouble();
   }
 
@@ -169,10 +169,10 @@ abstract class FUtil {
         asin(sqrt(pow(sin(a / 2), 2) +
             cos(radLat1) * cos(radLat2) * pow(sin(b / 2), 2)));
     num r = s * def;
-    if (UserData().confInfo.measure == 0) r = r * 3.281;
+    if (SessionStore().confInfo.measure == 0) r = r * 3.281;
     double distance = r.roundToDouble();
 
-    if (UserData().confInfo.measure == 0) {
+    if (SessionStore().confInfo.measure == 0) {
       //英尺 英里
       if (distance < 5280) {
         return "${distance.toStringAsFixed(2)}foot";
@@ -190,7 +190,7 @@ abstract class FUtil {
 
   //宠物重量
   static String getPetWeight(String Weight) {
-    if (UserData().confInfo.measure == 0) {
+    if (SessionStore().confInfo.measure == 0) {
       return Weight;
     } else {
       // 0.45359237
@@ -203,7 +203,7 @@ abstract class FUtil {
 
   //宠物重量带单位
   static String getPetWeightUnit(double Weight) {
-    if (UserData().confInfo.measure == 0) {
+    if (SessionStore().confInfo.measure == 0) {
       return "$Weight" + "Lb";
     } else {
       double num = Weight * 0.5;
@@ -220,7 +220,7 @@ abstract class FUtil {
 
   //提交转换
   static String uploadPetWeight(String Weight) {
-    if (UserData().confInfo.measure == 0) {
+    if (SessionStore().confInfo.measure == 0) {
       return Weight;
     } else {
       double num = double.parse(Weight) / 0.5;

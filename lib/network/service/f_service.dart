@@ -9,6 +9,7 @@ import 'package:followcat/compat/getx_shim.dart' as Get;
 
 import 'api_paths.dart';
 import 'f_service_client.dart';
+import 'package:followcat/data/session_store.dart';
 
 abstract class FService {
   static final Dio _dio = FServiceClient().dio;
@@ -71,14 +72,14 @@ abstract class FService {
   static Future<Response> delectUserSendCode() async {
     String pid = await DeviceId.platformUid;
     return post(ApiPaths.vcodeDeleteUser,
-        data: {'pid': pid, 'userid': UserData().userInfo.userid});
+        data: {'pid': pid, 'userid': SessionStore().userInfo.userid});
   }
 
   //用户设置更新ID（无需access_token）
   static Future<Response> updateUserAccountSendCode() async {
     String pid = await DeviceId.platformUid;
     return post(ApiPaths.vcodeUpdateAccount,
-        data: {'pid': pid, 'userid': UserData().userInfo.userid});
+        data: {'pid': pid, 'userid': SessionStore().userInfo.userid});
   }
 
   //用户设置更新邮箱
@@ -86,7 +87,7 @@ abstract class FService {
     String pid = await DeviceId.platformUid;
     return post(ApiPaths.vcodeUpdateEmail, data: {
       'pid': pid,
-      'userid': UserData().userInfo.userid,
+      'userid': SessionStore().userInfo.userid,
       "email": email
     });
   }
@@ -104,7 +105,7 @@ abstract class FService {
   }
 
   static Future<Response> resetUserPwd(oldPwd, newPwd) async {
-    return put(ApiPaths.userPassword(UserData().userToken.userid),
+    return put(ApiPaths.userPassword(SessionStore().userToken.userid),
         data: {'old_pwd': oldPwd, 'new_pwd': newPwd});
   }
 
@@ -182,12 +183,12 @@ abstract class FService {
 
   //获取个人信息
   static Future<Response> userInfo() async {
-    return get(ApiPaths.user(UserData().userToken.userid));
+    return get(ApiPaths.user(SessionStore().userToken.userid));
   }
 
   //更新个人信息
   static Future<Response> updateUser(data) async {
-    return put(ApiPaths.user(UserData().userToken.userid), data: data);
+    return put(ApiPaths.user(SessionStore().userToken.userid), data: data);
   }
 
   //新增宠物
@@ -202,7 +203,7 @@ abstract class FService {
 
   //获取用户名下宠物
   static Future<Response> pets({userId}) async {
-    return get(ApiPaths.pets(userId ?? UserData().userToken.userid));
+    return get(ApiPaths.pets(userId ?? SessionStore().userToken.userid));
   }
 
   //获取宠物信息
@@ -232,7 +233,7 @@ abstract class FService {
 
   //更新用户配置
   static Future<Response> updateConf(data) async {
-    return put(ApiPaths.conf(UserData().userToken.userid), data: data);
+    return put(ApiPaths.conf(SessionStore().userToken.userid), data: data);
   }
 
   //更新没有项圈宠物的位置
@@ -241,7 +242,7 @@ abstract class FService {
   }
 
   static Future<Response> getConf() async {
-    return get(ApiPaths.conf(UserData().userToken.userid));
+    return get(ApiPaths.conf(SessionStore().userToken.userid));
   }
 
   static Future<Response> fcmToken() async {
@@ -304,7 +305,7 @@ abstract class FService {
 
   //获取用户管理的项圈
   static Future<Response> userCollars() async {
-    return get(ApiPaths.collars(UserData().userToken.userid));
+    return get(ApiPaths.collars(SessionStore().userToken.userid));
   }
 
   // 获取指定项圈
@@ -335,7 +336,7 @@ abstract class FService {
   //6获取用户图库
   static Future<Response> getPics() async {
     // The backend expects the owner's user id and enforces requester == path id.
-    return get(ApiPaths.pics(UserData().userToken.userid));
+    return get(ApiPaths.pics(SessionStore().userToken.userid));
   }
 
   // 删除图片
@@ -368,7 +369,7 @@ abstract class FService {
 
   //4、注销账号
   static Future<Response> accountCancellation(String? code) async {
-    return delete(ApiPaths.userDelete(UserData().userInfo.userid, code));
+    return delete(ApiPaths.userDelete(SessionStore().userInfo.userid, code));
   }
 
   //4、粉丝列表
@@ -408,17 +409,18 @@ abstract class FService {
   // 收藏丢失信息
   static Future<Response> collectLost(String id) async {
     return post(ApiPaths.lostCollection,
-        data: {"userid": UserData().userInfo.userid, "pet_id": id});
+        data: {"userid": SessionStore().userInfo.userid, "pet_id": id});
   }
 
   // 取消收藏丢失信息
   static Future<Response> cancelCollection(String id) async {
-    return delete(ApiPaths.lostCollectionItem(UserData().userInfo.userid, id));
+    return delete(
+        ApiPaths.lostCollectionItem(SessionStore().userInfo.userid, id));
   }
 
   // 获取用户收藏的丢失信息
   static Future<Response> getLostCollection() async {
-    return get(ApiPaths.lostCollections(UserData().userInfo.userid));
+    return get(ApiPaths.lostCollections(SessionStore().userInfo.userid));
   }
 
   // 打开/关闭丢失开关

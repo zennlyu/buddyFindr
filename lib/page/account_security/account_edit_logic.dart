@@ -4,7 +4,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:followcat/compat/getx_shim.dart';
 
 import '../../base_widget/f_tips.dart';
-import '../../data/user_data.dart';
 import '../../model/user_info.dart';
 import '../../model/zone_info.dart';
 import '../../network/composer/f_composer.dart';
@@ -12,6 +11,7 @@ import '../../network/composer/f_request_callback.dart';
 import '../../network/service/f_service.dart';
 import '../../util/f_util.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/session_store.dart';
 
 class AccountEditPageLogic extends GetxController {
   var navTitle = "".obs;
@@ -173,7 +173,7 @@ class AccountEditPageLogic extends GetxController {
       await FComposer.compose(
           FService.checkEmail(controller.text),
           FRequestCallback(onSuccess: (data) async {
-            UserInfo userInfo = UserData().userInfo;
+            UserInfo userInfo = SessionStore().userInfo;
             userInfo.email = controller.text;
             await FComposer.compose(
                 FService.updateUser(userInfo.toJson()),
@@ -202,7 +202,7 @@ class AccountEditPageLogic extends GetxController {
       await FComposer.compose(
           FService.checkUserIphone(controller.text, selectZone.value.zone),
           FRequestCallback(onSuccess: (data) async {
-            UserInfo userInfo = UserData().userInfo;
+            UserInfo userInfo = SessionStore().userInfo;
             userInfo.phone = controller.text;
             await FComposer.compose(
                 updateInfo(context),
@@ -228,7 +228,7 @@ class AccountEditPageLogic extends GetxController {
 
   updateInfo(BuildContext context) async {
     FLoading.show();
-    UserInfo userInfo = UserData().userInfo;
+    UserInfo userInfo = SessionStore().userInfo;
     Map data = {};
     if (navTitle.value == "Phone") {
       data['phone'] = controller.text;

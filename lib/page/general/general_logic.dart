@@ -1,6 +1,5 @@
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/storage_manager.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/conf_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
@@ -8,6 +7,7 @@ import 'package:followcat/network/service/f_service.dart';
 
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/session_store.dart';
 
 class GeneralLogic extends GetxController {
   var message = false.obs;
@@ -67,7 +67,7 @@ class GeneralLogic extends GetxController {
 
   @override
   void onInit() {
-    AppLog.d('UserData().confInfo = ${UserData().confInfo.toJson()}');
+    AppLog.d('SessionStore().confInfo = ${SessionStore().confInfo.toJson()}');
 
     AppLog.d(
         '${StorageManager.sharedPreferences.getString(FStorageKey.language)}');
@@ -76,10 +76,11 @@ class GeneralLogic extends GetxController {
                 'zh_CN'
             ? '简体中文'
             : 'English';
-    unit.value = UserData().confInfo.measure == 0 ? 'Imperial'.tr : 'Metric'.tr;
-    offical.value = UserData().confInfo.recvOfficial == 1 ? true : false;
-    chatNotic.value = UserData().confInfo.recvChat == 1 ? true : false;
-    petOnMap.value = UserData().confInfo.visible == 1 ? true : false;
+    unit.value =
+        SessionStore().confInfo.measure == 0 ? 'Imperial'.tr : 'Metric'.tr;
+    offical.value = SessionStore().confInfo.recvOfficial == 1 ? true : false;
+    chatNotic.value = SessionStore().confInfo.recvChat == 1 ? true : false;
+    petOnMap.value = SessionStore().confInfo.visible == 1 ? true : false;
     super.onInit();
   }
 
@@ -95,7 +96,7 @@ class GeneralLogic extends GetxController {
     await FComposer.compose(
         FService.updateConf(confInfo.toJson()),
         FRequestCallback(onSuccess: (d) {
-          UserData().setConfInfo(confInfo);
+          SessionStore().setConfInfo(confInfo);
         }, parse: (data) {
           return data;
         }));

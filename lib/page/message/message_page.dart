@@ -26,6 +26,7 @@ import '../web_page.dart';
 import 'message_logic.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/app_ui_state.dart';
+import 'package:followcat/data/session_store.dart';
 // import 'package:lifecycle/lifecycle.dart';
 
 class MessagePage extends StatefulWidget {
@@ -316,9 +317,9 @@ class _MessagePage extends State<MessagePage> {
       onTap: () {
         FRoute.push(FRoute.officialChatPage, arguments: {});
         // item.unreadFlag = false;
-        AppLog.d('userId = ${UserData().userInfo.userid}');
+        AppLog.d('userId = ${SessionStore().userInfo.userid}');
         //
-        // if (item.sender.userid == UserData().userInfo.userid) {
+        // if (item.sender.userid == SessionStore().userInfo.userid) {
         //   ChatBottomSheet.show(context, chatUser.petId, chatUser.userid,
         //       chatUser.avt, chatUser.name,
         //       sendUser: my);
@@ -405,7 +406,7 @@ class _MessagePage extends State<MessagePage> {
 
   Widget _item(ChatInfo item, int index) {
     ChatUser chatUser, my;
-    if (item.sender?.userid == UserData().userInfo.userid) {
+    if (item.sender?.userid == SessionStore().userInfo.userid) {
       chatUser = item.recipient!;
       my = item.sender!;
     } else {
@@ -415,8 +416,8 @@ class _MessagePage extends State<MessagePage> {
     return GestureDetector(
       onTap: () {
         item.unreadFlag = false;
-        AppLog.d('userId = ${UserData().userInfo.userid}');
-        if (item.sender?.userid == UserData().userInfo.userid) {
+        AppLog.d('userId = ${SessionStore().userInfo.userid}');
+        if (item.sender?.userid == SessionStore().userInfo.userid) {
           ChatBottomSheet.show(context, chatUser.petId, chatUser.userid,
               chatUser.avt!, chatUser.name!,
               sendUser: my);

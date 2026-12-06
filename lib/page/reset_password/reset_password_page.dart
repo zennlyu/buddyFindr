@@ -2,13 +2,13 @@ import 'package:followcat/base_widget/border_widget.dart';
 import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/page/reset_password/reset_password_logic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/compat/getx_shim.dart';
 
 import '../../base_widget/f_image.dart';
+import 'package:followcat/data/session_store.dart';
 
 class ResetPasswordPage extends StatefulWidget {
   @override
@@ -36,7 +36,7 @@ class _ResetPasswordPage extends State<ResetPasswordPage> {
                     height: 40,
                   ),
                   Visibility(
-                    visible: UserData().userInfo.hasPwd ?? false,
+                    visible: SessionStore().userInfo.hasPwd ?? false,
                     child: Padding(
                       padding: EdgeInsets.only(left: 50.w),
                       child: Text(
@@ -47,7 +47,7 @@ class _ResetPasswordPage extends State<ResetPasswordPage> {
                   ),
 
                   Visibility(
-                    visible: UserData().userInfo.hasPwd ?? false,
+                    visible: SessionStore().userInfo.hasPwd ?? false,
                     child: BorderWidget(
                         margin: EdgeInsets.only(
                             left: 36.w, top: 10, right: 36.w, bottom: 50.w),

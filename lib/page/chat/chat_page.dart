@@ -24,6 +24,7 @@ import 'package:followcat/core/event_bus.dart';
 import 'chat_page_logic.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/app_ui_state.dart';
+import 'package:followcat/data/session_store.dart';
 
 class ChatPage extends StatefulWidget {
   @override
@@ -116,7 +117,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
     var data = {
       "cmd": WebSocketManager.getDialog,
       "sender": {
-        'userid': '${UserData().userToken.userid}',
+        'userid': '${SessionStore().userToken.userid}',
         'pet_id': '${logic.sendUser.petId ?? UserData().defaultPetInfo.petId}',
         'name': '${logic.sendUser.name ?? UserData().defaultPetInfo.name}',
         'avt': '${logic.sendUser.avt ?? UserData().defaultPetInfo.avt}',
@@ -250,7 +251,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
                           index == chatList.length - 1
                               ? false
                               : chatList[min(index + 1, chatList.length - 1)]
-                                  .isMine(UserData().userToken.userid),
+                                  .isMine(SessionStore().userToken.userid),
                         );
                       }))),
           Container(
@@ -298,7 +299,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
     AppLog.d('发送');
     chatInfo = ChatInfo(
         sender: ChatUser(
-            userid: UserData().userToken.userid,
+            userid: SessionStore().userToken.userid,
             petId: logic.sendUser.petId ?? UserData().defaultPetInfo.petId,
             name: logic.sendUser.name ?? UserData().defaultPetInfo.name,
             avt: logic.sendUser.avt ?? UserData().defaultPetInfo.avt),
@@ -313,7 +314,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
     var data = {
       "cmd": WebSocketManager.sendMsg,
       "sender": {
-        'userid': UserData().userToken.userid,
+        'userid': SessionStore().userToken.userid,
         'pet_id': logic.sendUser.petId ?? UserData().defaultPetInfo.petId,
         // 'name':'${UserData().defaultPetInfo.name}',
         // 'avt':'${UserData().defaultPetInfo.avt}',
@@ -332,7 +333,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
 
   Widget _item(ChatInfo item, bool nextMy) {
     // AppLog.d("============> ${item.isMy}, $nextMy");
-    if (item.isMine(UserData().userToken.userid)) {
+    if (item.isMine(SessionStore().userToken.userid)) {
       //他人
       return Padding(
           padding: EdgeInsets.symmetric(vertical: 5),

@@ -5,7 +5,6 @@ import 'package:followcat/page/chat/chat_bottom_sheet.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/util/f_route.dart';
 
 import 'package:flutter/material.dart';
@@ -13,6 +12,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/compat/getx_shim.dart';
 
 import 'other_cat_detail_logic.dart';
+import 'package:followcat/data/session_store.dart';
 
 //他人的猫，不可以编辑
 class OtherCatDetailPage extends StatelessWidget {
@@ -76,7 +76,7 @@ class OtherCatDetailPage extends StatelessWidget {
                             'Breeds'.tr, ctrl.petInfo.value.breed!, context),
                         _inputItem(
                             'Weight'.tr,
-                            '${ctrl.petInfo.value.weight} ${UserData().confInfo.weightCompany}',
+                            '${ctrl.petInfo.value.weight} ${SessionStore().confInfo.weightCompany}',
                             context),
                         SizedBox(height: 44.w),
                         IconButton(

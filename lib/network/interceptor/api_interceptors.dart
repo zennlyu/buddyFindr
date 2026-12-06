@@ -13,9 +13,10 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:followcat/core/util/device_id.dart';
 import 'package:followcat/core/util/fc_sign.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/user_token.dart';
 import 'package:followcat/network/service/api_paths.dart';
+import 'package:followcat/data/session_store.dart';
+import 'package:followcat/data/user_data.dart';
 
 /// Signs every request with the FC-Sign header (replaces the old global-header
 /// mutation in FService.addSign, which was racy under concurrent requests).
@@ -44,7 +45,7 @@ class AuthInterceptor extends InterceptorsWrapper {
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    final token = UserData().userToken.accessToken;
+    final token = SessionStore().userToken.accessToken;
     if (token != null && token.isNotEmpty) {
       options.headers['Authorization'] = 'Bearer $token';
     }
@@ -61,7 +62,7 @@ class AuthInterceptor extends InterceptorsWrapper {
         final success = await _doRefresh();
         if (success) {
           final opts = err.requestOptions;
-          final token = UserData().userToken.accessToken;
+          final token = SessionStore().userToken.accessToken;
           if (token != null && token.isNotEmpty) {
             opts.headers['Authorization'] = 'Bearer $token';
           }
@@ -82,14 +83,14 @@ class AuthInterceptor extends InterceptorsWrapper {
   }
 
   bool _canRefresh() {
-    final ud = UserData();
+    final ud = SessionStore();
     return ud.userToken.refreshToken != null &&
         ud.userToken.refreshToken!.isNotEmpty &&
         ud.userToken.userid != null;
   }
 
   Future<bool> _doRefresh() async {
-    final ud = UserData();
+    final ud = SessionStore();
     final refreshToken = ud.userToken.refreshToken!;
     final userid = ud.userToken.userid!;
     try {
@@ -113,7 +114,7 @@ class AuthInterceptor extends InterceptorsWrapper {
           refreshToken: (d['refresh_token'] ?? d['refreshToken']) as String? ??
               refreshToken,
         );
-        await ud.loginAfter(updated);
+        await UserData().loginAfter(updated);
         return true;
       }
     } on DioException {

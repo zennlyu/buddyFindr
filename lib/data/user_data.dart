@@ -21,6 +21,7 @@ import 'package:followcat/core/event_bus.dart';
 
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/app_ui_state.dart';
+import 'package:followcat/data/session_store.dart';
 import 'package:followcat/data/location_service.dart';
 import 'package:followcat/data/social_store.dart';
 
@@ -29,9 +30,6 @@ class UserData {
   static final UserData _instance = UserData._();
   List<PetInfo> petInfoList = []; //用户名下猫列表
   List<CollarInfo> collarList = []; //用户名下项圈数据
-  bool isLogin = false; //是否登陆
-  late UserToken userToken; //用户登陆后token相关数
-  UserInfo userInfo = UserInfo(); //登陆用户数据
   late PetInfo defaultPetInfo; //默认猫数据
   late CollarInfo defaultCollarInfo; //默认猫项圈
   List<PetInfo> get notCollarPetInfoList => petInfoList
@@ -50,7 +48,6 @@ class UserData {
       [];
 
   static const int catNum = 6;
-  ConfInfo confInfo = ConfInfo();
   bool serviceEnabled = true;
 
   bool isNotCollarPet(petId) {
@@ -66,14 +63,14 @@ class UserData {
     WebSocketManager().disconnect(out: true);
     CollarWebSocketManager().disconnect(out: true);
     // Clear the session so AuthInterceptor stops attaching the bearer token.
-    userToken = UserToken();
+    SessionStore().userToken = UserToken();
     if (jumpController) FRoute.offAll(FRoute.login);
   }
 
   //登陆成功操作 刷也会使用，没跳转逻辑
   loginSuccess(UserToken token) async {
-    userToken = token;
-    if (FUtil.isEmptyString(userToken.accessToken!)) {
+    SessionStore().userToken = token;
+    if (FUtil.isEmptyString(SessionStore().userToken.accessToken!)) {
       AppLog.d('token缺失');
       return;
     }
@@ -87,8 +84,8 @@ class UserData {
     StorageManager.sharedPreferences
         .setString(FStorageKey.accessToken, json.encode(token.toJson()));
     //获取用户数据
-    userInfo = await FComposer.compose<UserInfo>(FService.userInfo(),
-            FRequestCallback(parse: (data) {
+    SessionStore().userInfo = await FComposer.compose<UserInfo>(
+            FService.userInfo(), FRequestCallback(parse: (data) {
           return UserInfo.fromJson(data);
         })) ??
         UserInfo();
@@ -98,8 +95,8 @@ class UserData {
     await userCollars();
 
     //获取用户配置
-    confInfo = await FComposer.compose<ConfInfo>(FService.getConf(),
-            FRequestCallback(parse: (data) {
+    SessionStore().confInfo = await FComposer.compose<ConfInfo>(
+            FService.getConf(), FRequestCallback(parse: (data) {
           return ConfInfo.fromJson(data);
         })) ??
         ConfInfo();
@@ -112,7 +109,7 @@ class UserData {
 
   //注册账号 存储Token
   registerAccount(UserToken token) {
-    userToken = token;
+    SessionStore().userToken = token;
   }
 
   //登陆成功后 加跳转逻辑
@@ -121,17 +118,17 @@ class UserData {
     if (LocationService().serviceEnabled) {
       Get.dialog(TipDialog('Please turn on the mobile location service'.tr));
     } else {
-      if (FUtil.isEmptyString(UserData().userInfo.email ?? '')) {
+      if (FUtil.isEmptyString(SessionStore().userInfo.email ?? '')) {
         // FRoute.offAndToNamed(FRoute.bindEmail);
         return;
-      } else if (UserData().userInfo.hasPwd != true) {
+      } else if (SessionStore().userInfo.hasPwd != true) {
         FRoute.push(FRoute.createAccountSetPwdPage);
         return;
       } else {
         StorageManager.sharedPreferences.setBool(FStorageKey.hasLogin, true);
       }
 
-      if (FUtil.isEmptyList(UserData().petInfoList)) {
+      if (FUtil.isEmptyList(petInfoList)) {
         FRoute.offAndToNamed(FRoute.catRegister);
       } else {
         FRoute.offAndToNamed(FRoute.home);
@@ -140,15 +137,15 @@ class UserData {
   }
 
   setConfInfo(ConfInfo v) {
-    AppLog.d('confInfo = ${confInfo.toJson()}');
-    confInfo = v;
+    AppLog.d('confInfo = ${SessionStore().confInfo.toJson()}');
+    SessionStore().confInfo = v;
   }
 
   //初始化默认猫
   void initDefaultPetInfo() {
     //获取本地存储的默认猫
-    String defaultCat = StorageManager.sharedPreferences
-            .getString(FStorageKey.defaultCat + (userInfo.userid ?? '')) ??
+    String defaultCat = StorageManager.sharedPreferences.getString(
+            FStorageKey.defaultCat + (SessionStore().userInfo.userid ?? '')) ??
         '';
 
     //已设置过猫
@@ -158,7 +155,7 @@ class UserData {
         (element) => element.petId == defaultPetInfo.petId,
         orElse: () => CollarInfo());
     StorageManager.sharedPreferences.setString(
-        FStorageKey.defaultCat + (userInfo.userid ?? ''),
+        FStorageKey.defaultCat + (SessionStore().userInfo.userid ?? ''),
         json.encode(defaultPetInfo.toJson()));
 
     AppLog.d('defaultPetInfo  = ${defaultPetInfo.toJson()}');
@@ -193,7 +190,7 @@ class UserData {
     defaultPetInfo = petInfo;
     //存储默认猫
     StorageManager.sharedPreferences.setString(
-        FStorageKey.defaultCat + userInfo.userid!,
+        FStorageKey.defaultCat + SessionStore().userInfo.userid!,
         json.encode(petInfo.toJson()));
 
     eventBus.fire(UpdateDefaultPetEvent());
@@ -242,11 +239,11 @@ class UserData {
     String tokenString =
         StorageManager.sharedPreferences.getString(FStorageKey.accessToken) ??
             '';
-    isLogin =
+    SessionStore().isLogin =
         StorageManager.sharedPreferences.getBool(FStorageKey.hasLogin) ?? false;
 
-    if (isLogin) {
-      userToken = UserToken.fromJson(json.decode(tokenString));
+    if (SessionStore().isLogin) {
+      SessionStore().userToken = UserToken.fromJson(json.decode(tokenString));
 
       /// 获取手机的UUID
       String uuid = await DeviceId.platformUid;
@@ -256,13 +253,13 @@ class UserData {
             FService.refresh({
               'client_ver': version,
               'pid': uuid,
-              'userid': userToken.userid,
-              'refresh_token': userToken.refreshToken
+              'userid': SessionStore().userToken.userid,
+              'refresh_token': SessionStore().userToken.refreshToken
             }),
             FRequestCallback(onSuccess: (data) async {
-              userToken.refreshToken = data['refreshToken'];
-              userToken.accessToken = data['accessToken'];
-              await loginAfter(userToken);
+              SessionStore().userToken.refreshToken = data['refreshToken'];
+              SessionStore().userToken.accessToken = data['accessToken'];
+              await loginAfter(SessionStore().userToken);
             }, parse: (data) {
               return data;
             }, onComplete: (s) {

@@ -5,6 +5,7 @@ import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/data/session_store.dart';
 
 class PairLogic extends GetxController {
   late String petId;
@@ -14,7 +15,7 @@ class PairLogic extends GetxController {
         FService.collar({
           'cid': cid,
           'pet_id': petId,
-          "userid": UserData().userToken.userid
+          "userid": SessionStore().userToken.userid
         }),
         FRequestCallback(onSuccess: (data) async {
           FTips.toast('blufi_success'.tr);

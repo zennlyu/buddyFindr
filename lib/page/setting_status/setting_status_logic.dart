@@ -14,6 +14,7 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/breed_catalog.dart';
+import 'package:followcat/data/session_store.dart';
 
 class SettingStatusLogic extends GetxController {
   var name = ''.obs;
@@ -151,7 +152,7 @@ class SettingStatusLogic extends GetxController {
   @override
   void onInit() async {
     AppLog.d('我 tmd 终于获得了$cId');
-    weightCompany.value = UserData().confInfo.weightCompany;
+    weightCompany.value = SessionStore().confInfo.weightCompany;
     petInfo = await FComposer.compose<PetInfo>(FService.petInfo(petId),
             FRequestCallback(parse: (data) {
           return PetInfo.fromJson(data);

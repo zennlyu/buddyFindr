@@ -1,6 +1,5 @@
 import '../../base_widget/f_appbar.dart';
 import '../../common/f_color.dart';
-import '../../data/user_data.dart';
 import '../../util/f_route.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
@@ -8,13 +7,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../delected_account/delected_accout_page.dart';
 import 'account_security_logic.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/session_store.dart';
 
 class AccountSecurityPage extends StatelessWidget {
   final logic = Get.put(AccountSecurityLogic());
 
   @override
   Widget build(BuildContext context) {
-    AppLog.d(UserData().userInfo.toJson());
+    AppLog.d(SessionStore().userInfo.toJson());
     return GetBuilder<AccountSecurityLogic>(
         init: AccountSecurityLogic(),
         builder: (ctrl) => Scaffold(
@@ -24,10 +24,11 @@ class AccountSecurityPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // NavBackItem(navTitle: 'Account Security',),
-                  _item('Account ID'.tr, UserData().userInfo.user ?? '', () {
+                  _item('Account ID'.tr, SessionStore().userInfo.user ?? '',
+                      () {
                     FRoute.push(FRoute.accountEditPage, arguments: {
                       "type": "Account ID",
-                      "text": UserData().userInfo.user
+                      "text": SessionStore().userInfo.user
                     }, result: (value) {
                       AppLog.d(value);
                       logic.update();
@@ -36,28 +37,28 @@ class AccountSecurityPage extends StatelessWidget {
                   _item('Password', "", () {
                     FRoute.push(FRoute.resetPassword);
                   }),
-                  _item('My name'.tr, UserData().userInfo.name ?? '', () {
+                  _item('My name'.tr, SessionStore().userInfo.name ?? '', () {
                     FRoute.push(FRoute.accountEditPage, arguments: {
                       "type": "My name",
-                      "text": UserData().userInfo.name
+                      "text": SessionStore().userInfo.name
                     }, result: (value) {
                       AppLog.d(value);
                       logic.update();
                     });
                   }),
-                  _item('Phone'.tr, UserData().userInfo.phone ?? '', () {
+                  _item('Phone'.tr, SessionStore().userInfo.phone ?? '', () {
                     FRoute.push(FRoute.accountEditPage, arguments: {
                       "type": "Phone",
-                      "text": UserData().userInfo.phone
+                      "text": SessionStore().userInfo.phone
                     }, result: (value) {
                       AppLog.d(value);
                       logic.update();
                     });
                   }),
-                  _item('Email'.tr, UserData().userInfo.email ?? '', () {
+                  _item('Email'.tr, SessionStore().userInfo.email ?? '', () {
                     FRoute.push(FRoute.accountEditPage, arguments: {
                       "type": "Email",
-                      "text": UserData().userInfo.email
+                      "text": SessionStore().userInfo.email
                     }, result: (value) {
                       AppLog.d(value);
                       logic.update();

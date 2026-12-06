@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/compat/getx_shim.dart';
 
 import '../../util/f_route.dart';
+import 'package:followcat/data/session_store.dart';
 
 class LogoutBottomSheet {
   static Future openModalBottomSheet({required BuildContext context}) async {
@@ -31,7 +32,7 @@ class LogoutBottomSheet {
                     alignment: Alignment.centerLeft,
                     margin: EdgeInsets.only(left: 32.w, bottom: 20.w),
                     child: Text(
-                      '@${UserData().userInfo.name}',
+                      '@${SessionStore().userInfo.name}',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Color(0xff979797)),
                     )),

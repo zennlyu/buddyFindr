@@ -22,6 +22,7 @@ import '../../util/f_route.dart';
 import '../../base_widget/bubble/bubble.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/app_ui_state.dart';
+import 'package:followcat/data/session_store.dart';
 
 class ChatBottomSheet extends StatefulWidget {
   final String friendPetId;
@@ -92,7 +93,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
     var data = {
       "cmd": WebSocketManager.getDialog,
       "sender": {
-        'userid': '${UserData().userToken.userid}',
+        'userid': '${SessionStore().userToken.userid}',
         'pet_id':
             '${widget.sendUser?.petId ?? UserData().defaultPetInfo.petId}',
         'name': '${widget.sendUser?.name ?? UserData().defaultPetInfo.name}',
@@ -257,7 +258,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
                         AppLog.d('发送');
                         chatInfo = ChatInfo(
                             sender: ChatUser(
-                                userid: UserData().userToken.userid,
+                                userid: SessionStore().userToken.userid,
                                 petId: widget.sendUser?.petId ??
                                     UserData().defaultPetInfo.petId,
                                 name: widget.sendUser?.name ??
@@ -275,7 +276,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
                         var data = {
                           "cmd": WebSocketManager.sendMsg,
                           "sender": {
-                            'userid': UserData().userToken.userid,
+                            'userid': SessionStore().userToken.userid,
                             'pet_id': widget.sendUser?.petId ??
                                 UserData().defaultPetInfo.petId,
                             // 'name':'${UserData().defaultPetInfo.name}',
@@ -313,7 +314,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
   }
 
   Widget _item(ChatInfo item) {
-    if (item.isMine(UserData().userToken.userid)) {
+    if (item.isMine(SessionStore().userToken.userid)) {
       //他人
       return Padding(
           padding: EdgeInsets.symmetric(vertical: 5),
