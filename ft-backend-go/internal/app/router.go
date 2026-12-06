@@ -34,6 +34,10 @@ type Deps struct {
 	PublicReads []Mounter
 	// Authenticated are mounted with FC-Sign + Bearer auth.
 	Authenticated []Mounter
+	// AuthenticatedUnsigned are mounted with Bearer auth only. Used by
+	// multipart uploads: FC-Sign covers the raw body, which a browser/Dio
+	// multipart encoder cannot reproduce byte-for-byte.
+	AuthenticatedUnsigned []Mounter
 
 	// HealthChecks are dependency probes for /readyz (postgres, redis).
 	HealthChecks map[string]httpserver.CheckFunc
@@ -65,6 +69,14 @@ func NewRouter(d Deps) chi.Router {
 		r.Use(httpserver.SignMiddleware(d.SignSecret, d.Logger))
 		r.Use(httpserver.AuthMiddleware(d.AuthVerifier, d.Logger))
 		for _, m := range d.Authenticated {
+			m.Mount(r)
+		}
+	})
+
+	// Authenticated multipart routes — Bearer only (see Deps comment).
+	r.Group(func(r chi.Router) {
+		r.Use(httpserver.AuthMiddleware(d.AuthVerifier, d.Logger))
+		for _, m := range d.AuthenticatedUnsigned {
 			m.Mount(r)
 		}
 	})

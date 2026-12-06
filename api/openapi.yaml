@@ -1458,18 +1458,14 @@ paths:
           $ref: '#/components/responses/InternalError'
       operationId: post_uploadAvtUuid
       parameters:
-      - name: FC-Sign
-        in: header
-        required: true
-        schema:
-          type: string
-        description: 请求体签名 hex(hmac_md5(secret_key, body))
       - name: Authorization
         in: header
         required: true
         schema:
           type: string
         description: Bearer access_token, e.g. 'Bearer eyJ...'
+      security:
+      - bearerAuth: []
     delete:
       tags:
       - 上传
@@ -1499,6 +1495,8 @@ paths:
         schema:
           type: string
         description: Bearer access_token, e.g. 'Bearer eyJ...'
+      security:
+      - bearerAuth: []
   /v1/upload/lostpet/{uuid}:
     parameters:
     - $ref: '#/components/parameters/UuidPath'
@@ -1537,18 +1535,14 @@ paths:
           $ref: '#/components/responses/InternalError'
       operationId: post_uploadLostpetUuid
       parameters:
-      - name: FC-Sign
-        in: header
-        required: true
-        schema:
-          type: string
-        description: 请求体签名 hex(hmac_md5(secret_key, body))
       - name: Authorization
         in: header
         required: true
         schema:
           type: string
         description: Bearer access_token, e.g. 'Bearer eyJ...'
+      security:
+      - bearerAuth: []
   /v1/avatars:
     get:
       tags:

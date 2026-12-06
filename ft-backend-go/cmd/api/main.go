@@ -163,8 +163,9 @@ func main() {
 		PublicReads:  []app.Mounter{zoneHandler, breedHandler, avatarHandler, snHandler},
 		Authenticated: []app.Mounter{
 			userHandler, petHandler, lostpetHandler, deviceHandler,
-			socialHandler, chatHandler, notifyHandler, uploadHandler, configHandler,
+			socialHandler, chatHandler, notifyHandler, configHandler,
 		},
+		AuthenticatedUnsigned: []app.Mounter{uploadHandler},
 	})
 
 	srv := &http.Server{

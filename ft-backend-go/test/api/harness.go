@@ -186,8 +186,10 @@ func New(t *testing.T) *Harness {
 			social.NewHandler(h.SocialSvc, logger),
 			chat.NewHandler(h.ChatSvc, logger),
 			notify.NewHandler(h.NotifySvc, logger),
-			upload.NewHandler(h.UploadSvc, logger),
 			userconfig.NewHandler(h.ConfigSvc, logger),
+		},
+		AuthenticatedUnsigned: []app.Mounter{
+			upload.NewHandler(h.UploadSvc, logger),
 		},
 	})
 	h.server = httptest.NewServer(h.Router)
