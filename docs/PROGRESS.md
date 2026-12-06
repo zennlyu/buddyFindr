@@ -1188,3 +1188,13 @@
 - Get.put 13→11；shim 100；analyze 0。
 
 **APP-01 仍 active**：剩余 find/place/account-edit。
+
+---
+
+## Round 96 — 2026-12-06 · APP-01 find 切片
+
+- `FindPage` 自持 `FindLogic`，`start()`/`close()`；
+- `GetBuilder` → `AnimatedBuilder`，移除 `Get.delete`；
+- Get.put 10→9；shim 100；analyze 0。
+
+**APP-01 仍 active**：剩余 place/account-edit（account-edit 已完成？）及最终 Rx 迁移。

@@ -225,3 +225,4 @@
 | DONE-134 | CatFriendsPage 去重复 controller | followcat `45c31e5` |
 | DONE-135 | CatDetail/OtherCatDetail/BindEmail 自持 controller | followcat `d83aec8` |
 | DONE-136 | MyDetail/MyDetailPreview 去重复 controller | followcat `531155c` |
+| DONE-137 | FindPage 自持 controller | followcat `b89a54b` |
