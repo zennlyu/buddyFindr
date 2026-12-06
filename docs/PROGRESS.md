@@ -1310,3 +1310,13 @@
 - shim 75→73；Obx 22→21；analyze 0。
 
 **APP-01 仍 active**：剩余 21 个 Obx。
+
+---
+
+## Round 107 — 2026-12-06 · APP-01 delete-account/detach 去 Rx
+
+- `DelectedAccountLogic`、`DetachCollarLogic` 改 `AppController` + `ValueNotifier code`；
+- 不再 import shim；
+- shim 73→71；Obx 21 不变；analyze 0。
+
+**APP-01 仍 active**：剩余 21 个 Obx。
