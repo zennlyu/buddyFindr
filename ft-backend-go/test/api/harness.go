@@ -100,8 +100,8 @@ type Harness struct {
 	ChatSvc    chat.Service
 	NotifySvc  notify.Service
 	UploadSvc  upload.Service
-	ConfigSvc  userconfig.Service
-	SmsSvc     sms.Service
+
+	SmsSvc sms.Service
 }
 
 // New constructs a Harness wired with in-memory stubs and starts an
@@ -155,7 +155,6 @@ func New(t *testing.T) *Harness {
 	h.ChatSvc = chat.NewService(h.ChatRepo, h.ChatHub)
 	h.NotifySvc = notify.NewService(h.NotifyRepo, h.FCM, h.NotifyHub)
 	h.UploadSvc = upload.NewService(h.UploadStore, upload.Config{UploadDir: "./uploads", BaseURL: ""})
-	h.ConfigSvc = userconfig.NewService(h.ConfigRepo)
 	h.SmsSvc = sms.NewServiceWithEmail(&stubSMSSender{}, &stubEmailSender{}, h.VCode, &stubLimiter{}, sms.RateLimits{
 		PerTargetCooldown: 0, // no cooldown in tests
 		PerTargetDaily:    1000,
@@ -186,7 +185,7 @@ func New(t *testing.T) *Harness {
 			social.NewHandler(h.SocialSvc, logger),
 			chat.NewHandler(h.ChatSvc, logger),
 			notify.NewHandler(h.NotifySvc, logger),
-			userconfig.NewHandler(h.ConfigSvc, logger),
+			userconfig.NewHandler(h.ConfigRepo, logger),
 		},
 		AuthenticatedUnsigned: []app.Mounter{
 			upload.NewHandler(h.UploadSvc, logger),

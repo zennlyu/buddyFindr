@@ -120,7 +120,6 @@ func main() {
 	deviceSvc := device.NewService(device.NewRepository(pool))
 	// L5-L7: real pgx-backed social repo (Follow/Unfollow/Block/Unblock/List*).
 	socialSvc := social.NewService(social.NewRepository(pool))
-	configSvc := userconfig.NewService(userconfig.NewRepository(pool))
 	uploadSvc := upload.NewService(
 		upload.NewLocalDiskStorage(cfg.UploadDir, logger),
 		upload.Config{UploadDir: cfg.UploadDir, BaseURL: cfg.UploadBaseURL},
@@ -141,7 +140,7 @@ func main() {
 	notifyHandler := notify.NewHandler(notifySvc, logger)
 	uploadHandler := upload.NewHandler(uploadSvc, logger)
 	smsHandler := sms.NewHandler(smsSvc, logger)
-	configHandler := userconfig.NewHandler(configSvc, logger)
+	configHandler := userconfig.NewHandler(userconfig.NewRepository(pool), logger)
 	// L1 stateless read handlers (public).
 	zoneHandler := zone.NewHandler(zone.NewRepository(pool), logger)
 	breedHandler := breed.NewHandler(breed.NewRepository(pool), logger)

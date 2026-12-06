@@ -14,14 +14,16 @@ import (
 // /v1/conf/{userid} routes require auth and enforce path userid == ctx userID
 // (修复问题1: 越权防护)。
 type Handler struct {
-	svc    Service
+	repo   Repository
 	v      *validator.Validate
 	logger *slog.Logger
 }
 
-// NewHandler constructs the config handler.
-func NewHandler(svc Service, logger *slog.Logger) *Handler {
-	return &Handler{svc: svc, v: validator.New(), logger: logger}
+// NewHandler constructs the config handler. There is no service layer: the
+// endpoints are thin reads/writes with ownership checks in the handler (the
+// same shape as zone/breed/avatar).
+func NewHandler(repo Repository, logger *slog.Logger) *Handler {
+	return &Handler{repo: repo, v: validator.New(), logger: logger}
 }
 
 // Mount registers config routes.
@@ -51,7 +53,7 @@ func (h *Handler) getUserConf(w http.ResponseWriter, r *http.Request) {
 		httpserver.RespondError(w, r, h.logger, httpserver.ErrForbidden)
 		return
 	}
-	cfg, err := h.svc.GetUserConfig(r.Context(), uid)
+	cfg, err := h.repo.GetUserConfig(r.Context(), uid)
 	if err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
@@ -81,7 +83,7 @@ func (h *Handler) updateUserConf(w http.ResponseWriter, r *http.Request) {
 		RecvOffical: req.RecvOffical,
 		RecvChat:    req.RecvChat,
 	}
-	if err := h.svc.UpdateUserConfig(r.Context(), uid, cfg); err != nil {
+	if err := h.repo.UpdateUserConfig(r.Context(), uid, cfg); err != nil {
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}

@@ -1,4 +1,4 @@
-// Package config implements user configuration (lang/measure/push prefs),
+// Package userconfig implements user configuration (lang/measure/push prefs),
 // system avatars, breeds, and zones lookups.
 //
 // Application-wide configuration (HTTP addr, JWT secrets, DB DSN, etc.) is
