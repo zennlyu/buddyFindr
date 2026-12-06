@@ -701,3 +701,13 @@
 | `7bf26cf` | 删除无调用方的 `ApiPaths.userWifi/userHotspot/uploadAvatar`；上传实际走 UploadService，项圈走 `/v1/collar` | analyze 0 diagnostics；api_path/reachable/arch 全绿 |
 
 **Round 52 结束基线**：App 199 文件、0/0/0；routes 46；arch 0；reachable 199/199；shim 118/118；ui 213/107/0；后端 18 包全绿。
+
+---
+
+## Round 53 — 2026-12-06 · API path 成员门禁
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `f233ff1` | `api_path_check.dart` 除“/v1 字面量只能出现在 ApiPaths”外，新增“每个 ApiPaths 成员必须有调用方”；当前 34 个成员全部被使用 | api=0；analyze 0 diagnostics |
+
+**Round 53 结束基线**：App 199 文件、0/0/0；routes 46；arch 0；reachable 199/199；shim 118/118；ui 213/107/0；后端 18 包全绿。
