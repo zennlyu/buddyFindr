@@ -13,16 +13,33 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'cat_info_logic.dart';
 
-class CatInfoPage extends StatelessWidget {
-  final logic = Get.put(CatInfoLogic());
+class CatInfoPage extends StatefulWidget {
+  const CatInfoPage({super.key});
 
-  CatInfoPage({super.key});
+  @override
+  State<CatInfoPage> createState() => _CatInfoPageState();
+}
+
+class _CatInfoPageState extends State<CatInfoPage> {
+  final CatInfoLogic logic = CatInfoLogic();
+
+  @override
+  void initState() {
+    super.initState();
+    logic.start();
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<CatInfoLogic>(
-        init: CatInfoLogic(),
-        builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
               body: SingleChildScrollView(
                 child: Obx(() => Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -33,7 +50,7 @@ class CatInfoPage extends StatelessWidget {
                         Container(
                           margin: EdgeInsets.only(left: 33.w),
                           child: Text(
-                              ctrl.petType == PetType.cat
+                              logic.petType == PetType.cat
                                   ? 'Cat Info'
                                   : 'Dog Info',
                               style: FStyle.getBTS(36,
@@ -61,12 +78,12 @@ class CatInfoPage extends StatelessWidget {
                                       FRoute.push(FRoute.petProfilePickerPage,
                                           arguments: {
                                             "family":
-                                                ctrl.petType == PetType.cat
+                                                logic.petType == PetType.cat
                                                     ? 1
                                                     : 2
                                           }, result: (v) {
                                         if (v != null) {
-                                          ctrl.inputEvent(InfoType.url, v);
+                                          logic.inputEvent(InfoType.url, v);
                                         }
                                       });
                                     },
@@ -81,7 +98,7 @@ class CatInfoPage extends StatelessWidget {
                                               // margin: EdgeInsets.only(top: 39.w, bottom: 20),
                                               color: FColor.borderBg,
                                               alignment: Alignment.center,
-                                              child: ctrl.url.value.isEmpty
+                                              child: logic.url.value.isEmpty
                                                   ? const SizedBox(
                                                       width: 100,
                                                       height: 100,
@@ -107,11 +124,11 @@ class CatInfoPage extends StatelessWidget {
                               ))
                         ]),
                         const SizedBox(height: 20),
-                        _inputItem(InfoType.name, ctrl, context),
-                        _inputItem(InfoType.gender, ctrl, context),
-                        _inputItem(InfoType.breeds, ctrl, context),
-                        _inputItem(InfoType.birthday, ctrl, context),
-                        _inputItem(InfoType.weight, ctrl, context),
+                        _inputItem(InfoType.name, logic, context),
+                        _inputItem(InfoType.gender, logic, context),
+                        _inputItem(InfoType.breeds, logic, context),
+                        _inputItem(InfoType.birthday, logic, context),
+                        _inputItem(InfoType.weight, logic, context),
                         SizedBox(height: 44.w),
                         ButtonWidget(
                           title: 'Continue'.tr,
@@ -119,7 +136,7 @@ class CatInfoPage extends StatelessWidget {
                           radius: 30,
                           onTap: () {
                             FocusScope.of(context).requestFocus(FocusNode());
-                            ctrl.next();
+                            logic.next();
                           },
                         )
                       ],
@@ -132,12 +149,12 @@ class CatInfoPage extends StatelessWidget {
     String title, value;
     switch (type) {
       case InfoType.name:
-        value = ctrl.name.value;
+        value = logic.name.value;
         title = 'Name'.tr;
         title = 'Name'.tr;
         break;
       case InfoType.birthday:
-        value = ctrl.birthday.value;
+        value = logic.birthday.value;
         title = 'Birthday'.tr;
         break;
       case InfoType.gender:
@@ -145,17 +162,17 @@ class CatInfoPage extends StatelessWidget {
         title = 'Gender'.tr;
         break;
       case InfoType.breeds:
-        value = ctrl.breeds.value;
+        value = logic.breeds.value;
         title = 'Breeds'.tr;
         break;
       case InfoType.weight:
-        value = ctrl.weight.value.isNotEmpty
-            ? ('${ctrl.weight.value} ${ctrl.weightCompany.value}')
+        value = logic.weight.value.isNotEmpty
+            ? ('${logic.weight.value} ${logic.weightCompany.value}')
             : "";
         title = 'Weight'.tr;
         break;
       case InfoType.url:
-        value = ctrl.url.value;
+        value = logic.url.value;
         title = 'Avatar'.tr;
         break;
     }
@@ -187,8 +204,8 @@ class CatInfoPage extends StatelessWidget {
                         if (type == InfoType.name)
                           Expanded(
                               child: TextField(
-                            onChanged: (v) => ctrl.inputEvent(type, v),
-                            controller: ctrl.controller,
+                            onChanged: (v) => logic.inputEvent(type, v),
+                            controller: logic.controller,
                             textAlign: TextAlign.left,
                             style: FStyle.getBTS(14.sp),
                             decoration: InputDecoration(
@@ -202,7 +219,7 @@ class CatInfoPage extends StatelessWidget {
                               ),
                               hintText: 'Please Enter'.tr,
                               suffixIcon: GestureDetector(
-                                onTap: ctrl.cleanName,
+                                onTap: logic.cleanName,
                                 behavior: HitTestBehavior.opaque,
                                 child: Container(
                                     padding: const EdgeInsets.symmetric(
@@ -228,35 +245,35 @@ class CatInfoPage extends StatelessWidget {
                                 case InfoType.birthday:
                                   FPickers.showDate(
                                       context,
-                                      ctrl.birthday.value,
-                                      (v) => ctrl.inputEvent(type, v));
+                                      logic.birthday.value,
+                                      (v) => logic.inputEvent(type, v));
 
                                   break;
                                 // case InfoType.gender:
                                 //   FPickers.show(
                                 //       context,
-                                //       ctrl.genderList,
-                                //       ctrl.gender.value,
-                                //           (v) => ctrl.inputEvent(type, v));
+                                //       logic.genderList,
+                                //       logic.gender.value,
+                                //           (v) => logic.inputEvent(type, v));
                                 //   break;
                                 case InfoType.breeds:
                                   FPickers.show(
                                       context,
-                                      ctrl.breedList,
-                                      ctrl.breeds.value,
-                                      (v) => ctrl.inputEvent(type, v));
+                                      logic.breedList,
+                                      logic.breeds.value,
+                                      (v) => logic.inputEvent(type, v));
 
                                   break;
                                 case InfoType.weight:
                                   FPickers.show(
                                       context,
-                                      ctrl.weightList,
-                                      ctrl.weight.value,
-                                      (String v) => ctrl.inputEvent(
+                                      logic.weightList,
+                                      logic.weight.value,
+                                      (String v) => logic.inputEvent(
                                           type,
                                           v
                                               .replaceAll(
-                                                  ctrl.weightCompany.value, '')
+                                                  logic.weightCompany.value, '')
                                               .trim()));
                                   break;
                                 case InfoType.gender:

@@ -117,7 +117,7 @@ class FRoute {
     GetPage(name: forgotPassword, page: () => const ForgotPasswordPage()),
     GetPage(name: resetPassword, page: () => const ResetPasswordPage()),
     GetPage(name: home, page: () => const HomePage()),
-    GetPage(name: catInfo, page: () => CatInfoPage()),
+    GetPage(name: catInfo, page: () => const CatInfoPage()),
     GetPage(name: pair, page: () => const PairPage()),
     GetPage(name: pairWifi, page: () => const PairWifiPage()),
     GetPage(name: pairWifiFirst, page: () => const PairWifiFirstPage()),
