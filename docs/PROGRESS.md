@@ -181,3 +181,16 @@
 | `7c8edc0` | FTips 成为唯一 toast（新增 `FTips.widget`），删除 fluttertoast 依赖与未初始化 `FToast`；移除未用 `path` | analyze 0 errors；ui_rules/arch OK |
 
 **Round 4 结束基线**：后端 16 包全绿；OpenAPI 72 paths / 82 ops / 120 schemas，信封与路由双 lint；App 0 errors / 197 warnings / 2,248 infos，arch 0 违规。
+
+---
+
+## Round 5 — 2026-12-06 · 输入边界加固 + 后端浅层删除
+
+| 提交（root） | 内容 | 验证 |
+|---|---|---|
+| `9a6220e` | 签名 JSON 请求上限 1 MiB（Sign/Decode 返回 413）、multipart 12 MiB；`/uploads/*` 禁止目录列举并加 nosniff；OpenAPI 为 44 条带 requestBody 的操作补 413 响应 | body/static 单测；17 包全绿 |
+| `929a348` | **修正 round-2 未真正生效的改动**：`social.ErrSelfTarget` 现在是 400 SELF_TARGET；新增 social 模块首个单测（自关注/自拉黑、关注/取关持久化） | 17 包全绿 |
+| `1bcb08d` | 删除 `userconfig` 纯转发 Service（5 个方法只转发 repo）；与 zone/breed/avatar 的 handler→repo 形态一致 | 17 包全绿 |
+| `198c4ed` | access log / error log 加入 request_id，与响应头可关联 | 单测通过 |
+
+**Round 5 结束基线**：后端 17 个测试包全绿；OpenAPI 72 paths / 82 ops / 120 schemas（信封 + 413 已建模）；App 仍为 0 errors / 197 warnings / arch 0 违规。

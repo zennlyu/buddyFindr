@@ -9,7 +9,7 @@
 | ID | 状态 | 事项 | 证据 | 下一步 |
 |---|---|---|---|---|
 | SEC-01 | blocked | 轮换 FC-Sign HMAC secret（Java 时代泄漏）并清理 3 个仓库历史 | `followcat/references/API.md`、`webAPI.md`；`followcat_web/src/config/axios.js`；`docs/history/PROJECT_REVIEW_2026-07.md` | 用户在新环境生成新 secret；`git filter-repo` 清理历史（不可逆，需确认）；当前工作树中的明文已替换为 REDACTED |
-| SEC-03 | todo | `/uploads/*` 目前是公开静态目录；定义访问策略（签名 URL / 私有桶 / 仅本人可见） | `cmd/api/main.go` 的 FileServer | 上传文件不因知道路径就可读 |
+| SEC-03 | doing | `/uploads/*` 访问策略 | `pkg/httpserver/static.go` | **已完成**：禁止目录列举 + nosniff；仍为 public-by-URL（随机 UUID 路径）。**待做**：签名 URL / 私有桶（SEC-04） |
 | SEC-02 | blocked | 轮换 web 端 Mapbox / AMap / FingerprintJS / Google / WeChat 凭据 | `followcat_web` 的 `lostInfo.vue`、`index.html`、`main.js`、`login.vue` | 用户轮换；退役 web 应用后一并失效（ADR-0005） |
 | REPO-01 | blocked | 决定 App/Web 与 umbrella 仓库的关系 | 两目录为独立 git repo，未被上层跟踪；上层 CI 无法构建 App | 在 [ADR-0001](adr/0001-repository-topology.md) 的三方案中选择；推荐 subtree 合并为真正 monorepo |
 
@@ -19,6 +19,7 @@
 |---|---|---|---|---|
 | API-01 | blocked | `tag/*`、`tags`、`email/login`、`email/vcode`、`vcode/detach` 契约有、Go 未实现（10 个 operation） | `api/openapi.yaml` vs `ft-backend-go/internal/` | 若无吊牌业务承诺：从 OpenAPI 删除；否则补实现（先写 ADR） |
 | API-02 | done | 线上存在但未记录的路由 | `device/handler.go`、`cmd/api/main.go` | **完成证据**：OpenAPI 已补 `DELETE /v1/collar/{cid}`、`/healthz`、`/readyz`；`/uploads/*` 是静态文件挂载，单列为 SEC-03 |
+| SEC-04 | todo | 上传文件签名 URL 或私有存储桶（替代 public-by-URL） | `/uploads/*` | 未授权请求无法读取任意上传文件 |
 | API-03 | blocked | App-only 路径/缺失能力 | `followcat/lib/network/service/f_service.dart` | 已修复：上传（uuid + 信封）、`/v1/pics/{userid}`。**仍待决策**：`/v1/check_phone`、`/v1/vcode/{delete_pet,delete_user,update_email,update_user_account}`、`/v1/pet/{id}/gps`、`/v1/lost/{id}/is_lost`、`DELETE /v1/pic/{id}` —— 补后端或删功能 |
 | APP-01 | blocked | 决定 Flutter 状态管理终局：shim → 单一 `AppState` + go_router | `provider`/`go_router` 已声明但零引用 | 见 [ADR-0004](adr/0004-app-state-and-routing.md)；建议先做 AppState 再删 registry |
 | APP-02 | blocked | 删除重复页面（114 对相似页面 / 22 簇） | `my_details` 两套、`setting_status_default*` 三套、`pair`≡`pairFirst` | 产品确认 canonical 页面后删除未路由副本 |
@@ -112,3 +113,7 @@
 | DONE-30 | 上传改为 Bearer-only（ADR-0006）；App 上传修复（uuid/信封/共享客户端/null 安全） | root `8dac576`、`ce6c9cf`；followcat `261329a` |
 | DONE-31 | App 单一 toast 实现，移除 fluttertoast 与未用 path 依赖 | followcat `7c8edc0` |
 | DONE-32 | `/v1/pics/{userid}` 路径修正（原传 pet id，后端会 403） | followcat `261329a` |
+| DONE-33 | JSON 1MiB / multipart 12MiB 请求上限；413 入契约；`/uploads/*` 禁目录列举 | root `9a6220e` |
+| DONE-34 | social self-target 真正改为 400（修正 round-2 未生效的改动）；新增 social 单测 | root `929a348` |
+| DONE-35 | 删除 userconfig 纯转发 service；类型移至 types.go | root `1bcb08d` |
+| DONE-36 | 访问日志/错误日志携带 request_id | root `198c4ed` |
