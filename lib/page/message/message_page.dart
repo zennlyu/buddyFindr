@@ -24,6 +24,7 @@ import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/app_ui_state.dart';
 import 'package:followcat/data/session_store.dart';
 import 'package:followcat/data/pet_store.dart';
+import 'package:followcat/core/subscriptions.dart';
 // import 'package:lifecycle/lifecycle.dart';
 
 class MessagePage extends StatefulWidget {
@@ -35,7 +36,7 @@ class MessagePage extends StatefulWidget {
   State<MessagePage> createState() => _MessagePage();
 }
 
-class _MessagePage extends State<MessagePage> {
+class _MessagePage extends State<MessagePage> with SubscriptionTracker {
   final logic = Get.put(MessageLogic());
   late StreamSubscription getMsgList;
   late StreamSubscription getMsgEventSubscription;
@@ -60,15 +61,15 @@ class _MessagePage extends State<MessagePage> {
       }).toList();
     }
     _listenChatInfo();
-    eventBus.on<NewMessageEvent>().listen((event) async {
+    bind(eventBus.on<NewMessageEvent>(), (event) async {
       logic.update();
     });
-    eventBus.on<SwitchPetChatEvent>().listen((event) async {
+    bind(eventBus.on<SwitchPetChatEvent>(), (event) async {
       _initChatList();
       _getMsg();
     });
     super.initState();
-    eventBus.on<UpdateBatteryPercent>().listen((event) async {
+    bind(eventBus.on<UpdateBatteryPercent>(), (event) async {
       // setState(() {
       //   logic.percent = event.battery;
       //   AppLog.d("Message Page: ${logic.percent}");
@@ -82,6 +83,7 @@ class _MessagePage extends State<MessagePage> {
     Get.delete<MessageLogic>();
     getMsgList.cancel();
     getMsgEventSubscription.cancel();
+    cancelAll();
     super.dispose();
   }
 

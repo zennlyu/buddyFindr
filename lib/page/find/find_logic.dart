@@ -28,8 +28,9 @@ import 'voice_cat_info.dart';
 import 'package:followcat/data/app_ui_state.dart';
 import 'package:followcat/data/location_service.dart';
 import 'package:followcat/data/pet_store.dart';
+import 'package:followcat/core/subscriptions.dart';
 
-class FindLogic extends GetxController {
+class FindLogic extends GetxController with SubscriptionTracker {
   //地图相关
   Completer<GoogleMapController> gmapCtrl = Completer();
   Map<MarkerId, Marker> markers = <MarkerId, Marker>{}.obs;
@@ -69,13 +70,13 @@ class FindLogic extends GetxController {
       (value) => super.onInit(),
     );
     super.onInit();
-    eventBus.on<UpdateBatteryPercent>().listen((event) async {
+    bind(eventBus.on<UpdateBatteryPercent>(), (event) async {
       AppLog.d("eventBus.on<UpdateBatteryPercent>() + ${event.battery}");
       percent = event.battery;
       update();
     });
     // initData();
-    eventBus.on<RefreshTabEvent>().listen((event) async {
+    bind(eventBus.on<RefreshTabEvent>(), (event) async {
       if (event.tab == 0) {
         isAgree.value = false;
         if (AppUiState().findRefresh) {
@@ -91,6 +92,7 @@ class FindLogic extends GetxController {
 
   @override
   onClose() async {
+    cancelAll();
     socket1.close();
     socket2.close();
     final GoogleMapController mapCtrl = await gmapCtrl.future;

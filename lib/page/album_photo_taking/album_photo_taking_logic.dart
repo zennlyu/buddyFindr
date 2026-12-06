@@ -9,8 +9,9 @@ import 'package:photo_view/photo_view.dart';
 import 'package:followcat/core/event_bus.dart';
 import '../../util/event_bus_action.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/core/subscriptions.dart';
 
-class AlbumPhotoTakingLogic extends GetxController {
+class AlbumPhotoTakingLogic extends GetxController with SubscriptionTracker {
   var picInfo = PicInfo().obs; //抓拍图片
   var picList = <PicInfo>[].obs;
   late PhotoViewController controller;
@@ -34,7 +35,7 @@ class AlbumPhotoTakingLogic extends GetxController {
         })) ??
         [];
     update();
-    eventBus.on<UpdateAlbumPics>().listen((event) async {
+    bind(eventBus.on<UpdateAlbumPics>(), (event) async {
       AppLog.d("UpdateAlbumPics!");
       picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
               FRequestCallback(parse: (data) {
@@ -46,7 +47,7 @@ class AlbumPhotoTakingLogic extends GetxController {
           [];
       update();
     });
-    eventBus.on<SwitchPetChatEvent>().listen((event) async {
+    bind(eventBus.on<SwitchPetChatEvent>(), (event) async {
       AppLog.d("UpdateAlbumPics!");
       picList.value = await FComposer.compose<List<PicInfo>>(FService.getPics(),
               FRequestCallback(parse: (data) {
@@ -62,12 +63,14 @@ class AlbumPhotoTakingLogic extends GetxController {
 
   @override
   void onClose() {
+    cancelAll();
     controller.dispose();
     super.onClose();
   }
 
   @override
   void dispose() {
+    cancelAll();
     controller.dispose();
     super.dispose();
   }

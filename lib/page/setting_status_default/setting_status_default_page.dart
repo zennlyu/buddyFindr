@@ -13,6 +13,7 @@ import 'package:percent_indicator/percent_indicator.dart';
 import 'setting_status_default_logic.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/pet_store.dart';
+import 'package:followcat/core/subscriptions.dart';
 
 EventBus eventBusCollarIndex = EventBus();
 
@@ -25,7 +26,8 @@ class SettingStatusDefaultPage extends StatefulWidget {
       _SettingStatusDefaultPageState();
 }
 
-class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
+class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage>
+    with SubscriptionTracker {
   StreamSubscription? eventDiscript;
   final logic = Get.put(SettingStatusDefaultLogic());
 
@@ -42,7 +44,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
     AppLog.d(
         "默认猫没有绑定项圈: ${PetStore().notCollarPetInfoList.contains(PetStore().defaultPetInfo)}");
     AppLog.d("未绑定项圈的数量: ${PetStore().notCollarPetInfoList.length}");
-    eventBus.on<SwitchPetChatEvent>().listen((event) async {
+    bind(eventBus.on<SwitchPetChatEvent>(), (event) async {
       if (PetStore().collarList.isNotEmpty) {
         if (PetStore()
             .notCollarPetInfoList
@@ -209,6 +211,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
   @override
   dispose() {
     eventDiscript?.cancel(); // State销毁时，清理注册
+    cancelAll();
     super.dispose();
   }
 

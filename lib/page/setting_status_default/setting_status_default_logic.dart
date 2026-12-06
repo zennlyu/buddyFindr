@@ -15,8 +15,10 @@ import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/breed_catalog.dart';
 import 'package:followcat/data/pet_store.dart';
+import 'package:followcat/core/subscriptions.dart';
 
-class SettingStatusDefaultLogic extends GetxController {
+class SettingStatusDefaultLogic extends GetxController
+    with SubscriptionTracker {
   var name = ''.obs;
   var birthday = ''.obs;
   var gender = ''.obs;
@@ -181,24 +183,30 @@ class SettingStatusDefaultLogic extends GetxController {
 
   @override
   void onInit() async {
-    eventBus.on<SwitchPetChatEvent>().listen((event) async {
+    bind(eventBus.on<SwitchPetChatEvent>(), (event) async {
       Get.appUpdate();
     });
-    eventBus.on<UpdateFrequencyEvent>().listen((event) async {
+    bind(eventBus.on<UpdateFrequencyEvent>(), (event) async {
       AppLog.d("UpdateFrequencyEvent called");
       update();
     });
     getBatteryPercentage(PetStore().defaultCollarInfo).then(
       (value) => super.onInit(),
     );
-    eventBus.on<UpdateBatteryPercent>().listen((event) async {
+    bind(eventBus.on<UpdateBatteryPercent>(), (event) async {
       percent = event.battery;
       AppLog.d("Place Page: $percent");
       Get.appUpdate();
     });
-    eventBus.on<UpdateCollarListEvent>().listen((event) async {
+    bind(eventBus.on<UpdateCollarListEvent>(), (event) async {
       update();
     });
+  }
+
+  @override
+  void onClose() {
+    cancelAll();
+    super.onClose();
   }
 }
 
