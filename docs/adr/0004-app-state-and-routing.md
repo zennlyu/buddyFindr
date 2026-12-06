@@ -22,6 +22,7 @@ App 使用自研 `compat/getx_shim.dart`，151 个文件导入；全局 registry
 - 根状态采用 `AppState extends ChangeNotifier` + 根部 `AnimatedBuilder`；
   未引入 provider（单根 notifier 用 Flutter 原生即可，避免多一层依赖）。
 - 后续按 feature 把页面从 `Get.toNamed`/`Obx` 迁移到 `context.go` + `AppState`。
+- login 已迁移：页面自持 `LoginLogic`（`start()`/`close()`），导航改用 `context.push`。
 
 ## 决策（建议）
 

@@ -915,3 +915,16 @@
 - `getx_shim` importers 仍为 113；analyze 0；全部结构门禁通过。
 
 **注意**：路由引擎切换未在真机运行验证；合并前需 CI `flutter test` + 设备冒烟。
+
+---
+
+## Round 71 — 2026-12-06 · APP-01 login 页面切片
+
+- `LoginPage` 不再使用 `GetBuilder<LoginLogic>`：
+  - 自身持有 `LoginLogic`，`initState` 调 `start()`，`dispose` 调 `close()`；
+  - `Get.put`/`Get.delete` 移除；
+- 注册/忘记密码/创建账号改用 `context.push(FRoute.xxx)`（go_router 原生）；
+- `GetxController` 增加公开 `start()`/`close()` 生命周期入口；
+- `Get.put` 51→47；shim importers 113 不变；analyze 0。
+
+**APP-01 仍 active**：login 已迁移，下一步 home。
