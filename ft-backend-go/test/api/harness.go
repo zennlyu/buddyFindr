@@ -34,7 +34,6 @@ import (
 	"github.com/FurTrax/ft-backend-go/internal/avatar"
 	"github.com/FurTrax/ft-backend-go/internal/breed"
 	"github.com/FurTrax/ft-backend-go/internal/chat"
-	configmod "github.com/FurTrax/ft-backend-go/internal/config"
 	"github.com/FurTrax/ft-backend-go/internal/device"
 	"github.com/FurTrax/ft-backend-go/internal/lostpet"
 	"github.com/FurTrax/ft-backend-go/internal/notify"
@@ -45,6 +44,7 @@ import (
 	"github.com/FurTrax/ft-backend-go/internal/social"
 	"github.com/FurTrax/ft-backend-go/internal/upload"
 	"github.com/FurTrax/ft-backend-go/internal/user"
+	"github.com/FurTrax/ft-backend-go/internal/userconfig"
 	"github.com/FurTrax/ft-backend-go/internal/zone"
 	"github.com/FurTrax/ft-backend-go/pkg/ws"
 )
@@ -100,7 +100,7 @@ type Harness struct {
 	ChatSvc    chat.Service
 	NotifySvc  notify.Service
 	UploadSvc  upload.Service
-	ConfigSvc  configmod.Service
+	ConfigSvc  userconfig.Service
 	SmsSvc     sms.Service
 }
 
@@ -155,7 +155,7 @@ func New(t *testing.T) *Harness {
 	h.ChatSvc = chat.NewService(h.ChatRepo, h.ChatHub)
 	h.NotifySvc = notify.NewService(h.NotifyRepo, h.FCM, h.NotifyHub)
 	h.UploadSvc = upload.NewService(h.UploadStore, upload.Config{UploadDir: "./uploads", BaseURL: ""})
-	h.ConfigSvc = configmod.NewService(h.ConfigRepo)
+	h.ConfigSvc = userconfig.NewService(h.ConfigRepo)
 	h.SmsSvc = sms.NewServiceWithEmail(&stubSMSSender{}, &stubEmailSender{}, h.VCode, &stubLimiter{}, sms.RateLimits{
 		PerTargetCooldown: 0, // no cooldown in tests
 		PerTargetDaily:    1000,
@@ -187,7 +187,7 @@ func New(t *testing.T) *Harness {
 			chat.NewHandler(h.ChatSvc, logger),
 			notify.NewHandler(h.NotifySvc, logger),
 			upload.NewHandler(h.UploadSvc, logger),
-			configmod.NewHandler(h.ConfigSvc, logger),
+			userconfig.NewHandler(h.ConfigSvc, logger),
 		},
 	})
 	h.server = httptest.NewServer(h.Router)

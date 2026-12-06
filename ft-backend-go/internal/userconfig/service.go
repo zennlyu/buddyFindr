@@ -1,6 +1,6 @@
 // Package config implements user configuration (lang/measure/push prefs),
 // system avatars, breeds, and zones lookups.
-package config
+package userconfig
 
 import (
 	"context"

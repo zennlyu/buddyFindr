@@ -12,13 +12,13 @@ import (
 	"github.com/FurTrax/ft-backend-go/internal/avatar"
 	"github.com/FurTrax/ft-backend-go/internal/breed"
 	"github.com/FurTrax/ft-backend-go/internal/chat"
-	configmod "github.com/FurTrax/ft-backend-go/internal/config"
 	"github.com/FurTrax/ft-backend-go/internal/device"
 	"github.com/FurTrax/ft-backend-go/internal/lostpet"
 	"github.com/FurTrax/ft-backend-go/internal/notify"
 	"github.com/FurTrax/ft-backend-go/internal/pet"
 	"github.com/FurTrax/ft-backend-go/internal/social"
 	"github.com/FurTrax/ft-backend-go/internal/user"
+	"github.com/FurTrax/ft-backend-go/internal/userconfig"
 	"github.com/FurTrax/ft-backend-go/internal/zone"
 )
 
@@ -1049,14 +1049,14 @@ func (r *MemNotifyRepo) ListPushMessages(_ context.Context, pid string, page, si
 
 type MemConfigRepo struct {
 	mu  sync.Mutex
-	cfg map[int64]*configmod.UserConfig
+	cfg map[int64]*userconfig.UserConfig
 }
 
 func newMemConfigRepo() *MemConfigRepo {
-	return &MemConfigRepo{cfg: make(map[int64]*configmod.UserConfig)}
+	return &MemConfigRepo{cfg: make(map[int64]*userconfig.UserConfig)}
 }
 
-func (r *MemConfigRepo) GetUserConfig(_ context.Context, userID int64) (*configmod.UserConfig, error) {
+func (r *MemConfigRepo) GetUserConfig(_ context.Context, userID int64) (*userconfig.UserConfig, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	if c, ok := r.cfg[userID]; ok {
@@ -1064,10 +1064,10 @@ func (r *MemConfigRepo) GetUserConfig(_ context.Context, userID int64) (*configm
 		return &out, nil
 	}
 	// Default config per API.md §21.
-	return &configmod.UserConfig{Lang: "en_US", Measure: 1, RecvOffical: 1, RecvChat: 1}, nil
+	return &userconfig.UserConfig{Lang: "en_US", Measure: 1, RecvOffical: 1, RecvChat: 1}, nil
 }
 
-func (r *MemConfigRepo) UpdateUserConfig(_ context.Context, userID int64, cfg configmod.UserConfig) error {
+func (r *MemConfigRepo) UpdateUserConfig(_ context.Context, userID int64, cfg userconfig.UserConfig) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	c := cfg
@@ -1075,13 +1075,13 @@ func (r *MemConfigRepo) UpdateUserConfig(_ context.Context, userID int64, cfg co
 	return nil
 }
 
-func (r *MemConfigRepo) ListAvatars(_ context.Context) ([]*configmod.Avatar, error) {
+func (r *MemConfigRepo) ListAvatars(_ context.Context) ([]*userconfig.Avatar, error) {
 	return nil, nil
 }
-func (r *MemConfigRepo) ListBreeds(_ context.Context, _ string) (map[int][]*configmod.Breed, error) {
+func (r *MemConfigRepo) ListBreeds(_ context.Context, _ string) (map[int][]*userconfig.Breed, error) {
 	return nil, nil
 }
-func (r *MemConfigRepo) ListZones(_ context.Context) ([]*configmod.Zone, error) {
+func (r *MemConfigRepo) ListZones(_ context.Context) ([]*userconfig.Zone, error) {
 	return nil, nil
 }
 

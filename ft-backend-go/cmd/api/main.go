@@ -18,7 +18,6 @@ import (
 	"github.com/FurTrax/ft-backend-go/internal/avatar"
 	"github.com/FurTrax/ft-backend-go/internal/breed"
 	"github.com/FurTrax/ft-backend-go/internal/chat"
-	configmod "github.com/FurTrax/ft-backend-go/internal/config"
 	"github.com/FurTrax/ft-backend-go/internal/configapp"
 	"github.com/FurTrax/ft-backend-go/internal/device"
 	"github.com/FurTrax/ft-backend-go/internal/lostpet"
@@ -30,6 +29,7 @@ import (
 	"github.com/FurTrax/ft-backend-go/internal/social"
 	"github.com/FurTrax/ft-backend-go/internal/upload"
 	"github.com/FurTrax/ft-backend-go/internal/user"
+	"github.com/FurTrax/ft-backend-go/internal/userconfig"
 	"github.com/FurTrax/ft-backend-go/internal/zone"
 	"github.com/FurTrax/ft-backend-go/pkg/httpserver"
 	"github.com/FurTrax/ft-backend-go/pkg/observability"
@@ -113,7 +113,7 @@ func main() {
 	deviceSvc := device.NewService(device.NewRepository(pool))
 	// L5-L7: real pgx-backed social repo (Follow/Unfollow/Block/Unblock/List*).
 	socialSvc := social.NewService(social.NewRepository(pool))
-	configSvc := configmod.NewService(configmod.NewRepository(pool))
+	configSvc := userconfig.NewService(userconfig.NewRepository(pool))
 	uploadSvc := upload.NewService(
 		upload.NewLocalDiskStorage(cfg.UploadDir, logger),
 		upload.Config{UploadDir: cfg.UploadDir, BaseURL: cfg.UploadBaseURL},
@@ -134,7 +134,7 @@ func main() {
 	notifyHandler := notify.NewHandler(notifySvc, logger)
 	uploadHandler := upload.NewHandler(uploadSvc, logger)
 	smsHandler := sms.NewHandler(smsSvc, logger)
-	configHandler := configmod.NewHandler(configSvc, logger)
+	configHandler := userconfig.NewHandler(configSvc, logger)
 	// L1 stateless read handlers (public).
 	zoneHandler := zone.NewHandler(zone.NewRepository(pool), logger)
 	breedHandler := breed.NewHandler(breed.NewRepository(pool), logger)
