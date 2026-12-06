@@ -1,7 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:followcat/model/gps_info.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/data/app_controller.dart';
+import 'package:followcat/util/nav.dart';
 
 import 'package:followcat/page/chat/chat_bottom_sheet.dart';
 import '../../base_widget/f_tips.dart';
@@ -12,13 +13,24 @@ import '../../network/service/f_service.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/social_store.dart';
 
-class CatFriendsDetailLogic extends GetxController {
-  var petInfo = PetInfo().obs;
+class CatFriendsDetailLogic extends AppController {
+  final ValueNotifier<PetInfo> petInfo = ValueNotifier<PetInfo>(PetInfo());
 
-  var isFollow = false.obs;
-  var friendPetId = ''.obs;
-  var userId = ''.obs;
-  var selectedPetInfoAddress = ''.obs;
+  final ValueNotifier<bool> isFollow = ValueNotifier<bool>(false);
+  final ValueNotifier<String> friendPetId = ValueNotifier<String>('');
+  final ValueNotifier<String> userId = ValueNotifier<String>('');
+  final ValueNotifier<String> selectedPetInfoAddress =
+      ValueNotifier<String>('');
+
+  @override
+  void dispose() {
+    petInfo.dispose();
+    isFollow.dispose();
+    friendPetId.dispose();
+    userId.dispose();
+    selectedPetInfoAddress.dispose();
+    super.dispose();
+  }
 
   @override
   void onInit() async {
@@ -55,9 +67,10 @@ class CatFriendsDetailLogic extends GetxController {
 
   initData() async {
     FLoading.show();
-    friendPetId.value = Get.arguments['petId'];
-    userId.value = Get.arguments['userId'];
-    isFollow.value = Get.arguments['follow'] == 1;
+    final args = Nav.arguments;
+    friendPetId.value = args is Map ? (args['petId'] ?? '') : '';
+    userId.value = args is Map ? (args['userId'] ?? '') : '';
+    isFollow.value = args is Map && args['follow'] == 1;
     petInfo.value =
         await FComposer.compose<PetInfo>(FService.petInfo(friendPetId.value),
                 FRequestCallback(parse: (data) {

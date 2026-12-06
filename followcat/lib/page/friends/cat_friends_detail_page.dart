@@ -4,7 +4,7 @@ import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/util/f_util.dart';
-import 'package:followcat/compat/getx_shim.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../base_widget/f_image.dart';
 import '../../util/f_route.dart';
@@ -39,8 +39,9 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
         builder: (context, _) => Scaffold(
             appBar: FAppBar(title: logic.petInfo.value.name),
             backgroundColor: FColor.white,
-            body: Obx(
-              () => SingleChildScrollView(
+            body: AnimatedBuilder(
+              animation: logic,
+              builder: (context, _) => SingleChildScrollView(
                   child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
