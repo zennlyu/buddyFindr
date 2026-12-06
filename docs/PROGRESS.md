@@ -611,3 +611,13 @@
 | `ae70f37` | `message_page`、`setting_status_default` page/logic、`album_photo_taking_logic`、`find_logic` 的全局 eventBus 订阅原先未保存、页面销毁后仍会响应事件；改用 `SubscriptionTracker.bind/cancelAll`（或已有 subscription 列表）。其余 listen 已确认有取消路径 | analyze 仍为 **0 errors / 0 warnings / 0 infos**；arch/reachable/shim/ui/api_path 全绿 |
 
 **Round 43 结束基线**：App 204 文件、0/0/0；arch 0；reachable 204/204；shim 123/123；ui 462/110/0；后端 18 包全绿。
+
+---
+
+## Round 44 — 2026-12-06 · 开发日志统一英文
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `4f6c154` | 全部 49 条中文 `AppLog` 日志改为英文（聊天/硬件 WebSocket、配对、相册、好友、设置等）。日志是开发向内容，不应依赖用户语言；后端 slog 已是英文 | analyze 仍 0 diagnostics；i18n 基线 **462→213** |
+
+**Round 44 结束基线**：App 204 文件、0/0/0；arch 0；reachable 204/204；shim 123/123；ui **213**/110/0；后端 18 包全绿。
