@@ -1257,3 +1257,13 @@
 - shim 89→85；Obx 29→27；analyze 0。
 
 **APP-01 仍 active**：剩余 27 个 Obx。
+
+---
+
+## Round 102 — 2026-12-06 · APP-01 general 去 Rx
+
+- `GeneralLogic` 改 `AppController`，9 个 Rx 字段改 `ValueNotifier`；
+- 页面 `Obx` → `AnimatedBuilder`，去 shim；
+- shim 85→83；Obx 27→26；analyze 0。
+
+**APP-01 仍 active**：剩余 26 个 Obx。
