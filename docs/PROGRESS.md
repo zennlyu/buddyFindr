@@ -1513,3 +1513,14 @@ SEC-07 的代码侧准备完成；实际数据库回填仍需运维执行。
 - `flutter analyze --fatal-infos` 无问题。
 
 **APP-01 仍 active**：`place` 迁移现在至少有单测+analyze，但仍需设备 UI 冒烟。
+
+---
+
+## Round 125 — 2026-12-06 · BE-02 所有权校验下沉
+
+- user service 的 5 个写操作统一接收 `requesterID, targetID`，在 service 内校验并返回 403；
+- 删除 handler 中重复的 `reqID != targetID` 分支；
+- 新增 service 级 403 单测（profile/password/delete/wifi）；
+- 后端全包绿，gofmt/vet 0；`flutter test` 仍 10 个全绿。
+
+**BE-02 完成**。

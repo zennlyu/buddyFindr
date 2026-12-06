@@ -38,7 +38,7 @@
 | ID | 状态 | 事项 | 证据 | 完成标准 |
 |---|---|---|---|---|
 | BE-01 | done | 统一领域错误 → HTTP 映射（目前 4 种形态，未映射的 403/404 会变 500） | `pet/device mapErr`、`lostpet` 内联 if、`user` 内联 2 分支 | 领域错误使用 `httpserver.AppError` 哨兵；`RespondError` 一处映射；新增表驱动测试  **完成证据**：错误哨兵统一为 `*httpserver.AppError`；删除 pet/device/lostpet 的 mapErr 与 user/social/auth 的内联映射；无效验证码从 500 修正为契约允许的 400。 |
-| BE-02 | todo | 所有权校验下沉到 service（user 在 handler+service 各一份；pet/lostpet 在 service） | `user/handler.go`、`user/service.go` | handler 只传 requesterID；service 单测覆盖 403 |
+| BE-02 | done | 所有权校验下沉到 service | `user/handler.go`、`user/service.go` | **完成证据**：UpdateProfile/UpdatePassword/DeleteAccount/UpdateWifi/UpdateHotspot 统一接收 requesterID/targetID 并在 service 返回 403；handler 重复校验删除；新增 4 个 service 单测 |
 | BE-03 | done | 提取唯一 router 组装点 `httpserver.BuildRouter(deps)`；`main` 与 `test/api/harness` 共用 | `main.go:156-198` ≡ `harness.go:180-207` | 删除 harness 的 mount 复制；集成测试覆盖真实组装  **完成证据**：`internal/app.NewRouter` 成为唯一组装点，main 与 test harness 共用。 |
 | BE-04 | done | 路由 ↔ OpenAPI 双向 parity 测试（机器强制） | 当前 10 缺失 / 3 未记录 | `go test ./internal/contract` 失败即 CI 红  **完成证据**：`test/api/contract_test.go` 白名单棘轮；新增漂移或白名单过期都会红。 |
 | BE-05 | done | 删除 chat/notify 重复的 `Hub`/`Conn` 接口与 4 个 adapter | `chat/service.go` ≡ `notify/service.go`；`main.go` adapters | `Hub`/`Conn` 只存在于 `pkg/ws`；适配器归零  **完成证据**：`pkg/ws.HubAPI` + 类型别名；删除 4 个 adapter。 |
