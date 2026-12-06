@@ -18,7 +18,7 @@
 
 - 所有POST/PUT请求应对请求包体做签名，在请求头中携带头 FC-Sign: $sign
 
-- 签名算法为hex(hmac_md5(secret_key, body))，其中secret_key=6haggb2ys1o216q7nojsptkzn1sasjtu
+- 签名算法为hex(hmac_md5(secret_key, body))，其中secret_key=<REDACTED — rotate and inject via SIGN_SECRET>
 
 ## 测试环境（采用http测试）
 

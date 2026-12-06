@@ -264,7 +264,7 @@ class LoginViewModel extends ChangeNotifier {
 - 模型用 `freezed + json_serializable` 生成
 - 拦截器链：`AuthInterceptor`(Bearer + 401 refresh) → `SignInterceptor`(FC-Sign) → `LogInterceptor` → `ErrorInterceptor`
 
-**⚠️ 安全（P0）：** `f_service.dart` 里硬编码的签名密钥 `6haggb2ys1o216q7nojsptkzn1sasjtu` 与微信/QQ/微博 AppId 必须移除。签名改为后端网关侧或服务端互信；AppId 走构建期注入（`--dart-define`）。
+**⚠️ 安全（P0）：** `f_service.dart` 里硬编码的签名密钥 `<REDACTED — rotate and inject via SIGN_SECRET>` 与微信/QQ/微博 AppId 必须移除。签名改为后端网关侧或服务端互信；AppId 走构建期注入（`--dart-define`）。
 
 ---
 

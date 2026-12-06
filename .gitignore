@@ -1,10 +1,5 @@
 # ============================================================================
-# Flutter .gitignore — STAGED for P1 upgrade (not yet applied)
-# ============================================================================
-# To apply: `cp followcat/.gitignore.staged followcat/.gitignore`
-# Then: `cd followcat && git rm -r --cached build/ backup/ error.txt followcatbackup.iml
-#         android/app/release/ android/app/keystore/ ios/Pods/ && git rm -r --cached android/app/google-services.json`
-# (google-services.json contains project config — keep out of repo, inject via CI)
+# Flutter app .gitignore
 # ============================================================================
 
 # Build artifacts
