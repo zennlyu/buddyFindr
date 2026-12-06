@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/model/user_token.dart';
 import 'package:followcat/network/composer/f_composer.dart';
@@ -12,7 +10,7 @@ import 'package:followcat/compat/getx_shim.dart';
 
 import '../../data/auth_controller.dart';
 import '../../util/f_route.dart';
-import 'package:followcat/core/app_log.dart';
+import 'package:followcat/util/countdown.dart';
 
 class CreateAccountLogic extends GetxController {
   var account = ''.obs;
@@ -20,9 +18,7 @@ class CreateAccountLogic extends GetxController {
   var code = ''.obs;
   var sendText = '${'Send'.tr}'.obs;
   bool canSendCode = true;
-  int codeLength = 60;
 
-  late Timer timer;
   TextEditingController controller = TextEditingController();
 
   //输入框
@@ -91,22 +87,7 @@ class CreateAccountLogic extends GetxController {
         await FComposer.compose(
             FService.emailRegisterSendCode(email.value),
             FRequestCallback(onSuccess: (data) {
-              sendText.value = '$codeLength ${'Second'.tr}';
-              AppLog.d('sendText = ${sendText.value}');
-              timer.cancel();
-              timer = Timer.periodic(Duration(seconds: 1), (timer) {
-                if (codeLength == 0) {
-                  sendText.value = 'send'.tr;
-                  timer.cancel();
-                  codeLength = 60;
-                  canSendCode = true;
-                  timer = null!;
-                } else {
-                  codeLength = codeLength - 1;
-                  sendText.value = '$codeLength ${'Second'.tr}';
-                }
-                AppLog.d('sendText = ${sendText.value}');
-              });
+              _countdown.start();
             }, parse: (data) {
               return data;
             }, onComplete: (d) {
@@ -145,10 +126,18 @@ class CreateAccountLogic extends GetxController {
         }));
   }
 
+  late final Countdown _countdown = Countdown(
+    seconds: 60,
+    onTick: (remaining) => sendText.value = '$remaining ${'Second'.tr}',
+    onFinished: () {
+      sendText.value = 'Send'.tr;
+      canSendCode = true;
+    },
+  );
+
   @override
   void dispose() {
-    timer.cancel();
-    timer = null!;
+    _countdown.cancel();
     super.dispose();
   }
 }

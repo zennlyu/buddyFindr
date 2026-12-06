@@ -16,7 +16,6 @@ class LoginSetPwdLogic extends GetxController {
   var pwd1 = "".obs;
   var pwd2 = "".obs;
   // int type = 0 ; // 1 重设密码 0为修改密码
-  late Timer timer;
   TextEditingController controller = TextEditingController();
   @override
   void onInit() {
@@ -66,8 +65,6 @@ class LoginSetPwdLogic extends GetxController {
 
   @override
   void dispose() {
-    timer.cancel();
-    timer = null!;
     super.dispose();
   }
 }

@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/storage_manager.dart';
 import 'package:followcat/data/auth_controller.dart';
@@ -13,7 +11,7 @@ import 'package:followcat/compat/getx_shim.dart';
 
 import '../../common/f_color.dart';
 import '../../model/zone_info.dart';
-import 'package:followcat/core/app_log.dart';
+import 'package:followcat/util/countdown.dart';
 
 class LoginLogic extends GetxController {
   // var account = 'nml@followcat.us'.obs;
@@ -26,13 +24,20 @@ class LoginLogic extends GetxController {
   var isPwdLogin = false.obs;
   var sendText = '${'Send'.tr}'.obs;
   bool canSendCode = true;
-  int codeLength = 60;
   var code = ''.obs;
   bool loginStatusTip = false;
-  late Timer timer;
   TextEditingController codePwdController = TextEditingController();
   var selectZone = ZoneInfo().obs;
   var zoneList = <ZoneInfo>[].obs;
+
+  late final Countdown _countdown = Countdown(
+    seconds: 60,
+    onTick: (remaining) => sendText.value = '$remaining ${'Second'.tr}',
+    onFinished: () {
+      sendText.value = 'Send'.tr;
+      canSendCode = true;
+    },
+  );
 
   @override
   void onInit() async {
@@ -88,22 +93,7 @@ class LoginLogic extends GetxController {
         await FComposer.compose(
             FService.emailLoginSendCode(account.value),
             FRequestCallback(onSuccess: (data) {
-              sendText.value = '$codeLength ${'Second'.tr}';
-              AppLog.d('sendText = ${sendText.value}');
-              timer.cancel();
-              timer = Timer.periodic(Duration(seconds: 1), (timer) {
-                if (codeLength == 0) {
-                  sendText.value = 'Send'.tr;
-                  timer.cancel();
-                  codeLength = 60;
-                  canSendCode = true;
-                  timer = null!;
-                } else {
-                  codeLength = codeLength - 1;
-                  sendText.value = '$codeLength ${'Second'.tr}';
-                }
-                AppLog.d('sendText = ${sendText.value}');
-              });
+              _countdown.start();
             }, parse: (data) {
               return data;
             }, onComplete: (d) {
@@ -218,8 +208,7 @@ class LoginLogic extends GetxController {
 
   @override
   void dispose() {
-    timer.cancel();
-    timer = null!;
+    _countdown.cancel();
     codePwdController = null!;
     super.dispose();
   }

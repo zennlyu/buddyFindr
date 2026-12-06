@@ -1,21 +1,17 @@
-import 'dart:async';
-
 import 'package:flutter/cupertino.dart';
 import 'package:followcat/compat/getx_shim.dart';
 
 import '../../network/composer/f_composer.dart';
 import '../../network/composer/f_request_callback.dart';
 import '../../network/service/f_service.dart';
-import 'package:followcat/core/app_log.dart';
+import 'package:followcat/util/countdown.dart';
 
 class DelectedAccountLogic extends GetxController {
   var pageController = PageController();
   var textController = TextEditingController();
   var sendText = '${'Send'}'.obs;
   bool canSendCode = true;
-  int codeLength = 60;
   var code = ''.obs;
-  late Timer timer;
 
   popPage(BuildContext context) {
     Navigator.pop(context);
@@ -44,22 +40,7 @@ class DelectedAccountLogic extends GetxController {
         await FComposer.compose(
             FService.delectUserSendCode(),
             FRequestCallback(onSuccess: (data) {
-              sendText.value = '$codeLength ${'Second'.tr}';
-              AppLog.d('sendText = ${sendText.value}');
-              timer.cancel();
-              timer = Timer.periodic(Duration(seconds: 1), (timer) {
-                if (codeLength == 0) {
-                  sendText.value = 'Send'.tr;
-                  timer.cancel();
-                  codeLength = 60;
-                  canSendCode = true;
-                  timer = null!;
-                } else {
-                  codeLength = codeLength - 1;
-                  sendText.value = '$codeLength ${'Second'.tr}';
-                }
-                AppLog.d('sendText = ${sendText.value}');
-              });
+              _countdown.start();
             }, parse: (data) {
               return data;
             }, onComplete: (d) {
@@ -74,10 +55,18 @@ class DelectedAccountLogic extends GetxController {
     }
   }
 
+  late final Countdown _countdown = Countdown(
+    seconds: 60,
+    onTick: (remaining) => sendText.value = '$remaining ${'Second'.tr}',
+    onFinished: () {
+      sendText.value = 'Send'.tr;
+      canSendCode = true;
+    },
+  );
+
   @override
   void dispose() {
-    timer.cancel();
-    timer = null!;
+    _countdown.cancel();
     super.dispose();
   }
 }
