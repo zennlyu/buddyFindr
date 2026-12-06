@@ -1,21 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:oktoast/oktoast.dart';
 
 class FTips {
   static void toast(String title,
-      {int durationTime = 2,
-      Color? backgroundColor,
-      Color? textColor,
-      ToastGravity gravity = ToastGravity.CENTER}) {
+      {int durationTime = 2, bool atBottom = false}) {
     if (title.isEmpty) {
       return;
     }
     showToast(
       title,
-      position: ToastPosition.center,
+      position: atBottom ? ToastPosition.bottom : ToastPosition.center,
       textStyle: const TextStyle(
           fontSize: 14,
           color: Color(0xffffffff),

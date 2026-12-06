@@ -1,7 +1,4 @@
-import 'package:followcat/base_widget/f_tips.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 
 import 'f_request_callback.dart';
 
@@ -10,6 +7,11 @@ import 'f_request_callback.dart';
 /// on any failure. Failures never throw to the caller.
 abstract class FComposer {
   static const String defaultNetworkErrorToast = '网络连接失败，请检查网络后重试';
+
+  /// Injected by the app shell (main.dart) so the transport layer never imports
+  /// widgets. Defaults to no-op for tests.
+  static void Function(String message)? onError;
+  static void Function()? onLoadingDismiss;
 
   static Future<T?> compose<T>(
       Future requestFuture, FRequestCallback<T> callback) async {
@@ -39,7 +41,7 @@ abstract class FComposer {
           : defaultNetworkErrorToast;
       _showError(callback, message);
       callback.onComplete?.call(false);
-      FLoading.dismiss();
+      onLoadingDismiss?.call();
       return null;
     }
 
@@ -68,7 +70,7 @@ abstract class FComposer {
 
   static void _showError(FRequestCallback callback, String message) {
     if (callback.showNetworkErrorToast) {
-      FTips.toast(message, gravity: ToastGravity.BOTTOM);
+      onError?.call(message);
     }
   }
 }

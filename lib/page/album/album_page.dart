@@ -1,6 +1,6 @@
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/network/service/f_service.dart';
+import 'package:followcat/util/media_saver.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 
@@ -112,11 +112,11 @@ class _AlbumPageState extends State<AlbumPage> {
                             ),
                             onPressed: () async {
                               print('sss');
-                              await FService.savePic(FUtil.getUrl(ctrl
-                                      .picList.reversed
-                                      .toList()[ctrl.index.value]
-                                      .path ??
-                                  ''));
+                              await MediaSaver.saveImageToGallery(FUtil.getUrl(
+                                  ctrl.picList.reversed
+                                          .toList()[ctrl.index.value]
+                                          .path ??
+                                      ''));
                             },
                           )),
                           Expanded(

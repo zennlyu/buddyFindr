@@ -1,22 +1,15 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
-import 'dart:typed_data';
 
-import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/core/util/fc_sign.dart';
 import 'package:followcat/data/user_data.dart';
-import 'package:followcat/util/f_util.dart';
 import 'package:followcat/util/firebase_util.dart';
 import 'package:dio/dio.dart';
 import 'package:followcat/core/util/device_id.dart';
 import 'package:followcat/compat/getx_shim.dart' as Get;
-import 'package:image_gallery_saver/image_gallery_saver.dart';
 
 import 'f_service_client.dart';
 import 'f_service_config.dart';
-import 'package:path/path.dart';
-import 'package:path_provider/path_provider.dart';
 
 abstract class FService {
   static final Dio _dio = FServiceClient().dio;
@@ -34,69 +27,8 @@ abstract class FService {
 
   static put(url, {data}) => _dio.put(url, data: data);
 
-  //保存图片到本地相册
-  static savePic(String url) async {
-    if (FUtil.isEmptyString(url)) {
-      return;
-    }
-    url = FUtil.getUrl(url);
-    String name = url.substring(url.lastIndexOf("/") + 1, url.length);
-    FLoading.show();
-    try {
-      var response = await Dio()
-          .get(url, options: Options(responseType: ResponseType.bytes));
-      final result = await ImageGallerySaver.saveImage(
-          Uint8List.fromList(response.data),
-          quality: 60,
-          name: name);
-      if (Platform.isIOS) {
-        if (result) {
-          FTips.toast('Save Success'.tr);
-        } else {
-          FTips.toast('Save Error'.tr);
-        }
-      } else {
-        if (result != null) {
-          FTips.toast('Save Success'.tr);
-        } else {
-          FTips.toast('Save Error'.tr);
-        }
-      }
-      FLoading.dismiss();
-    } catch (e) {
-      FLoading.dismiss();
-    }
-  }
-
-  static getSavePicPath(String url) async {
-    if (FUtil.isEmptyString(url)) {
-      return;
-    }
-    FLoading.show();
-    url = FUtil.getUrl(url);
-    String name = url.substring(url.lastIndexOf("/") + 1, url.length);
-    try {
-      var response = await Dio()
-          .get(url, options: Options(responseType: ResponseType.bytes));
-      Directory documentDirectory = await getApplicationDocumentsDirectory();
-      File file = new File(join(documentDirectory.path, name));
-      if (file.existsSync()) {
-        file.writeAsBytesSync(Uint8List.fromList(response.data));
-      }
-      FLoading.dismiss();
-      return file.path;
-    } catch (e) {
-      FLoading.dismiss();
-      print(e);
-    }
-  }
-
   //邮箱检查去重
   static Future<Response> checkEmail(email) async {
-    if (FUtil.isValidEmail(email)) {
-      FTips.toast('EMail error');
-      return null!;
-    }
     String pid = await DeviceId.platformUid;
     return post('/v1/check_email', data: {"email": email, 'pid': pid});
   }
@@ -116,10 +48,6 @@ abstract class FService {
 
   //邮箱注册
   static Future<Response> emailRegister(user, email, code) async {
-    if (FUtil.isValidEmail(email)) {
-      FTips.toast('EMail error');
-      return null!;
-    }
     String pid = await DeviceId.platformUid;
     return post('/v1/register', data: {
       "email": email,
@@ -131,20 +59,12 @@ abstract class FService {
 
   //注册邮箱发送验证码（无需access_token）
   static Future<Response> emailRegisterSendCode(email) async {
-    if (FUtil.isValidEmail(email)) {
-      FTips.toast('EMail error');
-      return null!;
-    }
     String pid = await DeviceId.platformUid;
     return post('/v1/vcode/register', data: {'pid': pid, 'email': email});
   }
 
   //邮箱登录发送验证码（无需access_token）
   static Future<Response> emailLoginSendCode(email) async {
-    if (FUtil.isValidEmail(email)) {
-      FTips.toast('EMail error');
-      return null!;
-    }
     String pid = await DeviceId.platformUid;
     return post('/v1/vcode/login', data: {'pid': pid, 'email': email});
   }
@@ -164,10 +84,6 @@ abstract class FService {
 
   //用户设置更新邮箱
   static Future<Response> updateUserEmailSendCode(email) async {
-    if (FUtil.isValidEmail(email)) {
-      FTips.toast('EMail error');
-      return null!;
-    }
     String pid = await DeviceId.platformUid;
     return post('/v1/vcode/update_email', data: {
       'pid': pid,
@@ -178,20 +94,12 @@ abstract class FService {
 
   //重置密码发送验证码
   static Future<Response> emailResetUserPwdSendCode(email) async {
-    if (FUtil.isValidEmail(email)) {
-      FTips.toast('EMail error');
-      return null!;
-    }
     String pid = await DeviceId.platformUid;
     return post('/v1/vcode/reset_user_pwd', data: {'pid': pid, 'email': email});
   }
 
   //重置密码发送验证码
   static Future<Response> emailResetUserPwd(email, code, pwd) async {
-    if (FUtil.isValidEmail(email)) {
-      FTips.toast('EMail error');
-      return null!;
-    }
     return post('/v1/reset_user_pwd',
         data: {'vcode': code, 'pwd': pwd, 'email': email});
   }

@@ -7,6 +7,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/config/demo_config.dart';
+import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'package:oktoast/oktoast.dart';
 
@@ -25,6 +26,10 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 
 main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // The transport layer reports failures through these callbacks instead of
+  // importing widgets itself.
+  FComposer.onError = (message) => FTips.toast(message);
+  FComposer.onLoadingDismiss = FLoading.dismiss;
   // Firebase requires platform config (GoogleService-Info.plist / google-services.json)
   // that is absent in demo mode — skip it so the app launches keyless.
   if (!DemoConfig.enabled) {

@@ -23,11 +23,6 @@ const Map<String, Set<String>> knownViolations = {
     'lib/model/chat_info.dart',
     'lib/model/pet_info.dart',
   },
-  // Network layer importing UI widgets (APP-04).
-  'network->ui': {
-    'lib/network/composer/f_composer.dart',
-    'lib/network/service/f_service.dart',
-  },
 };
 
 String normalize(String from, String uri) {
