@@ -31,11 +31,10 @@ class ApiPaths {
   static const vcodeLogin = '/v1/vcode/login';
   static const vcodeResetUserPwd = '/v1/vcode/reset_user_pwd';
   static const vcodeDetach = '/v1/vcode/detach';
-  static const vcodeDeleteUser = '/v1/vcode/delete_user'; // TODO(API-03)
-  static const vcodeDeletePet = '/v1/vcode/delete_pet'; // TODO(API-03)
-  static const vcodeUpdateEmail = '/v1/vcode/update_email'; // TODO(API-03)
-  static const vcodeUpdateAccount =
-      '/v1/vcode/update_user_account'; // TODO(API-03)
+  static const vcodeDeleteUser = '/v1/vcode/delete_user';
+  static const vcodeDeletePet = '/v1/vcode/delete_pet';
+  static const vcodeUpdateEmail = '/v1/vcode/update_email';
+  static const vcodeUpdateAccount = '/v1/vcode/update_user_account';
 
   // ---- static reads ----
   static const zones = '/v1/zones';
@@ -81,14 +80,12 @@ class ApiPaths {
   // ---- pics ----
   static String pics(Object? userid) => '/v1/pics/$userid';
   static String pic(Object? picId) => '/v1/pic/$picId'; // GET only in Go
-  static String picDelete(Object? picId) =>
-      '/v1/pic/$picId'; // TODO(API-03): no Go DELETE route
+  static String picDelete(Object? picId) => '/v1/pic/$picId';
 
   // ---- lost pets ----
   static const lostPublish = '/v1/lost';
   static String lost(Object? petId) => '/v1/lost/$petId';
-  static String lostIsLost(Object? petId) =>
-      '/v1/lost/$petId/is_lost'; // TODO(API-03): no Go route
+  static String lostIsLost(Object? petId) => '/v1/lost/$petId/is_lost';
   static const lostPets = '/v1/lost_pets';
   static const lostCollection = '/v1/lost_collection';
   static String lostCollections(Object? userid) =>
