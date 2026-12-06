@@ -7,10 +7,10 @@ import (
 	"strings"
 )
 
-// Config controls logger behaviour from environment.
+// Config controls logger behaviour. Values are parsed once by configapp.
 type Config struct {
-	Level  string `env:"LOG_LEVEL" envDefault:"info"`
-	Format string `env:"LOG_FORMAT" envDefault:"json"`
+	Level  string
+	Format string
 }
 
 // New builds a *slog.Logger from config.

@@ -39,10 +39,10 @@ type Storage interface {
 	Delete(ctx context.Context, relPath string) error
 }
 
-// Config holds upload configuration.
+// Config holds upload configuration. Values are parsed once by configapp.
 type Config struct {
-	UploadDir string `env:"UPLOAD_DIR" envDefault:"./uploads"`
-	BaseURL   string `env:"UPLOAD_BASE_URL" envDefault:""`
+	UploadDir string
+	BaseURL   string
 }
 
 // Service is the upload business-logic interface.
