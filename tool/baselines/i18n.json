@@ -4,7 +4,6 @@
   "lib/base_widget/image_draw.dart": 5,
   "lib/data/user_data.dart": 2,
   "lib/network/composer/f_composer.dart": 14,
-  "lib/network/interceptor/logging_interceptor.dart": 18,
   "lib/page/album/album_logic.dart": 8,
   "lib/page/album_photo_taking/album_photo_taking_logic.dart": 11,
   "lib/page/cat_lost_main/cat_lost_detail_page.dart": 2,
