@@ -15,6 +15,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/util/nav.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -42,7 +43,9 @@ class _PairWifiPage extends State<PairWifiPage> {
   String cid = "";
   String petId = "";
   String deviceId = "";
-  Map<String, dynamic> p = Get.arguments;
+  Map<String, dynamic> p = Nav.arguments is Map
+      ? Map<String, dynamic>.from(Nav.arguments as Map)
+      : <String, dynamic>{};
   // FRoute.push(FRoute.pairWifi, arguments: p);
 
   inputWifiName(v) {
@@ -53,13 +56,11 @@ class _PairWifiPage extends State<PairWifiPage> {
   void initState() {
     logic.start();
     initConnectivity();
-    if (Get.arguments != null) {
-      cid = Get.arguments['cid'];
-      petId = Get.arguments['pet_id'];
-      deviceId = Get.arguments['device_id'];
-      AppLog.d(
-          "from pairPage: $cid $petId $deviceId ${SessionStore().userToken.userid}");
-    }
+    cid = p['cid'] ?? '';
+    petId = p['pet_id'] ?? '';
+    deviceId = p['device_id'] ?? '';
+    AppLog.d(
+        "from pairPage: $cid $petId $deviceId ${SessionStore().userToken.userid}");
     _connectivitySubscription =
         _connectivity.onConnectivityChanged.listen(_updateConnectionStatus);
 
@@ -340,7 +341,7 @@ class _PairWifiPage extends State<PairWifiPage> {
     await PetStore().loadCollars();
     eventBus.fire(UpdateCollarListEvent());
     // navigate after setup
-    if (Get.arguments != null && Get.arguments['form'] == FRoute.pairWifi) {
+    if (p['form'] == FRoute.pairWifi) {
       // from edit flow
       Get.back();
       Get.back();

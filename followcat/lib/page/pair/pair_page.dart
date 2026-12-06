@@ -10,6 +10,7 @@ import 'package:followcat/util/f_route.dart';
 import 'package:blufi_plugin/blufi_plugin.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/util/nav.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../base_widget/f_appbar.dart';
@@ -50,7 +51,7 @@ class _PairPage extends State<PairPage> {
 
   @override
   void initState() {
-    petId = Get.arguments?['petId'] ?? '';
+    petId = Nav.arguments is Map ? (Nav.arguments as Map)['petId'] ?? '' : '';
     recognizer.onTap = () {
       FRoute.offAndToNamed(FRoute.home);
     };
@@ -203,7 +204,7 @@ class _PairPage extends State<PairPage> {
                     break;
                   case BlufiKey.receiveDeviceCustomData: // activation result
                     FLoading.show();
-                    final args = Get.arguments;
+                    final args = Nav.arguments;
                     final nextRoute = args is Map && args['nextRoute'] != null
                         ? args['nextRoute'] as String
                         : FRoute.pairWifi;

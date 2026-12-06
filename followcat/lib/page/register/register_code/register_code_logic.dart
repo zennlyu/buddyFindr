@@ -7,6 +7,7 @@ import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_util.dart';
 
 import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/util/nav.dart';
 
 class RegisterCodeLogic extends GetxController {
   var zoneInfo = ZoneInfo().obs;
@@ -15,9 +16,12 @@ class RegisterCodeLogic extends GetxController {
   var code = ''.obs;
   @override
   void onInit() {
-    zoneInfo.value = Get.arguments['zone'];
-    phone.value = Get.arguments['phone'];
-    email.value = Get.arguments['email'];
+    final args = Nav.arguments;
+    if (args is Map) {
+      zoneInfo.value = args['zone'];
+      phone.value = args['phone'] ?? '';
+      email.value = args['email'] ?? '';
+    }
     super.onInit();
   }
 

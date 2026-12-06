@@ -3,7 +3,7 @@ import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/pulse_loading.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/model/collar_info.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/util/nav.dart';
 
 class DeviceSoftwareVersionPage extends StatefulWidget {
   const DeviceSoftwareVersionPage({super.key});
@@ -15,7 +15,8 @@ class DeviceSoftwareVersionPage extends StatefulWidget {
 
 class _DeviceSoftwareVersionPageState extends State<DeviceSoftwareVersionPage> {
   bool visible = false;
-  CollarInfo item = Get.arguments;
+  CollarInfo item =
+      Nav.arguments is CollarInfo ? Nav.arguments as CollarInfo : CollarInfo();
 
   @override
   void initState() {

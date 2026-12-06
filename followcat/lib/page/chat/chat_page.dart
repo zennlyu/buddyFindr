@@ -14,7 +14,8 @@ import 'package:followcat/util/f_util.dart';
 import 'package:followcat/util/websocket_manager.dart';
 
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/util/nav.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../base_widget/border_widget.dart';
@@ -55,8 +56,8 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
 
   @override
   void initState() {
-    final args = Get.arguments;
-    if (args != null) {
+    final args = Nav.arguments;
+    if (args is Map) {
       friendPetId = args["friendPetId"];
       friendUserId = args["friendUserId"];
       friendPetAvt = args["friendPetAvt"];

@@ -4,11 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/util/f_route.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/util/nav.dart';
 import 'package:followcat/page/setting_pop_up/setting_pop_up_page.dart';
 
 class SettingCollarPage extends StatelessWidget {
-  final CollarInfo item = Get.arguments;
+  final CollarInfo item =
+      Nav.arguments is CollarInfo ? Nav.arguments as CollarInfo : CollarInfo();
   final timeStamp = DateTime.now().millisecondsSinceEpoch;
 
   SettingCollarPage({super.key}); //时间戳
