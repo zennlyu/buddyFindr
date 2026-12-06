@@ -1061,3 +1061,13 @@
 - Obx 保留；Get.put 39→36；shim 105；analyze 0。
 
 **APP-01 仍 active**：剩余 setting/find/place/friends 等页面。
+
+---
+
+## Round 84 — 2026-12-06 · APP-01 settings 切片
+
+- `SettingPage` 的 controller 从未被使用：删除 `setting_logic.dart` 与 GetBuilder/Get.put/Get.delete；
+- `GeneralPage` 改 Stateful，自持 `GeneralLogic`，`start()`/`close()` + AnimatedBuilder；
+- App 文件 194→193；shim 105→104；Get.put 36→34；analyze 0。
+
+**APP-01 仍 active**：剩余 find/place/friends/pair 等页面。
