@@ -139,7 +139,7 @@ class FRoute {
         name: deviceSoftwareVersion,
         page: () => const DeviceSoftwareVersionPage()),
     GetPage(name: about, page: () => AboutPage()),
-    GetPage(name: general, page: () => GeneralPage()),
+    GetPage(name: general, page: () => const GeneralPage()),
     GetPage(name: help, page: () => const HelpPage()),
     GetPage(name: accountSecurity, page: () => const AccountSecurityPage()),
     GetPage(name: bindEmail, page: () => const BindEmailPage()),

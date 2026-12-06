@@ -8,16 +8,33 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../util/f_route.dart';
 import 'general_logic.dart';
 
-class GeneralPage extends StatelessWidget {
-  final logic = Get.put(GeneralLogic());
+class GeneralPage extends StatefulWidget {
+  const GeneralPage({super.key});
 
-  GeneralPage({super.key});
+  @override
+  State<GeneralPage> createState() => _GeneralPageState();
+}
+
+class _GeneralPageState extends State<GeneralPage> {
+  final GeneralLogic logic = GeneralLogic();
+
+  @override
+  void initState() {
+    super.initState();
+    logic.start();
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<GeneralLogic>(
-        init: GeneralLogic(),
-        builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
             backgroundColor: FColor.white,
             appBar: const FAppBar(title: 'General'),
             body: Obx(
@@ -28,26 +45,26 @@ class GeneralPage extends StatelessWidget {
                   _item('About', '', () {
                     FRoute.push(FRoute.about);
                   }),
-                  _item('Units of Measure'.tr, ctrl.unit.value, () {
+                  _item('Units of Measure'.tr, logic.unit.value, () {
                     FPickers.showUnit(context,
-                        onResult: (v) => ctrl.setUnit(v));
+                        onResult: (v) => logic.setUnit(v));
                   }),
-                  _itemSwitch('Pet Location on Map', ctrl.petOnMap.value, () {
-                    ctrl.setPetOnMap();
+                  _itemSwitch('Pet Location on Map', logic.petOnMap.value, () {
+                    logic.setPetOnMap();
                   }),
                   BottomLine(margin: EdgeInsets.only(left: 20.w, right: 20.w)),
-                  _itemSwitch('Chat Notifications', ctrl.chatNotic.value, () {
-                    ctrl.setChatNotic();
+                  _itemSwitch('Chat Notifications', logic.chatNotic.value, () {
+                    logic.setChatNotic();
                   }),
                   BottomLine(margin: EdgeInsets.only(left: 20.w, right: 20.w)),
                   // _itemSwitch(
-                  //     'Followcat Official Feeds', ctrl.followcatFeeds.value,
+                  //     'Followcat Official Feeds', logic.followcatFeeds.value,
                   //     () {
-                  //   ctrl.setFollowcatFeeds();
+                  //   logic.setFollowcatFeeds();
                   // }),
                   // BottomLine(margin: EdgeInsets.only(left: 20.w, right: 20.w)),
-                  // _itemSwitch('Email Subscription', ctrl.emailSub.value, () {
-                  //   ctrl.setEmailSub();
+                  // _itemSwitch('Email Subscription', logic.emailSub.value, () {
+                  //   logic.setEmailSub();
                   // }),
                   // BottomLine(margin: EdgeInsets.only(left: 20.w, right: 20.w)),
                 ],

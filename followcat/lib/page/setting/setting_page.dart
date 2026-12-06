@@ -14,7 +14,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:followcat/core/event_bus.dart';
 import '../../model/pet_info.dart';
-import 'setting_logic.dart';
 import 'package:followcat/page/setting_status_default/setting_status_default_logic.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/pet_store.dart';
@@ -30,7 +29,6 @@ class SettingPage extends StatefulWidget {
 class _SettingPage extends State<SettingPage> {
   late Function openEndDrawer;
   late String toast;
-  final logic = Get.put(SettingLogic());
   TapGestureRecognizer recognizerLogin = TapGestureRecognizer();
   Color c = const Color(0xff6A6AAF);
   Color c2 = const Color(0xffCCCCFF);
@@ -47,7 +45,6 @@ class _SettingPage extends State<SettingPage> {
 
   @override
   void dispose() {
-    Get.delete<SettingLogic>();
     super.dispose();
   }
 
@@ -77,60 +74,56 @@ class _SettingPage extends State<SettingPage> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<SettingLogic>(
-      init: SettingLogic(),
-      builder: (ctrl) => Scaffold(
-        appBar: FAppBar(
-          title: 'Device'.tr,
-          needLeading: true,
-          actions: [
-            GestureDetector(
-                onTap: () {
-                  widget.openEndDrawer.call();
-                },
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    FImage('assets/icons/cat.png',
-                        width: 42.w,
-                        height: 42.w,
-                        url: PetStore().defaultPetInfo.avt,
-                        radius: 100),
-                    CircularPercentIndicator(
-                      radius: 28.0,
-                      lineWidth: 5.0,
-                      animation: true,
-                      percent: PetStore()
-                              .isNotCollarPet(PetStore().defaultPetInfo.petId)
-                          ? 0
-                          : PetStore().defaultCollarInfo.online != false
-                              ? (PetStore().defaultCollarInfo.battery ?? 0) *
-                                  0.01
-                              : 0,
-                      // percent: ctrl.percent*0.01,
-                      circularStrokeCap: CircularStrokeCap.round,
-                      progressColor: FColor.colorGreenBattery,
-                    ),
-                  ],
-                )),
-            const Padding(padding: EdgeInsets.only(right: 20))
-          ],
-        ),
-        body: RefreshIndicator(
-          onRefresh: () async {
-            await PetStore().loadCollars();
-            eventBus.fire(UpdateCollarListEvent());
-          },
-          child: ListView(children: [
-            const SizedBox(height: 30),
-            ...List.generate(petInfoListLength, (index) => _item(index, ctrl)),
-          ]),
-        ),
+    return Scaffold(
+      appBar: FAppBar(
+        title: 'Device'.tr,
+        needLeading: true,
+        actions: [
+          GestureDetector(
+              onTap: () {
+                widget.openEndDrawer.call();
+              },
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  FImage('assets/icons/cat.png',
+                      width: 42.w,
+                      height: 42.w,
+                      url: PetStore().defaultPetInfo.avt,
+                      radius: 100),
+                  CircularPercentIndicator(
+                    radius: 28.0,
+                    lineWidth: 5.0,
+                    animation: true,
+                    percent: PetStore()
+                            .isNotCollarPet(PetStore().defaultPetInfo.petId)
+                        ? 0
+                        : PetStore().defaultCollarInfo.online != false
+                            ? (PetStore().defaultCollarInfo.battery ?? 0) * 0.01
+                            : 0,
+                    // percent: ctrl.percent*0.01,
+                    circularStrokeCap: CircularStrokeCap.round,
+                    progressColor: FColor.colorGreenBattery,
+                  ),
+                ],
+              )),
+          const Padding(padding: EdgeInsets.only(right: 20))
+        ],
+      ),
+      body: RefreshIndicator(
+        onRefresh: () async {
+          await PetStore().loadCollars();
+          eventBus.fire(UpdateCollarListEvent());
+        },
+        child: ListView(children: [
+          const SizedBox(height: 30),
+          ...List.generate(petInfoListLength, (index) => _item(index)),
+        ]),
       ),
     );
   }
 
-  _item(int index, SettingLogic ctrl) {
+  _item(int index) {
     //绑定项圈列表
     PetInfo petInfo = PetStore().petInfoList[index];
     if (PetStore().isNotCollarPet(petInfo.petId)) {
