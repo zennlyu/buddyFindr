@@ -8,29 +8,29 @@
 
 | ID | 状态 | 事项 | 证据 | 下一步 |
 |---|---|---|---|---|
-| SEC-01 | blocked | 轮换 FC-Sign HMAC secret（Java 时代泄漏）并清理 3 个仓库历史 | `followcat/references/API.md`、`webAPI.md`；`followcat_web/src/config/axios.js`；`docs/history/PROJECT_REVIEW_2026-07.md` | 用户在新环境生成新 secret；`git filter-repo` 清理历史（不可逆，需确认）；当前工作树中的明文已替换为 REDACTED |
+| SEC-01 | doing | 轮换 FC-Sign HMAC secret（Java 时代泄漏）并清理 3 个仓库历史 | `followcat/references/API.md`、`webAPI.md`；`followcat_web/src/config/axios.js`；`docs/history/PROJECT_REVIEW_2026-07.md` | **决策：立即轮换**。工作树已 REDACTED；runbook 见 `docs/SECRET_ROTATION.md`；历史重写需仓库管理员执行 |
 | SEC-03 | doing | `/uploads/*` 访问策略 | `pkg/httpserver/static.go` | **已完成**：禁止目录列举 + nosniff；仍为 public-by-URL（随机 UUID 路径）。**待做**：签名 URL / 私有桶（SEC-04） |
 | SEC-02 | blocked | 轮换 web 端 Mapbox / AMap / FingerprintJS / Google / WeChat 凭据 | `followcat_web` 的 `lostInfo.vue`、`index.html`、`main.js`、`login.vue` | 用户轮换；退役 web 应用后一并失效（ADR-0005） |
-| REPO-01 | blocked | 决定 App/Web 与 umbrella 仓库的关系 | 两目录为独立 git repo，未被上层跟踪；上层 CI 无法构建 App | 在 [ADR-0001](adr/0001-repository-topology.md) 的三方案中选择；推荐 subtree 合并为真正 monorepo |
+| REPO-01 | doing | 决定 App/Web 与 umbrella 仓库的关系 | 两目录为独立 git repo，未被上层跟踪；上层 CI 无法构建 App | **决策：方案 2（subtree）**。ADR-0001 已 accepted；先清 App 二进制，再 `git subtree add`；Web 按 WEB-01 归档 |
 
 ## P0 — 契约/产品决策
 
 | ID | 状态 | 事项 | 证据 | 建议 |
 |---|---|---|---|---|
-| API-01 | blocked | `tag/*`、`tags`、`email/login`、`email/vcode`、`vcode/detach` 契约有、Go 未实现（10 个 operation） | `api/openapi.yaml` vs `ft-backend-go/internal/` | 若无吊牌业务承诺：从 OpenAPI 删除；否则补实现（先写 ADR） |
+| API-01 | doing | `tag/*`、`tags`、`email/login`、`email/vcode`、`vcode/detach` 契约有、Go 未实现（10 个 operation） | `api/openapi.yaml` vs `ft-backend-go/internal/` | **决策：删除**。从 OpenAPI 移除 tag/email 族与相关 schema；保留 `/v1/sn/{tag_id}` 落地跳转 |
 | API-02 | done | 线上存在但未记录的路由 | `device/handler.go`、`cmd/api/main.go` | **完成证据**：OpenAPI 已补 `DELETE /v1/collar/{cid}`、`/healthz`、`/readyz`；`/uploads/*` 是静态文件挂载，单列为 SEC-03 |
-| SEC-04 | todo | 上传文件签名 URL 或私有存储桶（替代 public-by-URL） | `/uploads/*` | 未授权请求无法读取任意上传文件 |
+| SEC-04 | doing | 上传文件签名 URL 或私有存储桶（替代 public-by-URL） | `/uploads/*` | **决策：短期签名 URL**（`exp` + HMAC，本地磁盘）；旧无签名 URL 返回 403；私桶作为后续演进 |
 | SEC-06 | done | 按账号的登录失败锁定 | `internal/auth`、`pkg/ratelimit` | **完成证据**：10 次/15 分钟/账号，超限 429 ACCOUNT_LOCKED，成功登录清零；3 个 handler 单测 |
 | SEC-05 | done | 公共写接口缺少尝试限流 | `pkg/httpserver`、`internal/app` | **完成证据**：60/min/IP+path（可配置），429 RATE_LIMITED；代理头仅在 TRUST_PROXY=true 时信任；Redis 故障 fail-open |
-| API-03 | blocked | App-only 路径/缺失能力 | `followcat/lib/network/service/f_service.dart` | 已修复：上传（uuid + 信封）、`/v1/pics/{userid}`。**仍待决策**：`/v1/check_phone`、`/v1/vcode/{delete_pet,delete_user,update_email,update_user_account}`、`/v1/pet/{id}/gps`、`/v1/lost/{id}/is_lost` —— 补后端或删功能（`DELETE /v1/pic/{id}` 已补齐） |
-| APP-01 | blocked | 决定 Flutter 状态管理终局：shim → 单一 `AppState` + go_router | `provider`/`go_router` 已声明但零引用 | 见 [ADR-0004](adr/0004-app-state-and-routing.md)；建议先做 AppState 再删 registry |
+| API-03 | doing | App-only 路径/缺失能力 | `followcat/lib/network/service/f_service.dart` | **决策：逐条映射到现有 Go 路由；无法映射的 App 调用与路径删除**。先处理 `check_phone`、`vcode/*`、`pet/{id}/gps`、`lost/{id}/is_lost` |
+| APP-01 | doing | Flutter 状态管理终局：shim → 单一 `AppState` + go_router | `provider`/`go_router` 已声明但零引用 | **已批准 ADR-0004**：按 login→home→pet→device→chat 分批迁移；每批删除对应 shim 用法 |
 | APP-PET-01 | done | `defaultCollarInfo` 的「无默认项圈」表示 | `lib/data/pet_store.dart` | **完成证据**：解绑时使用空 `CollarInfo()` 哨兵替代 `null!`；home 改用 `collarList.isEmpty` 判断，无 `null!`/null 比较残留 |
 | APP-FLUTTER-01 | done | Flutter deprecated API 迁移 | `lib/page/place`、`lib/page/find`、`lib/page/home` | **完成证据**：5 处 `setMapStyle` 改为 `GoogleMap.style`，`WillPopScope` 改为 `PopScope`；analyze 无 deprecated 使用 |
 | APP-DROPDOWN-01 | done | `dropdown_search` 的 `null!` 清除语义 | `lib/base_widget/dropdown_search` | **完成证据**：该组件从 main 不可达（无任何外部 import），3 个文件整体删除 |
-| APP-I18N-01 | blocked | 53 个静态 `.tr` key 缺少 zh_CN 翻译（Collar/Reset/Save/Status 等），剩余中文文案 213 处 | `lib/common/language.dart` | 需产品提供翻译后再迁移 |
-| APP-LOC-01 | blocked | 位置权限逻辑疑似反转：`_handlePermission` 在定位服务**开启**时返回 false（登录直接中止），`loginAfter` 在开启时弹出「请打开定位」 | `lib/data/location_service.dart` | 需产品确认「登录是否必须定位」后修正并补测试 |
-| APP-02 | blocked | 删除重复页面（114 对相似页面 / 22 簇） | `my_details` 两套、`setting_status_default*` 三套、`pair`≡`pairFirst` | 产品确认 canonical 页面后删除未路由副本 |
-| WEB-01 | blocked | `followcat_web` 处置 | 9/18 端点后端已不存在；签名写死 `'666'`；2023 年后无提交 | 建议归档只读（ADR-0005），不现代化 |
+| APP-I18N-01 | doing | 53 个静态 `.tr` key 缺少 zh_CN 翻译，剩余中文文案 213 处 | `lib/common/language.dart` | **决策：按最佳实践补齐翻译**，分批把高频用户文案改为 `.tr`；CJK 基线只减不增 |
+| APP-LOC-01 | done | 位置权限逻辑反转 | `lib/data/location_service.dart` | **完成证据**：登录改为 best-effort 申请定位、绝不阻塞；定位关闭仅提示不阻断导航；`currentPosition` 改为可空 + 安全 getter；commit `33a5e1c` |
+| APP-02 | doing | 重复页面去重 | `my_details` 两套、`setting_status_default*` 三套、`pair`≡`pairFirst` | **决策：保留三套注销流程，仅抽取共享「验证码确认」子组件；cat_register 两页保留**（文案/入口不同） |
+| WEB-01 | doing | `followcat_web` 处置 | 9/18 端点后端已不存在；签名写死 `'666'`；2023 年后无提交 | **决策：归档只读**到 `archived/followcat_web`，不构建；README 标注；随后删除 |
 
 ## P1 — 后端（可自主执行）
 
