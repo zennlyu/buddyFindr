@@ -54,8 +54,11 @@ type Config struct {
 	GoogleClientID string `env:"GOOGLE_CLIENT_ID" envDefault:""`
 
 	// Upload
-	UploadDir     string `env:"UPLOAD_DIR" envDefault:"./uploads"`
-	UploadBaseURL string `env:"UPLOAD_BASE_URL" envDefault:""`
+	UploadDir          string        `env:"UPLOAD_DIR" envDefault:"./uploads"`
+	UploadBaseURL      string        `env:"UPLOAD_BASE_URL" envDefault:""`
+	UploadURLSecret    string        `env:"UPLOAD_URL_SECRET" envDefault:""`
+	UploadURLTTL       time.Duration `env:"UPLOAD_URL_TTL" envDefault:"0"`
+	UploadLegacyPublic bool          `env:"UPLOAD_LEGACY_PUBLIC" envDefault:"true"`
 
 	// Tag info redirect (L1: GET /v1/sn/{tag_id} → 302 to <TagInfoBaseURL>/tag/info.html?tag_id=...)
 	TagInfoBaseURL string `env:"TAG_INFO_BASE_URL" envDefault:"https://followcat.me"`

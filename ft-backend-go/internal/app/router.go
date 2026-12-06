@@ -28,6 +28,8 @@ type Deps struct {
 	CORSOrigins        []string
 	AuthVerifier       httpserver.TokenVerifier
 	UploadDir          string
+	UploadURLSecret    string
+	UploadLegacyPublic bool
 
 	// PublicWrites are mounted with FC-Sign (writes) but no auth: login,
 	// register, vcode, sms.
@@ -100,8 +102,8 @@ func NewRouter(d Deps) chi.Router {
 	r.Get("/healthz", health.Liveness)
 	r.Get("/readyz", health.Readiness)
 
-	// Uploaded files are served from UPLOAD_DIR at /uploads/* (no listings).
-	r.Handle("/uploads/*", http.StripPrefix("/uploads/", httpserver.StaticFiles(d.UploadDir)))
+	// Uploaded files are served from UPLOAD_DIR at /uploads/* with exp+sig.
+	r.Handle("/uploads/*", httpserver.StaticFiles(d.UploadDir, d.UploadURLSecret, d.UploadLegacyPublic))
 
 	return r
 }

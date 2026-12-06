@@ -160,7 +160,10 @@ func newHarness(t *testing.T, authRateLimit int, limiter httpserver.RateLimiter)
 	h.SocialSvc = social.NewService(h.SocialRepo)
 	h.ChatSvc = chat.NewService(h.ChatRepo, h.ChatHub)
 	h.NotifySvc = notify.NewService(h.NotifyRepo, h.FCM, h.NotifyHub)
-	h.UploadSvc = upload.NewService(h.UploadStore, upload.Config{UploadDir: "./uploads", BaseURL: ""})
+	h.UploadSvc = upload.NewService(h.UploadStore, upload.Config{
+		UploadDir: "./uploads", BaseURL: "",
+		URLSecret: "test-upload-url-secret",
+	})
 	h.SmsSvc = sms.NewServiceWithEmail(&stubSMSSender{}, &stubEmailSender{}, h.VCode, &stubLimiter{}, sms.RateLimits{
 		PerTargetCooldown: 0, // no cooldown in tests
 		PerTargetDaily:    1000,
@@ -169,12 +172,14 @@ func newHarness(t *testing.T, authRateLimit int, limiter httpserver.RateLimiter)
 
 	// Use the exact production router topology.
 	h.Router = app.NewRouter(app.Deps{
-		Logger:        logger,
-		SignSecret:    SignSecret,
-		AuthVerifier:  authVerifierAdapter{svc: h.AuthSvc},
-		UploadDir:     "./uploads",
-		RateLimiter:   limiter,
-		AuthRateLimit: authRateLimit,
+		Logger:             logger,
+		SignSecret:         SignSecret,
+		AuthVerifier:       authVerifierAdapter{svc: h.AuthSvc},
+		UploadDir:          "./uploads",
+		UploadURLSecret:    "test-upload-url-secret",
+		UploadLegacyPublic: false,
+		RateLimiter:        limiter,
+		AuthRateLimit:      authRateLimit,
 		PublicWrites: []app.Mounter{
 			auth.NewHandler(h.AuthSvc, logger, stubLimiter{}, auth.DefaultLoginPolicy),
 			sms.NewHandler(h.SmsSvc, logger, false),

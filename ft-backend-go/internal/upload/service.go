@@ -15,7 +15,9 @@ import (
 	"mime/multipart"
 	"path"
 	"path/filepath"
+	"strconv"
 	"strings"
+	"time"
 
 	"github.com/FurTrax/ft-backend-go/pkg/httpserver"
 	"github.com/google/uuid"
@@ -44,6 +46,9 @@ type Storage interface {
 type Config struct {
 	UploadDir string
 	BaseURL   string
+	// URLSecret signs public /uploads/* URLs; URLTTL defaults to 1h.
+	URLSecret string
+	URLTTL    time.Duration
 }
 
 // Service is the upload business-logic interface.
@@ -105,7 +110,19 @@ func (s *service) Upload(ctx context.Context, userID int64, category Category, u
 	}
 	// UPLOAD_BASE_URL turns the relative path into an absolute one (e.g. when
 	// files are served by a CDN); empty means "serve from this origin".
-	return AbsoluteURL(s.cfg.BaseURL, webPath), nil
+	// TTL<=0 issues a stable capability URL (no expiry); a positive TTL is
+	// supported for short-lived links.
+	exp := int64(0)
+	if s.cfg.URLTTL > 0 {
+		exp = time.Now().Add(s.cfg.URLTTL).Unix()
+	}
+	sig := httpserver.SignPath(s.cfg.URLSecret, webPath, exp)
+	sep := "?"
+	if strings.Contains(webPath, "?") {
+		sep = "&"
+	}
+	return AbsoluteURL(s.cfg.BaseURL, webPath) + sep +
+		"exp=" + strconv.FormatInt(exp, 10) + "&sig=" + sig, nil
 }
 
 func (s *service) Delete(ctx context.Context, userID int64, category Category, uuidStr string) error {

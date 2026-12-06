@@ -4125,7 +4125,7 @@ components:
       properties:
         path:
           type: string
-          description: 图片完整路径
+          description: 签名 URL（/uploads/...?exp=&sig=）；exp=0 表示不过期
           example: http://139.159.234.184/res/avt/1470672572998750208/2c7f83ab-fbc8-4c2f-aa9f-62c80ae6b09e
     AvatarsResponse:
       type: object

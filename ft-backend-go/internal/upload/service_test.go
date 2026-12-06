@@ -7,11 +7,14 @@ import (
 	"mime/multipart"
 	"net/http/httptest"
 	"net/textproto"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
+	"github.com/FurTrax/ft-backend-go/pkg/httpserver"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"log/slog"
@@ -46,25 +49,31 @@ func makeFileHeader(t *testing.T, filename, content string) *multipart.FileHeade
 func TestService_Upload_ReturnsCleanWebPath(t *testing.T) {
 	tmp := t.TempDir()
 	storage := NewLocalDiskStorage(tmp, slog.Default())
-	svc := NewService(storage, Config{UploadDir: tmp, BaseURL: ""})
+	svc := NewService(storage, Config{UploadDir: tmp, BaseURL: "", URLSecret: "test-secret", URLTTL: time.Hour})
 
 	header := makeFileHeader(t, "kitty.jpg", "image-bytes")
 	relPath, err := svc.Upload(context.Background(), 42, CategoryAvatar, "abc-uuid", header)
 	require.NoError(t, err)
 
 	// Must start with "/uploads/" and never contain "/./" or "//".
-	assert.True(t, strings.HasPrefix(relPath, "/uploads/"), "relPath=%q", relPath)
-	assert.NotContains(t, relPath, "/./")
-	assert.NotContains(t, relPath, "//")
-	assert.NotContains(t, relPath, "..")
+	parsed, err := url.Parse(relPath)
+	require.NoError(t, err)
+	webPath := parsed.Path
+	assert.True(t, strings.HasPrefix(webPath, "/uploads/"), "relPath=%q", relPath)
+	assert.NotContains(t, webPath, "/./")
+	assert.NotContains(t, webPath, "//")
+	assert.NotContains(t, webPath, "..")
+	assert.True(t, strings.HasSuffix(webPath, "avt/42/abc-uuid.jpg"), "webPath=%q", webPath)
+
+	// exp and sig are present and the signature verifies.
+	q := parsed.Query()
+	assert.NotEmpty(t, q.Get("exp"))
+	assert.True(t, httpserver.VerifySignedPath("test-secret", webPath, q.Get("exp"), q.Get("sig")))
 
 	// The on-disk file lives under <uploadDir>/avt/42/abc-uuid.jpg.
 	expectedDisk := filepath.Join(tmp, "avt", "42", "abc-uuid.jpg")
 	_, err = os.Stat(expectedDisk)
 	assert.NoError(t, err, "expected file at %s", expectedDisk)
-
-	// The web path ends with the category/userid/uuid.ext segment.
-	assert.True(t, strings.HasSuffix(relPath, "avt/42/abc-uuid.jpg"), "relPath=%q", relPath)
 }
 
 // TestService_Upload_OverwritesExistingUUID: when a uuid is provided, a second
@@ -72,7 +81,7 @@ func TestService_Upload_ReturnsCleanWebPath(t *testing.T) {
 func TestService_Upload_OverwritesExistingUUID(t *testing.T) {
 	tmp := t.TempDir()
 	storage := NewLocalDiskStorage(tmp, slog.Default())
-	svc := NewService(storage, Config{UploadDir: tmp, BaseURL: ""})
+	svc := NewService(storage, Config{UploadDir: tmp, BaseURL: "", URLSecret: "test-secret", URLTTL: time.Hour})
 
 	const uuid = "same-uuid"
 	h1 := makeFileHeader(t, "first.jpg", "first-bytes")
@@ -95,7 +104,7 @@ func TestService_Upload_OverwritesExistingUUID(t *testing.T) {
 func TestService_Upload_GeneratesUUIDWhenEmpty(t *testing.T) {
 	tmp := t.TempDir()
 	storage := NewLocalDiskStorage(tmp, slog.Default())
-	svc := NewService(storage, Config{UploadDir: tmp, BaseURL: ""})
+	svc := NewService(storage, Config{UploadDir: tmp, BaseURL: "", URLSecret: "test-secret", URLTTL: time.Hour})
 
 	header := makeFileHeader(t, "pic.jpg", "data")
 	relPath, err := svc.Upload(context.Background(), 5, CategoryAvatar, "", header)
@@ -132,4 +141,21 @@ func TestAbsoluteURL(t *testing.T) {
 	assert.Equal(t, "/uploads/avt/1/a.jpg", AbsoluteURL("", "/uploads/avt/1/a.jpg"))
 	assert.Equal(t, "https://res.example.com/uploads/avt/1/a.jpg", AbsoluteURL("https://res.example.com/", "/uploads/avt/1/a.jpg"))
 	assert.Equal(t, "https://res.example.com/uploads/avt/1/a.jpg", AbsoluteURL("https://res.example.com", "/uploads/avt/1/a.jpg"))
+}
+
+// TestService_Upload_StableCapabilityURL: TTL=0 issues a URL that does not expire.
+func TestService_Upload_StableCapabilityURL(t *testing.T) {
+	tmp := t.TempDir()
+	storage := NewLocalDiskStorage(tmp, slog.Default())
+	svc := NewService(storage, Config{UploadDir: tmp, BaseURL: "",
+		URLSecret: "stable-secret", URLTTL: 0})
+
+	header := makeFileHeader(t, "stable.jpg", "bytes")
+	raw, err := svc.Upload(context.Background(), 9, CategoryAvatar, "stable-uuid", header)
+	require.NoError(t, err)
+	parsed, err := url.Parse(raw)
+	require.NoError(t, err)
+	assert.Equal(t, "0", parsed.Query().Get("exp"))
+	assert.True(t, httpserver.VerifySignedPath("stable-secret", parsed.Path,
+		parsed.Query().Get("exp"), parsed.Query().Get("sig")))
 }

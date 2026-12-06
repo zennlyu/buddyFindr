@@ -120,9 +120,16 @@ func main() {
 	deviceSvc := device.NewServiceWithVCode(device.NewRepository(pool), smsSvc, userSvc)
 	// L5-L7: real pgx-backed social repo (Follow/Unfollow/Block/Unblock/List*).
 	socialSvc := social.NewService(social.NewRepository(pool))
+	uploadURLSecret := cfg.UploadURLSecret
+	if uploadURLSecret == "" {
+		uploadURLSecret = cfg.SignSecret
+	}
 	uploadSvc := upload.NewService(
 		upload.NewLocalDiskStorage(cfg.UploadDir, logger),
-		upload.Config{UploadDir: cfg.UploadDir, BaseURL: cfg.UploadBaseURL},
+		upload.Config{
+			UploadDir: cfg.UploadDir, BaseURL: cfg.UploadBaseURL,
+			URLSecret: uploadURLSecret, URLTTL: cfg.UploadURLTTL,
+		},
 	)
 
 	// Chat/notify services (real pgx-backed repos; 修复问题20: offline msgs).
@@ -151,14 +158,16 @@ func main() {
 
 	// 9) The one canonical router topology (shared with test/api).
 	r := app.NewRouter(app.Deps{
-		Logger:        logger,
-		SignSecret:    cfg.SignSecret,
-		CORSOrigins:   cfg.CORSOrigins(),
-		AuthVerifier:  authVerifierAdapter{svc: authSvc},
-		UploadDir:     cfg.UploadDir,
-		RateLimiter:   limiter,
-		AuthRateLimit: cfg.AuthRateLimit,
-		TrustProxy:    cfg.TrustProxy,
+		Logger:             logger,
+		SignSecret:         cfg.SignSecret,
+		CORSOrigins:        cfg.CORSOrigins(),
+		AuthVerifier:       authVerifierAdapter{svc: authSvc},
+		UploadDir:          cfg.UploadDir,
+		UploadURLSecret:    uploadURLSecret,
+		UploadLegacyPublic: cfg.UploadLegacyPublic,
+		RateLimiter:        limiter,
+		AuthRateLimit:      cfg.AuthRateLimit,
+		TrustProxy:         cfg.TrustProxy,
 		HealthChecks: map[string]httpserver.CheckFunc{
 			"postgres": func(ctx context.Context) error { return pool.Ping(ctx) },
 			"redis":    func(ctx context.Context) error { return rdb.Ping(ctx).Err() },
