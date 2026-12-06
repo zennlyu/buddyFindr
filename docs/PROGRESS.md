@@ -1050,3 +1050,14 @@
 - Obx 保留；Get.put 40→39；shim 105；analyze 0。
 
 **APP-01 仍 active**：剩余 register/setting/find 等页面。
+
+---
+
+## Round 83 — 2026-12-06 · APP-01 register 切片
+
+- `RegisterPage`、`RegisterCodePage`、`AccountPage` 自持 controller；
+- `GetBuilder` 改 `AnimatedBuilder`，`ctrl.`→`logic.`；
+- `AccountPage` 从 Stateless 改 Stateful；
+- Obx 保留；Get.put 39→36；shim 105；analyze 0。
+
+**APP-01 仍 active**：剩余 setting/find/place/friends 等页面。
