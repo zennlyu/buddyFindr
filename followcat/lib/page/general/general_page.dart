@@ -2,7 +2,7 @@ import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_pickers.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../util/f_route.dart';
@@ -37,8 +37,9 @@ class _GeneralPageState extends State<GeneralPage> {
         builder: (context, _) => Scaffold(
             backgroundColor: FColor.white,
             appBar: const FAppBar(title: 'General'),
-            body: Obx(
-              () => SingleChildScrollView(
+            body: AnimatedBuilder(
+              animation: logic,
+              builder: (context, _) => SingleChildScrollView(
                   child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

@@ -5,20 +5,22 @@ import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:flutter/foundation.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/data/app_controller.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/session_store.dart';
 
-class GeneralLogic extends GetxController {
-  var message = false.obs;
-  var offical = false.obs;
-  var petOnMap = false.obs;
-  var chatNotic = true.obs;
-  var followcatFeeds = false.obs;
-  var emailSub = false.obs;
-  var alert = false.obs;
-  var lang = ''.obs;
-  var unit = ''.obs;
+class GeneralLogic extends AppController {
+  final ValueNotifier<bool> message = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> offical = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> petOnMap = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> chatNotic = ValueNotifier<bool>(true);
+  final ValueNotifier<bool> followcatFeeds = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> emailSub = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> alert = ValueNotifier<bool>(false);
+  final ValueNotifier<String> lang = ValueNotifier<String>('');
+  final ValueNotifier<String> unit = ValueNotifier<String>('');
 
   setOffical() {
     offical.value = !offical.value;
@@ -63,6 +65,20 @@ class GeneralLogic extends GetxController {
   setUnit(v) {
     unit.value = v;
     updateConf();
+  }
+
+  @override
+  void dispose() {
+    message.dispose();
+    offical.dispose();
+    petOnMap.dispose();
+    chatNotic.dispose();
+    followcatFeeds.dispose();
+    emailSub.dispose();
+    alert.dispose();
+    lang.dispose();
+    unit.dispose();
+    super.dispose();
   }
 
   @override
