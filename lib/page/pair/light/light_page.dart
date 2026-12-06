@@ -6,10 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'light_logic.dart';
-
 class LightPage extends StatelessWidget {
-  final logic = Get.put(LightLogic());
   final TapGestureRecognizer recognizer = TapGestureRecognizer();
 
   LightPage({super.key});

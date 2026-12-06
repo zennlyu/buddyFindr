@@ -140,8 +140,8 @@ class FRoute {
         page: () => const DeviceSoftwareVersionPage()),
     GetPage(name: about, page: () => AboutPage()),
     GetPage(name: general, page: () => GeneralPage()),
-    GetPage(name: help, page: () => HelpPage()),
-    GetPage(name: accountSecurity, page: () => AccountSecurityPage()),
+    GetPage(name: help, page: () => const HelpPage()),
+    GetPage(name: accountSecurity, page: () => const AccountSecurityPage()),
     GetPage(name: bindEmail, page: () => const BindEmailPage()),
     GetPage(
       name: catLostPublish,
