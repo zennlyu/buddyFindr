@@ -734,3 +734,13 @@
 | `e3b04b6` | 新增 `FuzzDecodeJSON`（任意请求体不得 panic）与 `FuzzSignMiddleware`（任意 body/FC-Sign 只能得到 204/400/401/413）；种子语料随普通 `go test` 执行 | 本地 2s fuzz ≈19k 次执行无失败；后端 18 包全绿；gofmt/vet 0 |
 
 **Round 55 结束基线**：后端 18 包全绿；App 199 文件、0/0/0；routes 46；arch 0；reachable 199/199；shim 118/118；ui 213/107/0。
+
+---
+
+## Round 56 — 2026-12-06 · 静态文件穿越回归测试
+
+| 提交（root） | 内容 | 验证 |
+|---|---|---|
+| `1b05334` | `StaticFiles` 测试新增 `../secret.txt` 与 `/%2e%2e/secret.txt` 用例，断言不会返回根目录之外的文件；保留原有 nosniff/目录列表断言 | 后端 18 包全绿；gofmt/vet 0 |
+
+**Round 56 结束基线**：后端 18 包全绿；App 199 文件、0/0/0；routes 46；arch 0；reachable 199/199；shim 118/118；ui 213/107/0。

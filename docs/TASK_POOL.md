@@ -191,3 +191,4 @@
 | DONE-101 | 删除 78 个无引用的翻译 key（language.dart 445→279 行） | followcat `b353417` |
 | DONE-102 | 移除对动态值调用 `.tr`（collar cid/version） | followcat `cbc73c7` |
 | DONE-103 | 新增 DecodeJSON / SignMiddleware fuzz 目标（种子随 go test 执行） | root `e3b04b6` |
+| DONE-104 | 静态文件服务禁止目录穿越（`../`、`%2e%2e`）回归测试 | root `1b05334` |
