@@ -11,9 +11,6 @@ import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/chat_info.dart';
 import 'package:followcat/model/user_pet.dart';
-import 'package:followcat/network/composer/f_composer.dart';
-import 'package:followcat/network/composer/f_request_callback.dart';
-import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:followcat/util/websocket_manager.dart';
@@ -39,7 +36,6 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
   late TextEditingController controller;
   List<UserPet> petList = <UserPet>[];
 
-  bool isFollow = false;
   List<ChatInfo> chatList = [];
   late StreamSubscription sentMsgResultSubscription;
   late StreamSubscription getMsgEventSubscription;
@@ -75,7 +71,6 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
 
     _getMsg();
     _listenChatInfo();
-    init();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       Future.delayed(
           Duration(milliseconds: 100),
@@ -205,51 +200,6 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
     _focusNode.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
-  }
-
-  init() async {
-    // FLoading.show();
-    //获取关注列表
-    // petList = await FComposer.compose<List<UserPet>>(FService.followList(),
-    //         FRequestCallback(parse: (data) {
-    //       return UserPet.listFromJson(data['list']);
-    //     })) ??
-    //     [];
-    // //判断是否关注
-    // if (petList
-    //     .map((element) => element.petId)
-    //     .toList()
-    //     .contains(logic.friendPetId)) {
-    //   isFollow = true;
-    // }
-    // setState(() {});
-    // FLoading.dismiss();
-  }
-
-  //关注
-  follow() async {
-    FLoading.show();
-    if (isFollow) {
-      await FComposer.compose(
-          FService.deleteFollow(logic.friendPetId),
-          FRequestCallback(onSuccess: (d) {
-            isFollow = false;
-            setState(() {});
-          }, parse: (data) {
-            return data;
-          }));
-    } else {
-      await FComposer.compose(
-          FService.follow(logic.friendPetId),
-          FRequestCallback(onSuccess: (d) {
-            isFollow = true;
-            setState(() {});
-          }, parse: (data) {
-            return data;
-          }));
-    }
-    logic.updateFollow(isFollow);
-    FLoading.dismiss();
   }
 
   @override

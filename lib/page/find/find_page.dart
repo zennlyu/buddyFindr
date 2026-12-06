@@ -1,11 +1,6 @@
-import 'dart:async';
-
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/data/user_data.dart';
-import 'package:followcat/model/pic_info.dart';
-import 'package:followcat/network/composer/f_composer.dart';
-import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -14,10 +9,6 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:udp/udp.dart';
 
-import '../../base_widget/f_tips.dart';
-import '../../network/composer/f_request_callback.dart';
-
-import '../../util/f_util.dart';
 import 'find_logic.dart';
 import 'package:followcat/core/app_log.dart';
 
@@ -36,9 +27,6 @@ class FindPage extends StatefulWidget {
 // class _FindPage extends State<FindPage> with AutomaticKeepAliveClientMixin {
 class _FindPage extends State<FindPage> {
   late int flash;
-  int pngTimerNum = 0;
-  late Timer pngTimer;
-  var picInfo = PicInfo().obs; //抓拍图片
 
   final logic = Get.put(FindLogic());
 
@@ -63,7 +51,7 @@ class _FindPage extends State<FindPage> {
     return GetBuilder<FindLogic>(
       init: FindLogic(),
       builder: (ctrl) => Scaffold(
-        backgroundColor: true ? Colors.black : Colors.white,
+        backgroundColor: Colors.black,
         body: UserData().isNotCollarPet(UserData().defaultPetInfo.petId)
             ? Center(
                 child: Text(
@@ -374,14 +362,6 @@ class _FindPage extends State<FindPage> {
     );
   }
 
-  Widget _typeHotSpotHotspotItem(FindType type, FindLogic ctrl, String svg,
-      BuildContext context, bool isOnline) {
-    return GestureDetector(
-      child: FSvgImage('assets/icons/commusearch_on.svg'),
-      onTap: () {},
-    );
-  }
-
   Widget _typeHotSpotVoiceItem(FindLogic ctrl, BuildContext context) {
     return GestureDetector(
       child: FSvgImage(
@@ -413,52 +393,5 @@ class _FindPage extends State<FindPage> {
         ctrl.caller = 2;
       },
     );
-  }
-
-  //拍照
-  snapshot({flash}) async {
-    return;
-    picInfo.value = PicInfo();
-    try {
-      FLoading.show();
-      String picId = await FComposer.compose(
-          FService.snapshot(UserData().defaultCollarInfo.cid, flash: flash),
-          FRequestCallback(
-              onSuccess: (data) async {},
-              parse: (data) {
-                if (data != null) return data['picId'];
-                return null!;
-              }));
-      pngTimer.cancel();
-      pngTimer = null!;
-      pngTimerNum = 0;
-      await Future.delayed(Duration(seconds: 4), () async {
-        pngTimer = Timer.periodic(Duration(seconds: 2), (timer) async {
-          if (pngTimerNum < 8 && FUtil.isEmptyString(picInfo.value.path!)) {
-            pngTimerNum += 2;
-            picInfo.value = await FComposer.compose<PicInfo>(
-                    FService.getPic(picId),
-                    FRequestCallback(
-                        onSuccess: (data) async {},
-                        showNetworkErrorToast: false,
-                        parse: (data) {
-                          return PicInfo.fromJson(data);
-                        })) ??
-                PicInfo();
-          } else {
-            AppLog.d(
-                '拍照到获取到照片时间 = ${pngTimerNum + 4}秒 picInfo = ${FUtil.isEmptyString(picInfo.value.path!) ? '获取不到照片' : '获取到照片'}');
-            if (FUtil.isEmptyString(picInfo.value.path!)) {
-              FTips.toast('Photo taking failed'.tr);
-            }
-            FLoading.dismiss();
-            pngTimer.cancel();
-            pngTimer = null!;
-            pngTimerNum = 0;
-          }
-        });
-        // update();
-      });
-    } catch (e) {}
   }
 }
