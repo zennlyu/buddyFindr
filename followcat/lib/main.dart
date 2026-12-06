@@ -1,18 +1,14 @@
-import 'package:followcat/util/f_route.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'app.dart';
 import 'package:followcat/core/config/demo_config.dart';
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:oktoast/oktoast.dart';
 
-import 'common/language.dart';
 import 'common/storage_manager.dart';
-import 'common/theme.dart';
 import 'data/app_state.dart';
 import 'data/breed_catalog.dart';
 import 'data/auth_controller.dart';
@@ -65,15 +61,6 @@ main() async {
         builder: (context, child) => OKToast(
             child: AnimatedBuilder(
                 animation: AppState(),
-                builder: (context, _) => GetMaterialApp(
-                      debugShowCheckedModeBanner: false,
-                      title: 'FOLLOWCAT',
-                      theme: amsTheme,
-                      translations: Language(),
-                      locale: Language.getLocale(),
-                      initialRoute: FRoute.splash,
-                      getPages: FRoute.getPages,
-                      builder: EasyLoading.init(),
-                    )))),
+                builder: (context, _) => const FollowCatApp()))),
   );
 }

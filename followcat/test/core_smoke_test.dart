@@ -3,19 +3,13 @@
 // delegation (which used to recurse forever) and the token wire format without
 // booting the Flutter engine.
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/data/app_ui_state.dart';
 import 'package:followcat/data/breed_catalog.dart';
 import 'package:followcat/data/auth_controller.dart';
 import 'package:followcat/model/user_token.dart';
 import 'package:followcat/util/firebase_util.dart';
 import 'package:followcat/util/websocket_manager.dart';
-
-class _CounterController extends GetxController {
-  int value = 0;
-}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -28,14 +22,6 @@ void main() {
     expect(
         identical(CollarWebSocketManager(), CollarWebSocketManager()), isTrue);
     expect(identical(FirebaseUtil(), FirebaseUtil()), isTrue);
-  });
-
-  test('Get facade delegates instead of recursing', () {
-    final controller = _CounterController();
-    expect(Get.put<_CounterController>(controller), same(controller));
-    expect(Get.find<_CounterController>(), same(controller));
-    Get.delete<_CounterController>();
-    expect(() => Get.find<_CounterController>(), throwsA(isA<FlutterError>()));
   });
 
   test('UserToken reads and writes the contract wire names', () {

@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:followcat/page/about/about_page.dart';
 import 'package:followcat/page/account_security/account_security_page.dart';
 import 'package:followcat/page/album/album_page.dart';
@@ -30,7 +31,7 @@ import 'package:followcat/page/splash_page.dart';
 import 'package:followcat/page/cat_lost_publish/cat_lost_publish_page.dart';
 import 'package:followcat/page/setting_cellular/setting_cellular_page.dart';
 import 'package:followcat/page/device_rename/device_rename.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/util/nav.dart';
 
 import '../page/Rescue/rescue_page.dart';
 import '../page/account_security/account_edit_page.dart';
@@ -46,6 +47,14 @@ import '../page/login/login_create_account_page.dart';
 import '../page/login/login_setpwd_page.dart';
 import '../page/pair/pair_wifi_first/pair_wifi_first_page.dart';
 import '../page/pet_profile_picker/pet_profile_picker_page.dart';
+
+/// A named page understood by [FollowCatApp]'s GoRouter.
+class FRouteDef {
+  const FRouteDef({required this.name, required this.page});
+
+  final String name;
+  final Widget Function() page;
+}
 
 class FRoute {
   static const String login = '/login';
@@ -109,89 +118,90 @@ class FRoute {
   static const String petProfilePickerPage = '/petProfilePickerPage';
   static const String officialChatPage = '/officialchatPage';
 
-  static List<GetPage> getPages = [
-    GetPage(name: splash, page: () => const SplashPage()),
-    GetPage(name: login, page: () => const LoginPage()),
-    GetPage(name: register, page: () => const RegisterPage()),
-    GetPage(name: registerCode, page: () => const RegisterCodePage()),
-    GetPage(name: forgotPassword, page: () => const ForgotPasswordPage()),
-    GetPage(name: resetPassword, page: () => const ResetPasswordPage()),
-    GetPage(name: home, page: () => const HomePage()),
-    GetPage(name: catInfo, page: () => const CatInfoPage()),
-    GetPage(name: pair, page: () => const PairPage()),
-    GetPage(name: pairWifi, page: () => const PairWifiPage()),
-    GetPage(name: pairWifiFirst, page: () => const PairWifiFirstPage()),
-    GetPage(name: light, page: () => LightPage()),
-    GetPage(name: changeWifi, page: () => const ChangeWifiPage()),
-    GetPage(name: catRegister, page: () => const CatRegisterPage()),
-    GetPage(name: catUserRegister, page: () => const UserCatRegisterPage()),
-    GetPage(name: account, page: () => const AccountPage()),
-    GetPage(name: catDetail, page: () => const CatDetailPage()),
-    GetPage(name: otherCatDetail, page: () => const OtherCatDetailPage()),
-    GetPage(name: album, page: () => const AlbumPage()),
-    GetPage(name: albumPhotoTaking, page: () => const AlbumPhotoTakingPage()),
-    GetPage(name: otherAllCatInfo, page: () => const OtherAllCatInfoPage()),
-    GetPage(name: setting, page: () => SettingPage(() => {})),
-    GetPage(name: settingCellular, page: () => const SettingCellularPage()),
-    GetPage(name: dashBoard, page: () => const DashBoard()),
-    GetPage(name: deviceRename, page: () => const DeviceRenamePage()),
-    GetPage(
+  static List<FRouteDef> getPages = [
+    FRouteDef(name: splash, page: () => const SplashPage()),
+    FRouteDef(name: login, page: () => const LoginPage()),
+    FRouteDef(name: register, page: () => const RegisterPage()),
+    FRouteDef(name: registerCode, page: () => const RegisterCodePage()),
+    FRouteDef(name: forgotPassword, page: () => const ForgotPasswordPage()),
+    FRouteDef(name: resetPassword, page: () => const ResetPasswordPage()),
+    FRouteDef(name: home, page: () => const HomePage()),
+    FRouteDef(name: catInfo, page: () => const CatInfoPage()),
+    FRouteDef(name: pair, page: () => const PairPage()),
+    FRouteDef(name: pairWifi, page: () => const PairWifiPage()),
+    FRouteDef(name: pairWifiFirst, page: () => const PairWifiFirstPage()),
+    FRouteDef(name: light, page: () => LightPage()),
+    FRouteDef(name: changeWifi, page: () => const ChangeWifiPage()),
+    FRouteDef(name: catRegister, page: () => const CatRegisterPage()),
+    FRouteDef(name: catUserRegister, page: () => const UserCatRegisterPage()),
+    FRouteDef(name: account, page: () => const AccountPage()),
+    FRouteDef(name: catDetail, page: () => const CatDetailPage()),
+    FRouteDef(name: otherCatDetail, page: () => const OtherCatDetailPage()),
+    FRouteDef(name: album, page: () => const AlbumPage()),
+    FRouteDef(name: albumPhotoTaking, page: () => const AlbumPhotoTakingPage()),
+    FRouteDef(name: otherAllCatInfo, page: () => const OtherAllCatInfoPage()),
+    FRouteDef(name: setting, page: () => SettingPage(() => {})),
+    FRouteDef(name: settingCellular, page: () => const SettingCellularPage()),
+    FRouteDef(name: dashBoard, page: () => const DashBoard()),
+    FRouteDef(name: deviceRename, page: () => const DeviceRenamePage()),
+    FRouteDef(
         name: deviceSoftwareVersion,
         page: () => const DeviceSoftwareVersionPage()),
-    GetPage(name: about, page: () => const AboutPage()),
-    GetPage(name: general, page: () => const GeneralPage()),
-    GetPage(name: help, page: () => const HelpPage()),
-    GetPage(name: accountSecurity, page: () => const AccountSecurityPage()),
-    GetPage(name: bindEmail, page: () => const BindEmailPage()),
-    GetPage(
+    FRouteDef(name: about, page: () => const AboutPage()),
+    FRouteDef(name: general, page: () => const GeneralPage()),
+    FRouteDef(name: help, page: () => const HelpPage()),
+    FRouteDef(name: accountSecurity, page: () => const AccountSecurityPage()),
+    FRouteDef(name: bindEmail, page: () => const BindEmailPage()),
+    FRouteDef(
       name: catLostPublish,
       page: () => const CatLostPublishPage(),
     ),
-    GetPage(name: settingCollar, page: () => SettingCollarPage()),
-    GetPage(name: catLostMain, page: () => const CatLostDetailPage()),
-    GetPage(name: rescuePage, page: () => const RescuePage()),
-    GetPage(name: catFriendsPage, page: () => const CatFriendsPage()),
-    GetPage(name: locationSelected, page: () => const LocationSelectedPage()),
-    GetPage(name: accountEditPage, page: () => const AccountEditPage()),
-    GetPage(
+    FRouteDef(name: settingCollar, page: () => SettingCollarPage()),
+    FRouteDef(name: catLostMain, page: () => const CatLostDetailPage()),
+    FRouteDef(name: rescuePage, page: () => const RescuePage()),
+    FRouteDef(name: catFriendsPage, page: () => const CatFriendsPage()),
+    FRouteDef(name: locationSelected, page: () => const LocationSelectedPage()),
+    FRouteDef(name: accountEditPage, page: () => const AccountEditPage()),
+    FRouteDef(
         name: catFriendsDetailPage, page: () => const CatFriendsDetailPage()),
-    GetPage(name: chatPage, page: () => const ChatPage()),
-    GetPage(name: officialChatPage, page: () => const OfficialChatPage()),
-    GetPage(name: createAccountPage, page: () => const CreateAccountPage()),
-    GetPage(
+    FRouteDef(name: chatPage, page: () => const ChatPage()),
+    FRouteDef(name: officialChatPage, page: () => const OfficialChatPage()),
+    FRouteDef(name: createAccountPage, page: () => const CreateAccountPage()),
+    FRouteDef(
         name: createAccountSetPwdPage,
         page: () => const CreateAccountSetPwdPage()),
-    GetPage(name: myDetailPage, page: () => const MyDetailPage()),
-    GetPage(name: myDetailPreviewPage, page: () => const MyDetailPreviewPage()),
-    GetPage(
+    FRouteDef(name: myDetailPage, page: () => const MyDetailPage()),
+    FRouteDef(
+        name: myDetailPreviewPage, page: () => const MyDetailPreviewPage()),
+    FRouteDef(
         name: petProfilePickerPage, page: () => const PetProfilePickerPage()),
   ];
 
   static push(String name, {arguments, Function? result}) {
-    Get.toNamed(name, arguments: arguments).then((value) {
+    Nav.toNamed(name, arguments: arguments).then((value) {
       result?.call(value);
     });
   }
 
   static offNamed(String name, {arguments, Function? result}) {
-    Get.offNamed(name, arguments: arguments).then((value) {
+    Nav.offNamed(name, arguments: arguments).then((value) {
       result?.call(value);
     });
   }
 
   static offAllNamed(String name, {arguments, Function? result}) {
-    Get.offAllNamed(name, arguments: arguments).then((value) {
+    Nav.offAllNamed(name, arguments: arguments).then((value) {
       result?.call(value);
     });
   }
 
   static offAndToNamed(String name, {arguments, Function? result}) {
-    Get.offAndToNamed(name, arguments: arguments).then((value) {
+    Nav.offAndToNamed(name, arguments: arguments).then((value) {
       result?.call(value);
     });
   }
 
   static offAll(String name) {
-    Get.offAllNamed(name);
+    Nav.offAllNamed(name);
   }
 }

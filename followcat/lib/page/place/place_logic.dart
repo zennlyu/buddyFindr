@@ -25,7 +25,8 @@ import '../../util/event_bus_action.dart';
 import '../../util/f_route.dart';
 import '../../util/f_util.dart';
 import 'package:flutter/cupertino.dart' hide Image;
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/data/app_controller.dart';
+import 'package:followcat/data/observable.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart'
     hide Cluster, ClusterManager;
 
@@ -37,52 +38,60 @@ import 'package:followcat/data/social_store.dart';
 import 'package:followcat/data/location_service.dart';
 import 'package:followcat/data/pet_store.dart';
 
-class PlaceLogic extends GetxController with SubscriptionTracker {
+class PlaceLogic extends AppController with SubscriptionTracker {
   //地图相关
   // var pinPillPosition = (-300.0).obs;
-  var catInfo = <Widget>[].obs;
+  final ObservableList<Widget> catInfo = ObservableList<Widget>();
 
-  var markersChat = <MarkerId, Marker>{}.obs;
-  var markersHelp = <MarkerId, Marker>{}.obs;
-  var polylines = <PolylineId, Polyline>{}.obs;
-  var hospital = false.obs;
-  var chat = true.obs;
-  var help = true.obs;
-  var focusing = false.obs;
-  var petList = <PetInfo>[].obs;
-  var gpsInfo = GPSInfo().obs;
-  var lostGpsInfo = LostPetGpsInfo().obs;
+  final ObservableMap<MarkerId, Marker> markersChat =
+      ObservableMap<MarkerId, Marker>();
+  final ObservableMap<MarkerId, Marker> markersHelp =
+      ObservableMap<MarkerId, Marker>();
+  final ObservableMap<PolylineId, Polyline> polylines =
+      ObservableMap<PolylineId, Polyline>();
+  final Observable<bool> hospital = Observable<bool>(false);
+  final Observable<bool> chat = Observable<bool>(true);
+  final Observable<bool> help = Observable<bool>(true);
+  final Observable<bool> focusing = Observable<bool>(false);
+  final ObservableList<PetInfo> petList = ObservableList<PetInfo>();
+  final Observable<GPSInfo> gpsInfo = Observable<GPSInfo>(GPSInfo());
+  final Observable<LostPetGpsInfo> lostGpsInfo =
+      Observable<LostPetGpsInfo>(LostPetGpsInfo());
   var defaultGpsInfo = GPSInfo();
-  var allGpsInfo = <GPSInfo>[].obs;
-  var allHelpGpsInfo = <LostPetGpsInfo>[].obs;
-  var selectId = ''.obs;
-  var infoList = <Widget>[].obs;
+  final ObservableList<GPSInfo> allGpsInfo = ObservableList<GPSInfo>();
+  final ObservableList<LostPetGpsInfo> allHelpGpsInfo =
+      ObservableList<LostPetGpsInfo>();
+  final Observable<String> selectId = Observable<String>('');
+  final ObservableList<Widget> infoList = ObservableList<Widget>();
   bool isFirstStart = false;
 
   List<Place> lostPetItems = [];
   List<Place> nearPetItems = [];
 
-  var polyGpsList = <Gps>[].obs;
-  var openSearch = false.obs;
-  var animalType = <AnimalType>[].obs; //选择的类型
-  var id = ''.obs;
-  var showSelectedInfo = false.obs; //显示卡片
-  var openFindLoveMode = 0.obs; //打开配种模式
-  var selectedPetInfo = PetInfo().obs; //卡片显示的资料Model
-  var selectedPetInfoAddress = "".obs;
-  var lostPetInfoLostTs = 0.obs;
-  var mapDisplayModeIndex = 0.obs; //地图头部三个标签
-  var dateOfIndex = 0.obs;
-  var stepNum = "0".obs;
-  var genderStr = "".obs;
-  var timerDate = TimePickerModel().obs;
+  final ObservableList<Gps> polyGpsList = ObservableList<Gps>();
+  final Observable<bool> openSearch = Observable<bool>(false);
+  final ObservableList<AnimalType> animalType =
+      ObservableList<AnimalType>(); //选择的类型
+  final Observable<String> id = Observable<String>('');
+  final Observable<bool> showSelectedInfo = Observable<bool>(false); //显示卡片
+  final Observable<int> openFindLoveMode = Observable<int>(0); //打开配种模式
+  final Observable<PetInfo> selectedPetInfo =
+      Observable<PetInfo>(PetInfo()); //卡片显示的资料Model
+  final Observable<String> selectedPetInfoAddress = Observable<String>("");
+  final Observable<int> lostPetInfoLostTs = Observable<int>(0);
+  final Observable<int> mapDisplayModeIndex = Observable<int>(0); //地图头部三个标签
+  final Observable<int> dateOfIndex = Observable<int>(0);
+  final Observable<String> stepNum = Observable<String>("0");
+  final Observable<String> genderStr = Observable<String>("");
+  final Observable<TimePickerModel> timerDate =
+      Observable<TimePickerModel>(TimePickerModel());
 
   List<LostPetGpsInfo> collectionLostPetInfoItem = [];
 
   List<UserPet> followList = [];
 
-  var followPetStatus = false.obs;
-  var collectionLostStatus = false.obs;
+  final Observable<bool> followPetStatus = Observable<bool>(false);
+  final Observable<bool> collectionLostStatus = Observable<bool>(false);
 
   Map<String, BitmapDescriptor> iconMap = {};
   Map<String, BitmapDescriptor> iconLostMap = {};
@@ -91,17 +100,19 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   double _petLo = 0.0;
   double _petLa = 0.0;
 
-  var isTouchMySelf = false.obs;
+  final Observable<bool> isTouchMySelf = Observable<bool>(false);
 
   late ClusterManager manager;
   Set<Marker> markers = {};
-  var markersMain = <MarkerId, Marker>{}.obs;
+  final ObservableMap<MarkerId, Marker> markersMain =
+      ObservableMap<MarkerId, Marker>();
 
   List<Place> items = [];
   CameraPosition parisCameraPosition =
       const CameraPosition(target: LatLng(48.856613, 2.352222), zoom: 12.0);
 
-  var generatedMapMarkers = <MarkerId, Marker>{}.obs;
+  final ObservableMap<MarkerId, Marker> generatedMapMarkers =
+      ObservableMap<MarkerId, Marker>();
 
   final Map<int, String> tracktType = {
     0: "Last Day",

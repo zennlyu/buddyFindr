@@ -4,12 +4,12 @@
 // Guards three failure modes that used to exist:
 //   1. a route constant nobody navigates to (dead screen),
 //   2. two constants sharing one path,
-//   3. a GetPage entry whose name is not a declared constant (or vice versa).
+//   3. a FRouteDef entry whose name is not a declared constant (or vice versa).
 
 import 'dart:io';
 
 final _constRe = RegExp(r"static const String (\w+) = '([^']*)';");
-final _pageRe = RegExp(r'GetPage\(\s*name:\s*(\w+)');
+final _pageRe = RegExp(r'FRouteDef\(\s*name:\s*(\w+)');
 
 void main() {
   final routeFile = File('lib/util/f_route.dart');
@@ -49,10 +49,10 @@ void main() {
     problems.add('duplicate path: $d');
   }
   for (final name in declared) {
-    if (!pages.contains(name)) problems.add('no GetPage for $name');
+    if (!pages.contains(name)) problems.add('no FRouteDef for $name');
   }
   for (final name in pages) {
-    if (!declared.contains(name)) problems.add('GetPage uses unknown $name');
+    if (!declared.contains(name)) problems.add('FRouteDef uses unknown $name');
   }
   for (final name in declared) {
     if (!referenced.contains(name)) problems.add('route $name has no caller');
