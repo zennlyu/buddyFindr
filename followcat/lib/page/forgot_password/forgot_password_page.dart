@@ -17,13 +17,25 @@ class ForgotPasswordPage extends StatefulWidget {
 }
 
 class _ForgotPasswordPage extends State<ForgotPasswordPage> {
-  final logic = Get.put(ForgotPasswordLogic());
+  final ForgotPasswordLogic logic = ForgotPasswordLogic();
+
+  @override
+  void initState() {
+    super.initState();
+    logic.start();
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<ForgotPasswordLogic>(
-      init: ForgotPasswordLogic(),
-      builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+      animation: logic,
+      builder: (context, _) => Scaffold(
         backgroundColor: FColor.white,
         appBar: FAppBar(title: 'Set Password'.tr),
         body: SingleChildScrollView(
@@ -60,7 +72,7 @@ class _ForgotPasswordPage extends State<ForgotPasswordPage> {
                           color: FColor.borderBg),
                       child: TextFormField(
                         textAlign: TextAlign.left,
-                        obscureText: ctrl.eye.value,
+                        obscureText: logic.eye.value,
                         decoration: InputDecoration(
                             border: InputBorder.none,
                             focusedBorder: InputBorder.none,
@@ -73,7 +85,7 @@ class _ForgotPasswordPage extends State<ForgotPasswordPage> {
                             ),
                             suffixIcon: GestureDetector(
                               onTap: () {
-                                ctrl.clickEye();
+                                logic.clickEye();
                               },
                               child: Padding(
                                 padding:
@@ -83,7 +95,7 @@ class _ForgotPasswordPage extends State<ForgotPasswordPage> {
                                   height: 20,
                                   child: FSvgImage(
                                     'assets/icons_v2.1/pwd_eyes.svg',
-                                    color: ctrl.eye.value
+                                    color: logic.eye.value
                                         ? FColor.color9
                                         : FColor.textClick,
                                   ),
@@ -123,16 +135,16 @@ class _ForgotPasswordPage extends State<ForgotPasswordPage> {
                         GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: () {
-                            ctrl.sendCode();
+                            logic.sendCode();
                           },
                           child: Container(
                             padding: const EdgeInsets.only(left: 20, right: 10),
                             width: 80,
                             // alignment: Alignment.center,
-                            child: Text(ctrl.sendText.value,
+                            child: Text(logic.sendText.value,
                                 textAlign: TextAlign.right,
                                 style: FStyle.getBTS(14.sp,
-                                    color: ctrl.sendText.value == "Send"
+                                    color: logic.sendText.value == "Send"
                                         ? FColor.colorBlue4D5DFA
                                         : FColor.colorGrayB2B2B2)),
                           ),
@@ -148,7 +160,7 @@ class _ForgotPasswordPage extends State<ForgotPasswordPage> {
                     color: FColor.colorBlue4D5DFA,
                     title: 'OK'.tr,
                     onTap: () {
-                      ctrl.forgotPassword();
+                      logic.forgotPassword();
                     },
                   ),
                 ],

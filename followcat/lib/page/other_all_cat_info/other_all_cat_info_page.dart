@@ -9,16 +9,33 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'other_all_cat_info_logic.dart';
 import 'package:followcat/common/f_color.dart';
 
-class OtherAllCatInfoPage extends StatelessWidget {
-  final logic = Get.put(OtherAllCatInfoLogic());
+class OtherAllCatInfoPage extends StatefulWidget {
+  const OtherAllCatInfoPage({super.key});
 
-  OtherAllCatInfoPage({super.key});
+  @override
+  State<OtherAllCatInfoPage> createState() => _OtherAllCatInfoPageState();
+}
+
+class _OtherAllCatInfoPageState extends State<OtherAllCatInfoPage> {
+  final OtherAllCatInfoLogic logic = OtherAllCatInfoLogic();
+
+  @override
+  void initState() {
+    super.initState();
+    logic.start();
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<OtherAllCatInfoLogic>(
-        init: OtherAllCatInfoLogic(),
-        builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
               backgroundColor: FColor.white,
               appBar: FAppBar(title: 'Cat Information'.tr),
               body: Column(
@@ -35,9 +52,9 @@ class OtherAllCatInfoPage extends StatelessWidget {
                         runSpacing: 55.w,
                         children: [
                           ...List.generate(
-                              FUtil.lengthOfList(ctrl.petInfoList),
-                              (index) =>
-                                  _item(ctrl.petInfoList[index], context, ctrl))
+                              FUtil.lengthOfList(logic.petInfoList),
+                              (index) => _item(
+                                  logic.petInfoList[index], context, logic))
                         ],
                       ))
                 ],
@@ -49,7 +66,7 @@ class OtherAllCatInfoPage extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         FRoute.offAndToNamed(FRoute.otherCatDetail,
-            arguments: {'petId': item.petId, 'userId': ctrl.userId.value});
+            arguments: {'petId': item.petId, 'userId': logic.userId.value});
       },
       behavior: HitTestBehavior.opaque,
       child: FImage(

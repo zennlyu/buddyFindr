@@ -130,7 +130,7 @@ class FRoute {
     GetPage(name: otherCatDetail, page: () => const OtherCatDetailPage()),
     GetPage(name: album, page: () => const AlbumPage()),
     GetPage(name: albumPhotoTaking, page: () => const AlbumPhotoTakingPage()),
-    GetPage(name: otherAllCatInfo, page: () => OtherAllCatInfoPage()),
+    GetPage(name: otherAllCatInfo, page: () => const OtherAllCatInfoPage()),
     GetPage(name: setting, page: () => SettingPage(() => {})),
     GetPage(name: settingCellular, page: () => const SettingCellularPage()),
     GetPage(name: dashBoard, page: () => const DashBoard()),
