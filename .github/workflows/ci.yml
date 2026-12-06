@@ -1,0 +1,43 @@
+# ============================================================================
+# Flutter app CI — runs in the app repository (followcat), not the umbrella
+# FurTrax repo, because the app has its own git history.
+#
+# Gate policy (baseline 2026-12):
+#   analyze  — errors are fatal; warnings/infos are reported, not fatal yet
+#              (legacy baseline, ratcheted down batch by batch)
+#   test     — must pass
+#   format   — NOT enforced yet: 189/244 files are unformatted (tracked debt)
+# ============================================================================
+name: App CI (Flutter)
+
+on:
+  push:
+    branches: [main, 'refactor/**']
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: app-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze-test:
+    name: Analyze & test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.8'
+          channel: stable
+          cache: true
+
+      - name: Resolve dependencies
+        run: flutter pub get
+
+      - name: Analyze (errors fatal, warnings/infos informational)
+        run: flutter analyze --no-fatal-warnings --no-fatal-infos
+
+      - name: Test
+        run: flutter test
