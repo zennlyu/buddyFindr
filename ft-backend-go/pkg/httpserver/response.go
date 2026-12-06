@@ -84,6 +84,7 @@ func RespondError(w http.ResponseWriter, r *http.Request, logger *slog.Logger, e
 
 	// Log the full detail (including underlying Err) server-side only.
 	logger.Error("request failed",
+		slog.String("request_id", reqIDFrom(r)),
 		slog.String("method", r.Method),
 		slog.String("path", r.URL.Path),
 		slog.String("reason", appErr.Reason),

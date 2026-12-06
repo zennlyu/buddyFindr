@@ -162,6 +162,7 @@ func LoggerMiddleware(logger *slog.Logger) func(http.Handler) http.Handler {
 			ww := middleware.NewWrapResponseWriter(w, r.ProtoMajor)
 			next.ServeHTTP(ww, r)
 			logger.Info("http request",
+				slog.String("request_id", middleware.GetReqID(r.Context())),
 				slog.String("method", r.Method),
 				slog.String("path", r.URL.Path),
 				slog.Int("status", ww.Status()),
@@ -196,4 +197,9 @@ func CORSMiddleware(allowed []string) func(http.Handler) http.Handler {
 			next.ServeHTTP(w, r)
 		})
 	}
+}
+
+// reqIDFrom returns the chi request id (empty if RequestIDMiddleware is absent).
+func reqIDFrom(r *http.Request) string {
+	return middleware.GetReqID(r.Context())
 }
