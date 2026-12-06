@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:followcat/core/util/device_id.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/data/app_controller.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../../data/auth_controller.dart';
 import '../../model/user_token.dart';
@@ -10,7 +10,7 @@ import '../../network/service/f_service.dart';
 import '../../util/facebook_util.dart';
 import 'package:followcat/core/app_log.dart';
 
-class LoginWelcomeLogic extends GetxController {
+class LoginWelcomeLogic extends AppController {
   final GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: <String>[
       'email',

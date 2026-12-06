@@ -1,9 +1,16 @@
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:flutter/foundation.dart';
+import 'package:followcat/data/app_controller.dart';
 
-class CatRegisterLogic extends GetxController {
-  var petCatType = true.obs;
+class CatRegisterLogic extends AppController {
+  final ValueNotifier<bool> petCatType = ValueNotifier<bool>(true);
 
-  changPetType() {
+  void changPetType() {
     petCatType.value = !petCatType.value;
+  }
+
+  @override
+  void dispose() {
+    petCatType.dispose();
+    super.dispose();
   }
 }

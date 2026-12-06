@@ -67,7 +67,7 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                                 margin: const EdgeInsets.only(right: 3),
                                 alignment: Alignment.centerRight,
                                 child: Text(
-                                  logic.name.value,
+                                  logic.name,
                                   style: FStyle.getBTS(16.sp),
                                 ),
                               ),
@@ -95,7 +95,7 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                             'assets/icons/cat.png',
                             width: 80,
                             height: 80,
-                            url: logic.avt.value,
+                            url: logic.avt,
                             radius: 40,
                           ),
                         ),

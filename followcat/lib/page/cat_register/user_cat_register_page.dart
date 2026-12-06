@@ -7,7 +7,7 @@ import 'package:followcat/util/f_route.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 
 class UserCatRegisterPage extends StatefulWidget {
   const UserCatRegisterPage({super.key});
@@ -53,8 +53,9 @@ class _UserCatRegisterPage extends State<UserCatRegisterPage> {
                         logic.changPetType();
                       },
                       child: Center(
-                          child: Obx(
-                        () => Text(
+                          child: ValueListenableBuilder<bool>(
+                        valueListenable: logic.petCatType,
+                        builder: (context, petCatType, _) => Text(
                           'Cat'.tr,
                           style: FStyle.getBTS(96.sp,
                               color: logic.petCatType.value
@@ -75,8 +76,9 @@ class _UserCatRegisterPage extends State<UserCatRegisterPage> {
                         logic.changPetType();
                       },
                       child: Center(
-                          child: Obx(
-                        () => Text(
+                          child: ValueListenableBuilder<bool>(
+                        valueListenable: logic.petCatType,
+                        builder: (context, petCatType, _) => Text(
                           'Dog'.tr,
                           style: FStyle.getBTS(96.sp,
                               color: logic.petCatType.value
