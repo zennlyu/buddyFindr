@@ -49,7 +49,7 @@
 | ID | 状态 | 事项 | 证据 | 完成标准 |
 |---|---|---|---|---|
 | APP-03 | done | 单一 token 写入路径：删除 `FService.addHeader/removeHeader`，只保留 `AuthInterceptor` | `user_data.dart:92,119`；`f_service.dart` | 登录/刷新/登出只经过拦截器；集成测试覆盖 401 刷新  **完成证据**：删除 `FService.addHeader/removeHeader`；logout 清空 session token；refresh 读 snake_case。 |
-| APP-04 | doing | 网络层失败语义 + 请求下沉 | `f_composer.dart`；页面内请求 | **已完成**：compose 返回 `T?`、删除 `null as T`、network 不再依赖 UI、base_widget 内请求 0 处、page→network 文件 7→3。**待做**：pair_wifi / pair_wifi_first 两个配对页的请求移入 logic（cat_lost_publish 已完成） |
+| APP-04 | done | 网络层失败语义 + 请求下沉 | `f_composer.dart`；页面内请求 | **完成证据**：compose 返回 `T?`、删除 `null as T`、network 不依赖 UI、base_widget/page 内网络 import 均为 0；配对页统一走 `CollarPairingService` + `PairingActions` |
 | APP-05 | done | 修复 `UserInfo` 序列化 key 不一致（`wifi` vs `wifis`）并加 round-trip 测试 | `model/user_info.dart` | 测试通过  **完成证据**：`UserInfo.toJson` 的 `wifi` → `wifis`；`UserToken` 兼容 snake_case。 |
 | APP-06 | done | 删除 27 个零引用 Dart 文件（约 3500 LOC）与死路由 | `page/place/map.dart` 等 | `dart analyze` 无新增；引用图无入边  **完成证据**：删除 27+6 个零引用文件（约 4.4k LOC）。 |
 | APP-07 | done | 清理 pubspec：移除 7 个未用依赖、4 个 codegen 依赖；`blufi_plugin` 固定版本；二选一 toast/storage/carousel | `pubspec.yaml` | `flutter pub get` 通过；无 unused 依赖  **完成证据**：删除 17 个未用依赖，补声明 http/path/path_provider，锁定 blufi_plugin。 |
@@ -140,3 +140,4 @@
 | DONE-54 | UserData 的 session 段拆为 SessionStore（~87 处引用、20 个文件） | followcat `8cb660a` |
 | DONE-55 | UserData 的 pet/collar 段拆为 PetStore（~257 处引用） | followcat `90b5093` |
 | DONE-56 | UserData 缩为 153 行后更名 AuthController（15 处引用） | followcat `38482e2` |
+| DONE-57 | 两个配对页网络调用下沉；page→network 文件 3→0；统一 CollarPairingService/PairingActions | followcat `f370fdf` |

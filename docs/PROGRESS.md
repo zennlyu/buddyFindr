@@ -340,3 +340,16 @@
 | `38482e2` | `UserData` → `AuthController`（文件/类/15 处调用 + 测试）；注释指向历史对象 | analyze 0 errors；arch/ui/api_path OK |
 
 **Round 18 结束基线**：App 221 文件、0 errors / **172 warnings** / 1,968 infos。原 `UserData`（447 处引用）已完全拆解，仅剩登录编排。
+
+---
+
+## Round 19 — 2026-12-06 · 页面级网络调用清零
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `f370fdf` | 两个配对页（pair_wifi / pair_wifi_first）的上传式网络调用改为共享 `CollarPairingService` + `PairingActions` mixin；删除两份死 `bindCollar`、注释掉的 reset 块；修复 bind 使用 device_id + session userid 的原有语义 | analyze 0 errors；warnings 172；arch 0 |
+| `2b44bbc` | 删除中文日志字符串后收紧 i18n 基线 598→584 | ui_rules 584/359/0 |
+
+**结果**：`lib/page/**/*_page.dart` 中不再有任何 FComposer/FService import（7 → 0）。网络调用只存在于 logic/service/data 层。
+
+**Round 19 结束基线**：App 223 文件、0 errors / 172 warnings / 1,968 infos；arch 0；ui 584/359/0；api_path OK。
