@@ -1,4 +1,3 @@
-import 'dart:math' as Math;
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/page/dash_board/dash_logic.dart';
 import 'package:followcat/compat/getx_shim.dart';

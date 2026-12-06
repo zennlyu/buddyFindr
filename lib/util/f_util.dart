@@ -2,36 +2,10 @@ import 'dart:math';
 
 import 'package:common_utils/common_utils.dart';
 import 'package:followcat/network/service/f_service_config.dart';
-import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:followcat/data/session_store.dart';
 
 abstract class FUtil {
-  static RegExp _ipRegExp = RegExp(
-      r"^((25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(25[0-5]|2[0-4]\d|[01]?\d\d?)$");
-  static RegExp _containsPhoneNumberExp = RegExp(r"\D1\d{10}\D");
-  static RegExp _phoneNumberExp = RegExp(r"^1\d{10}$");
-
-  static String extractPhoneNumber(String string) {
-    if (containsPhoneNumber(string)) {
-      return null!;
-    } else {
-      String matchString = _containsPhoneNumberExp.stringMatch(string)!;
-      if (matchString.length != 13) {
-        return null!;
-      } else {
-        return matchString.substring(1, matchString.length - 1);
-      }
-    }
-  }
-
-  static bool isValidPhoneNumber(String string) =>
-      lengthOfString(string) == 11 && _phoneNumberExp.hasMatch(string);
-
-  static bool containsPhoneNumber(String string) =>
-      isNotEmptyString(string) && _containsPhoneNumberExp.hasMatch(string);
-
   static int lengthOfString(String string) => (string.length ?? 0);
 
   static int lengthOfList(List list) => (list.length ?? 0);
@@ -43,94 +17,6 @@ abstract class FUtil {
   static bool isNotEmptyList(List list) => lengthOfList(list) > 0;
 
   static bool isNotEmptyString(String string) => lengthOfString(string) > 0;
-
-  static bool isValidIpAddress(String ipAddress) =>
-      isNotEmptyString(ipAddress) && _ipRegExp.hasMatch(ipAddress);
-
-  static bool isValidPrinterAddress(String address) =>
-      isNotEmptyString(address) &&
-      (_ipRegExp.hasMatch(address) || address.toLowerCase().startsWith("usb"));
-
-  static bool isValidEmail(String email) {
-    if (email.isEmpty) return false;
-    // 邮箱正则
-    String regexEmail = "^\\w+([-+.]\\w+)*@\\w+([-.]\\w+)*\\.\\w+([-.]\\w+)*\$";
-    return RegExp(regexEmail).hasMatch(email);
-  }
-
-  /// null or valid error message
-  static String getErrorMessage(Response response) {
-    if (response.data == null ||
-        [200, 0].contains(response.data['code']) &&
-            (isEmptyString(response.data['message']) &&
-                isEmptyString(response.data['msg']))) {
-      return null!;
-    }
-    return isNotEmptyString(response.data['message'])
-        ? response.data['message']
-        : response.data['msg'];
-  }
-
-  static String listToFriendlyString(List<dynamic> list,
-      {String divider = ", "}) {
-    StringBuffer buffer = StringBuffer("");
-    if (isNotEmptyList(list)) {
-      for (int i = 0; i < list.length; i++) {
-        buffer.write(list[i].toString());
-        if (i < list.length - 1) {
-          buffer.write(divider);
-        }
-      }
-    }
-    return buffer.toString();
-  }
-
-  static String getPhoneSuffix(String phone) {
-    return isEmptyString(phone)
-        ? "-"
-        : phone.substring(phone.length - 4, phone.length);
-  }
-
-  static bool isValidPassword(String password) {
-    if (lengthOfString(password) < 8 || lengthOfString(password) > 16) {
-      return false;
-    }
-
-    int matcher1 = _containsDigit(password) ? 1 : 0;
-    int matcher2 = _containsCapitalLetter(password) ? 1 : 0;
-    int matcher3 = _containsLetter(password) ? 1 : 0;
-    int matcher4 = _isLetterDigit(password) ? 0 : 1;
-
-    int sum = 0;
-    sum = matcher1 + matcher2 + matcher3 + matcher4;
-
-    return sum >= 2;
-  }
-
-  static void hideKeyboard(BuildContext context) {
-    FocusScope.of(context).requestFocus(FocusNode());
-  }
-
-  static bool _isLetterDigit(String str) {
-    RegExp regex = RegExp(r"^[a-z0-9A-Z]+$");
-    return regex.hasMatch(str);
-  }
-
-  static bool _containsCapitalLetter(String str) {
-    return RegExp(r"[A-Z]+").hasMatch(str);
-  }
-
-  static bool _containsLetter(String str) {
-    return RegExp(r"[a-z]+").hasMatch(str);
-  }
-
-  static bool _containsDigit(String str) {
-    return RegExp(r"[0-9]+").hasMatch(str);
-  }
-
-  static bool containsOnlyDigits(String str) {
-    return RegExp(r"^[0-9]+$").hasMatch(str);
-  }
 
   static getUrl(String url) {
     if (FUtil.isEmptyString(url)) return url;
@@ -230,10 +116,6 @@ abstract class FUtil {
     }
   }
 
-  static double _rad(double d) {
-    return d * pi / 180.0;
-  }
-
   static String getPetGender(int index) {
     Map genderMap = {
       '1': 'Male',
@@ -285,4 +167,6 @@ abstract class FUtil {
     }
     return '${placemarks.first.name}, ${placemarks.first.administrativeArea}';
   }
+
+  static double _rad(double d) => d * pi / 180;
 }
