@@ -9,6 +9,7 @@
 | ID | 状态 | 事项 | 证据 | 下一步 |
 |---|---|---|---|---|
 | SEC-01 | blocked | 轮换 FC-Sign HMAC secret（Java 时代泄漏）并清理 3 个仓库历史 | `followcat/references/API.md`、`webAPI.md`；`followcat_web/src/config/axios.js`；`docs/history/PROJECT_REVIEW_2026-07.md` | 用户在新环境生成新 secret；`git filter-repo` 清理历史（不可逆，需确认）；当前工作树中的明文已替换为 REDACTED |
+| SEC-03 | todo | `/uploads/*` 目前是公开静态目录；定义访问策略（签名 URL / 私有桶 / 仅本人可见） | `cmd/api/main.go` 的 FileServer | 上传文件不因知道路径就可读 |
 | SEC-02 | blocked | 轮换 web 端 Mapbox / AMap / FingerprintJS / Google / WeChat 凭据 | `followcat_web` 的 `lostInfo.vue`、`index.html`、`main.js`、`login.vue` | 用户轮换；退役 web 应用后一并失效（ADR-0005） |
 | REPO-01 | blocked | 决定 App/Web 与 umbrella 仓库的关系 | 两目录为独立 git repo，未被上层跟踪；上层 CI 无法构建 App | 在 [ADR-0001](adr/0001-repository-topology.md) 的三方案中选择；推荐 subtree 合并为真正 monorepo |
 
@@ -17,7 +18,7 @@
 | ID | 状态 | 事项 | 证据 | 建议 |
 |---|---|---|---|---|
 | API-01 | blocked | `tag/*`、`tags`、`email/login`、`email/vcode`、`vcode/detach` 契约有、Go 未实现（10 个 operation） | `api/openapi.yaml` vs `ft-backend-go/internal/` | 若无吊牌业务承诺：从 OpenAPI 删除；否则补实现（先写 ADR） |
-| API-02 | done | 线上存在但未记录的 3 条路由：`DELETE /v1/collar/{cid}`、`GET /healthz`、`GET /uploads/*` | `device/handler.go`、`cmd/api/main.go` | 补进 OpenAPI（安全）。`/uploads/*` 需定义访问控制策略 |
+| API-02 | done | 线上存在但未记录的路由 | `device/handler.go`、`cmd/api/main.go` | **完成证据**：OpenAPI 已补 `DELETE /v1/collar/{cid}`、`/healthz`、`/readyz`；`/uploads/*` 是静态文件挂载，单列为 SEC-03 |
 | API-03 | blocked | 10 个 App 调用路径不在契约（`/v1/check_phone`、`/v1/pet/blocked` 等） | `followcat/lib/network/service/f_service.dart` | 逐条决定：改 App 或补契约；禁止两边各说各话 |
 | APP-01 | blocked | 决定 Flutter 状态管理终局：shim → 单一 `AppState` + go_router | `provider`/`go_router` 已声明但零引用 | 见 [ADR-0004](adr/0004-app-state-and-routing.md)；建议先做 AppState 再删 registry |
 | APP-02 | blocked | 删除重复页面（114 对相似页面 / 22 簇） | `my_details` 两套、`setting_status_default*` 三套、`pair`≡`pairFirst` | 产品确认 canonical 页面后删除未路由副本 |
@@ -38,7 +39,6 @@
 | BE-09 | todo | `config` 包改名（用户配置）避免与 `configapp` 混淆；同时统一 zone/breed/avatar 的薄读取模式 | — | 名称不歧义；模式一致 |
 | BE-10 | todo | 真实 SMS/FCM SDK 接入或明确标注 stub（当前 stub 在真实链路中静默成功） | `platform/aliyun_sms.go`、`internal/notify/fcm.go` | 生产环境启动即报错或以 feature flag 显式禁用 |
 | BE-11 | blocked | `config` 用户不存在返回 500；契约未声明 404 | `config/repo_pg.go`、OpenAPI `/v1/conf/{userid}` | 先决定契约是否补 404，再统一错误 |
-| BE-12 | done | 列表协议统一 | `notify/chat/device/lostpet` | **完成证据**：`httpserver.QueryPage` + `Page.Offset`，legacy 参数兼容；`PicLocation.ts` 改为 int64 与契约一致 |
 
 ## P1 — App（可自主执行的部分）
 

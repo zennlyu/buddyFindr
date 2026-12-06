@@ -133,11 +133,14 @@
 | `e622515` | `/readyz` 就绪探针（Postgres/Redis，2s/项，503 列出失败依赖）；OpenAPI 补 `DELETE /v1/collar/{cid}` + 两个探针；parity 的 code-only 白名单清空 | health 表驱动测试；contract lint 72/82 |
 | `40d1d64` | user/config 身份与路径参数改用 `UserIDFromRequest`/`PathID`（删除 2 份本地 helper） | 15 包通过 |
 | `c845161` | 删除未被解析的 `env:` 标签（upload/observability），配置只有 `configapp` 一个来源 | 15 包通过 |
+| `83f1afb` | SMS 错误语义：所有失败不再一律 429；限流 429 / 无效输入 400 / 发送通道缺失 503，安全文案 | 15 包通过 |
 
 | 提交（followcat） | 内容 | 验证 |
 |---|---|---|
 | `2d0ef45` | 7 个 controller + home/place 页面的 eventBus 订阅生命周期修复；新增 `core/subscriptions.dart` mixin | analyze 0 errors；arch_check OK |
 | `979be05` | `FComposer.compose<T>` 返回 `T?`，删除 `null as T` 运行时崩溃；12 处赋值补显式回退 | warnings 246→208 |
 | `9c80b25` | `FRequestCallback` 从 11 个旋钮收敛为 4 个真实选项；信封规则只存在于 composer | analyze 0 errors |
+| `81d46cf` | 新增 P0 回归测试：6 单例稳定、Get facade 不再递归、token 线上字段名 | analyze 0 errors；由 App CI 的 `flutter test` 执行 |
+| `c6424c2` | 删除 11 个无引用的 FService 端点封装（含 2 个本身已损坏的实现） | 引用扫描 + analyze 0 errors |
 
-**Round 2 结束基线**：后端 15 包通过；`/readyz` 已可用；OpenAPI 72 paths/82 ops，只有 10 个已知 spec-only（tag/email，待产品决策）；App warnings 208、infos 2280，0 errors。
+**Round 2 结束基线**：后端 15 包通过；`/readyz` 已可用；OpenAPI 72 paths/82 ops，只有 10 个已知 spec-only（tag/email，待产品决策）；App 213 文件、warnings 207、infos 2280、0 errors；`arch_check` 12 条已知违规；`gofmt`/`vet`/`format` 全绿。
