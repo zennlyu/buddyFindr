@@ -65,7 +65,7 @@ cmd/api ──▶ internal/<domain>/handler ──▶ service ──▶ reposito
 | `chat` / `notify` | WS 聊天/推送、离线消息 | `chat/repository.go` 实际是 service 实现（命名待治理） |
 | `sms` | 验证码 + Redis 限流 | |
 | `upload` | multipart → 本地磁盘 | `UPLOAD_BASE_URL` 已生效 |
-| `config` | 用户配置 | 包名与 `configapp`（环境配置）易混 |
+| `userconfig` | 用户偏好配置 | 与 `configapp`（环境变量）明确区分 |
 | `zone` / `breed` / `avatar` | L1 无状态读 | 无 service 层（薄读取，可接受但需统一） |
 | `configapp` | 环境变量唯一加载点 | `Config.Validate()` 启动即校验 |
 | `platform` | 阿里云短信/邮件/FCM 适配器（stub） | 真实 SDK 未接入 |
@@ -105,7 +105,8 @@ main.dart（入口；eventBus 已移到 core/event_bus.dart，入口不再被反
 ### 4.2 状态与导航（短期现实）
 
 - 兼容层 `compat/getx_shim.dart` 自实现 GetX 语义（Rx/Obx/GetBuilder/路由）。
-- `tool/arch_check.dart` 在 CI 中强制分层规则（棘轮：12 条已知违规只减不增）。
+- `tool/arch_check.dart` 在 CI 中强制分层规则；**当前 0 条容忍违规**（network 不再依赖 UI，
+  model 不再依赖全局状态，base_widget 不再直接访问 data/network）。
 - `provider` 与 `go_router` 已在 `pubspec.yaml` 中声明，但**零引用**；`GetMaterialApp` 仍是入口。
 - 决策：保留 shim 作为过渡、逐步迁移到单一 `AppState` + go_router；不得新增 shim API。见 [ADR-0004](adr/0004-app-state-and-routing.md)。
 
@@ -175,3 +176,8 @@ PY
 - 根 `docker-compose.yml` 与根 `app-ci.yml`（已删；唯一 compose/CI 各自归位）。
 - App 中 37 个对 `main.dart` 的反向 import（已删；`core/event_bus.dart`）。
 - App 中 33 个零引用 Dart 文件、17 个未用依赖（已删）。
+- `network → UI` 依赖（FComposer 的 toast/loading、FService 的 gallery 保存）；UI 反馈改由
+  `FComposer.onError/onLoadingDismiss` 注入。
+- `model → data` 依赖（PetInfo 的体重/性别展示、ChatInfo 的 isMy）；展示逻辑移到
+  `util/weight_options.dart`、`common/pet_labels.dart`，身份由调用方传入。
+- `base_widget` 中的 feature-specific sheet（chat/logout/pet/user_pet）已移入各自 feature。

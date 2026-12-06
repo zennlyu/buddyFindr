@@ -144,3 +144,22 @@
 | `c6424c2` | 删除 11 个无引用的 FService 端点封装（含 2 个本身已损坏的实现） | 引用扫描 + analyze 0 errors |
 
 **Round 2 结束基线**：后端 15 包通过；`/readyz` 已可用；OpenAPI 72 paths/82 ops，只有 10 个已知 spec-only（tag/email，待产品决策）；App 213 文件、warnings 207、infos 2280、0 errors；`arch_check` 12 条已知违规；`gofmt`/`vet`/`format` 全绿。
+
+---
+
+## Round 3 — 2026-12-06 · 解耦 App 分层 + 后端配置/交付语义
+
+| 提交（root） | 内容 | 验证 |
+|---|---|---|
+| `6006264` | `internal/config` → `internal/userconfig`，消除与 `configapp` 的命名冲突 | 15 包通过 |
+| `df15bd1` | 生产环境不再把邮箱验证码写入日志（stub 直接 503）；启动时对 stub/未配置的 SMS/Email 告警；`APP_ENV` 真正生效 | 新增 platform 单测；16 包通过 |
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `da373f8` | `tool/ui_rules.dart`：硬编码 CJK（642 处基线）与裸色值（360 处基线）的 per-file 棘轮 | 故意新增中文文件可触发失败；恢复后 OK |
+| `e070493` | chat sheet 移入 `page/chat`；删除零引用的 `base_widget/collar_bottom` 两个文件；修复 arch_check 的 stale 检测 | arch 违规 12→7 |
+| `b904758` | network 层与 UI 解耦（`FComposer.onError/onLoadingDismiss` 注入、`media_saver` 抽出）；删除 7 处**反转的**邮箱校验（合法邮箱会崩溃）；FTips 去除无效参数 | arch 违规 7→5；warnings 206→198 |
+| `915ff66` | PetInfo/ChatInfo 变纯数据：体重/性别展示与 `isMine(myUserId)` 移出 model | arch 违规 5→3 |
+| `d8b708c` | logout/pet/user_pet sheet 归位到 feature；arch 规则允许清单清空 | **arch 违规 0**（起点 12） |
+
+**Round 3 结束基线**：后端 16 个测试包全绿；App 214 文件、`dart analyze` 0 errors / 198 warnings / 2,256 infos；`arch_check` **0 容忍违规**；`ui_rules` 642/360 基线；`format` 通过。App CI 现在执行 format + analyze + arch + ui_rules + test。

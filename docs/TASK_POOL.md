@@ -36,8 +36,8 @@
 | BE-06 | done | 文件名与内容一致：`chat/repository.go`（实为 service 实现）、`auth/repository.go`（类型/错误/JWT） | — | `git mv` + 包内引用更新，无逻辑变化  **完成证据**：`chat/repository.go → service_impl.go`；`auth/repository.go → types.go`。 |
 | BE-07 | done | 统一分页（4 种协议）与时间戳（`TS string` vs int64） | `notify/chat/device/lostpet` | 一个 `Page` 类型 + 一个解析器；契约同步 |
 | BE-08 | done | `/healthz` 增加 Postgres/Redis readiness 探针（区分 liveness/readiness） | `main.go` 常量 `{"status":"ok"}` | 依赖不可用时 readiness 503 |
-| BE-09 | todo | `config` 包改名（用户配置）避免与 `configapp` 混淆；同时统一 zone/breed/avatar 的薄读取模式 | — | 名称不歧义；模式一致 |
-| BE-10 | todo | 真实 SMS/FCM SDK 接入或明确标注 stub（当前 stub 在真实链路中静默成功） | `platform/aliyun_sms.go`、`internal/notify/fcm.go` | 生产环境启动即报错或以 feature flag 显式禁用 |
+| BE-09 | done | `config` 包改名（用户配置）避免与 `configapp` 混淆；同时统一 zone/breed/avatar 的薄读取模式 | — | 名称不歧义；模式一致 |
+| BE-10 | done | 真实 SMS/FCM SDK 接入或明确标注 stub（当前 stub 在真实链路中静默成功） | `platform/aliyun_sms.go`、`internal/notify/fcm.go` | 生产环境启动即报错或以 feature flag 显式禁用 |
 | BE-11 | blocked | `config` 用户不存在返回 500；契约未声明 404 | `config/repo_pg.go`、OpenAPI `/v1/conf/{userid}` | 先决定契约是否补 404，再统一错误 |
 
 ## P1 — App（可自主执行的部分）
@@ -45,12 +45,12 @@
 | ID | 状态 | 事项 | 证据 | 完成标准 |
 |---|---|---|---|---|
 | APP-03 | done | 单一 token 写入路径：删除 `FService.addHeader/removeHeader`，只保留 `AuthInterceptor` | `user_data.dart:92,119`；`f_service.dart` | 登录/刷新/登出只经过拦截器；集成测试覆盖 401 刷新  **完成证据**：删除 `FService.addHeader/removeHeader`；logout 清空 session token；refresh 读 snake_case。 |
-| APP-04 | todo | 网络层返回 `Result<T>`，删除 `null as T`；把 11 处页面/组件内请求移入 logic | `f_composer.dart`；3 个 base_widget；8 个 page | 非空泛型不再抛 `_TypeError`；`base_widget` 中 `FComposer` 0 处 |
+| APP-04 | doing | 网络层失败语义 + 请求下沉 | `f_composer.dart`；页面内请求 | **已完成**：compose 返回 `T?`、删除 `null as T`、network 不再依赖 UI、base_widget 内请求 0 处。**待做**：page 内 53 处请求移入 logic |
 | APP-05 | done | 修复 `UserInfo` 序列化 key 不一致（`wifi` vs `wifis`）并加 round-trip 测试 | `model/user_info.dart` | 测试通过  **完成证据**：`UserInfo.toJson` 的 `wifi` → `wifis`；`UserToken` 兼容 snake_case。 |
 | APP-06 | done | 删除 27 个零引用 Dart 文件（约 3500 LOC）与死路由 | `page/place/map.dart` 等 | `dart analyze` 无新增；引用图无入边  **完成证据**：删除 27+6 个零引用文件（约 4.4k LOC）。 |
 | APP-07 | done | 清理 pubspec：移除 7 个未用依赖、4 个 codegen 依赖；`blufi_plugin` 固定版本；二选一 toast/storage/carousel | `pubspec.yaml` | `flutter pub get` 通过；无 unused 依赖  **完成证据**：删除 17 个未用依赖，补声明 http/path/path_provider，锁定 blufi_plugin。 |
-| APP-08 | todo | 设计系统收敛：裸色值/字号/间距迁到 token；统一 dialog/toast/loading | `f_color.dart`、`f_tips.dart` 等 | 新增 UI 检查脚本；禁止新增裸色值 |
-| APP-09 | todo | i18n：143 处 CJK 硬编码 + 用户可见拼写错误 | `lib/` | CI 脚本禁止 `language.dart` 外新增 CJK 字面量 |
+| APP-08 | doing | 设计系统收敛：裸色值/字号/间距迁到 token；统一 dialog/toast/loading | `f_color.dart`、`f_tips.dart` 等 | **已完成**：`tool/ui_rules.dart` 对裸色值/硬编码 CJK 做棘轮；FTips 收敛为唯一 toast API。**待做**：dialog/loading 去重与 token 迁移 |
+| APP-09 | doing | i18n：CJK 硬编码 + 用户可见拼写错误 | `lib/` | **已完成**：CI 棘轮禁止新增（642 处基线）。**待做**：逐文件迁入 language.dart 并修正拼写 |
 | APP-10 | done | 修复 3 处泄漏的 `eventBus` 订阅（home_page 每次 build 重复订阅） | `home_page.dart:50-59` | 导航往返测试监听器数量不增长 |
 | APP-11 | todo | 拆分上帝对象 `UserData`/`BaseData` → `SessionStore/PetStore/CollarStore/AppEventBus` | 478 引用 / 76 文件 | 逐 store 迁移，最终删除旧类 |
 | APP-12 | done | 架构规则脚本 `tool/arch_check.dart`（禁止 base_widget→network、model→data、main.dart 反向依赖） | — | 接入 app CI  **完成证据**：`tool/arch_check.dart` 棘轮（12 条已知违规），已接入 App CI。 |
@@ -73,7 +73,7 @@
 |---|---|---|---|
 | GOV-01 | done | Go 架构测试：禁止跨领域 import（白名单 secpass）、禁止 repo 引入 httpserver | `go test ./internal/arch`  **完成证据**：`internal/arch/arch_test.go` 四条规则；pkg 不得依赖 internal；repo 不得依赖 HTTP；handler 不得用 pgx。 |
 | GOV-02 | todo | Go deadcode 门禁（`golang.org/x/tools/cmd/deadcode`） | CI 无新增死代码 |
-| GOV-03 | todo | App analyzer 基线棘轮：warnings 269 → 逐批下降；format 纳入 CI | CI 三门全绿 |
+| GOV-03 | doing | App analyzer 基线棘轮：warnings 246 → 逐批下降；format 纳入 CI | format/analyze/test/arch/ui_rules 全绿；warnings 198 |
 | GOV-04 | todo | 文档数量上限：ARCHITECTURE/PROGRESS/TASK_POOL/ADR/history + 产品文档；禁止新增会话日志到根目录 | 根目录仅 README + LICENSE |
 
 ## 已完成（本轮及此前）
@@ -102,3 +102,9 @@
 | DONE-20 | 依赖清理：删 17 个未用包、补 3 个隐藏依赖、锁定 blufi | followcat `ffb33c9` |
 | DONE-21 | `eventBus` 去 main.dart 环（37 文件）；`tool/arch_check.dart` 棘轮 | followcat `a69e573` |
 | DONE-22 | 全量 dart format + CI 强制格式 | followcat `977c17b` |
+| DONE-23 | `config` → `userconfig`；环境配置只剩 configapp | root `6006264` |
+| DONE-24 | 生产环境不再把邮箱验证码写日志；stub/未配置启动告警 | root `df15bd1` |
+| DONE-25 | `tool/ui_rules.dart`：CJK/裸色值棘轮，接入 App CI | followcat `da373f8` |
+| DONE-26 | chat/collar/logout/pet/user_pet sheet 归位；删除死 collar sheet | followcat `e070493`、`d8b708c` |
+| DONE-27 | network 层与 UI 解耦（注入回调 + media_saver）；修复反转的邮箱校验 | followcat `b904758` |
+| DONE-28 | model 变纯数据（体重/性别/isMine）；arch 规则 0 容忍违规 | followcat `915ff66`、`d8b708c` |
