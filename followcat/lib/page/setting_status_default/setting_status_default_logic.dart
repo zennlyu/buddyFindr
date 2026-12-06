@@ -8,7 +8,8 @@ import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/data/app_controller.dart';
 import 'package:followcat/util/nav.dart';
 import 'dart:async';
 
@@ -19,22 +20,23 @@ import 'package:followcat/data/breed_catalog.dart';
 import 'package:followcat/data/pet_store.dart';
 import 'package:followcat/core/subscriptions.dart';
 
-class SettingStatusDefaultLogic extends GetxController
-    with SubscriptionTracker {
-  var name = ''.obs;
-  var birthday = ''.obs;
-  var gender = ''.obs;
-  var breeds = ''.obs;
-  var weight = ''.obs;
-  var status = ''.obs;
-  var weightCompany = ''.obs;
-  var url = ''.obs;
+class SettingStatusDefaultLogic extends AppController with SubscriptionTracker {
+  final ValueNotifier<String> name = ValueNotifier<String>('');
+  final ValueNotifier<String> birthday = ValueNotifier<String>('');
+  final ValueNotifier<String> gender = ValueNotifier<String>('');
+  final ValueNotifier<String> breeds = ValueNotifier<String>('');
+  final ValueNotifier<String> weight = ValueNotifier<String>('');
+  final ValueNotifier<String> status = ValueNotifier<String>('');
+  final ValueNotifier<String> weightCompany = ValueNotifier<String>('');
+  final ValueNotifier<String> url = ValueNotifier<String>('');
   TextEditingController controller = TextEditingController();
   TextEditingController statusController = TextEditingController();
 
   TextEditingController weightController = TextEditingController();
-  var breedList = <String>[].obs;
-  var weightList = <String>[].obs;
+  final ValueNotifier<List<String>> breedList =
+      ValueNotifier<List<String>>(<String>[]);
+  final ValueNotifier<List<String>> weightList =
+      ValueNotifier<List<String>>(<String>[]);
 
   var petId = PetStore().defaultPetInfo.petId;
 
@@ -203,6 +205,21 @@ class SettingStatusDefaultLogic extends GetxController
     bind(eventBus.on<UpdateCollarListEvent>(), (event) async {
       update();
     });
+  }
+
+  @override
+  void dispose() {
+    name.dispose();
+    birthday.dispose();
+    gender.dispose();
+    breeds.dispose();
+    weight.dispose();
+    status.dispose();
+    weightCompany.dispose();
+    url.dispose();
+    breedList.dispose();
+    weightList.dispose();
+    super.dispose();
   }
 
   @override
