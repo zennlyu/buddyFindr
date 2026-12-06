@@ -65,6 +65,7 @@ func (h *Handler) Mount(r chi.Router) { h.Register(r) }
 //	third_login, refresh, reset_user_pwd
 func (h *Handler) Register(r chi.Router) {
 	r.Post("/v1/check_email", h.checkEmail)
+	r.Post("/v1/check_phone", h.checkPhone)
 	r.Post("/v1/check_user", h.checkUser)
 	r.Post("/v1/register", h.register)
 	r.Post("/v1/login/vcode", h.loginVCode)
@@ -80,6 +81,12 @@ func (h *Handler) Register(r chi.Router) {
 
 type checkEmailReq struct {
 	Email string `json:"email" validate:"required,email"`
+	PID   string `json:"pid" validate:"required"`
+}
+
+type checkPhoneReq struct {
+	Zone  string `json:"zone" validate:"required"`
+	Phone string `json:"phone" validate:"required"`
 	PID   string `json:"pid" validate:"required"`
 }
 
@@ -148,6 +155,26 @@ func (h *Handler) checkEmail(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": ok})
+}
+
+// checkPhone returns 200 when the phone is available, 400 when already used.
+func (h *Handler) checkPhone(w http.ResponseWriter, r *http.Request) {
+	var req checkPhoneReq
+	if err := h.decode(r, &req); err != nil {
+		httpserver.RespondError(w, r, h.logger, err)
+		return
+	}
+	available, err := h.svc.CheckPhone(r.Context(), req.Zone+req.Phone)
+	if err != nil {
+		httpserver.RespondError(w, r, h.logger, err)
+		return
+	}
+	if !available {
+		httpserver.RespondError(w, r, h.logger, httpserver.NewAppError(
+			http.StatusBadRequest, "PHONE_EXISTS", "phone already registered", nil))
+		return
+	}
+	httpserver.RespondOK(w, map[string]bool{"ok": true})
 }
 
 // checkUser returns {ok: bool} indicating whether the user ID is available.

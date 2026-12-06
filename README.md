@@ -76,7 +76,7 @@ cd ../followcat && dart analyze     # 0 errors
 
 ## 📜 契约
 
-[`api/openapi.yaml`](api/openapi.yaml) 是唯一对外接口定义（当前 70 paths / 78 operations /
+[`api/openapi.yaml`](api/openapi.yaml) 是唯一对外接口定义（当前 71 paths / 79 operations /
 73 schemas）。每条 200 响应都通过 `allOf` 引用统一的 `StandardResponse` 信封（`data` 内声明负载形状）。
 路由↔契约由 `test/api/contract_test.go` 双向校验，信封由 `scripts/contract_lint.py` 强制；
 剩余漂移只有 tag/email 家族（契约有、Go 未实现），跟踪于

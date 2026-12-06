@@ -24,6 +24,7 @@ func (f *fakeAuthService) VerifyAccessToken(context.Context, string) (string, er
 	return "", nil
 }
 func (f *fakeAuthService) CheckEmail(context.Context, string) (bool, error) { return true, nil }
+func (f *fakeAuthService) CheckPhone(context.Context, string) (bool, error) { return true, nil }
 func (f *fakeAuthService) CheckUser(context.Context, string) (bool, error)  { return true, nil }
 func (f *fakeAuthService) RegisterWithEmail(context.Context, string, string) (*TokenPair, error) {
 	return &TokenPair{}, nil

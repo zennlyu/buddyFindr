@@ -800,3 +800,14 @@
 - 新增集成测试：认证用户请求解绑验证码成功；未认证 401。
 
 **剩余 API-03**：`check_phone`、`pet/{id}/gps`、`lost/{id}/is_lost` 的映射或删除。
+
+---
+
+## Round 61 — 2026-12-06 · API-03：check_phone + 宠物删除验证码
+
+- 新增 `POST /v1/check_phone`（公开写）：手机号可用返回 `{ok:true}`，已注册返回 400 `PHONE_EXISTS`；auth service 复用 `GetUserByPhone`。
+- `DELETE /v1/pets/{pet_id}` 现在要求 `vcode` 并校验到当前账号的邮箱/手机；生产接线 `pet.NewServiceWithVCode`；App 路径从错误的 `/v1/pet/$id` 改为 `/v1/pets/$id?vcode=`。
+- 契约：70/78/73 → **71/79/73**；新增 `check_phone` 与宠物删除 vcode 参数。
+- 测试：check_phone 可用/占用；宠物删除缺码/成功；全部 18 包全绿。
+
+**剩余 API-03**：`pet/{id}/gps`（无项圈位置上传）、`lost/{id}/is_lost`（丢失开关）。

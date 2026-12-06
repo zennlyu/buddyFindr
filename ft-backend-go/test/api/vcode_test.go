@@ -34,3 +34,23 @@ func TestSendVCode_RequiresAuth(t *testing.T) {
 		t.Fatalf("status = %d, want 401", resp.StatusCode)
 	}
 }
+
+func TestCheckPhone(t *testing.T) {
+	h := New(t)
+	defer h.Close()
+	h.AuthRepo.SeedUser("", "+8613800000000", "")
+
+	taken, b := h.DoPublic(t, http.MethodPost, "/v1/check_phone",
+		map[string]string{"zone": "+86", "phone": "13800000000", "pid": "pid-1"})
+	h.MustError(t, http.StatusBadRequest, "PHONE_EXISTS", taken, b)
+
+	free, b := h.DoPublic(t, http.MethodPost, "/v1/check_phone",
+		map[string]string{"zone": "+86", "phone": "13900000000", "pid": "pid-1"})
+	var data struct {
+		OK bool `json:"ok"`
+	}
+	h.MustOK(t, free, b, &data)
+	if !data.OK {
+		t.Fatalf("expected ok=true; body=%s", b)
+	}
+}

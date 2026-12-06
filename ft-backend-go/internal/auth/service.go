@@ -85,6 +85,18 @@ func (s *service) CheckEmail(ctx context.Context, email string) (bool, error) {
 	return !exists, nil
 }
 
+// CheckPhone returns true if the phone is available (not yet registered).
+func (s *service) CheckPhone(ctx context.Context, phone string) (bool, error) {
+	_, err := s.repo.GetUserByPhone(ctx, phone)
+	if errors.Is(err, ErrUserNotFound) {
+		return true, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	return false, nil
+}
+
 // CheckUser returns true if the user identifier (numeric ID or name) is
 // available. The legacy contract treats `user` as either a numeric userid or
 // a display name; we only register via email/phone/third-party, so "user"

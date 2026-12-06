@@ -125,8 +125,8 @@ main.dart（入口；eventBus 在 core/event_bus.dart）
 
 | 概念 | 权威来源 | 说明 |
 |---|---|---|
-| HTTP 接口 | `api/openapi.yaml` | 70 paths / 78 ops；与 Go 路由双向 parity 由测试强制；tag/email 家族已从契约删除（API-01） |
-| 响应信封 | `pkg/httpserver.StandardResponse` | `code=0` 成功；错误时 `code` 复用 HTTP 状态；OpenAPI 中 78 条 200 响应全部以 `allOf` 引用 |
+| HTTP 接口 | `api/openapi.yaml` | 71 paths / 79 ops；与 Go 路由双向 parity 由测试强制；tag/email 家族已从契约删除（API-01） |
+| 响应信封 | `pkg/httpserver.StandardResponse` | `code=0` 成功；错误时 `code` 复用 HTTP 状态；OpenAPI 中 79 条 200 响应全部以 `allOf` 引用 |
 | 鉴权 | `pkg/httpserver.AuthMiddleware` + `auth.JWTManager` | Bearer access token；WS 同样用 header；multipart 上传仅 Bearer（ADR-0006） |
 | 请求签名 | `pkg/httpserver.SignMiddleware`（服务端）/ `lib/core/util/fc_sign.dart`（客户端） | 仅写请求 |
 | 数据库 schema | `ft-backend-go/migrations/000001_init_schema.up.sql` | 唯一 migration；`pkg/postgres/queries` 已删除（无 sqlc） |

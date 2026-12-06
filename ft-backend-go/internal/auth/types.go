@@ -76,6 +76,7 @@ type Service interface {
 
 	// L2 — 检查去重（无需 access_token）
 	CheckEmail(ctx context.Context, email string) (bool, error)
+	CheckPhone(ctx context.Context, phone string) (bool, error)
 	CheckUser(ctx context.Context, user string) (bool, error)
 
 	// L2 — 注册/登录（无需 access_token）

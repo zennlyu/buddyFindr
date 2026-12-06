@@ -3216,6 +3216,49 @@ paths:
         schema:
           type: string
         description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/check_phone:
+    post:
+      tags:
+      - 注册登录
+      summary: 检查手机号是否可注册
+      description: 公开接口；手机号已注册时返回 400 PHONE_EXISTS。
+      operationId: post_checkPhone
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - zone
+              - phone
+              - pid
+              properties:
+                zone:
+                  type: string
+                phone:
+                  type: string
+                pid:
+                  type: string
+      responses:
+        '200':
+          description: 手机号可用
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      security: []
 components:
   securitySchemes:
     bearerAuth:
