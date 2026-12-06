@@ -4,7 +4,7 @@ import 'package:followcat/base_widget/f_pickers.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'register_logic.dart';
@@ -24,7 +24,7 @@ class _RegisterPage extends State<RegisterPage> {
   void initState() {
     logic.start();
     recognizerLogin.onTap = () {
-      Get.back();
+      Navigator.of(context).pop();
     };
     super.initState();
   }
@@ -57,156 +57,164 @@ class _RegisterPage extends State<RegisterPage> {
                     recognizer: recognizerLogin),
               ]),
             )),
-        body: Obx(() => SingleChildScrollView(
-                child: Column(
-              children: [
-                Container(
-                  padding: EdgeInsets.only(
-                      top: MediaQuery.of(context).padding.top + 10,
-                      bottom: 78.w),
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () {
-                      FPickers.showLanguage(context, onResult: (r) {
-                        logic.lang.value = r;
-                        logic.update();
-                      });
-                    },
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+        body: AnimatedBuilder(
+            animation: logic,
+            builder: (context, _) => SingleChildScrollView(
+                    child: Column(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.only(
+                          top: MediaQuery.of(context).padding.top + 10,
+                          bottom: 78.w),
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () {
+                          FPickers.showLanguage(context, onResult: (r) {
+                            logic.lang.value = r;
+                            logic.update();
+                          });
+                        },
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            AnimatedBuilder(
+                                animation: logic,
+                                builder: (context, _) => Text(logic.lang.value,
+                                    style: FStyle.getHTS(14.sp))),
+                            const Icon(Icons.keyboard_arrow_down,
+                                size: 15, color: FColor.textHint)
+                          ],
+                        ),
+                      ),
+                    ),
+                    Container(
+                      alignment: Alignment.center,
+                      padding: EdgeInsets.only(bottom: 79.w),
+                      child: Text('Create your Account',
+                          style: FStyle.getBTS(24.sp)),
+                    ),
+                    Row(
                       children: [
-                        Obx(() => Text(logic.lang.value,
-                            style: FStyle.getHTS(14.sp))),
-                        const Icon(Icons.keyboard_arrow_down,
-                            size: 15, color: FColor.textHint)
+                        Expanded(
+                            child: TextButton(
+                                onPressed: () {
+                                  FocusScope.of(context)
+                                      .requestFocus(FocusNode());
+                                  logic.selectType(RegisterType.phone);
+                                },
+                                child: Text('PHONE'.tr,
+                                    style: logic.registerType.value ==
+                                            RegisterType.phone
+                                        ? FStyle.getBTS(14.sp)
+                                        : FStyle.getHTS(14.sp)))),
+                        Expanded(
+                            child: TextButton(
+                                onPressed: () {
+                                  FocusScope.of(context)
+                                      .requestFocus(FocusNode());
+                                  logic.selectType(RegisterType.email);
+                                },
+                                child: Text('EMAIL'.tr,
+                                    style: logic.registerType.value ==
+                                            RegisterType.email
+                                        ? FStyle.getBTS(14.sp)
+                                        : FStyle.getHTS(14.sp)))),
                       ],
                     ),
-                  ),
-                ),
-                Container(
-                  alignment: Alignment.center,
-                  padding: EdgeInsets.only(bottom: 79.w),
-                  child:
-                      Text('Create your Account', style: FStyle.getBTS(24.sp)),
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                        child: TextButton(
-                            onPressed: () {
-                              FocusScope.of(context).requestFocus(FocusNode());
-                              logic.selectType(RegisterType.phone);
-                            },
-                            child: Text('PHONE'.tr,
-                                style: logic.registerType.value ==
-                                        RegisterType.phone
-                                    ? FStyle.getBTS(14.sp)
-                                    : FStyle.getHTS(14.sp)))),
-                    Expanded(
-                        child: TextButton(
-                            onPressed: () {
-                              FocusScope.of(context).requestFocus(FocusNode());
-                              logic.selectType(RegisterType.email);
-                            },
-                            child: Text('EMAIL'.tr,
-                                style: logic.registerType.value ==
-                                        RegisterType.email
-                                    ? FStyle.getBTS(14.sp)
-                                    : FStyle.getHTS(14.sp)))),
-                  ],
-                ),
-                if (logic.registerType.value == RegisterType.phone)
-                  BorderWidget(
-                    child: Row(
-                      children: [
-                        GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: () {
-                            FPickers.show(
-                                context,
-                                logic.zoneList
-                                    .map((element) => element.toString())
-                                    .toList(),
-                                logic.selectZone.value.zone!, (s) {
-                              logic.changeZone(logic.zoneList.firstWhere(
-                                  (element) => element.toString() == s));
-                            });
-                          },
-                          child: Container(
-                            width: 77.w,
-                            alignment: Alignment.center,
-                            child: Text(logic.selectZone.value.toString(),
-                                style: FStyle.getHTS(16.sp)),
-                          ),
+                    if (logic.registerType.value == RegisterType.phone)
+                      BorderWidget(
+                        child: Row(
+                          children: [
+                            GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () {
+                                FPickers.show(
+                                    context,
+                                    logic.zoneList.value
+                                        .map((element) => element.toString())
+                                        .toList(),
+                                    logic.selectZone.value.zone!, (s) {
+                                  logic.changeZone(logic.zoneList.value
+                                      .firstWhere((element) =>
+                                          element.toString() == s));
+                                });
+                              },
+                              child: Container(
+                                width: 77.w,
+                                alignment: Alignment.center,
+                                child: Text(logic.selectZone.value.toString(),
+                                    style: FStyle.getHTS(16.sp)),
+                              ),
+                            ),
+                            Container(
+                              width: 1.w,
+                              color: FColor.textHint,
+                              margin: EdgeInsets.only(top: 10.w, bottom: 10.w),
+                            ),
+                            Expanded(
+                                child: TextFormField(
+                              keyboardType: TextInputType.number,
+                              textAlign: TextAlign.center,
+                              decoration: InputDecoration(
+                                  border: InputBorder.none,
+                                  hintText: 'Phone Number'.tr,
+                                  hintStyle: FStyle.getHTS(
+                                    16.sp,
+                                  ),
+                                  focusedBorder: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
+                                  contentPadding: const EdgeInsets.all(0),
+                                  isCollapsed: true),
+                              style: FStyle.getBTS(14.sp),
+                              controller: logic.controller,
+                              onChanged: logic.input,
+                            )),
+                            SizedBox(
+                              width: 78.w,
+                            )
+                          ],
                         ),
-                        Container(
-                          width: 1.w,
-                          color: FColor.textHint,
-                          margin: EdgeInsets.only(top: 10.w, bottom: 10.w),
-                        ),
-                        Expanded(
-                            child: TextFormField(
-                          keyboardType: TextInputType.number,
+                      ),
+                    if (logic.registerType.value == RegisterType.email)
+                      BorderWidget(
+                        child: TextFormField(
                           textAlign: TextAlign.center,
                           decoration: InputDecoration(
                               border: InputBorder.none,
-                              hintText: 'Phone Number'.tr,
+                              focusedBorder: InputBorder.none,
+                              enabledBorder: InputBorder.none,
                               hintStyle: FStyle.getHTS(
                                 16.sp,
                               ),
-                              focusedBorder: InputBorder.none,
-                              enabledBorder: InputBorder.none,
+                              hintText: 'Email Account'.tr,
                               contentPadding: const EdgeInsets.all(0),
                               isCollapsed: true),
                           style: FStyle.getBTS(14.sp),
-                          controller: logic.controller,
+                          controller: logic.controllerEmail,
                           onChanged: logic.input,
-                        )),
-                        SizedBox(
-                          width: 78.w,
-                        )
-                      ],
+                        ),
+                      ),
+                    Container(
+                      padding: EdgeInsets.only(top: 14.w, bottom: 117.w),
+                      alignment: Alignment.center,
+                      child: Text(
+                        'you may receive SMS updates from followcat \nand can opt out at any time.'
+                            .tr,
+                        style:
+                            TextStyle(fontSize: 12.sp, color: FColor.textHint),
+                        textAlign: TextAlign.center,
+                      ),
                     ),
-                  ),
-                if (logic.registerType.value == RegisterType.email)
-                  BorderWidget(
-                    child: TextFormField(
-                      textAlign: TextAlign.center,
-                      decoration: InputDecoration(
-                          border: InputBorder.none,
-                          focusedBorder: InputBorder.none,
-                          enabledBorder: InputBorder.none,
-                          hintStyle: FStyle.getHTS(
-                            16.sp,
-                          ),
-                          hintText: 'Email Account'.tr,
-                          contentPadding: const EdgeInsets.all(0),
-                          isCollapsed: true),
-                      style: FStyle.getBTS(14.sp),
-                      controller: logic.controllerEmail,
-                      onChanged: logic.input,
+                    //Expanded(child: SizedBox()),
+                    ButtonWidget(
+                      title: 'SIGN UP'.tr,
+                      onTap: () {
+                        FocusScope.of(context).requestFocus(FocusNode());
+                        logic.sign();
+                      },
                     ),
-                  ),
-                Container(
-                  padding: EdgeInsets.only(top: 14.w, bottom: 117.w),
-                  alignment: Alignment.center,
-                  child: Text(
-                    'you may receive SMS updates from followcat \nand can opt out at any time.'
-                        .tr,
-                    style: TextStyle(fontSize: 12.sp, color: FColor.textHint),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-                //Expanded(child: SizedBox()),
-                ButtonWidget(
-                  title: 'SIGN UP'.tr,
-                  onTap: () {
-                    FocusScope.of(context).requestFocus(FocusNode());
-                    logic.sign();
-                  },
-                ),
-              ],
-            ))),
+                  ],
+                ))),
       ),
     );
   }

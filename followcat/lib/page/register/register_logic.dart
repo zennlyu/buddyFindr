@@ -7,18 +7,33 @@ import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/data/app_controller.dart';
 
-class RegisterLogic extends GetxController {
-  var registerType = RegisterType.email.obs;
-  var phoneText = ''.obs;
-  var emailText = ''.obs;
+class RegisterLogic extends AppController {
+  final ValueNotifier<RegisterType> registerType =
+      ValueNotifier<RegisterType>(RegisterType.email);
+  final ValueNotifier<String> phoneText = ValueNotifier<String>('');
+  final ValueNotifier<String> emailText = ValueNotifier<String>('');
+  @override
+  void dispose() {
+    registerType.dispose();
+    phoneText.dispose();
+    emailText.dispose();
+    zoneList.dispose();
+    selectZone.dispose();
+    lang.dispose();
+    super.dispose();
+  }
+
   TextEditingController controller = TextEditingController();
   TextEditingController controllerEmail = TextEditingController();
 
-  var zoneList = <ZoneInfo>[].obs;
-  var selectZone = ZoneInfo().obs;
-  var lang = ''.obs;
+  final ValueNotifier<List<ZoneInfo>> zoneList =
+      ValueNotifier<List<ZoneInfo>>(<ZoneInfo>[]);
+  final ValueNotifier<ZoneInfo> selectZone =
+      ValueNotifier<ZoneInfo>(ZoneInfo());
+  final ValueNotifier<String> lang = ValueNotifier<String>('');
 
   @override
   void onInit() async {
@@ -32,7 +47,9 @@ class RegisterLogic extends GetxController {
           return ZoneInfo.listFromJson(data['list']);
         })) ??
         <ZoneInfo>[];
-    if (FUtil.isNotEmptyList(zoneList)) selectZone.value = zoneList[0];
+    if (FUtil.isNotEmptyList(zoneList.value)) {
+      selectZone.value = zoneList.value[0];
+    }
     super.onInit();
   }
 
