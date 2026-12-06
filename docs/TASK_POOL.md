@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | SEC-01 | doing | 轮换 FC-Sign HMAC secret（Java 时代泄漏）并清理 3 个仓库历史 | `followcat/references/API.md`、`webAPI.md`；`followcat_web/src/config/axios.js`；`docs/history/PROJECT_REVIEW_2026-07.md` | **决策：立即轮换**。代码侧 `SIGN_SECRET_PREVIOUS` 双密钥窗口已实现（root `28b8bfd`）；runbook 见 `docs/SECRET_ROTATION.md`；实际密钥轮换与历史重写需仓库管理员执行 |
 | SEC-03 | done | `/uploads/*` 访问策略 | `pkg/httpserver/static.go` | **完成证据**：禁止目录列举 + nosniff；SEC-04 签名 URL 已落地；迁移期 `UPLOAD_LEGACY_PUBLIC` 兼容旧无签名 URL |
-| SEC-07 | todo | 回填历史上传 URL 并关闭 `UPLOAD_LEGACY_PUBLIC` | 数据库中的旧 `/uploads/...` 无签名 | 回填后设 `UPLOAD_LEGACY_PUBLIC=false`，旧 URL 一律 403 |
+| SEC-07 | doing | 回填历史上传 URL 并关闭 `UPLOAD_LEGACY_PUBLIC` | 数据库中的旧 `/uploads/...` 无签名 | 已提供 `internal/uploadresign` + `cmd/resign-uploads` 与 `docs/UPLOAD_BACKFILL.md`；实际 DB 更新与开关关闭需运维 |
 | SEC-02 | blocked | 轮换 web 端 Mapbox / AMap / FingerprintJS / Google / WeChat 凭据 | `followcat_web` 的 `lostInfo.vue`、`index.html`、`main.js`、`login.vue` | 用户轮换；退役 web 应用后一并失效（ADR-0005） |
 | REPO-01 | done | App/Web 与 umbrella 仓库的关系 | 两目录为独立 git repo，未被上层跟踪；上层 CI 无法构建 App | **完成证据**：`git subtree add --prefix=followcat`（`9c0ee8f`），935 个 App 文件纳入根仓库；新增 root `app-ci.yml`；`.gitignore` 取消忽略；Web 已归档 |
 

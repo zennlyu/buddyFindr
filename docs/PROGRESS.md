@@ -1490,3 +1490,14 @@
 
 **结论**：无运行时验证的情况下，继续迁移 place / 删除 shim 风险过高；等待 CI
 `flutter test` 与设备冒烟后再继续。
+
+---
+
+## Round 123 — 2026-12-06 · SEC-07 回填工具
+
+- 新增 `internal/uploadresign`：把相对/绝对 `/uploads/*` 路径转换为带 `exp`+`sig` 的 URL，已签名/非上传路径原样返回；
+- 新增 `cmd/resign-uploads`：从 stdin 批量签名（`-secret` 或 `UPLOAD_URL_SECRET`，可选 `-ttl`）；
+- 新增 `docs/UPLOAD_BACKFILL.md`：导出、签名、回填、关闭 legacy、验收步骤；
+- 单元测试覆盖相对路径/过期/已签名/绝对 URL；全后端 18 包仍全绿。
+
+SEC-07 的代码侧准备完成；实际数据库回填仍需运维执行。
