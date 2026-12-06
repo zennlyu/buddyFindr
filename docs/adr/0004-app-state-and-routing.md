@@ -9,7 +9,7 @@
 `provider`/`go_router` 曾声明但**零引用**（治理时已从 pubspec 移除，待迁移时再加回），
 App 使用自研 `compat/getx_shim.dart`，151 个文件导入；全局 registry 有 57 个
 `Get.put` 但只有 9 个 `Get.delete`。
-同时 `UserData` 是上帝对象（447 处引用）。`BaseData` 已在治理中拆分为 `BreedCatalog`（纯数据）+ `AppUiState`（UI 状态），可作为后续拆分的样板。
+同时 `UserData` 是上帝对象。治理中已拆除 `BaseData` 与 `UserData` 的 social/position/session 三段，分别成为 `BreedCatalog`/`AppUiState`/`SocialStore`/`LocationService`/`SessionStore`；剩余 pet/collar 两段是下一步。
 
 短期必须先保证 App 能启动（已完成），再收敛状态与路由，不能继续叠加第三套方案。
 

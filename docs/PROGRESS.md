@@ -319,3 +319,13 @@
 说明：迁移**刻意保留** APP-LOC-01 疑似反转逻辑，待产品确认后再修；本次只是把位置状态从 session god object 中隔离。
 
 **Round 16 结束基线**：App 219 文件、0 errors / 177 warnings / 1,969 infos；UserData 剩余 session/pet/collar 三段。
+
+---
+
+## Round 17 — 2026-12-06 · UserData 续拆：SessionStore
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `8cb660a` | `isLogin` / `userToken` / `userInfo` / `confInfo` 迁入 `data/session_store.dart`；约 87 处引用、20 个文件迁移；UserData 只保留登录/登出编排与 pet/collar 状态，并写穿 SessionStore；清理 11 个未用 import | analyze 0 errors；warnings 177；arch/ui/api_path OK |
+
+**Round 17 结束基线**：App 220 文件、0 errors / 177 warnings / 1,969 infos。UserData 已剥离 social/position/session 三段，剩余 pet/collar。
