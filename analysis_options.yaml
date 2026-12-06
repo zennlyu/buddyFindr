@@ -1,6 +1,10 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  errors:
+    # Correctness issues that used to be non-fatal info/warnings.
+    use_build_context_synchronously: error
+    unrelated_type_equality_checks: error
   exclude:
     # Local fork copies of packages no longer referenced from pubspec.yaml.
     # Kept on disk for reference; excluded from analysis because their
