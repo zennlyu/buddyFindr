@@ -1524,3 +1524,13 @@ SEC-07 的代码侧准备完成；实际数据库回填仍需运维执行。
 - 后端全包绿，gofmt/vet 0；`flutter test` 仍 10 个全绿。
 
 **BE-02 完成**。
+
+---
+
+## Round 126 — 2026-12-06 · APP-01 最后一个 Obx 移除
+
+- `PlacePage` 的 `Obx` 改为 `AnimatedBuilder(animation: logic.listenable)`；
+- `PlaceLogic.listenable` 合并全部 34 个 Rx 字段，保持 RxList/RxMap 的逐字段通知语义；
+- App 代码内 `Obx` **清零**；shim importers 41→40；analyze 0。
+
+注意：本机磁盘已满，克隆 Flutter SDK 已删除；本轮未能重跑 `flutter test`。
