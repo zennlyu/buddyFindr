@@ -25,7 +25,6 @@ import 'package:followcat/page/other_all_cat_info/other_all_cat_info_page.dart';
 import 'package:followcat/page/pair/light/light_page.dart';
 import 'package:followcat/page/pair/pair_page.dart';
 import 'package:followcat/page/pair/pair_wifi/pair_wifi_page.dart';
-import 'package:followcat/page/pairFirst/pair_first_page.dart';
 import 'package:followcat/page/register/account/account_page.dart';
 import 'package:followcat/page/register/register_code/register_code_page.dart';
 import 'package:followcat/page/register/register_page.dart';
@@ -80,7 +79,6 @@ class FRoute {
   static const String moreCat = '/more_cat';
   static const String light = '/light';
   static const String pair = '/pair';
-  static const String pairFirst = '/pairFirst';
   static const String pairWifi = '/pairWifi';
   static const String pairWifiFirst = '/pairWifiFirst';
   static const String changeWifi = '/changeWifi';
@@ -146,7 +144,6 @@ class FRoute {
     GetPage(name: catInfo, page: () => CatInfoPage()),
     GetPage(name: moreCat, page: () => MoreCatPage()),
     GetPage(name: pair, page: () => PairPage()),
-    GetPage(name: pairFirst, page: () => PairFirstPage()),
     GetPage(name: pairWifi, page: () => PairWifiPage()),
     GetPage(name: pairWifiFirst, page: () => PairWifiFirstPage()),
     GetPage(name: light, page: () => LightPage()),

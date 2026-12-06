@@ -119,8 +119,10 @@ class CatInfoLogic extends GetxController {
           if (Get.arguments != null && Get.arguments['form'] == FRoute.home) {
             Get.back();
           } else {
-            FRoute.offAndToNamed(FRoute.pairFirst,
-                arguments: {'petId': petInfo.petId});
+            FRoute.offAndToNamed(FRoute.pair, arguments: {
+              'petId': petInfo.petId,
+              'nextRoute': FRoute.pairWifiFirst,
+            });
           }
         }, parse: (data) {
           return data;

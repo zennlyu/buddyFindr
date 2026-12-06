@@ -22,7 +22,6 @@
   "lib/page/pair/pair_page.dart": 60,
   "lib/page/pair/pair_wifi/pair_wifi_page.dart": 4,
   "lib/page/pair/pair_wifi_first/pair_wifi_first_page.dart": 4,
-  "lib/page/pairFirst/pair_first_page.dart": 60,
   "lib/page/register/account/account_logic.dart": 6,
   "lib/page/register/register_logic.dart": 12,
   "lib/page/setting/setting_logic.dart": 16,

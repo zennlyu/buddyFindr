@@ -214,7 +214,11 @@ class _PairPage extends State<PairPage> {
                     break;
                   case BlufiKey.receiveDeviceCustomData: //激活成功接口失败
                     FLoading.show();
-                    FRoute.push(FRoute.pairWifi, arguments: {
+                    final args = Get.arguments;
+                    final nextRoute = args is Map && args['nextRoute'] != null
+                        ? args['nextRoute'] as String
+                        : FRoute.pairWifi;
+                    FRoute.push(nextRoute, arguments: {
                       "pet_id": logic.petId,
                       "device_id": deviceId,
                     });
