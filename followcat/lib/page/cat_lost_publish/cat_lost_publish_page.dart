@@ -38,7 +38,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
   final multiPicker = ImagePicker();
   List images = [];
 
-  final logic = Get.put(CatLostItemLogic());
+  final CatLostItemLogic logic = CatLostItemLogic();
 
   // Store info info
   TextEditingController ownerController = TextEditingController();
@@ -60,6 +60,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
   @override
   void initState() {
     super.initState();
+    logic.start();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       LostPet lost = logic.lostPetInfo.value;
       logic.petId = lost.petId!;
@@ -100,6 +101,12 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
         }
       });
     }
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
   }
 
   @override

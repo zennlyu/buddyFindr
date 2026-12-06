@@ -4,7 +4,7 @@ import 'logout_bottom_sheet.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'user_pet_bottom_sheet.dart';
 import '../web_page.dart';
@@ -19,19 +19,31 @@ class EndDrawerPage extends StatefulWidget {
 }
 
 class _EndDrawerPage extends State<EndDrawerPage> {
-  // final logic = Get.put(EndDrawerLogic());
+  final EndDrawerLogic logic = EndDrawerLogic();
+
+  @override
+  void initState() {
+    super.initState();
+    logic.start();
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<EndDrawerLogic>(
-        init: EndDrawerLogic(),
-        builder: (ctrl) => SizedBox(
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => SizedBox(
               width: 250.w,
               child: Scaffold(
                 body: Container(
                     padding:
                         const EdgeInsets.only(top: 50, left: 27, right: 17),
-                    width: Get.width / 3 * 2,
+                    width: MediaQuery.sizeOf(context).width / 3 * 2,
                     alignment: Alignment.centerRight,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
@@ -55,7 +67,7 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                                 margin: const EdgeInsets.only(right: 3),
                                 alignment: Alignment.centerRight,
                                 child: Text(
-                                  ctrl.name.value,
+                                  logic.name.value,
                                   style: FStyle.getBTS(16.sp),
                                 ),
                               ),
@@ -83,7 +95,7 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                             'assets/icons/cat.png',
                             width: 80,
                             height: 80,
-                            url: ctrl.avt.value,
+                            url: logic.avt.value,
                             radius: 40,
                           ),
                         ),
