@@ -88,11 +88,11 @@ cmd/api ──▶ internal/<domain>/handler ──▶ service ──▶ reposito
 ### 4.1 分层（当前真实依赖）
 
 ```
-main.dart（入口；eventBus 在 core/event_bus.dart）
-  page/ (124 文件, 74% LOC) ──▶ network/ ──▶ Dio/interceptors ──▶ 后端
+main.dart → app.dart（FollowCatApp / GoRouter；eventBus 在 core/event_bus.dart）
+  page/ ──▶ network/ ──▶ Dio/interceptors ──▶ 后端
         │                     └─▶ data/         │
         ├─▶ model/                             composer (envelope 解包)
-        └─▶ compat/getx_shim.dart (123 importers)  mock/demo_adapter
+        └─▶ data/observable.dart（仅复杂地图页）
   base_widget/ (无 network 依赖)
   data/ 按概念拆分：SessionStore / PetStore / SocialStore / LocationService /
         BreedCatalog / AppUiState / AuthController（仅登录编排）
@@ -104,18 +104,19 @@ main.dart（入口；eventBus 在 core/event_bus.dart）
 - `model` 不读取全局状态；
 - `network` 不依赖 `base_widget`（不再弹 toast）。
 
-### 4.2 状态与导航（短期现实）
+### 4.2 状态与导航
 
-- 兼容层 `compat/getx_shim.dart` 自实现 GetX 语义（Rx/Obx/GetBuilder/路由），123 个文件 import；
-  全局 registry 现有 54 处 `Get.put`、11 处 `Get.delete`。
-- `provider` 与 `go_router` 已从 `pubspec.yaml` **移除**；`GetMaterialApp` 仍是入口。
-- 决策：保留 shim 作为只读过渡层、禁止新增 shim API；逐步迁移到单一 `AppState` + go_router。
-  见 [ADR-0004](adr/0004-app-state-and-routing.md)。
+- 入口是 `app.dart` 的 `FollowCatApp`：`GoRouter` + `MaterialApp.router`；
+  路由表是 `FRoute.getPages`（`FRouteDef`，46 条）。
+- 页面状态以 `ChangeNotifier` / `ValueNotifier` 为主；复杂地图页使用
+  `data/observable.dart` 的 `Observable` 原语。
+- 兼容层 `compat/getx_shim.dart` **已删除**；`Get.*`、`Get.put`、`GetBuilder`、
+  `Obx` 在 App 内均为 **0**，CI 断言 shim 文件不存在。见 [ADR-0004](adr/0004-app-state-and-routing.md)。
 - 死代码治理：`tool/reachable_check.dart` 在 CI 中要求所有 `lib/**.dart` 从 `main.dart` 可达。
 
 ### 4.3 设计系统
 
-- 颜色 token 在 `common/f_color.dart`（38 个 token）；裸 `Color(0x..)`/`Colors.*` 仅剩 **114 处**，
+- 颜色 token 在 `common/f_color.dart`（39 个 token）；裸 `Color(0x..)`/`Colors.*` 仅剩 **102 处**，
   `tool/ui_rules.dart` 基线只允许下降。
 - 文本样式/间距/圆角仍有大量内联；硬编码 CJK 字符串 0 处，基线只允许下降。
 - 弹窗统一走 `PopupWindow.showSheet`；toast 统一 `FTips`/OKToast；loading 统一 `FLoading`。
