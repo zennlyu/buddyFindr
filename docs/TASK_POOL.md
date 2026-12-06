@@ -190,3 +190,4 @@
 | DONE-100 | `api_path_check` 增加“每个 ApiPaths 成员必须有调用方”门禁 | followcat `f233ff1` |
 | DONE-101 | 删除 78 个无引用的翻译 key（language.dart 445→279 行） | followcat `b353417` |
 | DONE-102 | 移除对动态值调用 `.tr`（collar cid/version） | followcat `cbc73c7` |
+| DONE-103 | 新增 DecodeJSON / SignMiddleware fuzz 目标（种子随 go test 执行） | root `e3b04b6` |

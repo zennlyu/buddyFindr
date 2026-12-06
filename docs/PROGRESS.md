@@ -724,3 +724,13 @@
 **新增待办**：`APP-I18N-01`（blocked）——53 个静态 `.tr` key 尚无中文翻译，需产品文案；剩余硬编码 CJK 213 处。
 
 **Round 54 结束基线**：App 199 文件、0/0/0；routes 46；arch 0；reachable 199/199；shim 118/118；ui 213/107/0；后端 18 包全绿。
+
+---
+
+## Round 55 — 2026-12-06 · 解码与签名 fuzz 测试
+
+| 提交（root） | 内容 | 验证 |
+|---|---|---|
+| `e3b04b6` | 新增 `FuzzDecodeJSON`（任意请求体不得 panic）与 `FuzzSignMiddleware`（任意 body/FC-Sign 只能得到 204/400/401/413）；种子语料随普通 `go test` 执行 | 本地 2s fuzz ≈19k 次执行无失败；后端 18 包全绿；gofmt/vet 0 |
+
+**Round 55 结束基线**：后端 18 包全绿；App 199 文件、0/0/0；routes 46；arch 0；reachable 199/199；shim 118/118；ui 213/107/0。
