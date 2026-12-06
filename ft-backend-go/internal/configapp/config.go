@@ -19,6 +19,9 @@ type Config struct {
 	TrustProxy         bool   `env:"TRUST_PROXY" envDefault:"false"`
 	// AuthRateLimit caps public write requests per IP+path per minute; 0 disables.
 	AuthRateLimit int `env:"AUTH_RATE_LIMIT_PER_MINUTE" envDefault:"60"`
+	// Per-account password-login lockout.
+	LoginMaxAttempts int           `env:"LOGIN_MAX_ATTEMPTS" envDefault:"10"`
+	LoginWindow      time.Duration `env:"LOGIN_WINDOW" envDefault:"15m"`
 
 	// JWT (问题4: 绝不硬编码)
 	JWTSecret     string        `env:"JWT_SECRET" envDefault:""`

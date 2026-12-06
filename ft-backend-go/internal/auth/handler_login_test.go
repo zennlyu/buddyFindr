@@ -60,7 +60,7 @@ func (f *fakeAttemptLimiter) Reset(context.Context, string) error {
 }
 
 func newTestHandler(svc Service, limiter AttemptLimiter) *Handler {
-	return NewHandler(svc, slog.New(slog.NewTextHandler(io.Discard, nil)), limiter)
+	return NewHandler(svc, slog.New(slog.NewTextHandler(io.Discard, nil)), limiter, DefaultLoginPolicy)
 }
 
 func loginRequest(t *testing.T) *http.Request {

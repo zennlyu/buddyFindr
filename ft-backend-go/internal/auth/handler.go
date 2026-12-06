@@ -21,6 +21,7 @@ type Handler struct {
 	v        *validator.Validate
 	logger   *slog.Logger
 	attempts AttemptLimiter
+	policy   LoginPolicy
 }
 
 // AttemptLimiter tracks password-login attempts per account. Implemented by
@@ -30,19 +31,26 @@ type AttemptLimiter interface {
 	Reset(ctx context.Context, key string) error
 }
 
-// Password-login lockout policy (per account).
-const (
-	loginAttemptLimit  = 10
-	loginAttemptWindow = 15 * time.Minute
-)
+// LoginPolicy is the per-account password-login lockout policy.
+type LoginPolicy struct {
+	MaxAttempts int
+	Window      time.Duration
+}
+
+// DefaultLoginPolicy is used when the caller passes a zero policy.
+var DefaultLoginPolicy = LoginPolicy{MaxAttempts: 10, Window: 15 * time.Minute}
 
 // NewHandler constructs the auth handler. attempts may be nil (lockout off).
-func NewHandler(svc Service, logger *slog.Logger, attempts AttemptLimiter) *Handler {
+func NewHandler(svc Service, logger *slog.Logger, attempts AttemptLimiter, policy LoginPolicy) *Handler {
+	if policy.MaxAttempts <= 0 || policy.Window <= 0 {
+		policy = DefaultLoginPolicy
+	}
 	return &Handler{
 		svc:      svc,
 		v:        validator.New(),
 		logger:   logger,
 		attempts: attempts,
+		policy:   policy,
 	}
 }
 
@@ -193,7 +201,7 @@ func (h *Handler) loginPassword(w http.ResponseWriter, r *http.Request) {
 	}
 	key := "login:" + strings.ToLower(strings.TrimSpace(req.User))
 	if h.attempts != nil {
-		allowed, err := h.attempts.Allow(r.Context(), key, loginAttemptLimit, loginAttemptWindow)
+		allowed, err := h.attempts.Allow(r.Context(), key, h.policy.MaxAttempts, h.policy.Window)
 		if err != nil {
 			h.logger.Warn("login attempt limiter error", slog.Any("err", err))
 		} else if !allowed {
