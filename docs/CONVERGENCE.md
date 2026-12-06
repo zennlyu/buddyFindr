@@ -13,7 +13,7 @@
 | 契约 | OpenAPI 72 paths / 80 ops / 73 schemas；路由↔契约双向 parity；`contract_lint.py` 通过 |
 | App | 191 个 Dart 文件；**0 errors / 0 warnings / 0 infos**；format/arch/reachable/route/shim/ui/api_path 全部 CI 强制 |
 | 设计 ratchet | 硬编码 CJK 0、裸色值 104、`print()` 0；基线只允许下降 |
-| GetX shim | 100 个 importer（基线只减不增） |
+| GetX shim | 99 个 importer（基线只减不增） |
 | 路由 | 46 条，全部有调用方且与 GetPage 一一对应 |
 
 ## 2. 已建立的防回归门禁
@@ -55,7 +55,7 @@
 
 | 任务 | 需要谁决定 | 阻塞原因 |
 |---|---|---|
-| `APP-01` | 架构负责人 | 迁移到 `AppState` + `go_router` 是重大架构变更；ADR-0004 仍为 proposed，且 shim 仍有 100 个 importer |
+| `APP-01` | 架构负责人 | 迁移到 `AppState` + `go_router` 是重大架构变更；ADR-0004 仍为 proposed，且 shim 仍有 99 个 importer |
 | `APP-02` | 产品 | 三个注销弹窗是否合并为同一交互、保留哪些文案/流程 |
 | `APP-I18N-01` | 产品/本地化 | 53 个 `.tr` key 缺中文翻译；剩余 163 处硬编码 CJK 是否全部抽取 |
 | `APP-LOC-01` | 产品 | 登录是否必须开启定位；当前 `ensurePermission` 疑似反转 |

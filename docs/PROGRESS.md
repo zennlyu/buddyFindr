@@ -1198,3 +1198,16 @@
 - Get.put 10→9；shim 100；analyze 0。
 
 **APP-01 仍 active**：剩余 place/account-edit（account-edit 已完成？）及最终 Rx 迁移。
+
+---
+
+## Round 97 — 2026-12-06 · APP-01 里程碑：App 内 Get.put 清零
+
+- `PlacePage` 自持 `PlaceLogic`；
+- `FirebaseUtil` 直接构造，不再 `Get.put`；
+- 删除最后 3 行注释掉的 `Get.put`；
+- **App 内 active `Get.put` = 0**；
+- 剩余 GetBuilder 9、Obx 35、Get.arguments 52、Get.back 32；
+- shim importers 100→99；analyze 0；全部门禁绿。
+
+**APP-01 仍 active**：下一阶段清剩余 GetBuilder/Obx/导航 API。
