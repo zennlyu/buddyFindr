@@ -1556,3 +1556,11 @@ SEC-07 的代码侧准备完成；实际数据库回填仍需运维执行。
 
 - 新增 `Observable` / `ObservableList` / `ObservableMap` 通知测试；全套 **12 个测试全绿**；
 - 标记 INFRA-01 / INFRA-07 / GOV-03 完成（均已有机器门禁或归档证据）。
+
+---
+
+## Round 129 — 2026-12-06 · i18n 拼写修正
+
+- `Enlgish` → `English`；
+- `Change the Email Adress` → `Change the Email Address`（英文 key + 中文表）；
+- i18n 191 key 全覆盖，analyze 0。
