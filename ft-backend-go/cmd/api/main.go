@@ -117,7 +117,7 @@ func main() {
 	// ownership of a pet before a lost record is published for it (问题1).
 	petSvc := pet.NewService(pet.NewRepository(pool))
 	lostpetSvc := lostpet.NewServiceWithPetVerifier(lostpet.NewRepository(pool), petVerifierAdapter{svc: petSvc})
-	deviceSvc := device.NewService(device.NewRepository(pool))
+	deviceSvc := device.NewServiceWithVCode(device.NewRepository(pool), smsSvc, userSvc)
 	// L5-L7: real pgx-backed social repo (Follow/Unfollow/Block/Unblock/List*).
 	socialSvc := social.NewService(social.NewRepository(pool))
 	uploadSvc := upload.NewService(
@@ -133,7 +133,7 @@ func main() {
 	authHandler := auth.NewHandler(authSvc, logger, limiter, auth.LoginPolicy{
 		MaxAttempts: cfg.LoginMaxAttempts, Window: cfg.LoginWindow,
 	})
-	userHandler := user.NewHandler(userSvc, logger)
+	userHandler := user.NewHandler(userSvc, smsSvc, cfg.TrustProxy, logger)
 	petHandler := pet.NewHandler(petSvc, logger)
 	lostpetHandler := lostpet.NewHandler(lostpetSvc, logger)
 	deviceHandler := device.NewHandler(deviceSvc, logger)

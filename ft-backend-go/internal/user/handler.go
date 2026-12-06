@@ -1,6 +1,7 @@
 package user
 
 import (
+	"context"
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
@@ -12,15 +13,26 @@ import (
 
 // Handler wires user HTTP endpoints. All routes require auth; the handler
 // reads the authenticated userID from ctx (修复问题1).
+// VCodeSender delivers a one-time code to a contact target.
+type VCodeSender interface {
+	SendVCode(ctx context.Context, target, ip string) error
+}
+
 type Handler struct {
-	svc    Service
-	v      *validator.Validate
-	logger *slog.Logger
+	svc        Service
+	vcode      VCodeSender
+	trustProxy bool
+	v          *validator.Validate
+	logger     *slog.Logger
 }
 
 // NewHandler constructs the user handler.
-func NewHandler(svc Service, logger *slog.Logger) *Handler {
-	return &Handler{svc: svc, v: validator.New(), logger: logger}
+func NewHandler(svc Service, vcode VCodeSender, trustProxy bool,
+	logger *slog.Logger) *Handler {
+	return &Handler{
+		svc: svc, vcode: vcode, trustProxy: trustProxy,
+		v: validator.New(), logger: logger,
+	}
 }
 
 // Mount registers user routes on an authenticated sub-router.
@@ -32,6 +44,42 @@ func (h *Handler) Mount(r chi.Router) {
 	r.Put("/v1/user/{userid}/hotspot", h.updateHotspot)
 	r.Delete("/v1/user/{userid}", h.deleteAccount)
 	r.Put("/v1/fcm_token", h.updateFCMToken)
+	// One-time codes for account/pet/collar operations. The app uses these
+	// paths to request a code before a destructive action.
+	for _, path := range []string{
+		"/v1/vcode/delete_user",
+		"/v1/vcode/delete_pet",
+		"/v1/vcode/update_email",
+		"/v1/vcode/update_user_account",
+		"/v1/vcode/detach",
+	} {
+		r.Post(path, h.sendVCode)
+	}
+}
+
+func (h *Handler) sendVCode(w http.ResponseWriter, r *http.Request) {
+	uid := httpserver.UserIDFromRequest(r)
+	target, err := h.svc.ContactTarget(r.Context(), uid)
+	if err != nil {
+		httpserver.RespondError(w, r, h.logger, err)
+		return
+	}
+	if target == "" {
+		httpserver.RespondError(w, r, h.logger, httpserver.NewAppError(
+			http.StatusBadRequest, "NO_CONTACT", "no email or phone on account", nil))
+		return
+	}
+	if h.vcode == nil {
+		httpserver.RespondError(w, r, h.logger, httpserver.NewAppError(
+			http.StatusServiceUnavailable, "SMS_UNAVAILABLE", "code sender unavailable", nil))
+		return
+	}
+	if err := h.vcode.SendVCode(r.Context(), target,
+		httpserver.ClientIP(r, h.trustProxy)); err != nil {
+		httpserver.RespondError(w, r, h.logger, err)
+		return
+	}
+	httpserver.RespondOK(w, map[string]bool{"ok": true})
 }
 
 type updateProfileReq struct {

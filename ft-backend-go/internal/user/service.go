@@ -104,6 +104,9 @@ type Service interface {
 	// DeleteAccount verifies the vcode against the user's email/phone before
 	// deleting the account and all owned resources (cascade).
 	DeleteAccount(ctx context.Context, userID int64, vcode string) error
+	// ContactTarget returns the email (preferred) or phone used for one-time
+	// codes, or "" when the account has neither.
+	ContactTarget(ctx context.Context, userID int64) (string, error)
 	// UpdateWifi overwrites the user's collars' wifi list (PUT /v1/user/{userid}/wifi).
 	// 修复问题1: handler 校验 userid == ctx.userID; service caps at 3 entries.
 	UpdateWifi(ctx context.Context, userID int64, params UpdateWifiParams) error
@@ -190,6 +193,21 @@ func (s *service) UpdatePassword(ctx context.Context, userID int64, oldPwd, newP
 // deleting the account. Cascade deletes owned resources (pets, lost_pets,
 // collars, devices, collections, ...).
 // 修复问题: 校验 vcode 后才删除；handler 已校验 userid == ctx.userID。
+// ContactTarget implements the device/user vcode lookup.
+func (s *service) ContactTarget(ctx context.Context, userID int64) (string, error) {
+	profile, err := s.repo.GetByID(ctx, userID)
+	if err != nil {
+		return "", err
+	}
+	if profile.Email != "" {
+		return profile.Email, nil
+	}
+	if profile.Phone != "" {
+		return profile.Phone, nil
+	}
+	return "", nil
+}
+
 func (s *service) DeleteAccount(ctx context.Context, userID int64, vcode string) error {
 	if vcode == "" {
 		return ErrInvalidVCode

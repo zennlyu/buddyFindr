@@ -786,3 +786,17 @@
 - 契约从 72/83/119 变为 **65/73/73**，contract lint 与路由 parity 通过。
 
 **Round 59 结束基线**：后端 18 包全绿；契约 65 paths / 73 ops / 73 schemas；App 199 文件、0/0/0；其余门禁全绿。
+
+---
+
+## Round 60 — 2026-12-06 · API-03：解绑验证码与设备服务接线
+
+- 新增 `ContactTarget`（user service）与认证接口
+  `POST /v1/vcode/{delete_user,delete_pet,update_email,update_user_account,detach}`：
+  向当前账号的邮箱/手机发送验证码；无联系方式返回 400 `NO_CONTACT`。
+- `cmd/api/main.go` 生产接线改为 `device.NewServiceWithVCode(..., smsSvc, userSvc)`，
+  修复解绑项圈在真实部署中永远返回 invalid vcode 的问题。
+- 契约新增 5 条认证路径：65/73/73 → **70/78/73**；contract lint + 路由 parity 通过。
+- 新增集成测试：认证用户请求解绑验证码成功；未认证 401。
+
+**剩余 API-03**：`check_phone`、`pet/{id}/gps`、`lost/{id}/is_lost` 的映射或删除。

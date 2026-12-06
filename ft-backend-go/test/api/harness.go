@@ -186,7 +186,7 @@ func newHarness(t *testing.T, authRateLimit int, limiter httpserver.RateLimiter)
 			sn.NewHandler("https://tag.example.com", logger),
 		},
 		Authenticated: []app.Mounter{
-			user.NewHandler(h.UserSvc, logger),
+			user.NewHandler(h.UserSvc, h.SmsSvc, false, logger),
 			pet.NewHandler(h.PetSvc, logger),
 			lostpet.NewHandler(h.LostPetSvc, logger),
 			device.NewHandler(h.DeviceSvc, logger),

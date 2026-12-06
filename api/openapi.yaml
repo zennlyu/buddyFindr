@@ -2958,6 +2958,258 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/StandardResponse'
+  /v1/vcode/delete_user:
+    post:
+      tags:
+      - 账号安全
+      summary: 请求注销账号验证码
+      description: 向当前账号邮箱/手机发送注销验证码。
+      operationId: post_vcode_delete_user
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: &id003
+                pid: &id001
+                  type: string
+                userid: &id002
+                  type: string
+      responses:
+        '200':
+          description: 验证码已发送
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/vcode/delete_pet:
+    post:
+      tags:
+      - 账号安全
+      summary: 请求删除宠物验证码
+      description: 向当前账号邮箱/手机发送删除宠物验证码。
+      operationId: post_vcode_delete_pet
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pid:
+                  type: string
+                pet_id:
+                  type: string
+      responses:
+        '200':
+          description: 验证码已发送
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/vcode/update_email:
+    post:
+      tags:
+      - 账号安全
+      summary: 请求修改邮箱验证码
+      description: 向当前账号邮箱/手机发送修改邮箱验证码。
+      operationId: post_vcode_update_email
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pid: *id001
+                userid: *id002
+                email:
+                  type: string
+                  format: email
+      responses:
+        '200':
+          description: 验证码已发送
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/vcode/update_user_account:
+    post:
+      tags:
+      - 账号安全
+      summary: 请求修改账号验证码
+      description: 向当前账号邮箱/手机发送修改账号验证码。
+      operationId: post_vcode_update_user_account
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: *id003
+      responses:
+        '200':
+          description: 验证码已发送
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
+  /v1/vcode/detach:
+    post:
+      tags:
+      - 账号安全
+      summary: 请求解绑项圈验证码
+      description: 向当前账号邮箱/手机发送解绑项圈验证码。
+      operationId: post_vcode_detach
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pid:
+                  type: string
+                cid:
+                  type: string
+      responses:
+        '200':
+          description: 验证码已发送
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/StandardResponse'
+                - type: object
+                  properties:
+                    data:
+                      $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+      parameters:
+      - name: FC-Sign
+        in: header
+        required: true
+        schema:
+          type: string
+        description: 请求体签名 hex(hmac_md5(secret_key, body))
+      - name: Authorization
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Bearer access_token, e.g. 'Bearer eyJ...'
 components:
   securitySchemes:
     bearerAuth:
