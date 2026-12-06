@@ -5,21 +5,34 @@ import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/data/app_controller.dart';
+import 'package:followcat/util/nav.dart';
 
 import 'package:followcat/data/session_store.dart';
 
-class ResetPasswordLogic extends GetxController {
-  var password1 = ''.obs;
-  var password2 = ''.obs;
-  var password3 = ''.obs;
+class ResetPasswordLogic extends AppController {
+  final ValueNotifier<String> password1 = ValueNotifier<String>('');
+  final ValueNotifier<String> password2 = ValueNotifier<String>('');
+  final ValueNotifier<String> password3 = ValueNotifier<String>('');
 
-  var eye1 = true.obs;
+  final ValueNotifier<bool> eye1 = ValueNotifier<bool>(true);
 
-  var eye2 = true.obs;
-  var eye3 = true.obs;
+  final ValueNotifier<bool> eye2 = ValueNotifier<bool>(true);
+  final ValueNotifier<bool> eye3 = ValueNotifier<bool>(true);
 
   TextEditingController controller = TextEditingController();
+
+  @override
+  void dispose() {
+    password1.dispose();
+    password2.dispose();
+    password3.dispose();
+    eye1.dispose();
+    eye2.dispose();
+    eye3.dispose();
+    super.dispose();
+  }
 
   resetPassword() async {
     if (SessionStore().userInfo.hasPwd ?? false) {
@@ -49,7 +62,7 @@ class ResetPasswordLogic extends GetxController {
             : FService.resetUserPwd("", password2.value),
         FRequestCallback(onSuccess: (data) async {
           FTips.toast('Set Successfully');
-          Get.back();
+          Nav.back();
         }, parse: (data) {
           return data;
         }));

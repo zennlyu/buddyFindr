@@ -5,17 +5,19 @@ import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_util.dart';
 
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
+import 'package:followcat/data/app_controller.dart';
+import 'package:followcat/util/nav.dart';
 import 'package:followcat/util/countdown.dart';
 
-class ForgotPasswordLogic extends GetxController {
-  var account = ''.obs;
-  var password = ''.obs;
+class ForgotPasswordLogic extends AppController {
+  final ValueNotifier<String> account = ValueNotifier<String>('');
+  final ValueNotifier<String> password = ValueNotifier<String>('');
 
-  var eye = true.obs;
-  var sendText = 'Send'.tr.obs;
+  final ValueNotifier<bool> eye = ValueNotifier<bool>(true);
+  final ValueNotifier<String> sendText = ValueNotifier<String>('Send'.tr);
   bool canSendCode = true;
-  var code = ''.obs;
+  final ValueNotifier<String> code = ValueNotifier<String>('');
   TextEditingController controller = TextEditingController();
 
   //输入框
@@ -79,7 +81,7 @@ class ForgotPasswordLogic extends GetxController {
         FService.emailResetUserPwd(account.value, code.value, password.value),
         FRequestCallback(onSuccess: (data) async {
           FTips.toast('Set Successfully');
-          Get.back();
+          Nav.back();
         }, parse: (data) {
           return data;
         }));
@@ -97,6 +99,11 @@ class ForgotPasswordLogic extends GetxController {
   @override
   void dispose() {
     _countdown.cancel();
+    account.dispose();
+    password.dispose();
+    eye.dispose();
+    sendText.dispose();
+    code.dispose();
     super.dispose();
   }
 }
