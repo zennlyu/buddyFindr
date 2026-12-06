@@ -1246,3 +1246,14 @@
 - shim 93→89；Obx 31→29；analyze 0。
 
 **APP-01 仍 active**：继续迁移剩余 29 个 Obx。
+
+---
+
+## Round 101 — 2026-12-06 · APP-01 set-password/account 去 Rx
+
+- `LoginSetPwdLogic`、`AccountLogic` 改 `AppController`；
+- Rx → `ValueNotifier`；`Get.arguments` → `Nav.arguments`；导航 → `Nav`；
+- 页面 Obx → AnimatedBuilder，去 shim；
+- shim 89→85；Obx 29→27；analyze 0。
+
+**APP-01 仍 active**：剩余 27 个 Obx。
