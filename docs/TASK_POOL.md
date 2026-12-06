@@ -74,7 +74,7 @@
 |---|---|---|---|
 | GOV-01 | done | Go 架构测试：禁止跨领域 import（白名单 secpass）、禁止 repo 引入 httpserver | `go test ./internal/arch`  **完成证据**：`internal/arch/arch_test.go` 四条规则；pkg 不得依赖 internal；repo 不得依赖 HTTP；handler 不得用 pgx。 |
 | GOV-02 | todo | Go deadcode 门禁（`golang.org/x/tools/cmd/deadcode`） | CI 无新增死代码 |
-| GOV-03 | doing | App analyzer 基线棘轮：warnings 246 → 逐批下降；format 纳入 CI | format/analyze/test/arch/ui_rules 全绿；warnings 198 |
+| GOV-03 | doing | App analyzer 基线棘轮 | format/analyze/test/arch/ui_rules/api_path 全绿；warnings 196、infos 1,973（起点 279/2,523） |
 | GOV-04 | todo | 文档数量上限：ARCHITECTURE/PROGRESS/TASK_POOL/ADR/history + 产品文档；禁止新增会话日志到根目录 | 根目录仅 README + LICENSE |
 
 ## 已完成（本轮及此前）
@@ -122,3 +122,5 @@
 | DONE-39 | user/config not-found 返回 404，契约补 404 | root `9d90d02` |
 | DONE-40 | App 请求日志仅 debug + 脱敏（Authorization/FC-Sign/密码/验证码） | followcat `53d932a` |
 | DONE-41 | 删除 WiFi/热点 SSID+明文密码日志 | followcat `abe1805` |
+| DONE-42 | `print()` 棘轮（per-file 基线）；清理 place_logic 的 29 处调试输出 | followcat `ff7f7a5` |
+| DONE-43 | 全量迁移到 `AppLog`（debug-only）；`print()` 基线归零并由 CI 强制 | followcat `e177af2` |

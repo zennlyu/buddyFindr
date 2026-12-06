@@ -221,3 +221,16 @@
 
 - ARCHITECTURE 中的 App 规模数字校准为当前真实值：215 个 Dart 文件、35,518 LOC；`page/` 139 文件 / 25,791 LOC（73%）。
 - App 基线：0 errors / 197 warnings / 2,241 infos；arch 0；ui_rules 624/360；api_path_check OK；format 通过。
+
+---
+
+## Round 8 — 2026-12-06 · 消灭 release 日志泄漏（App）
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `ff7f7a5` | `ui_rules` 新增第三种棘轮：per-file `print()` 计数；清理 `place_logic` 的 29 处调试输出及因此产生的未用字段/空循环 | prints 279→250；CJK 624→615；warnings 197→196 |
+| `e177af2` | 新增 `lib/core/app_log.dart`（`kDebugMode` 才输出）；67 个文件的全部剩余 `print()` 迁到 `AppLog.d`；删除 7 处仅注释命中的未用 import；`print()` 基线归零，CI 绝对禁止 | analyze 0 errors，infos 2,211→1,973；ui_rules prints OK(0) |
+
+**意义**：release 构建不再把聊天内容、坐标、配对状态、请求细节写入 logcat；日志只有一个入口，且默认只在 debug 可见。
+
+**Round 8 结束基线**：App 216 文件、0 errors / 196 warnings / 1,973 infos；arch 0；ui_rules 615/360/0；api_path_check OK；format 通过。
