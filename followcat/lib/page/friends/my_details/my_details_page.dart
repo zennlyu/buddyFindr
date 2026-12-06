@@ -16,20 +16,33 @@ import '../../delect_cat/set_pet_state/set_pet_page.dart';
 import 'my_details_logic.dart';
 
 class MyDetailPage extends StatefulWidget {
-  MyDetailPage({super.key});
-  final logic = Get.put(MyDetailPageLogic());
+  const MyDetailPage({super.key});
 
   @override
   State<MyDetailPage> createState() => _MyDetailDetailPageState();
 }
 
 class _MyDetailDetailPageState extends State<MyDetailPage> {
+  final MyDetailPageLogic logic = MyDetailPageLogic();
+
+  @override
+  void initState() {
+    super.initState();
+    logic.start();
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<MyDetailPageLogic>(
-        init: MyDetailPageLogic(),
-        builder: (ctrl) => Scaffold(
-            appBar: FAppBar(title: ctrl.petInfo.value.name),
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
+            appBar: FAppBar(title: logic.petInfo.value.name),
             backgroundColor: FColor.white,
             body: Obx(
               () => SingleChildScrollView(
@@ -47,7 +60,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                       GestureDetector(
                         onTap: () {
                           SetPetStateBottomSheet.show(context, (v) {
-                            ctrl.changeState(v);
+                            logic.changeState(v);
                           });
                         },
                         child: Container(
@@ -60,7 +73,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                                 topLeft: Radius.circular(15),
                               )),
                           child: Text(
-                            ctrl.status.value,
+                            logic.status.value,
                             style: FStyle.getBTS(14),
                           ),
                         ),
@@ -69,14 +82,14 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                   ),
                   Container(
                     margin: const EdgeInsets.only(left: 34, right: 34),
-                    child: _contentItem(ctrl),
+                    child: _contentItem(logic),
                   ),
                   Container(
                     margin:
                         const EdgeInsets.only(left: 34, right: 34, bottom: 20),
-                    child: _infoCardItem(ctrl),
+                    child: _infoCardItem(logic),
                   ),
-                  _photoItem(ctrl),
+                  _photoItem(logic),
                   const SizedBox(
                     height: 20,
                   ),
@@ -87,7 +100,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                         EdgeInsets.only(left: 20.w, right: 20.w, bottom: 8.w),
                     title: 'Save',
                     onTap: () {
-                      ctrl.save();
+                      logic.save();
                     },
                   ),
                   const SizedBox(
@@ -96,8 +109,8 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                   GestureDetector(
                       onTap: () {
                         FRoute.push(FRoute.myDetailPreviewPage, arguments: {
-                          "petId": ctrl.petInfo.value.petId,
-                          "photos": ctrl.pushPageImagePath()
+                          "petId": logic.petInfo.value.petId,
+                          "photos": logic.pushPageImagePath()
                         });
                       },
                       child: Center(
@@ -135,28 +148,28 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
           height: 20,
         ),
         Text(
-          ctrl.petInfo.value.name ?? "",
+          logic.petInfo.value.name ?? "",
           style: FStyle.getBTS(16),
         ),
         const SizedBox(
           height: 5,
         ),
         Text(
-          "${FUtil.getAgeByBri(DateTime.parse(ctrl.petInfo.value.birthday ?? "2022-10-10"))} years old, ${ctrl.petInfo.value.weight}Lb",
+          "${FUtil.getAgeByBri(DateTime.parse(logic.petInfo.value.birthday ?? "2022-10-10"))} years old, ${logic.petInfo.value.weight}Lb",
           style: FStyle.getHTS(12),
         ),
         const SizedBox(
           height: 5,
         ),
         Text(
-          "${ctrl.petInfo.value.breed}, ${PetLabels.gender(ctrl.petInfo.value)}",
+          "${logic.petInfo.value.breed}, ${PetLabels.gender(logic.petInfo.value)}",
           style: FStyle.getHTS(12),
         ),
         const SizedBox(
           height: 5,
         ),
         Text(
-          ctrl.selectedPetInfoAddress.value,
+          logic.selectedPetInfoAddress.value,
           style: FStyle.getHTS(12),
         ),
         const SizedBox(
@@ -188,7 +201,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                     'assets/icons/cat.png',
                     url:
                         "https://tag.followcat.net/res/lostpet/1567079582559899648/3e5c36b7-62db-4aa8-9b34-36b04061cdeb",
-                    // url: ctrl.petInfo.value.avt,
+                    // url: logic.petInfo.value.avt,
                     width: 70,
                     height: 70,
                   ),
@@ -207,7 +220,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
         Column(
           children: [
             Text(
-              '${ctrl.petInfo.value.follower}',
+              '${logic.petInfo.value.follower}',
               style: FStyle.getBTS(12),
             ),
             Text(
@@ -222,7 +235,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
         Column(
           children: [
             Text(
-              '${ctrl.petInfo.value.following}',
+              '${logic.petInfo.value.following}',
               style: FStyle.getBTS(12),
             ),
             Text(
@@ -241,7 +254,8 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
       child: GridView.builder(
           padding: EdgeInsets.zero,
           shrinkWrap: true,
-          itemCount: ctrl.petPhotos.length < 4 ? ctrl.petPhotos.length + 1 : 4,
+          itemCount:
+              logic.petPhotos.length < 4 ? logic.petPhotos.length + 1 : 4,
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2, mainAxisSpacing: 15, crossAxisSpacing: 15),
           itemBuilder: (context, index) => _photoChildItem(index, ctrl)),
@@ -256,7 +270,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
         children: [
           GestureDetector(
             onTap: () {
-              ctrl.getMultiImages(index);
+              logic.getMultiImages(index);
             },
             child: Container(
               width: constraints.maxWidth,
@@ -266,22 +280,22 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                 // border: Border.all(color: Colors.grey.withOpacity(0.3)),
                 borderRadius: BorderRadius.circular(15),
               ),
-              child: ctrl.petPhotos.length < index + 1
+              child: logic.petPhotos.length < index + 1
                   ? const Icon(
                       CupertinoIcons.plus,
                       color: FColor.colorGray808080,
                     )
-                  : getPhotosUrl(ctrl.petPhotos[index]),
+                  : getPhotosUrl(logic.petPhotos[index]),
             ),
           ),
           Visibility(
-              visible: ctrl.petPhotos.length > index,
+              visible: logic.petPhotos.length > index,
               child: Positioned(
                   top: 0,
                   right: 0,
                   child: GestureDetector(
                     onTap: () {
-                      ctrl.petPhotos.removeAt(index);
+                      logic.petPhotos.removeAt(index);
                     },
                     child: Container(
                       padding: const EdgeInsets.only(top: 5),

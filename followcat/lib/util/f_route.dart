@@ -161,8 +161,8 @@ class FRoute {
     GetPage(
         name: createAccountSetPwdPage,
         page: () => const CreateAccountSetPwdPage()),
-    GetPage(name: myDetailPage, page: () => MyDetailPage()),
-    GetPage(name: myDetailPreviewPage, page: () => MyDetailPreviewPage()),
+    GetPage(name: myDetailPage, page: () => const MyDetailPage()),
+    GetPage(name: myDetailPreviewPage, page: () => const MyDetailPreviewPage()),
     GetPage(
         name: petProfilePickerPage, page: () => const PetProfilePickerPage()),
   ];

@@ -13,20 +13,33 @@ import 'my_details_preview_logic.dart';
 import 'package:followcat/core/app_log.dart';
 
 class MyDetailPreviewPage extends StatefulWidget {
-  MyDetailPreviewPage({super.key});
-  final logic = Get.put(MyDetailPreviewPageLogic());
+  const MyDetailPreviewPage({super.key});
 
   @override
   State<MyDetailPreviewPage> createState() => _MyDetailDetailPreviewPageState();
 }
 
 class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
+  final MyDetailPreviewPageLogic logic = MyDetailPreviewPageLogic();
+
+  @override
+  void initState() {
+    super.initState();
+    logic.start();
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<MyDetailPreviewPageLogic>(
-        init: MyDetailPreviewPageLogic(),
-        builder: (ctrl) => Scaffold(
-            appBar: FAppBar(title: ctrl.petInfo.value.name),
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
+            appBar: FAppBar(title: logic.petInfo.value.name),
             backgroundColor: FColor.white,
             body: Obx(
               () => SingleChildScrollView(
@@ -53,7 +66,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
                                 topLeft: Radius.circular(15),
                               )),
                           child: Text(
-                            ctrl.petInfo.value.status ?? "Hello",
+                            logic.petInfo.value.status ?? "Hello",
                             style: FStyle.getBTS(14),
                           ),
                         ),
@@ -62,14 +75,14 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
                   ),
                   Container(
                     margin: const EdgeInsets.only(left: 34, right: 34),
-                    child: _contentItem(ctrl),
+                    child: _contentItem(logic),
                   ),
                   Container(
                     margin:
                         const EdgeInsets.only(left: 34, right: 34, bottom: 20),
-                    child: _infoCardItem(ctrl),
+                    child: _infoCardItem(logic),
                   ),
-                  (ctrl.petPhotos).isEmpty
+                  (logic.petPhotos).isEmpty
                       ? Padding(
                           padding: EdgeInsets.fromLTRB(20, 0, 20, 390.0.h),
                           child: Row(
@@ -92,7 +105,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
                             ],
                           ),
                         )
-                      : buildSwiperItem(ctrl),
+                      : buildSwiperItem(logic),
                   GestureDetector(
                       onTap: () {
                         Navigator.of(context).pop();
@@ -132,28 +145,28 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
           height: 20,
         ),
         Text(
-          ctrl.petInfo.value.name ?? "",
+          logic.petInfo.value.name ?? "",
           style: FStyle.getBTS(16),
         ),
         const SizedBox(
           height: 5,
         ),
         Text(
-          "${FUtil.getAgeByBri(DateTime.parse(ctrl.petInfo.value.birthday ?? "2022-10-10"))} years old, ${ctrl.petInfo.value.weight}Lb",
+          "${FUtil.getAgeByBri(DateTime.parse(logic.petInfo.value.birthday ?? "2022-10-10"))} years old, ${logic.petInfo.value.weight}Lb",
           style: FStyle.getHTS(12),
         ),
         const SizedBox(
           height: 5,
         ),
         Text(
-          "${ctrl.petInfo.value.breed}, ${PetLabels.gender(ctrl.petInfo.value)}",
+          "${logic.petInfo.value.breed}, ${PetLabels.gender(logic.petInfo.value)}",
           style: FStyle.getHTS(12),
         ),
         const SizedBox(
           height: 5,
         ),
         Text(
-          ctrl.selectedPetInfoAddress.value,
+          logic.selectedPetInfoAddress.value,
           style: FStyle.getHTS(12),
         ),
         const SizedBox(
@@ -164,7 +177,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
           children: [
             GestureDetector(
               onTap: () {
-                // ctrl.follow();
+                // logic.follow();
               },
               child: Container(
                 decoration: BoxDecoration(
@@ -173,7 +186,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
                 width: 150.w,
                 height: 30,
                 child: FSvgImage(
-                  (ctrl.isFollow.value
+                  (logic.isFollow.value
                       ? 'assets/icons_v2.1/start_blue.svg'
                       : 'assets/icons_v2.1/map_heart.svg'),
                   width: 18,
@@ -183,7 +196,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
             ),
             GestureDetector(
               onTap: () {
-                // ctrl.itemChatClick(context);
+                // logic.itemChatClick(context);
               },
               child: Container(
                 decoration: BoxDecoration(
@@ -218,7 +231,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
               borderRadius: BorderRadius.circular(200),
               child: FImage(
                 'assets/icons/cat.png',
-                url: ctrl.petInfo.value.avt,
+                url: logic.petInfo.value.avt,
                 width: 70,
                 height: 70,
               ),
@@ -227,7 +240,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
         Column(
           children: [
             Text(
-              '${ctrl.petInfo.value.follower}',
+              '${logic.petInfo.value.follower}',
               style: FStyle.getBTS(12),
             ),
             Text(
@@ -242,7 +255,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
         Column(
           children: [
             Text(
-              '${ctrl.petInfo.value.following}',
+              '${logic.petInfo.value.following}',
               style: FStyle.getBTS(12),
             ),
             Text(
@@ -288,10 +301,10 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
         scrollDirection: Axis.horizontal,
         // 布局构建
         itemBuilder: (BuildContext context, int index) {
-          return getPhotosUrl(ctrl.petPhotos[index]);
+          return getPhotosUrl(logic.petPhotos[index]);
         },
         //条目个数
-        itemCount: ctrl.petPhotos.length,
+        itemCount: logic.petPhotos.length,
         // 自动翻页
         autoplay: true,
         // 分页指示
