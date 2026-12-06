@@ -1457,3 +1457,14 @@
 - shim 47→45；Obx 5→4；analyze 0。
 
 **APP-01 仍 active**：仅剩 3 个业务页面带 Obx（cat-lost-publish/find/place）。
+
+---
+
+## Round 121 — 2026-12-06 · APP-01 cat-lost-publish 去 Rx
+
+- `CatLostItemLogic` 改 `AppController`，Rx 字段改 `ValueNotifier`，删除 4 个未使用字段；
+- `Get.arguments` → `Nav.arguments`；
+- 页面 Obx → AnimatedBuilder，去 shim；
+- shim 45→43；Obx 4→3；analyze 0。
+
+**APP-01 仍 active**：仅剩 find/place 两个页面带 Obx。
