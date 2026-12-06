@@ -1,3 +1,4 @@
+import 'package:followcat/common/pet_labels.dart';
 import 'package:followcat/base_widget/border_widget.dart';
 import 'package:followcat/base_widget/bubble/bubble.dart';
 import 'package:followcat/page/chat/chat_bottom_sheet.dart';
@@ -67,8 +68,8 @@ class OtherCatDetailPage extends StatelessWidget {
                                     decoration: TextDecoration.underline)),
                           ),
                         ),
-                        _inputItem('Gender'.tr, ctrl.petInfo.value.genderString,
-                            context),
+                        _inputItem('Gender'.tr,
+                            PetLabels.gender(ctrl.petInfo.value), context),
                         _inputItem('Birthday'.tr, ctrl.petInfo.value.birthday!,
                             context),
                         _inputItem(

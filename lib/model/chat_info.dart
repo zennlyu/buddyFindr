@@ -1,5 +1,3 @@
-import 'package:followcat/data/user_data.dart';
-
 class ChatInfo {
   String? mid;
   ChatUser? sender;
@@ -9,12 +7,10 @@ class ChatInfo {
   int? ts;
   String? latestMsg;
   bool? unreadFlag;
-  bool get isMy {
-    if ('${sender?.userid}' == UserData().userToken.userid) {
-      return true;
-    }
-    return false;
-  }
+
+  /// Whether the sender is [myUserId]. The caller supplies its identity so the
+  /// model stays free of global state.
+  bool isMine(String? myUserId) => '${sender?.userid}' == myUserId;
 
   ChatInfo(
       {this.mid, this.sender, this.msgType, this.msg, this.ts, this.recipient});

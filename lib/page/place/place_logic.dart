@@ -1,3 +1,4 @@
+import 'package:followcat/common/pet_labels.dart';
 import 'dart:async';
 
 import 'package:common_utils/common_utils.dart';
@@ -511,7 +512,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     if (chat.value && selectId.value != UserData().defaultPetInfo.petId) {
       selectedPetInfo.value = selectGPSInfo.pet!;
       showSelectedInfo.value = true;
-      genderStr.value = selectedPetInfo.value.genderString;
+      genderStr.value = PetLabels.gender(selectedPetInfo.value);
       getUserFollowStatus(selectGPSInfo.pet?.petId ?? '');
       addressGeocoder();
     } else {
@@ -548,7 +549,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
         userId: lostPet.userId,
         gender: lostPet.gender);
     showSelectedInfo.value = true;
-    genderStr.value = selectedPetInfo.value.genderString;
+    genderStr.value = PetLabels.gender(selectedPetInfo.value);
     lostPetInfoLostTs.value = (double.parse(lostPet.lostTs!) * 1000).toInt();
     getUserLostFollowStatus(lostPet.petId!);
     addressGeocoder();

@@ -1,6 +1,7 @@
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
+import 'package:followcat/util/weight_options.dart';
 import 'package:followcat/model/pet_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
@@ -143,9 +144,7 @@ class CatInfoLogic extends GetxController {
         ? (BaseData().breedInfo.cat ?? <String>[])
         : (BaseData().breedInfo.dog ?? <String>[]);
 
-    weightList.value = petType == PetType.cat
-        ? PetInfo().catWightList
-        : PetInfo().dogWightList;
+    weightList.value = WeightOptions.forPet(isDog: petType != PetType.cat);
     update();
     super.onInit();
   }

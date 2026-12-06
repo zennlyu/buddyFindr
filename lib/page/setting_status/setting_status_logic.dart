@@ -1,6 +1,7 @@
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/data/base_data.dart';
 import 'package:followcat/data/user_data.dart';
+import 'package:followcat/util/weight_options.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/model/pet_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
@@ -157,7 +158,7 @@ class SettingStatusLogic extends GetxController {
         PetInfo();
 
     print('petInfo = ${petInfo.toJson()}');
-    weightList.value = petInfo.petWightList;
+    weightList.value = WeightOptions.forPet(isDog: petInfo.isDog);
     name.value = petInfo.name ?? '';
     controller.text = petInfo.name ?? '';
     controller.selection = TextSelection.fromPosition(TextPosition(

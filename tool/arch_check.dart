@@ -18,11 +18,6 @@ const Map<String, Set<String>> knownViolations = {
     'lib/base_widget/pet_bottom_sheet.dart',
     'lib/base_widget/user_pet_bottom_sheet.dart',
   },
-  // Models that read global state (APP-05 / APP-11).
-  'model->ui-or-data': {
-    'lib/model/chat_info.dart',
-    'lib/model/pet_info.dart',
-  },
 };
 
 String normalize(String from, String uri) {

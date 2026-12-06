@@ -1,3 +1,4 @@
+import 'package:followcat/common/pet_labels.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:flutter/material.dart';
@@ -127,7 +128,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
           height: 5,
         ),
         Text(
-          "${ctrl.petInfo.value.breed}, ${ctrl.petInfo.value.genderString}",
+          "${ctrl.petInfo.value.breed}, ${PetLabels.gender(ctrl.petInfo.value)}",
           style: FStyle.getHTS(12),
         ),
         SizedBox(

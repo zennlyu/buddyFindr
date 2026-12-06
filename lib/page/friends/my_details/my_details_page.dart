@@ -1,3 +1,4 @@
+import 'package:followcat/common/pet_labels.dart';
 import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
@@ -147,7 +148,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
           height: 5,
         ),
         Text(
-          "${ctrl.petInfo.value.breed}, ${ctrl.petInfo.value.genderString}",
+          "${ctrl.petInfo.value.breed}, ${PetLabels.gender(ctrl.petInfo.value)}",
           style: FStyle.getHTS(12),
         ),
         SizedBox(

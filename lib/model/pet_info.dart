@@ -1,5 +1,3 @@
-import '../data/user_data.dart';
-
 class PetInfo {
   String? petId;
   String? name;
@@ -24,52 +22,6 @@ class PetInfo {
   bool get isDog => family == 2;
   bool? hasCollar;
   int busi = 0;
-
-  List<String> get petWightList {
-    // 猫1-40lb 狗 1-300lb
-    List<String> wl = [];
-    int max = isDog ? 300 : 40;
-    for (int i = 1; i <= max; i++) {
-      wl.add('${(i).toStringAsFixed(0)} ${UserData().confInfo.weightCompany}');
-    }
-    return wl;
-  }
-
-  List<String> get catWightList {
-    // 猫1-40lb 狗 1-300lb
-    List<String> wl = [];
-    int max = 40;
-    for (int i = 1; i <= max; i++) {
-      wl.add('${(i).toStringAsFixed(0)} ${UserData().confInfo.weightCompany}');
-    }
-    return wl;
-  }
-
-  List<String> get dogWightList {
-    // 猫1-40lb 狗 1-300lb
-    List<String> wl = [];
-    int max = 300;
-    for (int i = 1; i <= max; i++) {
-      wl.add('${(i).toStringAsFixed(0)} ${UserData().confInfo.weightCompany}');
-    }
-    return wl;
-  }
-
-  static List<String> genderList = [
-    'male',
-    'female',
-    'male spayed',
-    'female spayed'
-  ];
-
-  String get genderString {
-    if (gender is int) {
-      if (gender! > 3) gender = 3;
-      return genderList[gender!];
-    } else {
-      return "";
-    }
-  }
 
   PetInfo({
     this.hasCollar,

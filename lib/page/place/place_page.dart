@@ -1,3 +1,4 @@
+import 'package:followcat/common/pet_labels.dart';
 import 'dart:async';
 
 import 'package:followcat/compat/cluster_compat.dart';
@@ -753,7 +754,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                           Text(
                             (ctrl.selectedPetInfo.value.breed ?? "") +
                                 " ," +
-                                ctrl.selectedPetInfo.value.genderString,
+                                PetLabels.gender(ctrl.selectedPetInfo.value),
                             style: FStyle.getHTS(12, color: FColor.textHint),
                           ),
                           SizedBox(

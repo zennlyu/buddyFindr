@@ -299,7 +299,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
                           index == chatList.length - 1
                               ? false
                               : chatList[min(index + 1, chatList.length - 1)]
-                                  .isMy,
+                                  .isMine(UserData().userToken.userid),
                         );
                       }))),
           Container(
@@ -381,7 +381,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
 
   Widget _item(ChatInfo item, bool nextMy) {
     // print("============> ${item.isMy}, $nextMy");
-    if (item.isMy) {
+    if (item.isMine(UserData().userToken.userid)) {
       //他人
       return Padding(
           padding: EdgeInsets.symmetric(vertical: 5),
