@@ -276,3 +276,14 @@
 | `6ccf64f` | `loginPassword` 增加按账号（规范化 user）计数：**10 次 / 15 分钟**，超限返回 429 `ACCOUNT_LOCKED` 且不再调用密码校验；登录成功清零；limiter 故障 fail-open。`ratelimit.TokenBucket` 增加 `Reset` | 新增 3 个 handler 单测（锁定/成功清零/失败保留）；17 包全绿 |
 
 **Round 12 结束基线**：后端 17 包全绿；83 ops / 119 schemas；App 0 errors / 190 warnings / arch 0 / prints 0。
+
+---
+
+## Round 13 — 2026-12-06 · 发布逻辑下沉 + 锁定策略配置化
+
+| 提交 | 内容 | 验证 |
+|---|---|---|
+| followcat `7a52230` | `cat_lost_publish_page` 的上传与发布下沉到 `CatLostItemLogic.uploadLostPhotos/postLost`；页面只保留导航与 eventBus。顺带修复旧代码把每个 XFile 上传后又重复 append 同一 URL 的 bug；页面移除 3 个网络 import | analyze 0 errors；ui/arch OK |
+| root `eb55a2e` | 登录锁定策略从硬编码改为 `LOGIN_MAX_ATTEMPTS` / `LOGIN_WINDOW`（默认 10/15m），经 `auth.LoginPolicy` 注入；`.env.example` 记录 | 17 包全绿 |
+
+**Round 13 结束基线**：后端 17 包全绿；App 0 errors / 190 warnings / 1,970 infos；page→network 仅剩 2 个配对页（`pair_wifi*`）。

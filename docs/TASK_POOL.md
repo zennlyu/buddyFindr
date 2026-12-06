@@ -48,7 +48,7 @@
 | ID | 状态 | 事项 | 证据 | 完成标准 |
 |---|---|---|---|---|
 | APP-03 | done | 单一 token 写入路径：删除 `FService.addHeader/removeHeader`，只保留 `AuthInterceptor` | `user_data.dart:92,119`；`f_service.dart` | 登录/刷新/登出只经过拦截器；集成测试覆盖 401 刷新  **完成证据**：删除 `FService.addHeader/removeHeader`；logout 清空 session token；refresh 读 snake_case。 |
-| APP-04 | doing | 网络层失败语义 + 请求下沉 | `f_composer.dart`；页面内请求 | **已完成**：compose 返回 `T?`、删除 `null as T`、network 不再依赖 UI、base_widget 内请求 0 处、page→network 文件 7→3。**待做**：剩余 3 个页面（cat_lost_publish/pair_wifi/pair_wifi_first）的请求移入 logic |
+| APP-04 | doing | 网络层失败语义 + 请求下沉 | `f_composer.dart`；页面内请求 | **已完成**：compose 返回 `T?`、删除 `null as T`、network 不再依赖 UI、base_widget 内请求 0 处、page→network 文件 7→3。**待做**：pair_wifi / pair_wifi_first 两个配对页的请求移入 logic（cat_lost_publish 已完成） |
 | APP-05 | done | 修复 `UserInfo` 序列化 key 不一致（`wifi` vs `wifis`）并加 round-trip 测试 | `model/user_info.dart` | 测试通过  **完成证据**：`UserInfo.toJson` 的 `wifi` → `wifis`；`UserToken` 兼容 snake_case。 |
 | APP-06 | done | 删除 27 个零引用 Dart 文件（约 3500 LOC）与死路由 | `page/place/map.dart` 等 | `dart analyze` 无新增；引用图无入边  **完成证据**：删除 27+6 个零引用文件（约 4.4k LOC）。 |
 | APP-07 | done | 清理 pubspec：移除 7 个未用依赖、4 个 codegen 依赖；`blufi_plugin` 固定版本；二选一 toast/storage/carousel | `pubspec.yaml` | `flutter pub get` 通过；无 unused 依赖  **完成证据**：删除 17 个未用依赖，补声明 http/path/path_provider，锁定 blufi_plugin。 |
@@ -131,3 +131,5 @@
 | DONE-46 | 删除 3 个页面内的死网络代码（setting_status/find/chat），page→network 文件 7→3 | followcat `52718fb` |
 | DONE-47 | 公共写接口按 IP+路径限流；客户端 IP 解析统一并修复 SMS 代理头无条件信任 | root `716edd9` |
 | DONE-48 | 密码登录按账号锁定（10 次/15 分钟），成功后清零 | root `6ccf64f` |
+| DONE-49 | 丢失宠物发布逻辑下沉到 logic；修复重复上传同一 XFile 的 bug | followcat `7a52230` |
+| DONE-50 | 登录锁定策略配置化（LOGIN_MAX_ATTEMPTS / LOGIN_WINDOW） | root `eb55a2e` |
