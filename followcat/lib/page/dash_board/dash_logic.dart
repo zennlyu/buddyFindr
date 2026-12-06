@@ -3,10 +3,10 @@ import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/data/app_controller.dart';
 import 'package:followcat/data/pet_store.dart';
 
-class DashBoardLogic extends GetxController {
+class DashBoardLogic extends AppController {
   CollarInfo item = PetStore().collarList.firstWhere(
       (element) => element.petId == PetStore().defaultPetInfo.petId,
       orElse: () => CollarInfo());
