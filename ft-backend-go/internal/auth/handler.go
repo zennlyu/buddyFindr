@@ -28,6 +28,10 @@ func NewHandler(svc Service, logger *slog.Logger) *Handler {
 	}
 }
 
+// Mount aliases Register so the composition root can treat every domain
+// handler uniformly (see internal/app.Mounter).
+func (h *Handler) Mount(r chi.Router) { h.Register(r) }
+
 // Register mounts auth routes (public, no auth middleware).
 // All L2 endpoints from the OpenAPI contract:
 //

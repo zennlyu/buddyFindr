@@ -41,4 +41,3 @@ func New(cfg Config) *slog.Logger {
 	slog.SetDefault(logger)
 	return logger
 }
-

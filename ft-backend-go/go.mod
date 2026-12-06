@@ -1,6 +1,6 @@
 module github.com/FurTrax/ft-backend-go
 
-go 1.22
+go 1.25
 
 require (
 	github.com/caarlos0/env/v10 v10.0.0
@@ -13,6 +13,7 @@ require (
 	github.com/redis/go-redis/v9 v9.5.1
 	github.com/stretchr/testify v1.9.0
 	golang.org/x/crypto v0.23.0
+	gopkg.in/yaml.v3 v3.0.1
 	nhooyr.io/websocket v1.8.10
 )
 
@@ -38,5 +39,4 @@ require (
 	golang.org/x/sync v0.5.0 // indirect
 	golang.org/x/sys v0.26.0 // indirect
 	golang.org/x/text v0.15.0 // indirect
-	gopkg.in/yaml.v3 v3.0.1 // indirect
 )

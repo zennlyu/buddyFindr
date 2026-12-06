@@ -11,9 +11,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/go-chi/chi/v5"
 	"log/slog"
 
+	"github.com/FurTrax/ft-backend-go/internal/app"
 	"github.com/FurTrax/ft-backend-go/internal/auth"
 	"github.com/FurTrax/ft-backend-go/internal/avatar"
 	"github.com/FurTrax/ft-backend-go/internal/breed"
@@ -31,7 +31,6 @@ import (
 	"github.com/FurTrax/ft-backend-go/internal/upload"
 	"github.com/FurTrax/ft-backend-go/internal/user"
 	"github.com/FurTrax/ft-backend-go/internal/zone"
-	"github.com/FurTrax/ft-backend-go/pkg/httpserver"
 	"github.com/FurTrax/ft-backend-go/pkg/observability"
 	"github.com/FurTrax/ft-backend-go/pkg/postgres"
 	"github.com/FurTrax/ft-backend-go/pkg/ratelimit"
@@ -141,53 +140,20 @@ func main() {
 	avatarHandler := avatar.NewHandler(avatar.NewRepository(pool), logger)
 	snHandler := sn.NewHandler(cfg.TagInfoBaseURL, logger)
 
-	// 9) Router with middleware chain.
-	// 修复: 公开路由 (login/register/vcode/sms/zones/breeds/avatars/sn) 不能
-	// 经过 AuthMiddleware，否则未登录用户无法访问。签名校验只对写方法生效。
-	r := chi.NewRouter()
-	r.Use(httpserver.RequestIDMiddleware())
-	r.Use(httpserver.RecoverMiddleware(logger))
-	r.Use(httpserver.LoggerMiddleware(logger))
-	r.Use(httpserver.CORSMiddleware(cfg.CORSOrigins()))
-
-	// Public routes — signature verification applies to writes; no auth.
-	r.Group(func(r chi.Router) {
-		r.Use(httpserver.SignMiddleware(cfg.SignSecret, logger))
-		authHandler.Register(r) // check_email/check_user/register/login/refresh/reset_user_pwd
-		smsHandler.Mount(r)     // sms/send + vcode/*
+	// 9) The one canonical router topology (shared with test/api).
+	r := app.NewRouter(app.Deps{
+		Logger:       logger,
+		SignSecret:   cfg.SignSecret,
+		CORSOrigins:  cfg.CORSOrigins(),
+		AuthVerifier: authVerifierAdapter{svc: authSvc},
+		UploadDir:    cfg.UploadDir,
+		PublicWrites: []app.Mounter{authHandler, smsHandler},
+		PublicReads:  []app.Mounter{zoneHandler, breedHandler, avatarHandler, snHandler},
+		Authenticated: []app.Mounter{
+			userHandler, petHandler, lostpetHandler, deviceHandler,
+			socialHandler, chatHandler, notifyHandler, uploadHandler, configHandler,
+		},
 	})
-	// Public GET routes — no FC-Sign, no auth (L1 stateless reads + sn redirect).
-	zoneHandler.Mount(r)
-	breedHandler.Mount(r)
-	avatarHandler.Mount(r)
-	snHandler.Mount(r)
-
-	// Authenticated routes — require a valid Bearer access_token.
-	// 修复问题1: AuthMiddleware injects the real userID into ctx.
-	r.Group(func(r chi.Router) {
-		r.Use(httpserver.SignMiddleware(cfg.SignSecret, logger))
-		r.Use(httpserver.AuthMiddleware(authVerifierAdapter{svc: authSvc}, logger))
-		userHandler.Mount(r)
-		petHandler.Mount(r)
-		lostpetHandler.Mount(r)
-		deviceHandler.Mount(r)
-		socialHandler.Mount(r)
-		chatHandler.Mount(r)
-		notifyHandler.Mount(r)
-		uploadHandler.Mount(r)
-		configHandler.Mount(r)
-	})
-
-	// Health check (unauthenticated).
-	r.Get("/healthz", func(w http.ResponseWriter, r *http.Request) {
-		httpserver.RespondOK(w, map[string]string{"status": "ok"})
-	})
-
-	// Static asset server for uploaded files. Maps /uploads/* → cfg.UploadDir
-	// on disk so the relative web paths returned by the upload endpoints
-	// (e.g. /uploads/avt/<userid>/<uuid>.jpg) are directly fetchable.
-	// 修复问题10: relative web path is now resolvable via this handler.
-	r.Handle("/uploads/*", http.StripPrefix("/uploads/", http.FileServer(http.Dir(cfg.UploadDir))))
 
 	srv := &http.Server{
 		Addr:              cfg.HTTPAddr,
@@ -224,7 +190,7 @@ func main() {
 	}
 }
 
-// authVerifierAdapter adapts auth.Service to httpserver.TokenVerifier.
+// authVerifierAdapter adapts auth.Service to the router's TokenVerifier interface.
 // 修复问题1: middleware 调用此 adapter 取真实 userID 注入 ctx.
 type authVerifierAdapter struct {
 	svc auth.Service

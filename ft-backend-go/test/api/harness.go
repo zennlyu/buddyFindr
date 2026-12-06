@@ -29,6 +29,7 @@ import (
 	"github.com/go-chi/chi/v5"
 	"log/slog"
 
+	"github.com/FurTrax/ft-backend-go/internal/app"
 	"github.com/FurTrax/ft-backend-go/internal/auth"
 	"github.com/FurTrax/ft-backend-go/internal/avatar"
 	"github.com/FurTrax/ft-backend-go/internal/breed"
@@ -45,7 +46,6 @@ import (
 	"github.com/FurTrax/ft-backend-go/internal/upload"
 	"github.com/FurTrax/ft-backend-go/internal/user"
 	"github.com/FurTrax/ft-backend-go/internal/zone"
-	"github.com/FurTrax/ft-backend-go/pkg/httpserver"
 	"github.com/FurTrax/ft-backend-go/pkg/ws"
 )
 
@@ -62,6 +62,8 @@ const JWTSecret = "test-jwt-secret"
 type Harness struct {
 	t      *testing.T
 	server *httptest.Server
+	// Router is the real production route topology, exposed for contract tests.
+	Router chi.Router
 	logger *slog.Logger
 
 	jwt *auth.JWTManager
@@ -160,44 +162,35 @@ func New(t *testing.T) *Harness {
 		PerIPDaily:        10000,
 	}, logger)
 
-	// Build the chi router mirroring main.go's middleware chain.
-	r := chi.NewRouter()
-	r.Use(httpserver.RequestIDMiddleware())
-	r.Use(httpserver.RecoverMiddleware(logger))
-	r.Use(httpserver.LoggerMiddleware(logger))
-
-	// Public routes — signature verification on writes, no auth.
-	r.Group(func(r chi.Router) {
-		r.Use(httpserver.SignMiddleware(SignSecret, logger))
-		auth.NewHandler(h.AuthSvc, logger).Register(r)
-		sms.NewHandler(h.SmsSvc, logger).Mount(r)
+	// Use the exact production router topology.
+	h.Router = app.NewRouter(app.Deps{
+		Logger:       logger,
+		SignSecret:   SignSecret,
+		AuthVerifier: authVerifierAdapter{svc: h.AuthSvc},
+		UploadDir:    "./uploads",
+		PublicWrites: []app.Mounter{
+			auth.NewHandler(h.AuthSvc, logger),
+			sms.NewHandler(h.SmsSvc, logger),
+		},
+		PublicReads: []app.Mounter{
+			zone.NewHandler(h.ZoneRepo, logger),
+			breed.NewHandler(h.BreedRepo, logger),
+			avatar.NewHandler(h.AvatarRepo, logger),
+			sn.NewHandler("https://tag.example.com", logger),
+		},
+		Authenticated: []app.Mounter{
+			user.NewHandler(h.UserSvc, logger),
+			pet.NewHandler(h.PetSvc, logger),
+			lostpet.NewHandler(h.LostPetSvc, logger),
+			device.NewHandler(h.DeviceSvc, logger),
+			social.NewHandler(h.SocialSvc, logger),
+			chat.NewHandler(h.ChatSvc, logger),
+			notify.NewHandler(h.NotifySvc, logger),
+			upload.NewHandler(h.UploadSvc, logger),
+			configmod.NewHandler(h.ConfigSvc, logger),
+		},
 	})
-	// Public GET routes — no FC-Sign, no auth.
-	zone.NewHandler(h.ZoneRepo, logger).Mount(r)
-	breed.NewHandler(h.BreedRepo, logger).Mount(r)
-	avatar.NewHandler(h.AvatarRepo, logger).Mount(r)
-	sn.NewHandler("https://tag.example.com", logger).Mount(r)
-
-	// Authenticated routes — signature + auth.
-	r.Group(func(r chi.Router) {
-		r.Use(httpserver.SignMiddleware(SignSecret, logger))
-		r.Use(httpserver.AuthMiddleware(authVerifierAdapter{svc: h.AuthSvc}, logger))
-		user.NewHandler(h.UserSvc, logger).Mount(r)
-		pet.NewHandler(h.PetSvc, logger).Mount(r)
-		lostpet.NewHandler(h.LostPetSvc, logger).Mount(r)
-		device.NewHandler(h.DeviceSvc, logger).Mount(r)
-		social.NewHandler(h.SocialSvc, logger).Mount(r)
-		chat.NewHandler(h.ChatSvc, logger).Mount(r)
-		notify.NewHandler(h.NotifySvc, logger).Mount(r)
-		upload.NewHandler(h.UploadSvc, logger).Mount(r)
-		configmod.NewHandler(h.ConfigSvc, logger).Mount(r)
-	})
-
-	r.Get("/healthz", func(w http.ResponseWriter, r *http.Request) {
-		httpserver.RespondOK(w, map[string]string{"status": "ok"})
-	})
-
-	h.server = httptest.NewServer(r)
+	h.server = httptest.NewServer(h.Router)
 	return h
 }
 
