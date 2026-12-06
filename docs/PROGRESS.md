@@ -858,3 +858,14 @@
 - 新增 4 组 en/zh key；CJK 基线 **163→80**；analyze 0；shim 117 不变。
 
 **Round 65 结束基线**：App 199 文件、0/0/0；ui 80/107/0；后端 18 包全绿；契约 72/80/73。
+
+---
+
+## Round 66 — 2026-12-06 · I18N 收敛（CJK 0）
+
+- 补齐 49 个缺失的 `.tr` key（en/zh 同步），删除 1 个仅存在于 zh 的孤立 key。
+- 剩余中文注释/日志/文案全部迁移；硬编码 CJK 基线 **80→0**。
+- 新增 `tool/i18n_check.dart` 并接入 CI：所有字面 `.tr` key 必须同时存在于 en_US/zh_CN，且两套 key 集合一致。
+- `flutter analyze` 仍为 0 diagnostics；ui 0/107/0；shim 117。
+
+**I18N-01 完成**。

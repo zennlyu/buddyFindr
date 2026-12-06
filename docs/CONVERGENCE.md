@@ -12,7 +12,7 @@
 | 后端 | Go 1.22，18 个测试包全绿；`gofmt`/`go vet` 零问题 |
 | 契约 | OpenAPI 72 paths / 80 ops / 73 schemas；路由↔契约双向 parity；`contract_lint.py` 通过 |
 | App | 199 个 Dart 文件；**0 errors / 0 warnings / 0 infos**；format/arch/reachable/route/shim/ui/api_path 全部 CI 强制 |
-| 设计 ratchet | 硬编码 CJK 80、裸色值 107、`print()` 0；基线只允许下降 |
+| 设计 ratchet | 硬编码 CJK 0、裸色值 107、`print()` 0；基线只允许下降 |
 | GetX shim | 117 个 importer（基线只减不增） |
 | 路由 | 46 条，全部有调用方且与 GetPage 一一对应 |
 
