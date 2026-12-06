@@ -185,3 +185,4 @@
 | DONE-96 | 删除 IDE 模板 TODO 与 4 个空 lifecycle override | followcat `052075b` |
 | DONE-97 | 删除 3 个无导航路由/页面；新增 `route_check.dart` 防重复路径/孤立路由/表不一致 | followcat `82d9e07` |
 | DONE-98 | 删除 3 个未用 FColor token 与 Nav 的 4 个空过渡 API | followcat `f21a11d` |
+| DONE-99 | 删除 3 个无调用方的 `ApiPaths` builder | followcat `7bf26cf` |

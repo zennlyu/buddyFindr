@@ -691,3 +691,13 @@
 | `f21a11d` | 删除无引用的 `FColor.progress/color6/colorRed243`；删除 `Nav.appUpdate/updateLocale/delete/dialog` 四个无调用方的过渡空实现（路由/back/snackbar/width/arguments 保留） | analyze 仍 0 diagnostics；arch/reachable/route/shim/ui/api_path 全绿 |
 
 **Round 51 结束基线**：App 199 文件、0/0/0；routes 46；arch 0；reachable 199/199；shim 118/118；ui 213/107/0；后端 18 包全绿。
+
+---
+
+## Round 52 — 2026-12-06 · 未用 API path builder 清理
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `7bf26cf` | 删除无调用方的 `ApiPaths.userWifi/userHotspot/uploadAvatar`；上传实际走 UploadService，项圈走 `/v1/collar` | analyze 0 diagnostics；api_path/reachable/arch 全绿 |
+
+**Round 52 结束基线**：App 199 文件、0/0/0；routes 46；arch 0；reachable 199/199；shim 118/118；ui 213/107/0；后端 18 包全绿。
