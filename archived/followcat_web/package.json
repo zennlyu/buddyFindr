@@ -1,0 +1,71 @@
+{
+  "name": "followcat",
+  "version": "1.0.0",
+  "private": true,
+  "homepage": "https://www.followcat.com",
+  "scripts": {
+    "start": "vue-cli-service serve",
+    "serve": "vue-cli-service serve",
+    "build": "vue-cli-service build",
+    "lint": "vue-cli-service lint",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist",
+    "dev": "webpack-dev-server --inline --progress --host 192.168.1.64 --config build/webpack.dev.conf.js"
+  },
+  "dependencies": {
+    "@amap/amap-jsapi-loader": "^1.0.1",
+    "@amap/amap-vue": "^2.0.13",
+    "@fingerprintjs/fingerprintjs-pro-vue-v2": "^1.0.3",
+    "@mapbox/mapbox-gl-language": "^1.0.0",
+    "@turf/turf": "^6.5.0",
+    "ant-design-vue": "^1.7.8",
+    "axios": "^0.27.2",
+    "core-js": "^3.6.5",
+    "element-ui": "^2.15.8",
+    "jsqr": "^1.4.0",
+    "mapbox-gl": "^2.10.0",
+    "mint-ui": "^2.2.13",
+    "moment": "^2.29.4",
+    "moments": "^0.0.2",
+    "vue": "^2.6.11",
+    "vue-amap": "^0.5.10",
+    "vue-google-signin-button": "^1.0.4",
+    "vue-i18n": "6.0",
+    "vue-jsonp": "^2.0.0",
+    "vue-router": "^3.5.2",
+    "webrtc-adapter": "^8.1.0"
+  },
+  "devDependencies": {
+    "@vue/cli-plugin-babel": "~4.5.0",
+    "@vue/cli-plugin-eslint": "~4.5.0",
+    "@vue/cli-service": "~4.5.0",
+    "babel-eslint": "^10.1.0",
+    "eslint": "^6.7.2",
+    "eslint-plugin-vue": "^6.2.2",
+    "gh-pages": "^3.2.3",
+    "less": "^3.13.1",
+    "less-loader": "^5.0.0",
+    "vue-template-compiler": "^2.6.11"
+  },
+  "eslintConfig": {
+    "root": true,
+    "env": {
+      "node": true
+    },
+    "rules": {},
+    "extends": [
+      "plugin:vue/essential",
+      "eslint:recommended"
+    ],
+    "parserOptions": {
+      "parser": "babel-eslint"
+    }
+  },
+  "author": "wangbin",
+  "license": "ISC",
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
