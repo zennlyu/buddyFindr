@@ -23,6 +23,7 @@
 import 'dart:collection';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../common/language.dart';
 export '../common/language.dart' show TrExtension;
 
@@ -334,6 +335,8 @@ class GetMaterialApp extends StatefulWidget {
 }
 
 class _GetMaterialAppState extends State<GetMaterialApp> {
+  late final GoRouter _router;
+
   @override
   void initState() {
     super.initState();
@@ -343,12 +346,37 @@ class _GetMaterialAppState extends State<GetMaterialApp> {
     } else if (widget.locale != null) {
       AppTranslations.locale = widget.locale!;
     }
+    final pages = widget.getPages;
+    _router = GoRouter(
+      navigatorKey: Nav.key,
+      initialLocation: widget.initialRoute ?? '/',
+      routes: <RouteBase>[
+        if (pages != null)
+          for (final page in pages)
+            GoRoute(
+              path: page.name,
+              pageBuilder: (context, state) => MaterialPage<void>(
+                key: state.pageKey,
+                name: state.name,
+                arguments: state.extra,
+                child: page.page(),
+              ),
+            )
+        else if (widget.home != null)
+          GoRoute(path: '/', builder: (_, __) => widget.home!),
+      ],
+      errorBuilder: (context, state) => Scaffold(
+        body: Center(child: Text('No route for ${state.uri}')),
+      ),
+    );
+    Nav.router = _router;
     _appState = this;
   }
 
   @override
   void dispose() {
     if (identical(_appState, this)) _appState = null;
+    if (identical(Nav.router, _router)) Nav.router = null;
     super.dispose();
   }
 
@@ -356,32 +384,15 @@ class _GetMaterialAppState extends State<GetMaterialApp> {
     if (mounted) setState(() {});
   }
 
-  Route<dynamic>? _onGenerateRoute(RouteSettings settings) {
-    final pages = widget.getPages;
-    if (pages == null) return null;
-    for (final p in pages) {
-      if (p.name == settings.name) {
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => p.page(),
-        );
-      }
-    }
-    return null;
-  }
-
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      navigatorKey: Nav.key,
+    return MaterialApp.router(
+      routerConfig: _router,
       debugShowCheckedModeBanner: widget.debugShowCheckedModeBanner,
       title: widget.title,
       theme: widget.theme,
       locale: AppTranslations.locale,
-      initialRoute: widget.initialRoute,
-      onGenerateRoute: _onGenerateRoute,
       builder: widget.builder,
-      home: widget.home,
     );
   }
 }

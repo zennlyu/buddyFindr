@@ -13,6 +13,7 @@ dependencies:
     sdk: flutter
 
   dio: ^5.4.0
+  go_router: ^14.8.1
   http: ^1.6.0
   path_provider: ^2.1.6
   # GetX removed (author abandoned). All 66 GetxControllers / 303 .obs / 45 Obx
