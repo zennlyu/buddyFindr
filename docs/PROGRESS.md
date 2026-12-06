@@ -404,3 +404,13 @@
 | `a45ced4` | `pairFirst/pair_first_page.dart` 与 `pair/page.dart` 仅差类名与下一跳路由（94% 重复）。`/pairFirst` 现复用 `PairPage`，通过 `nextRoute` 参数选择 `pairWifi`/`pairWifiFirst`；删除重复 page/logic/route | analyze 0 errors；warnings 135→134；文件 224→222；i18n 584→**524** |
 
 **Round 24 结束基线**：App 222 文件、0 errors / **134 warnings** / 1,896 infos；arch 0；ui 524/343/0。
+
+---
+
+## Round 25 — 2026-12-06 · 弹窗 chrome 归一
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `6775478` | 删除宠物/账号/解绑项圈/设置宠物状态四个底部弹窗各自手写的 40 行 `showPopupWindow` 配置，统一为 `PopupWindow.showSheet(builder)`；`show`/`loginError` 也委托同一实现 | analyze 0 errors；warnings 134→133；裸色值 343→338 |
+
+**Round 25 结束基线**：App 222 文件、0 errors / **133 warnings** / 1,886 infos；arch 0；ui 524/338/0。
