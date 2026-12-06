@@ -152,8 +152,8 @@ func New(t *testing.T) *Harness {
 	h.LostPetSvc = lostpet.NewServiceWithPetVerifier(h.LostPetRepo, petVerifierAdapter{svc: h.PetSvc})
 	h.DeviceSvc = device.NewServiceWithVCode(h.DeviceRepo, h.VCode, deviceUserLookup{repo: h.UserRepo})
 	h.SocialSvc = social.NewService(h.SocialRepo)
-	h.ChatSvc = chat.NewService(h.ChatRepo, chatHubAdapter{h.ChatHub})
-	h.NotifySvc = notify.NewService(h.NotifyRepo, h.FCM, notifyHubAdapter{h.NotifyHub})
+	h.ChatSvc = chat.NewService(h.ChatRepo, h.ChatHub)
+	h.NotifySvc = notify.NewService(h.NotifyRepo, h.FCM, h.NotifyHub)
 	h.UploadSvc = upload.NewService(h.UploadStore, upload.Config{UploadDir: "./uploads", BaseURL: ""})
 	h.ConfigSvc = configmod.NewService(h.ConfigRepo)
 	h.SmsSvc = sms.NewServiceWithEmail(&stubSMSSender{}, &stubEmailSender{}, h.VCode, &stubLimiter{}, sms.RateLimits{

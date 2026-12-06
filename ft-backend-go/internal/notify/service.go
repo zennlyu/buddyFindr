@@ -5,6 +5,8 @@ package notify
 
 import (
 	"context"
+
+	"github.com/FurTrax/ft-backend-go/pkg/ws"
 )
 
 // DeviceEvent is a notification pushed to a device over the notify WS.
@@ -35,18 +37,9 @@ type FCMClient interface {
 	Send(ctx context.Context, fcmToken string, msg PushMessage) error
 }
 
-// Hub is the minimal WS hub interface notify needs.
-type Hub interface {
-	SendToUser(ctx context.Context, userID string, data []byte) int
-	Register(userID string, c Conn) bool
-	Unregister(userID string, c Conn)
-}
-
-// Conn is the notify-side WS connection interface.
-type Conn interface {
-	Send(ctx context.Context, data []byte) error
-	Close(code int, reason string) error
-}
+// Hub and Conn are the shared pkg/ws contracts.
+type Hub = ws.HubAPI
+type Conn = ws.Conn
 
 // Service is the notify business-logic interface.
 type Service interface {

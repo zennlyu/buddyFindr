@@ -32,6 +32,13 @@ type Conn interface {
 	Close(code int, reason string) error
 }
 
+// HubAPI is the hub surface domain WS services depend on.
+type HubAPI interface {
+	SendToUser(ctx context.Context, userID string, data []byte) int
+	Register(userID string, c Conn) bool
+	Unregister(userID string, c Conn)
+}
+
 // Hub maintains the set of active connections per user.
 // 修复问题20: Map[userID]Set[conn] 支持多设备.
 type Hub struct {

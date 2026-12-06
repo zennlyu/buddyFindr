@@ -119,8 +119,8 @@ func main() {
 	)
 
 	// Chat/notify services (real pgx-backed repos; 修复问题20: offline msgs).
-	chatSvc := chat.NewService(chat.NewRepository(pool), chatHubAdapter{chatHub})
-	notifySvc := notify.NewService(notify.NewRepository(pool), platform.NewFCMClientAdapter(cfg.FCMServiceAccountFile), notifyHubAdapter{notifyHub})
+	chatSvc := chat.NewService(chat.NewRepository(pool), chatHub)
+	notifySvc := notify.NewService(notify.NewRepository(pool), platform.NewFCMClientAdapter(cfg.FCMServiceAccountFile), notifyHub)
 
 	// 8) Build handlers.
 	authHandler := auth.NewHandler(authSvc, logger)
@@ -208,48 +208,4 @@ type petVerifierAdapter struct {
 
 func (a petVerifierAdapter) VerifyOwnership(ctx context.Context, userID, petID int64) error {
 	return a.svc.VerifyOwnership(ctx, userID, petID)
-}
-
-// chatHubAdapter adapts pkg/ws.Hub to the chat.Hub interface.
-type chatHubAdapter struct{ h *ws.Hub }
-
-func (a chatHubAdapter) SendToUser(ctx context.Context, userID string, data []byte) int {
-	return a.h.SendToUser(ctx, userID, data)
-}
-func (a chatHubAdapter) Register(userID string, c chat.Conn) bool {
-	return a.h.Register(userID, chatConnAdapter{c})
-}
-func (a chatHubAdapter) Unregister(userID string, c chat.Conn) {
-	a.h.Unregister(userID, chatConnAdapter{c})
-}
-
-type chatConnAdapter struct{ c chat.Conn }
-
-func (a chatConnAdapter) Send(ctx context.Context, data []byte) error {
-	return a.c.Send(ctx, data)
-}
-func (a chatConnAdapter) Close(code int, reason string) error {
-	return a.c.Close(code, reason)
-}
-
-// notifyHubAdapter adapts pkg/ws.Hub to notify.Hub.
-type notifyHubAdapter struct{ h *ws.Hub }
-
-func (a notifyHubAdapter) SendToUser(ctx context.Context, userID string, data []byte) int {
-	return a.h.SendToUser(ctx, userID, data)
-}
-func (a notifyHubAdapter) Register(userID string, c notify.Conn) bool {
-	return a.h.Register(userID, notifyConnAdapter{c})
-}
-func (a notifyHubAdapter) Unregister(userID string, c notify.Conn) {
-	a.h.Unregister(userID, notifyConnAdapter{c})
-}
-
-type notifyConnAdapter struct{ c notify.Conn }
-
-func (a notifyConnAdapter) Send(ctx context.Context, data []byte) error {
-	return a.c.Send(ctx, data)
-}
-func (a notifyConnAdapter) Close(code int, reason string) error {
-	return a.c.Close(code, reason)
 }

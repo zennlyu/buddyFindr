@@ -5,11 +5,13 @@
 //     不再走 URL 查询参数（旧代码 ?token=xxx 会泄露到日志/历史）。
 //   - sessions = Map[userID]Set[conn]，支持多设备；旧代码按 petId 映射会互相覆盖。
 //   - 离线消息：写入 chat_messages 表（delivered=FALSE），接收方上线时推送并标记。
-//   - 横向扩展：通过 Redis pub/sub 跨实例投递（见 pkg/ws Hub.Broadcast）。
+//   - 横向扩展（跨实例投递）尚未实现；当前 hub 为单实例。
 package chat
 
 import (
 	"context"
+
+	"github.com/FurTrax/ft-backend-go/pkg/ws"
 )
 
 // Participant identifies one side of a dialog.
@@ -62,18 +64,10 @@ type Repository interface {
 	MarkDelivered(ctx context.Context, mid string) error
 }
 
-// Hub is the minimal interface chat needs from the WS hub (see pkg/ws.Hub).
-type Hub interface {
-	SendToUser(ctx context.Context, userID string, data []byte) int
-	Register(userID string, c Conn) bool
-	Unregister(userID string, c Conn)
-}
-
-// Conn is the chat-side WS connection interface (mirrors pkg/ws.Conn).
-type Conn interface {
-	Send(ctx context.Context, data []byte) error
-	Close(code int, reason string) error
-}
+// Hub and Conn are the shared pkg/ws contracts; aliases keep the chat API
+// readable without defining a second identical interface.
+type Hub = ws.HubAPI
+type Conn = ws.Conn
 
 // Service is the chat business-logic interface.
 type Service interface {
