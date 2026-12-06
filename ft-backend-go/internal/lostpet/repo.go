@@ -196,6 +196,3 @@ func (r *pgRepo) ListCollections(ctx context.Context, userID int64, lo, la float
 	defer rows.Close()
 	return scanLostPets(rows)
 }
-
-// ErrNotFound is returned when a lost-pet record cannot be found.
-var ErrNotFound = errors.New("lost pet not found")

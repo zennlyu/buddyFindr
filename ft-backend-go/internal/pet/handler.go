@@ -1,7 +1,6 @@
 package pet
 
 import (
-	"errors"
 	"net/http"
 	"strconv"
 
@@ -11,9 +10,6 @@ import (
 
 	"github.com/FurTrax/ft-backend-go/pkg/httpserver"
 )
-
-// ErrForbidden is returned when an operation is not permitted for the caller.
-var ErrForbidden = httpserver.ErrForbidden
 
 // Handler wires pet HTTP endpoints. Routes require auth.
 type Handler struct {
@@ -41,12 +37,12 @@ func (h *Handler) create(w http.ResponseWriter, r *http.Request) {
 	uid := httpserver.UserIDFromRequest(r)
 	var req CreatePetParams
 	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	p, err := h.svc.Create(r.Context(), uid, req)
 	if err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]string{"pet_id": strconv.FormatInt(p.ID, 10)})
@@ -60,7 +56,7 @@ func (h *Handler) get(w http.ResponseWriter, r *http.Request) {
 	}
 	p, err := h.svc.Get(r.Context(), id)
 	if err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, p)
@@ -75,11 +71,11 @@ func (h *Handler) update(w http.ResponseWriter, r *http.Request) {
 	}
 	var req CreatePetParams
 	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	if _, err := h.svc.Update(r.Context(), uid, id, req); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
@@ -96,11 +92,11 @@ func (h *Handler) updateStatus(w http.ResponseWriter, r *http.Request) {
 		Status string `json:"status" validate:"required"`
 	}
 	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	if err := h.svc.UpdateStatus(r.Context(), uid, id, req.Status); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
@@ -120,7 +116,7 @@ func (h *Handler) listByUser(w http.ResponseWriter, r *http.Request) {
 	}
 	pets, err := h.svc.ListByUser(r.Context(), uid)
 	if err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]interface{}{"list": pets})
@@ -134,20 +130,12 @@ func (h *Handler) delete(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := h.svc.Delete(r.Context(), uid, id); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
 }
 
 // ctxUserID reads the authenticated userID from ctx (修复问题1).
-
-// mapErr translates domain ErrNotFound → 404 so callers see the right status.
-func mapErr(err error) error {
-	if errors.Is(err, ErrNotFound) {
-		return httpserver.ErrNotFound
-	}
-	return err
-}
 
 // decodeJSON is shared request decoding + validation (defined in dto.go).

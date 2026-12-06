@@ -135,6 +135,3 @@ func nullableStr(s string) any {
 	}
 	return s
 }
-
-// ErrNotFound is returned when a pet cannot be found.
-var ErrNotFound = errors.New("pet not found")

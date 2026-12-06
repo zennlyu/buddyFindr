@@ -8,7 +8,6 @@ package lostpet
 
 import (
 	"context"
-	"errors"
 )
 
 // LostPet is the lost-pet domain model.
@@ -174,9 +173,6 @@ func (s *service) ListCollections(ctx context.Context, userID int64, lo, la floa
 	}
 	return s.repo.ListCollections(ctx, userID, lo, la, limit, offset)
 }
-
-// ErrForbidden is returned when an operation is not permitted.
-var ErrForbidden = errors.New("forbidden")
 
 // PetVerifier checks that a pet belongs to a given user (cross-module
 // ownership check, 修复问题1). Implemented by an adapter over the pet module

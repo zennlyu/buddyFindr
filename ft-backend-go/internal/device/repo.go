@@ -297,6 +297,3 @@ func (r *pgRepo) ListNeighbours(ctx context.Context, q NeighbourQuery) ([]*Neigh
 	}
 	return out, rows.Err()
 }
-
-// ErrNotFound is returned when a collar or related resource cannot be found.
-var ErrNotFound = errors.New("collar not found")

@@ -1,7 +1,6 @@
 package device
 
 import (
-	"errors"
 	"net/http"
 	"strconv"
 
@@ -48,12 +47,12 @@ func (h *Handler) Mount(r chi.Router) {
 func (h *Handler) bind(w http.ResponseWriter, r *http.Request) {
 	var req BindParams
 	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	c, err := h.svc.Bind(r.Context(), req)
 	if err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, c)
@@ -66,11 +65,11 @@ func (h *Handler) setMode(w http.ResponseWriter, r *http.Request) {
 		Mode int `json:"mode" validate:"oneof=0 1 2"`
 	}
 	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	if err := h.svc.SetMode(r.Context(), uid, cid, req.Mode); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
@@ -83,11 +82,11 @@ func (h *Handler) setVisible(w http.ResponseWriter, r *http.Request) {
 		Visible int `json:"visible" validate:"oneof=0 1"`
 	}
 	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	if err := h.svc.SetVisible(r.Context(), uid, cid, req.Visible); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
@@ -101,12 +100,12 @@ func (h *Handler) snapshot(w http.ResponseWriter, r *http.Request) {
 		Flash int `json:"flash" validate:"oneof=0 1 2"`
 	}
 	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	picID, err := h.svc.Snapshot(r.Context(), uid, cid, req.Type, req.Flash)
 	if err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]string{"pic_id": picID})
@@ -119,11 +118,11 @@ func (h *Handler) buzz(w http.ResponseWriter, r *http.Request) {
 		Open int `json:"open" validate:"oneof=0 1"`
 	}
 	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	if err := h.svc.Buzz(r.Context(), uid, cid, req.Open); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
@@ -137,11 +136,11 @@ func (h *Handler) hotspot(w http.ResponseWriter, r *http.Request) {
 		Hotspots []Hotspot `json:"hotspots" validate:"required,dive"`
 	}
 	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	if err := h.svc.Hotspot(r.Context(), uid, cid, req.Type, req.Hotspots); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
@@ -153,11 +152,11 @@ func (h *Handler) battery(w http.ResponseWriter, r *http.Request) {
 		Battery int `json:"battery" validate:"min=0,max=100"`
 	}
 	if err := httpserver.DecodeJSON(r, h.v, &req); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	if err := h.svc.UpdateBattery(r.Context(), cid, req.Battery); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
@@ -167,7 +166,7 @@ func (h *Handler) reset(w http.ResponseWriter, r *http.Request) {
 	uid := httpserver.UserIDFromRequest(r)
 	cid := chi.URLParam(r, "cid")
 	if err := h.svc.Reset(r.Context(), uid, cid); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
@@ -178,7 +177,7 @@ func (h *Handler) unbind(w http.ResponseWriter, r *http.Request) {
 	cid := chi.URLParam(r, "cid")
 	vcode := r.URL.Query().Get("vcode")
 	if err := h.svc.Unbind(r.Context(), uid, cid, vcode); err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
@@ -198,7 +197,7 @@ func (h *Handler) listByUser(w http.ResponseWriter, r *http.Request) {
 	}
 	list, err := h.svc.ListByUser(r.Context(), uid)
 	if err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]interface{}{"list": list})
@@ -208,7 +207,7 @@ func (h *Handler) get(w http.ResponseWriter, r *http.Request) {
 	cid := chi.URLParam(r, "cid")
 	c, err := h.svc.Get(r.Context(), cid)
 	if err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, c)
@@ -226,7 +225,7 @@ func (h *Handler) getPetGps(w http.ResponseWriter, r *http.Request) {
 	}
 	gps, err := h.svc.GetPetGps(r.Context(), petID)
 	if err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, gps)
@@ -246,7 +245,7 @@ func (h *Handler) getTrack(w http.ResponseWriter, r *http.Request) {
 	}
 	points, err := h.svc.GetTrack(r.Context(), petID, duration)
 	if err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]interface{}{"list": points})
@@ -256,7 +255,7 @@ func (h *Handler) getPic(w http.ResponseWriter, r *http.Request) {
 	picID := chi.URLParam(r, "pic_id")
 	pic, err := h.svc.GetPic(r.Context(), picID)
 	if err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, pic)
@@ -294,7 +293,7 @@ func (h *Handler) listPics(w http.ResponseWriter, r *http.Request) {
 	}
 	pics, err := h.svc.ListPics(r.Context(), q)
 	if err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]interface{}{"list": pics})
@@ -340,25 +339,8 @@ func (h *Handler) listNeighbours(w http.ResponseWriter, r *http.Request) {
 	}
 	list, err := h.svc.ListNeighbours(r.Context(), q)
 	if err != nil {
-		httpserver.RespondError(w, r, h.logger, mapErr(err))
+		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}
 	httpserver.RespondOK(w, map[string]interface{}{"list": list})
-}
-
-// mapErr translates domain errors (ErrForbidden, ErrNotFound,
-// ErrInvalidVCode) into the canonical httpserver.AppError equivalents so
-// RespondError emits the correct HTTP status (403 / 404 / 401) instead of
-// a default 500.
-func mapErr(err error) error {
-	if errors.Is(err, ErrForbidden) {
-		return httpserver.ErrForbidden
-	}
-	if errors.Is(err, ErrNotFound) {
-		return httpserver.ErrNotFound
-	}
-	if errors.Is(err, ErrInvalidVCode) {
-		return httpserver.ErrUnauthorized
-	}
-	return err
 }
