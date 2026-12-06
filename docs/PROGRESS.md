@@ -1415,3 +1415,13 @@
 - shim 55→53；Obx 9→8；analyze 0。
 
 **APP-01 仍 active**：剩余 8 个 Obx。
+
+---
+
+## Round 117 — 2026-12-06 · APP-01 pair-wifi-first 去 Rx
+
+- `PairWifiFirstLogic` 改 `AppController` + `ValueNotifier`；
+- 页面改用 `Nav.arguments`、`AnimatedBuilder`、`Navigator.pop`；
+- shim 53→51；Obx 8→7；analyze 0。
+
+**APP-01 仍 active**：剩余 7 个 Obx。
