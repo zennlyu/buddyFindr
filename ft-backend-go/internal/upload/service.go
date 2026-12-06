@@ -17,6 +17,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/FurTrax/ft-backend-go/pkg/httpserver"
 	"github.com/google/uuid"
 )
 
@@ -66,7 +67,7 @@ func NewService(storage Storage, cfg Config) Service {
 // 修复问题10: 用 path.Join 拼接，返回 /uploads/<category>/<userid>/<filename>.
 func (s *service) Upload(ctx context.Context, userID int64, category Category, uuidStr string, fh *multipart.FileHeader) (string, error) {
 	if userID == 0 {
-		return "", errors.New("userID required")
+		return "", httpserver.ErrUnauthorized
 	}
 	// Determine filename: reuse provided uuid or generate a new one.
 	name := uuidStr
@@ -91,7 +92,7 @@ func (s *service) Upload(ctx context.Context, userID int64, category Category, u
 
 	rootRel, err := s.storage.Save(ctx, subDir, filename, src)
 	if err != nil {
-		return "", err
+		return "", mapStorageError(err)
 	}
 	// Compose the public web path: /uploads/<root-relative path>.
 	// 修复问题10: 用 path.Join 拼接，绝不手拼字符串；返回干净的相对 web 路径
@@ -109,12 +110,21 @@ func (s *service) Upload(ctx context.Context, userID int64, category Category, u
 
 func (s *service) Delete(ctx context.Context, userID int64, category Category, uuidStr string) error {
 	if uuidStr == "" {
-		return errors.New("uuid required")
+		return httpserver.ErrBadRequest
 	}
 	subDir := path.Join(string(category), fmt.Sprintf("%d", userID))
 	// Storage expects a root-relative path (no leading /uploads/).
 	rootRel := path.Join(subDir, uuidStr)
-	return s.storage.Delete(ctx, rootRel)
+	return mapStorageError(s.storage.Delete(ctx, rootRel))
+}
+
+// mapStorageError turns client-caused path rejections into 400; everything
+// else stays an internal error.
+func mapStorageError(err error) error {
+	if errors.Is(err, ErrInvalidPath) {
+		return httpserver.ErrBadRequest
+	}
+	return err
 }
 
 // AbsoluteURL returns the full URL for a stored relative path, if a base URL

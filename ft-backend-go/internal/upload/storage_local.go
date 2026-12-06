@@ -33,10 +33,10 @@ func (l *LocalDiskStorage) Save(ctx context.Context, subDir, filename string, r 
 	filename = filepath.Clean(filename)
 	// Reject any absolute or parent-traversal components.
 	if filepath.IsAbs(subDir) || filepath.IsAbs(filename) {
-		return "", fmt.Errorf("invalid path component")
+		return "", ErrInvalidPath
 	}
 	if containsDotDot(subDir) || containsDotDot(filename) {
-		return "", fmt.Errorf("invalid path component")
+		return "", ErrInvalidPath
 	}
 
 	dir := filepath.Join(l.rootDir, subDir)
@@ -63,7 +63,7 @@ func (l *LocalDiskStorage) Save(ctx context.Context, subDir, filename string, r 
 func (l *LocalDiskStorage) Delete(ctx context.Context, relPath string) error {
 	relPath = filepath.Clean(relPath)
 	if filepath.IsAbs(relPath) || containsDotDot(relPath) {
-		return fmt.Errorf("invalid path component")
+		return ErrInvalidPath
 	}
 	full := filepath.Join(l.rootDir, relPath)
 	if err := os.Remove(full); err != nil && !os.IsNotExist(err) {
