@@ -14,6 +14,8 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
+import '../service/api_paths.dart';
+
 /// Demo user id returned by the mock /v1/login endpoint. All other demo
 /// paths are keyed off this value.
 const String _demoUserId = '1001';
@@ -27,66 +29,69 @@ class DemoMock {
   static dynamic respond(String path) {
     final p = path.split('?').first;
 
-    switch (p) {
-      // ---- startup ----
-      case '/v1/breeds':
-        return {
-          'cat': [
-            {'id': 1, 'breed': 'British Shorthair'},
-            {'id': 2, 'breed': 'American Shorthair'},
-            {'id': 3, 'breed': 'Ragdoll'},
-            {'id': 4, 'breed': 'Siamese'},
-          ],
-          'dog': [
-            {'id': 101, 'breed': 'Corgi'},
-            {'id': 102, 'breed': 'Shiba Inu'},
-            {'id': 103, 'breed': 'Golden Retriever'},
-          ],
-        };
-
-      // ---- auth ----
-      case '/v1/login':
-      case '/v1/login/vcode':
-      case '/v1/third_login':
-      case '/v1/refresh':
-        return {
-          'userid': _demoUserId,
-          'accessToken': 'demo-access-token',
-          'refreshToken': 'demo-refresh-token',
-        };
-
-      case '/v1/user/$_demoUserId':
-        return {
-          'userid': _demoUserId,
-          'name': 'Demo Cat',
-          'user': 'democat',
-          'avt': '',
-          'phone': '',
-          'email': 'demo@followcat.app',
-          'birthday': '2022-06-01',
-          'hasPwd': true,
-        };
-
-      // ---- list endpoints (parse via X.listFromJson(data['list'])) ----
-      case '/v1/pets/$_demoUserId':
-      case '/v1/collars/$_demoUserId':
-      case '/v1/following/$_demoUserId':
-      case '/v1/follower/$_demoUserId':
-      case '/v1/push_msg/$_demoUserId':
-        return {'list': []};
-
-      case '/v1/conf/$_demoUserId':
-        return {};
-
-      // ---- simple collections ----
-      case '/v1/zones':
-      case '/v1/avatars':
-      case '/v1/lost_pets':
-        return [];
-
-      default:
-        return {};
+    // ---- startup ----
+    if (p == ApiPaths.breeds) {
+      return {
+        'cat': [
+          {'id': 1, 'breed': 'British Shorthair'},
+          {'id': 2, 'breed': 'American Shorthair'},
+          {'id': 3, 'breed': 'Ragdoll'},
+          {'id': 4, 'breed': 'Siamese'},
+        ],
+        'dog': [
+          {'id': 101, 'breed': 'Corgi'},
+          {'id': 102, 'breed': 'Shiba Inu'},
+          {'id': 103, 'breed': 'Golden Retriever'},
+        ],
+      };
     }
+
+    // ---- auth ----
+    if (p == ApiPaths.loginPassword ||
+        p == ApiPaths.loginVCode ||
+        p == ApiPaths.thirdLogin ||
+        p == ApiPaths.refresh) {
+      return {
+        'userid': _demoUserId,
+        'accessToken': 'demo-access-token',
+        'refreshToken': 'demo-refresh-token',
+      };
+    }
+
+    if (p == ApiPaths.user(_demoUserId)) {
+      return {
+        'userid': _demoUserId,
+        'name': 'Demo Cat',
+        'user': 'democat',
+        'avt': '',
+        'phone': '',
+        'email': 'demo@followcat.app',
+        'birthday': '2022-06-01',
+        'hasPwd': true,
+      };
+    }
+
+    // ---- list endpoints (parse via X.listFromJson(data['list'])) ----
+    if (p == ApiPaths.pets(_demoUserId) ||
+        p == ApiPaths.collars(_demoUserId) ||
+        p == ApiPaths.followingList(_demoUserId) ||
+        p == ApiPaths.followers(_demoUserId) ||
+        p == ApiPaths.pushMessages(_demoUserId)) {
+      return {'list': []};
+    }
+
+    if (p == ApiPaths.conf(_demoUserId)) {
+      return {};
+    }
+
+    // ---- simple collections ----
+    if (p == ApiPaths.zones ||
+        p == ApiPaths.avatarsPath ||
+        p == ApiPaths.lostPets) {
+      return [];
+    }
+
+    return {};
   }
 }
 

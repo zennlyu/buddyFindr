@@ -44,6 +44,9 @@ jobs:
       - name: UI text and color ratchets
         run: dart run tool/ui_rules.dart
 
+      - name: API path single source of truth
+        run: dart run tool/api_path_check.dart
+
       - name: Format check
         run: dart format --output=none --set-exit-if-changed lib test
 

@@ -15,6 +15,7 @@ import 'package:followcat/core/util/device_id.dart';
 import 'package:followcat/core/util/fc_sign.dart';
 import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/user_token.dart';
+import 'package:followcat/network/service/api_paths.dart';
 
 /// Signs every request with the FC-Sign header (replaces the old global-header
 /// mutation in FService.addSign, which was racy under concurrent requests).
@@ -95,7 +96,7 @@ class AuthInterceptor extends InterceptorsWrapper {
       final version = await DeviceId.platformVersionCode;
       final pid = await DeviceId.platformUid;
       final resp = await dio.post(
-        '/v1/refresh',
+        ApiPaths.refresh,
         data: {
           'userid': userid,
           'refresh_token': refreshToken,
