@@ -621,3 +621,13 @@
 | `4f6c154` | 全部 49 条中文 `AppLog` 日志改为英文（聊天/硬件 WebSocket、配对、相册、好友、设置等）。日志是开发向内容，不应依赖用户语言；后端 slog 已是英文 | analyze 仍 0 diagnostics；i18n 基线 **462→213** |
 
 **Round 44 结束基线**：App 204 文件、0/0/0；arch 0；reachable 204/204；shim 123/123；ui **213**/110/0；后端 18 包全绿。
+
+---
+
+## Round 45 — 2026-12-06 · 依赖清理
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `46d89a0` | `pubspec.yaml` 声明的 `extended_image` 无任何 import（裁剪实际用 `image_cropper`）；移除后 lock 同步删除 `extended_image`、`extended_image_library`、`http_client_helper` | 离线 `pub get` 成功解析；analyze 0 diagnostics；arch/reachable/ui 全绿 |
+
+**Round 45 结束基线**：App 204 文件、0/0/0；arch 0；reachable 204/204；shim 123/123；ui 213/110/0；后端 18 包全绿。

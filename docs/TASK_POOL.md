@@ -178,3 +178,4 @@
 | DONE-89 | CI 改为 `flutter analyze --fatal-infos`，锁定零诊断 | followcat `8185b8d` |
 | DONE-90 | message/setting_status/album/find 的 eventBus 订阅纳入 lifecycle 取消 | followcat `ae70f37` |
 | DONE-91 | 全部 AppLog 日志改为英文，硬编码 CJK 462→213 | followcat `4f6c154` |
+| DONE-92 | 删除未使用的 extended_image 直接依赖及 2 个传递依赖 | followcat `46d89a0` |
