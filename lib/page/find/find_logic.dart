@@ -352,10 +352,11 @@ class FindLogic extends GetxController {
   getInfoList() async {
     addPolyline();
     GPSInfo gpsInfo = await FComposer.compose(
-        FService.myCatGps(UserData().defaultCollarInfo.petId),
-        FRequestCallback(parse: (data) {
-      return GPSInfo.fromJson(data);
-    }));
+            FService.myCatGps(UserData().defaultCollarInfo.petId),
+            FRequestCallback(parse: (data) {
+          return GPSInfo.fromJson(data);
+        })) ??
+        GPSInfo();
 
     catInfo.value = [
       CatInfo(

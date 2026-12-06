@@ -93,9 +93,10 @@ class UserData {
         .setString(FStorageKey.accessToken, json.encode(token.toJson()));
     //获取用户数据
     userInfo = await FComposer.compose<UserInfo>(FService.userInfo(),
-        FRequestCallback(parse: (data) {
-      return UserInfo.fromJson(data);
-    }));
+            FRequestCallback(parse: (data) {
+          return UserInfo.fromJson(data);
+        })) ??
+        UserInfo();
     //获取我的猫列表
     await updatePetInfoList();
     //获取我的猫项圈数据

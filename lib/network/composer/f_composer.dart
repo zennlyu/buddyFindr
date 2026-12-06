@@ -10,23 +10,23 @@ abstract class FComposer {
   /// and dispatches to the callback. On success, [FRequestCallback.parse]
   /// receives the inner `data` payload. On failure (HTTP error or business
   /// code != 0) the server's `message` is surfaced via [FRequestCallback.onFailedCode].
-  static Future<T> compose<T>(
+  static Future<T?> compose<T>(
       Future requestFuture, FRequestCallback<T> callback) async {
     Response? response;
     try {
       response = await requestFuture;
     } on DioException catch (e) {
       _handleDioError(e, callback);
-      return null as T;
+      return null;
     } catch (e) {
       print('error = $e');
       callback.onFailedCode?.call(-1, callback.networkErrorToast);
-      return null as T;
+      return null;
     }
 
     if (response == null) {
       callback.onFailedCode?.call(-1, callback.networkErrorToast);
-      return null as T;
+      return null;
     }
 
     if (callback.isSuccessful(response)) {
@@ -40,7 +40,7 @@ abstract class FComposer {
       } catch (e) {
         print('parse error = $e');
         callback.onComplete?.call(false);
-        return null as T;
+        return null;
       }
       callback.onComplete?.call(true);
       callback.onSuccess?.call(t);
@@ -63,7 +63,7 @@ abstract class FComposer {
       callback.onFailedCode?.call(code, message);
       callback.onComplete?.call(false);
       FLoading.dismiss();
-      return null as T;
+      return null;
     }
   }
 

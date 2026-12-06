@@ -440,11 +440,16 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     FLoading.show();
     double lo, la;
     print(UserData().defaultCollarInfo);
-    gpsInfo.value = await FComposer.compose(
+    final result = await FComposer.compose(
         FService.myCatGps(UserData().defaultPetInfo.petId),
         FRequestCallback(parse: (data) {
       return GPSInfo.fromJson(data);
     }));
+    if (result?.gps == null) {
+      FLoading.dismiss();
+      return;
+    }
+    gpsInfo.value = result!;
     print(gpsInfo.value);
     Gps gps = gpsInfo.value.gps!;
     lo = gps.lo ?? 0.0;

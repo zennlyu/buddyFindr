@@ -39,9 +39,10 @@ class CatLostItemLogic extends GetxController {
     }
 
     zoneList.value = await FComposer.compose<List<ZoneInfo>>(FService.zones(),
-        FRequestCallback(parse: (data) {
-      return ZoneInfo.listFromJson(data['list']);
-    }));
+            FRequestCallback(parse: (data) {
+          return ZoneInfo.listFromJson(data['list']);
+        })) ??
+        <ZoneInfo>[];
     if (FUtil.isNotEmptyList(zoneList)) {
       if (selectZone.value.country == null && selectZone.value.zone == null) {
         selectZone.value = zoneList[0];

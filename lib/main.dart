@@ -44,9 +44,10 @@ main() async {
   }
 
   BaseData().breedInfo = await FComposer.compose(FService.breeds(),
-      FRequestCallback(parse: (data) {
-    return BreedInfo.fromJson(data);
-  }));
+          FRequestCallback(parse: (data) {
+        return BreedInfo.fromJson(data);
+      })) ??
+      BreedInfo(cat: [], dog: [], catModels: [], dogModels: []);
 
   print(BaseData().breedInfo);
 

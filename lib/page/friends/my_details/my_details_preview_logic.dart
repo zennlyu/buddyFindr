@@ -31,9 +31,10 @@ class MyDetailPreviewPageLogic extends GetxController {
 
   addressGeocoder(String petId) async {
     GPSInfo gpsInfo = await FComposer.compose(FService.myCatGps(petId),
-        FRequestCallback(parse: (data) {
-      return GPSInfo.fromJson(data);
-    }));
+            FRequestCallback(parse: (data) {
+          return GPSInfo.fromJson(data);
+        })) ??
+        GPSInfo();
 
     List<Placemark> placemarks = await placemarkFromCoordinates(
         double.parse("${gpsInfo.gps?.la ?? "0.0"}"),

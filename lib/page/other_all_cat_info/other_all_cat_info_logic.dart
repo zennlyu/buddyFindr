@@ -12,9 +12,11 @@ class OtherAllCatInfoLogic extends GetxController {
     userId.value = Get.arguments;
     print('userId = ${userId.value}');
     petInfoList.value = await FComposer.compose<List<PetInfo>>(
-        FService.pets(userId: userId.value), FRequestCallback(parse: (data) {
-      return PetInfo.listFromJson(data['list']);
-    }));
+            FService.pets(userId: userId.value),
+            FRequestCallback(parse: (data) {
+          return PetInfo.listFromJson(data['list']);
+        })) ??
+        <PetInfo>[];
     update();
     super.onInit();
   }
