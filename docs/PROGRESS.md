@@ -527,3 +527,14 @@
 | followcat `9fb670d` | 修正 `Weight`/`NetSvgImgView`/`Controller`/`pic_id`/`flash_color`/official_chat `String` 等命名 | 0 errors / 0 warnings；infos 137→**128** |
 
 **Round 35 结束基线**：App 204 文件、0 errors / 0 warnings / **128 infos**；arch 0；reachable 204/204；ui 462/114/0。
+
+---
+
+## Round 36 — 2026-12-06 · GetX shim 收缩并上锁
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `9773677` | 删除 shim 中无调用方的 API：RxString/Int/Double/Bool 别名、`RxList.assignAll`、`RxBoolToggle`、顶层 context/height 与 `Get.context/Get.height`（`Get.find` 保留，smoke test 使用） | 0 errors / 0 warnings |
+| `6ce23a5` | 新增 `tool/shim_ratchet.dart` + 基线 123，CI 中 import shim 的文件数只允许下降 | 123/123 OK |
+
+**Round 36 结束基线**：App 204 文件、0 errors / 0 warnings / 128 infos；arch 0；reachable 204/204；shim 123/123；ui 462/114/0。

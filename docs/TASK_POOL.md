@@ -166,3 +166,5 @@
 | DONE-77 | 最后 6 处 deprecated 清零（GoogleMap.style / PopScope），infos 143→137 | followcat `35d251b` |
 | DONE-78 | ARCHITECTURE.md 全面校准到当前代码（分层/store/门禁/契约） | root `58e8c21` |
 | DONE-79 | 修正 helper/参数命名，infos 137→128 | followcat `9fb670d` |
+| DONE-80 | 删除 GetX shim 中无调用的 API（Rx 别名/assignAll/toggle/context/height） | followcat `9773677` |
+| DONE-81 | 新增 shim importer 棘轮（123 基线）并接入 CI | followcat `6ce23a5` |

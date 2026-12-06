@@ -13,6 +13,8 @@ App 使用自研 `compat/getx_shim.dart`，151 个文件导入；全局 registry
 
 短期必须先保证 App 能启动（已完成），再收敛状态与路由，不能继续叠加第三套方案。
 
+**执行进展**：`tool/shim_ratchet.dart` 已把 shim importer 数锁在 123，只允许下降；`tool/reachable_check.dart` 禁止不可达文件。
+
 ## 决策（建议）
 
 1. **保留 shim 作为只读过渡层**，禁止新增 shim API 或新的 `Get.put`。
