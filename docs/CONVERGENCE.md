@@ -72,3 +72,13 @@
 1. 由决策人更新 `docs/TASK_POOL.md` 中对应任务状态并给出结论；
 2. 重新运行两个 worktree 的验证命令（见 `README.md` / CI）；
 3. 按 `docs/adr/` 与任务池继续下一轮，无需重新做全量审计。
+
+## 7. 剩余外部动作（代码侧已就绪）
+
+- `SEC-07`：运行 `cmd/resign-uploads` 回填历史 URL，确认后关闭 `UPLOAD_LEGACY_PUBLIC`；
+- `SEC-01`：仓库管理员轮换 FC-Sign secret 并清理历史；
+- `SEC-02`：轮换旧 Web 端第三方凭据；
+- 设备 UI 冒烟：登录、首页四 tab、地图/寻找、聊天、删除流程；
+- `INFRA-06`：32MB Windows 工具二进制需外置存储或 LFS + 历史重写。
+
+完成上述动作后即可合并 `refactor/architecture-governance`。

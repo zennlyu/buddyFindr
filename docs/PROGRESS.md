@@ -1619,3 +1619,11 @@ SEC-07 的代码侧准备完成；实际数据库回填仍需运维执行。
 - 本地 `go test -race ./...` 全绿；
 - 本地 `go test -shuffle=on ./...` 全绿；
 - CI test job 加入 `-shuffle=on`，防止测试顺序依赖。
+
+---
+
+## Round 137 — 2026-12-06 · 治理收敛状态
+
+- 本地与 CI 均启用 race、shuffle、randomized test order；
+- 代码侧高价值治理已收敛：shim 删除、19 包全绿、15 个 App 测试、deadcode/contract/route/UI 门禁齐全；
+- 剩余仅为外部运维与设备冒烟，记录于 CONVERGENCE §7。
