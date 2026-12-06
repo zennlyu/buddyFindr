@@ -11,7 +11,6 @@ import 'package:followcat/page/chat/chat_bottom_sheet.dart';
 import '../../base_widget/f_tips.dart';
 import '../../base_widget/simple_confirm_dialog.dart';
 import '../../common/f_color.dart';
-import '../../data/user_data.dart';
 import 'package:followcat/core/event_bus.dart';
 import '../../model/animal_type.dart';
 import '../../model/collar_info.dart';
@@ -36,6 +35,7 @@ import '../../model/lost_pet_gps_info.dart';
 import 'package:followcat/core/subscriptions.dart';
 import 'package:followcat/data/social_store.dart';
 import 'package:followcat/data/location_service.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class PlaceLogic extends GetxController with SubscriptionTracker {
   //地图相关
@@ -170,7 +170,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
       percent = event.battery;
       update();
     });
-    getBatteryPercentage(UserData().defaultCollarInfo);
+    getBatteryPercentage(PetStore().defaultCollarInfo);
     // manager = _initClusterManager();
     //   if(event.tab == 2) {
     //     if (AppUiState().placeRefresh) {
@@ -248,14 +248,14 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
       openFindLoveMode.value = 0;
     }
 
-    if ((UserData().defaultPetInfo.gender ?? 0) > 2) {
+    if ((PetStore().defaultPetInfo.gender ?? 0) > 2) {
       FTips.toast("The current pet is spayed");
       return;
     }
 
     showSelectedInfo.value = false;
     openFindLoveMode.value = 1;
-    PetInfo petInfo = UserData().defaultPetInfo;
+    PetInfo petInfo = PetStore().defaultPetInfo;
     Map<String, dynamic> params = {
       'lo': _petLo,
       'la': _petLa,
@@ -287,11 +287,11 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   }
 
   getInfoList() {
-    List userPet = UserData().petInfoList.map((e) => e.petId).toList();
+    List userPet = PetStore().petInfoList.map((e) => e.petId).toList();
 
     GPSInfo defaultPetInfo = allGpsInfo
         .where((element) {
-          return (element.pet?.petId == UserData().defaultPetInfo.petId);
+          return (element.pet?.petId == PetStore().defaultPetInfo.petId);
         })
         .toList()
         .first;
@@ -433,7 +433,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     FLoading.show();
     double lo, la;
     final result = await FComposer.compose(
-        FService.myCatGps(UserData().defaultPetInfo.petId),
+        FService.myCatGps(PetStore().defaultPetInfo.petId),
         FRequestCallback(parse: (data) {
       return GPSInfo.fromJson(data);
     }));
@@ -492,10 +492,10 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   onMarkerTapped(MarkerId markerId) async {
     selectId.value = markerId.value;
     isTouchMySelf.value = false;
-    if (selectId.value != UserData().defaultPetInfo.petId) {
+    if (selectId.value != PetStore().defaultPetInfo.petId) {
       focusing.value = false;
     }
-    if (chat.value && selectId.value != UserData().defaultPetInfo.petId) {
+    if (chat.value && selectId.value != PetStore().defaultPetInfo.petId) {
       selectedPetInfo.value = selectGPSInfo.pet!;
       showSelectedInfo.value = true;
       genderStr.value = PetLabels.gender(selectedPetInfo.value);
@@ -504,8 +504,8 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     } else {
       isTouchMySelf.value = true;
 
-      if (selectId == UserData().defaultPetInfo.petId) {
-        selectedPetInfo.value = UserData().defaultPetInfo;
+      if (selectId == PetStore().defaultPetInfo.petId) {
+        selectedPetInfo.value = PetStore().defaultPetInfo;
       } else {
         selectedPetInfo.value = selectGPSInfo.pet!;
       }
@@ -519,7 +519,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   onHelpMarkerTapped(MarkerId markerId) async {
     selectId.value = markerId.value;
     isTouchMySelf.value = false;
-    // if (chat.value && selectId.value != UserData().defaultPetInfo.petId) {
+    // if (chat.value && selectId.value != PetStore().defaultPetInfo.petId) {
     LostPetGpsInfo lostPet = selectHelpInfo;
     selectedPetInfo.value = PetInfo(
         petId: lostPet.petId,
@@ -582,12 +582,12 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     focusing.value = true;
     final GoogleMapController mapCtrl = await gMapCtrl.future;
 
-    if (UserData().defaultCollarInfo.lo != 0 &&
-        UserData().defaultCollarInfo.la != 0) {
-      selectId.value = UserData().defaultCollarInfo.petId!;
+    if (PetStore().defaultCollarInfo.lo != 0 &&
+        PetStore().defaultCollarInfo.la != 0) {
+      selectId.value = PetStore().defaultCollarInfo.petId!;
       mapCtrl.animateCamera(CameraUpdate.newCameraPosition(CameraPosition(
-          target: LatLng((UserData().defaultCollarInfo.la ?? 0.0).toDouble(),
-              (UserData().defaultCollarInfo.lo ?? 0.0).toDouble()),
+          target: LatLng((PetStore().defaultCollarInfo.la ?? 0.0).toDouble(),
+              (PetStore().defaultCollarInfo.lo ?? 0.0).toDouble()),
           zoom: 20)));
     } else {
       FTips.toast("The device is offline.");
@@ -622,7 +622,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     int duration = 24;
     polylines.clear();
     Map res = await FComposer.compose<Map>(
-            FService.track(UserData().defaultCollarInfo.petId, duration),
+            FService.track(PetStore().defaultCollarInfo.petId, duration),
             FRequestCallback(parse: (data) {
           return data;
         })) ??
@@ -653,7 +653,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             key: Key(
                 'MarkerInfo${selectId.value} ${chat.value} ${"999"} $isNew $dateTime'),
             date: DateTimeUtil.timeShowLocationStr(dateTime),
-            image: UserData().defaultPetInfo.avt,
+            image: PetStore().defaultPetInfo.avt,
             getBitmapImage: (img) {
               iconLocationMap["999"] = BitmapDescriptor.fromBytes(img);
             })
@@ -679,7 +679,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     polylines.clear();
     int duration = 24 * 7;
     Map res = await FComposer.compose<Map>(
-            FService.track(UserData().defaultCollarInfo.petId, duration),
+            FService.track(PetStore().defaultCollarInfo.petId, duration),
             FRequestCallback(parse: (data) {
           return data;
         })) ??
@@ -711,7 +711,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             key: Key(
                 'MarkerInfo${selectId.value} ${chat.value} ${"19999"} $isNew $dateTime'),
             date: DateTimeUtil.timeShowLocationStr(dateTime),
-            image: UserData().defaultPetInfo.avt,
+            image: PetStore().defaultPetInfo.avt,
             getBitmapImage: (img) {
               iconLocationMap["19999"] = BitmapDescriptor.fromBytes(img);
             })
@@ -738,7 +738,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     int duration = 24 * 30;
     polylines.clear();
     Map res = await FComposer.compose<Map>(
-            FService.track(UserData().defaultCollarInfo.petId, duration),
+            FService.track(PetStore().defaultCollarInfo.petId, duration),
             FRequestCallback(parse: (data) {
           return data;
         })) ??
@@ -769,7 +769,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
             key: Key(
                 'MarkerInfo${selectId.value} ${chat.value} ${"9999"} $isNew $dateTime'),
             date: DateTimeUtil.timeShowLocationStr(dateTime),
-            image: UserData().defaultPetInfo.avt,
+            image: PetStore().defaultPetInfo.avt,
             getBitmapImage: (img) {
               iconLocationMap["9999"] = BitmapDescriptor.fromBytes(img);
             })
@@ -951,9 +951,9 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   changeState(String stas) async {
     upLocalStatus(stas);
     await FComposer.compose(
-        FService.updatePetStatus(UserData().defaultPetInfo.petId, stas),
+        FService.updatePetStatus(PetStore().defaultPetInfo.petId, stas),
         FRequestCallback(onSuccess: (data) async {
-          await UserData().updatePetInfoList();
+          await PetStore().loadPets();
           // eventBus.fire(UpdatePetInfoEvent());
         }, parse: (data) {
           return data;
@@ -961,9 +961,9 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   }
 
   upLocalStatus(String stas) async {
-    UserData().defaultPetInfo.status = stas;
+    PetStore().defaultPetInfo.status = stas;
     GPSInfo element = allGpsInfo
-        .firstWhere((e) => e.pet?.petId == UserData().defaultPetInfo.petId);
+        .firstWhere((e) => e.pet?.petId == PetStore().defaultPetInfo.petId);
     element.pet?.status = stas;
     updateChatMark();
   }

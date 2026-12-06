@@ -3,7 +3,6 @@ import 'package:followcat/base_widget/f_image.dart';
 import 'logout_bottom_sheet.dart';
 import 'package:followcat/base_widget/simple_confirm_dialog.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/page/cat_info/cat_info_logic.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
@@ -13,6 +12,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'user_pet_bottom_sheet.dart';
 import '../web_page.dart';
 import 'end_drawer_logic.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class EndDrawerPage extends StatefulWidget {
   @override
@@ -45,9 +45,9 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                         GestureDetector(
                           onTap: () {
                             UserPetBottomSheet.show(
-                                UserData().defaultPetInfo?.petId ?? '', context,
+                                PetStore().defaultPetInfo?.petId ?? '', context,
                                 selFunction: (v) {
-                              UserData().setDefaultPetInfo(v);
+                              PetStore().setDefaultPetInfo(v);
                               setState(() {});
                             }, addFunction: () {
                               FRoute.push(FRoute.catUserRegister);
@@ -82,7 +82,7 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                         GestureDetector(
                           onTap: () async {
                             FRoute.push(FRoute.catDetail,
-                                arguments: UserData().defaultPetInfo.petId);
+                                arguments: PetStore().defaultPetInfo.petId);
                           },
                           behavior: HitTestBehavior.opaque,
                           child: FImage(
@@ -161,11 +161,11 @@ class _EndDrawerPage extends State<EndDrawerPage> {
   }
 
   _item(BuildContext context, int index) {
-    if (FUtil.lengthOfList(UserData().removeDefaultList) > index)
+    if (FUtil.lengthOfList(PetStore().removeDefaultList) > index)
       return GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () {
-            UserData().setDefaultPetInfo(UserData().removeDefaultList[index]);
+            PetStore().setDefaultPetInfo(PetStore().removeDefaultList[index]);
             setState(() {});
           },
           child: Container(
@@ -181,7 +181,7 @@ class _EndDrawerPage extends State<EndDrawerPage> {
                   width: 35.w,
                   height: 35.w,
                   radius: 100,
-                  url: UserData().removeDefaultList[index].avt,
+                  url: PetStore().removeDefaultList[index].avt,
                 )
               ],
             ),

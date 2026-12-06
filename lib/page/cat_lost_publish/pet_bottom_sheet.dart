@@ -1,9 +1,9 @@
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
 
-import '../../data/user_data.dart';
 import '../../model/pet_info.dart';
 import '../../base_widget/f_image.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class PetBottomSheet extends StatefulWidget {
   String petId;
@@ -25,7 +25,7 @@ class PetBottomSheet extends StatefulWidget {
                 topRight: Radius.circular(20), topLeft: Radius.circular(20))),
         builder: (context) {
           return Container(
-              height: 50.0 + UserData().petInfoList.length * 70,
+              height: 50.0 + PetStore().petInfoList.length * 70,
               child: PetBottomSheet(
                 petId,
                 function,
@@ -53,10 +53,10 @@ class _PetBottomSheetState extends State<PetBottomSheet> {
         ),
         Expanded(
             child: ListView.builder(
-          itemCount: UserData().petInfoList.length,
+          itemCount: PetStore().petInfoList.length,
           itemBuilder: (BuildContext context, int index) {
-            return _petItem(UserData().petInfoList[index],
-                UserData().petInfoList[index].petId == widget.petId);
+            return _petItem(PetStore().petInfoList[index],
+                PetStore().petInfoList[index].petId == widget.petId);
           },
         )),
         // SizedBox(height: 40,),

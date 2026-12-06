@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'package:flutter/cupertino.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/model/pic_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
@@ -14,6 +13,7 @@ import 'package:photo_view/photo_view.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/core/subscriptions.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class AlbumLogic extends GetxController with SubscriptionTracker {
   @override
@@ -27,8 +27,8 @@ class AlbumLogic extends GetxController with SubscriptionTracker {
   var index = 0.obs;
   PageController pageController = PageController();
   PhotoViewController controller = PhotoViewController();
-  CollarInfo item = UserData().collarList.firstWhere(
-      (element) => element.petId == UserData().defaultPetInfo.petId,
+  CollarInfo item = PetStore().collarList.firstWhere(
+      (element) => element.petId == PetStore().defaultPetInfo.petId,
       orElse: () => CollarInfo());
 
   @override

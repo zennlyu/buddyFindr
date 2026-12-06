@@ -1,7 +1,6 @@
 import 'package:event_bus/event_bus.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/util/event_bus_action.dart';
@@ -12,6 +11,7 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'setting_status_default_logic.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/pet_store.dart';
 
 EventBus eventBusCollarIndex = new EventBus();
 
@@ -31,24 +31,24 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
   int strength = 1;
 
   CollarInfo? item =
-      UserData().collarList.length == 0 ? null : UserData().collarList[0];
+      PetStore().collarList.length == 0 ? null : PetStore().collarList[0];
 
   @override
   initState() {
     eventBus.fire(UpdateCollarListEvent());
     eventBus.fire(UpdateCollarEvent());
-    AppLog.d("默认猫是：${UserData().defaultPetInfo.petId}");
+    AppLog.d("默认猫是：${PetStore().defaultPetInfo.petId}");
     AppLog.d(
-        "默认猫没有绑定项圈: ${UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)}");
-    AppLog.d("未绑定项圈的数量: ${UserData().notCollarPetInfoList.length}");
+        "默认猫没有绑定项圈: ${PetStore().notCollarPetInfoList.contains(PetStore().defaultPetInfo)}");
+    AppLog.d("未绑定项圈的数量: ${PetStore().notCollarPetInfoList.length}");
     eventBus.on<SwitchPetChatEvent>().listen((event) async {
-      if (UserData().collarList.length != 0) {
-        if (UserData()
+      if (PetStore().collarList.length != 0) {
+        if (PetStore()
             .notCollarPetInfoList
-            .contains(UserData().defaultPetInfo)) {
-          if (UserData().defaultCollarInfo.online == true) {
-            if (UserData().defaultCollarInfo.networkInfo?.type == 1) {
-              if ((UserData()
+            .contains(PetStore().defaultPetInfo)) {
+          if (PetStore().defaultCollarInfo.online == true) {
+            if (PetStore().defaultCollarInfo.networkInfo?.type == 1) {
+              if ((PetStore()
                           .defaultCollarInfo
                           .networkInfo
                           ?.collarWifiInfo
@@ -56,14 +56,14 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                       0) <
                   70) {
                 strength = 1;
-              } else if ((UserData()
+              } else if ((PetStore()
                               .defaultCollarInfo
                               .networkInfo
                               ?.collarWifiInfo
                               ?.rssi ??
                           0) >=
                       70 &&
-                  (UserData()
+                  (PetStore()
                               .defaultCollarInfo
                               .networkInfo
                               ?.collarWifiInfo
@@ -71,7 +71,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                           0) <
                       85) {
                 strength = 2;
-              } else if ((UserData()
+              } else if ((PetStore()
                           .defaultCollarInfo
                           .networkInfo
                           ?.collarWifiInfo
@@ -81,7 +81,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                 strength = 3;
               }
             } else {
-              if ((UserData()
+              if ((PetStore()
                           .defaultCollarInfo
                           .networkInfo
                           ?.cellularInfo
@@ -89,14 +89,14 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                       0) <
                   75) {
                 strength = 4;
-              } else if ((UserData()
+              } else if ((PetStore()
                               .defaultCollarInfo
                               .networkInfo
                               ?.cellularInfo
                               ?.rsrp ??
                           0) >=
                       75 &&
-                  (UserData()
+                  (PetStore()
                               .defaultCollarInfo
                               .networkInfo
                               ?.cellularInfo
@@ -104,7 +104,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                           0) <
                       90) {
                 strength = 5;
-              } else if ((UserData()
+              } else if ((PetStore()
                           .defaultCollarInfo
                           .networkInfo
                           ?.cellularInfo
@@ -119,15 +119,15 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
         }
       }
     });
-    if (UserData().collarList.length != 0) {
-      if (UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) {
+    if (PetStore().collarList.length != 0) {
+      if (PetStore().notCollarPetInfoList.contains(PetStore().defaultPetInfo)) {
         strength = 0;
         AppLog.d(
-            " if (UserData().notCollarPetInfoList.contains(UserData().defaultPetInfo)) $strength");
+            " if (PetStore().notCollarPetInfoList.contains(PetStore().defaultPetInfo)) $strength");
       } else {
-        if (UserData().defaultCollarInfo.online == true) {
-          if (UserData().defaultCollarInfo.networkInfo?.type == 1) {
-            if ((UserData()
+        if (PetStore().defaultCollarInfo.online == true) {
+          if (PetStore().defaultCollarInfo.networkInfo?.type == 1) {
+            if ((PetStore()
                         .defaultCollarInfo
                         .networkInfo
                         ?.collarWifiInfo
@@ -135,14 +135,14 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                     0) <
                 70) {
               strength = 1;
-            } else if ((UserData()
+            } else if ((PetStore()
                             .defaultCollarInfo
                             .networkInfo
                             ?.collarWifiInfo
                             ?.rssi ??
                         0) >=
                     70 &&
-                (UserData()
+                (PetStore()
                             .defaultCollarInfo
                             .networkInfo
                             ?.collarWifiInfo
@@ -150,7 +150,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                         0) <
                     85) {
               strength = 2;
-            } else if ((UserData()
+            } else if ((PetStore()
                         .defaultCollarInfo
                         .networkInfo
                         ?.collarWifiInfo
@@ -160,22 +160,22 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
               strength = 3;
             }
           } else {
-            if ((UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ??
+            if ((PetStore().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ??
                     0) <
                 75) {
               strength = 4;
-            } else if ((UserData()
+            } else if ((PetStore()
                             .defaultCollarInfo
                             .networkInfo
                             ?.cellularInfo
                             ?.rsrp ??
                         0) >=
                     75 &&
-                (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ??
+                (PetStore().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ??
                         0) <
                     90) {
               strength = 5;
-            } else if ((UserData()
+            } else if ((PetStore()
                         .defaultCollarInfo
                         .networkInfo
                         ?.cellularInfo
@@ -189,7 +189,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
         } else {}
       }
     }
-    logic.getBatteryPercentage(UserData().defaultCollarInfo).then((percent) {
+    logic.getBatteryPercentage(PetStore().defaultCollarInfo).then((percent) {
       percent = logic.percent;
       super.initState();
     });
@@ -223,7 +223,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
             onRefresh: () async {
               Get.appUpdate();
             },
-            child: UserData().collarList.length == 0
+            child: PetStore().collarList.length == 0
                 ? SingleChildScrollView(
                     child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -291,7 +291,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                                 'assets/icons/cat.png',
                                                 width: 42.w,
                                                 height: 42.w,
-                                                url: UserData()
+                                                url: PetStore()
                                                     .defaultPetInfo
                                                     .avt,
                                                 radius: 100),
@@ -327,7 +327,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                   onTap: () {
                                     FRoute.push(FRoute.pair, arguments: {
                                       'form': FRoute.pairWifi,
-                                      'petId': UserData().defaultPetInfo.petId
+                                      'petId': PetStore().defaultPetInfo.petId
                                     }, result: (v) {
                                       ctrl.update();
                                     });
@@ -358,7 +358,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                       ),
                     ],
                   ))
-                : UserData().isNotCollarPet(UserData().defaultPetInfo.petId)
+                : PetStore().isNotCollarPet(PetStore().defaultPetInfo.petId)
                     // 未绑定
                     ? SingleChildScrollView(
                         child: Column(
@@ -429,7 +429,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                                     'assets/icons/cat.png',
                                                     width: 42.w,
                                                     height: 42.w,
-                                                    url: UserData()
+                                                    url: PetStore()
                                                         .defaultPetInfo
                                                         .avt,
                                                     radius: 100),
@@ -467,7 +467,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                         FRoute.push(FRoute.pair, arguments: {
                                           'form': FRoute.pairWifi,
                                           'petId':
-                                              UserData().defaultPetInfo.petId
+                                              PetStore().defaultPetInfo.petId
                                         }, result: (v) {
                                           ctrl.update();
                                         });
@@ -498,7 +498,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                           ),
                         ],
                       ))
-                    : UserData().defaultCollarInfo.online == false
+                    : PetStore().defaultCollarInfo.online == false
                         // 离线
                         ? SingleChildScrollView(
                             child: Column(
@@ -571,7 +571,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                                         'assets/icons/cat.png',
                                                         width: 42.w,
                                                         height: 42.w,
-                                                        url: UserData()
+                                                        url: PetStore()
                                                             .defaultPetInfo
                                                             .avt,
                                                         radius: 100),
@@ -628,7 +628,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                               onTap: () async {
                                                 FRoute.push(
                                                     FRoute.settingCollar,
-                                                    arguments: UserData()
+                                                    arguments: PetStore()
                                                         .defaultCollarInfo);
                                               },
                                               child: FImage(
@@ -664,7 +664,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                           behavior: HitTestBehavior.opaque,
                                           onTap: () {
                                             FRoute.push(FRoute.changeWifi,
-                                                arguments: UserData()
+                                                arguments: PetStore()
                                                     .defaultCollarInfo);
                                           },
                                           child: Container(
@@ -755,11 +755,11 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                                     radius: 28.0,
                                                     lineWidth: 5.0,
                                                     animation: true,
-                                                    percent: UserData()
+                                                    percent: PetStore()
                                                                 .defaultCollarInfo
                                                                 .online !=
                                                             false
-                                                        ? (UserData()
+                                                        ? (PetStore()
                                                                     .defaultCollarInfo
                                                                     .battery ??
                                                                 0) *
@@ -779,7 +779,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                                         'assets/icons/cat.png',
                                                         width: 42.w,
                                                         height: 42.w,
-                                                        url: UserData()
+                                                        url: PetStore()
                                                             .defaultPetInfo
                                                             .avt,
                                                         radius: 100),
@@ -836,7 +836,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                               onTap: () async {
                                                 FRoute.push(
                                                     FRoute.settingCollar,
-                                                    arguments: UserData()
+                                                    arguments: PetStore()
                                                         .defaultCollarInfo);
                                               },
                                               child: FImage(
@@ -891,7 +891,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                               behavior: HitTestBehavior.opaque,
                                               onTap: () async {
                                                 FRoute.push(FRoute.changeWifi,
-                                                    arguments: UserData()
+                                                    arguments: PetStore()
                                                         .defaultCollarInfo);
                                               },
                                               child: strength == 1
@@ -922,22 +922,22 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                           SizedBox(
                                             height: 2,
                                           ),
-                                          UserData()
+                                          PetStore()
                                                       .defaultCollarInfo
                                                       .networkInfo
                                                       ?.type ==
                                                   1
                                               ? Text(
-                                                  "${UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.ssid}",
+                                                  "${PetStore().defaultCollarInfo.networkInfo?.collarWifiInfo?.ssid}",
                                                   style: FStyle.getHTS(12),
                                                 )
-                                              : UserData()
+                                              : PetStore()
                                                           .defaultCollarInfo
                                                           .networkInfo
                                                           ?.type ==
                                                       2
                                                   ? Text(
-                                                      "${UserData().defaultCollarInfo.networkInfo?.cellularInfo?.cell_id}",
+                                                      "${PetStore().defaultCollarInfo.networkInfo?.cellularInfo?.cell_id}",
                                                       style: FStyle.getHTS(12),
                                                     )
                                                   : Text(
@@ -1001,7 +1001,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                             onTap: () async {
                                               FRoute.push(FRoute.dashBoard);
                                             },
-                                            child: UserData()
+                                            child: PetStore()
                                                         .defaultCollarInfo
                                                         .mode ==
                                                     0
@@ -1009,7 +1009,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                                     "assets/icons/watch_light1.png",
                                                     width: 100,
                                                   )
-                                                : UserData()
+                                                : PetStore()
                                                             .defaultCollarInfo
                                                             .mode ==
                                                         1

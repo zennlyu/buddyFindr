@@ -1,7 +1,6 @@
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:flutter/material.dart';
@@ -13,12 +12,13 @@ import '../../base_widget/toggle_bottom_sheet.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'setting_status_logic.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/pet_store.dart';
 
 //自己的猫，可以编辑
 class SettingStatusPage extends StatelessWidget {
   final logic = Get.put(SettingStatusLogic());
   CollarInfo? item =
-      UserData().collarList.length == 0 ? null : UserData().collarList[0];
+      PetStore().collarList.length == 0 ? null : PetStore().collarList[0];
   @override
   Widget build(BuildContext context) {
     return GetBuilder<SettingStatusLogic>(

@@ -5,7 +5,6 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../base_widget/f_tips.dart';
 import '../../../base_widget/take_picture_bottom_sheet.dart';
-import '../../../data/user_data.dart';
 import 'package:followcat/core/event_bus.dart';
 import '../../../model/pet_info.dart';
 import '../../../model/user_pet.dart';
@@ -14,6 +13,7 @@ import '../../../network/composer/f_request_callback.dart';
 import '../../../network/service/f_service.dart';
 import '../../../util/event_bus_action.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class MyDetailPageLogic extends GetxController {
   var petInfo = PetInfo().obs;
@@ -103,7 +103,7 @@ class MyDetailPageLogic extends GetxController {
           FService.updatePetStatus(petInfo.value.petId, stas),
           FRequestCallback(onSuccess: (data) async {
             status.value = stas;
-            await UserData().updatePetInfoList();
+            await PetStore().loadPets();
             eventBus.fire(UpdatePetInfoEvent());
           }, parse: (data) {
             return data;
@@ -136,9 +136,9 @@ class MyDetailPageLogic extends GetxController {
     await FComposer.compose(
         FService.updatePetInfo(petInfo.value.petId, newPetInfo.toUpdateJson()),
         FRequestCallback(onSuccess: (data) async {
-          await UserData().updatePetInfoList();
+          await PetStore().loadPets();
           eventBus.fire(UpdatePetInfoEvent());
-          // UserData().setDefaultPetInfo(UserData().defaultPetInfo);
+          // PetStore().setDefaultPetInfo(PetStore().defaultPetInfo);
           // Get.back(result: status.value);
         }, parse: (data) {
           return data;

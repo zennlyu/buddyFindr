@@ -5,12 +5,12 @@ import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/compat/getx_shim.dart';
 
-import '../../data/user_data.dart';
 import 'package:followcat/core/event_bus.dart';
 import '../../model/chat_info.dart';
 import '../../model/collar_info.dart';
 import 'package:followcat/core/subscriptions.dart';
 import 'package:followcat/data/app_ui_state.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class MessageLogic extends GetxController with SubscriptionTracker {
   @override
@@ -50,7 +50,7 @@ class MessageLogic extends GetxController with SubscriptionTracker {
     });
     super.onInit();
 
-    getBatteryPercentage(UserData().defaultCollarInfo);
+    getBatteryPercentage(PetStore().defaultCollarInfo);
   }
 
   getOfficalList() async {

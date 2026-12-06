@@ -1,4 +1,3 @@
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/pet_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
@@ -10,6 +9,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../model/Lost_pet_deatil_info.dart';
 import '../../model/zone_info.dart';
 import '../../util/f_util.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class CatLostItemLogic extends GetxController {
   var editMode = false;
@@ -29,7 +29,7 @@ class CatLostItemLogic extends GetxController {
   var selectZone = ZoneInfo().obs;
   var zoneList = <ZoneInfo>[].obs;
   PetInfo get selectPetInfo =>
-      UserData().petInfoList.firstWhere((element) => element.petId == petId);
+      PetStore().petInfoList.firstWhere((element) => element.petId == petId);
 
   @override
   onInit() async {

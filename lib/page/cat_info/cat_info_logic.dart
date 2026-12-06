@@ -1,5 +1,4 @@
 import 'package:followcat/base_widget/f_tips.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/util/weight_options.dart';
 import 'package:followcat/model/pet_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
@@ -13,6 +12,7 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/breed_catalog.dart';
 import 'package:followcat/data/session_store.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class CatInfoLogic extends GetxController {
   var name = ''.obs;
@@ -114,8 +114,8 @@ class CatInfoLogic extends GetxController {
         FService.addPets(petInfo.toUpdateJson()),
         FRequestCallback(onSuccess: (data) async {
           petInfo.petId = data['petId'];
-          await UserData().updatePetInfoList();
-          UserData().setDefaultPetInfo(petInfo);
+          await PetStore().loadPets();
+          PetStore().setDefaultPetInfo(petInfo);
           if (Get.arguments != null && Get.arguments['form'] == FRoute.home) {
             Get.back();
           } else {

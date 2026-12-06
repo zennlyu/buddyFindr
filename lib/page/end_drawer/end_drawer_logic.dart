@@ -1,8 +1,8 @@
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:followcat/compat/getx_shim.dart';
-import '../../data/user_data.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/core/subscriptions.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class EndDrawerLogic extends GetxController with SubscriptionTracker {
   @override
@@ -15,16 +15,16 @@ class EndDrawerLogic extends GetxController with SubscriptionTracker {
   var name = "".obs;
   @override
   void onInit() {
-    name.value = UserData().defaultPetInfo.name!;
-    avt.value = UserData().defaultPetInfo.avt!;
+    name.value = PetStore().defaultPetInfo.name!;
+    avt.value = PetStore().defaultPetInfo.avt!;
     bind(eventBus.on<UpdateDefaultPetEvent>(), (event) async {
-      name.value = UserData().defaultPetInfo.name!;
-      avt.value = UserData().defaultPetInfo.avt!;
+      name.value = PetStore().defaultPetInfo.name!;
+      avt.value = PetStore().defaultPetInfo.avt!;
       update();
     });
     bind(eventBus.on<UpdatePetInfoEvent>(), (event) async {
-      name.value = UserData().defaultPetInfo.name!;
-      avt.value = UserData().defaultPetInfo.avt!;
+      name.value = PetStore().defaultPetInfo.name!;
+      avt.value = PetStore().defaultPetInfo.avt!;
       update();
     });
 

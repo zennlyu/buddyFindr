@@ -3,12 +3,12 @@ import 'dart:ui';
 
 import '../../base_widget/f_image.dart';
 import '../../common/f_color.dart';
-import '../../data/user_data.dart';
 import '../../model/collar_info.dart';
 import '../../model/gps_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class MarkerInfo extends StatefulWidget {
   final Function? getBitmapImage;
@@ -66,12 +66,12 @@ class _MarkerInfoState extends State<MarkerInfo> {
 
   @override
   Widget build(BuildContext context) {
-    CollarInfo collarInfo = UserData().collarList.firstWhere(
+    CollarInfo collarInfo = PetStore().collarList.firstWhere(
         (element) => element?.petId == widget.info?.pet?.petId,
         orElse: () => CollarInfo());
     bool isNotVisible = false; //不可见
     AppLog.d(
-        'MarkerInfo ${widget.info?.pet?.petId == UserData().defaultPetInfo.petId} isNotVisible = $isNotVisible');
+        'MarkerInfo ${widget.info?.pet?.petId == PetStore().defaultPetInfo.petId} isNotVisible = $isNotVisible');
     return RepaintBoundary(
       key: markerKey,
       child: Container(
@@ -83,7 +83,7 @@ class _MarkerInfoState extends State<MarkerInfo> {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            if (widget.info?.pet?.petId == UserData().defaultPetInfo.petId)
+            if (widget.info?.pet?.petId == PetStore().defaultPetInfo.petId)
               Container(
                 margin: EdgeInsets.only(top: 30),
                 child: Stack(
@@ -115,7 +115,7 @@ class _MarkerInfoState extends State<MarkerInfo> {
                   ],
                 ),
               ),
-            if (widget.info?.pet?.petId != UserData().defaultPetInfo.petId)
+            if (widget.info?.pet?.petId != PetStore().defaultPetInfo.petId)
               Container(
                 margin: EdgeInsets.only(top: 30),
                 child: ClipRRect(

@@ -6,7 +6,6 @@ import 'package:percent_indicator/circular_percent_indicator.dart';
 import '../../base_widget/f_image.dart';
 import '../../base_widget/image_draw.dart';
 import '../../common/f_color.dart';
-import '../../data/user_data.dart';
 import 'package:followcat/core/event_bus.dart';
 import '../../util/date_time_util.dart';
 import '../../util/event_bus_action.dart';
@@ -21,6 +20,7 @@ import '../../util/f_route.dart';
 import '../delect_cat/set_pet_state/set_pet_page.dart';
 import 'place_logic.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class PlacePage extends StatefulWidget {
   final Function openEndDrawer;
@@ -668,7 +668,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
           radius: 28.0,
           lineWidth: 5.0,
           animation: true,
-          percent: UserData().defaultCollarInfo.online != false
+          percent: PetStore().defaultCollarInfo.online != false
               ? ctrl.percent * 0.01
               : 0,
           circularStrokeCap: CircularStrokeCap.round,
@@ -681,7 +681,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
           child: FImage('assets/icons/cat.png',
               width: 42.w,
               height: 42.w,
-              url: UserData().defaultPetInfo.avt,
+              url: PetStore().defaultPetInfo.avt,
               radius: 100),
         ),
       ],

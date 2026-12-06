@@ -2,7 +2,6 @@ import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/simple_confirm_dialog.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/user_pet.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
@@ -11,6 +10,7 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'follow_logic.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class FollowPage extends StatefulWidget {
   @override
@@ -36,7 +36,7 @@ class _FollowPage extends State<FollowPage> {
                 FImage('',
                     width: 36.w,
                     height: 36.w,
-                    url: UserData().defaultPetInfo.avt,
+                    url: PetStore().defaultPetInfo.avt,
                     radius: 100),
                 SizedBox(width: 17.w)
               ],

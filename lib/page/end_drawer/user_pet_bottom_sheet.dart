@@ -3,10 +3,10 @@ import 'package:followcat/common/f_color.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../../data/user_data.dart';
 import '../../model/pet_info.dart';
 import '../../util/websocket_manager.dart';
 import '../../base_widget/f_image.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class UserPetBottomSheet extends StatefulWidget {
   String petId;
@@ -30,7 +30,7 @@ class UserPetBottomSheet extends StatefulWidget {
                 topRight: Radius.circular(20), topLeft: Radius.circular(20))),
         builder: (context) {
           return Container(
-              height: 50.0 + (UserData().petInfoList.length + 1) * 70,
+              height: 50.0 + (PetStore().petInfoList.length + 1) * 70,
               child: UserPetBottomSheet(petId, selFunction, addFunction));
         });
   }
@@ -55,10 +55,10 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
         ),
         Expanded(
             child: ListView.builder(
-          itemCount: UserData().petInfoList.length,
+          itemCount: PetStore().petInfoList.length,
           itemBuilder: (BuildContext context, int index) {
-            return _petItem(UserData().petInfoList[index],
-                UserData().petInfoList[index].petId == widget.petId);
+            return _petItem(PetStore().petInfoList[index],
+                PetStore().petInfoList[index].petId == widget.petId);
           },
         )),
         _addItem(),
@@ -71,7 +71,7 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
     return GestureDetector(
         onTap: () async {
           widget.selFunction?.call(petInfo);
-          UserData().setDefaultPetInfo(petInfo);
+          PetStore().setDefaultPetInfo(petInfo);
           FTips.toast("Switched to " + (petInfo.name ?? ''));
           WebSocketManager().switchPet(petInfo.petId ?? '');
           // FRoute.offAll(FRoute.home);
@@ -152,7 +152,7 @@ class _UserPetBottomSheetState extends State<UserPetBottomSheet> {
   _addItem() {
     return GestureDetector(
         onTap: () {
-          // if (UserData().petInfoList.length >= 5) {
+          // if (PetStore().petInfoList.length >= 5) {
           //   FTips.toast("Up to 5 pets can be added");
           //   return;
           // }

@@ -5,7 +5,6 @@ import 'package:followcat/base_widget/border_widget.dart';
 import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/blufi_result_info.dart';
 import 'package:followcat/model/wifi_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
@@ -29,6 +28,7 @@ import 'package:followcat/core/event_bus.dart';
 import 'pair_wifi_first_logic.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/session_store.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class PairWifiFirstPage extends StatefulWidget {
   @override
@@ -195,7 +195,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
         }),
         FRequestCallback(onSuccess: (data) async {
           FTips.toast('blufi_success'.tr);
-          await UserData().updateCollars();
+          await PetStore().refreshCollars();
         }, parse: (data) {
           return data;
         }));
@@ -306,7 +306,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
                                   }, parse: (data) {
                                     return data;
                                   }));
-                              await UserData().updateCollars();
+                              await PetStore().refreshCollars();
                             }, parse: (data) {
                               return data;
                             }));
@@ -339,7 +339,7 @@ class _PairWifiFirstPage extends State<PairWifiFirstPage> {
             ?.add(WifiInfo(name: wifiName, pwd: logic.password.value));
       }
     }
-    await UserData().userCollars();
+    await PetStore().loadCollars();
     eventBus.fire(UpdateCollarListEvent());
     //设置完成跳转
     if (Get.arguments != null && Get.arguments['form'] == FRoute.pairWifi) {

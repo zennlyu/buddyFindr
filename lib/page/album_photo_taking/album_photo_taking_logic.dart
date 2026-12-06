@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/pic_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
@@ -14,6 +13,7 @@ import 'package:followcat/core/event_bus.dart';
 import '../../util/event_bus_action.dart';
 import '../../util/f_util.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class AlbumPhotoTakingLogic extends GetxController {
   var picInfo = PicInfo().obs; //抓拍图片
@@ -36,7 +36,7 @@ class AlbumPhotoTakingLogic extends GetxController {
     try {
       FLoading.show();
       String picId = await FComposer.compose(
-          FService.snapshot(UserData().defaultCollarInfo.cid, flash: flash),
+          FService.snapshot(PetStore().defaultCollarInfo.cid, flash: flash),
           FRequestCallback(
               onSuccess: (data) async {},
               parse: (data) {

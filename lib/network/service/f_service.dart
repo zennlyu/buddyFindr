@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:followcat/core/util/fc_sign.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/util/firebase_util.dart';
 import 'package:dio/dio.dart';
 import 'package:followcat/core/util/device_id.dart';
@@ -10,6 +9,7 @@ import 'package:followcat/compat/getx_shim.dart' as Get;
 import 'api_paths.dart';
 import 'f_service_client.dart';
 import 'package:followcat/data/session_store.dart';
+import 'package:followcat/data/pet_store.dart';
 
 abstract class FService {
   static final Dio _dio = FServiceClient().dio;
@@ -348,7 +348,7 @@ abstract class FService {
   //1关注 petId自己猫，friendPetId 即将关注取关的方猫
   static Future<Response> follow(friendPetId) async {
     return post(ApiPaths.following, data: {
-      'pet_id': UserData().defaultPetInfo.petId,
+      'pet_id': PetStore().defaultPetInfo.petId,
       'friend_pet_id': friendPetId
     });
   }
@@ -356,13 +356,13 @@ abstract class FService {
   //2、取关
   static Future<Response> deleteFollow(friendPetId) async {
     return delete(
-        ApiPaths.unfollow(UserData().defaultPetInfo.petId, friendPetId));
+        ApiPaths.unfollow(PetStore().defaultPetInfo.petId, friendPetId));
   }
 
   //3、关注列表
   static Future<Response> followList({String? petId}) async {
     if ((petId ?? "").isEmpty) {
-      petId = UserData().defaultPetInfo.petId!;
+      petId = PetStore().defaultPetInfo.petId!;
     }
     return get(ApiPaths.followingList(petId));
   }
@@ -375,7 +375,7 @@ abstract class FService {
   //4、粉丝列表
   static Future<Response> followerList({String? petId}) async {
     if ((petId ?? "").isEmpty) {
-      petId = UserData().defaultPetInfo.petId!;
+      petId = PetStore().defaultPetInfo.petId!;
     }
     return get(ApiPaths.followers(petId));
   }

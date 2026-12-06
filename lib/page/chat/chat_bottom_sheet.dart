@@ -4,7 +4,6 @@ import 'package:followcat/base_widget/border_widget.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/chat_info.dart';
 import 'package:followcat/model/user_pet.dart';
 import 'package:followcat/network/composer/f_composer.dart';
@@ -23,6 +22,7 @@ import '../../base_widget/bubble/bubble.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/app_ui_state.dart';
 import 'package:followcat/data/session_store.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class ChatBottomSheet extends StatefulWidget {
   final String friendPetId;
@@ -95,9 +95,9 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
       "sender": {
         'userid': '${SessionStore().userToken.userid}',
         'pet_id':
-            '${widget.sendUser?.petId ?? UserData().defaultPetInfo.petId}',
-        'name': '${widget.sendUser?.name ?? UserData().defaultPetInfo.name}',
-        'avt': '${widget.sendUser?.avt ?? UserData().defaultPetInfo.avt}',
+            '${widget.sendUser?.petId ?? PetStore().defaultPetInfo.petId}',
+        'name': '${widget.sendUser?.name ?? PetStore().defaultPetInfo.name}',
+        'avt': '${widget.sendUser?.avt ?? PetStore().defaultPetInfo.avt}',
       }, //int64
       "recipient": {
         'userid': widget.friendUserId,
@@ -260,11 +260,11 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
                             sender: ChatUser(
                                 userid: SessionStore().userToken.userid,
                                 petId: widget.sendUser?.petId ??
-                                    UserData().defaultPetInfo.petId,
+                                    PetStore().defaultPetInfo.petId,
                                 name: widget.sendUser?.name ??
-                                    UserData().defaultPetInfo.name,
+                                    PetStore().defaultPetInfo.name,
                                 avt: widget.sendUser?.avt ??
-                                    UserData().defaultPetInfo.avt),
+                                    PetStore().defaultPetInfo.avt),
                             recipient: ChatUser(
                               userid: widget.friendUserId,
                               petId: widget.friendPetId,
@@ -278,9 +278,9 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
                           "sender": {
                             'userid': SessionStore().userToken.userid,
                             'pet_id': widget.sendUser?.petId ??
-                                UserData().defaultPetInfo.petId,
-                            // 'name':'${UserData().defaultPetInfo.name}',
-                            // 'avt':'${UserData().defaultPetInfo.avt}',
+                                PetStore().defaultPetInfo.petId,
+                            // 'name':'${PetStore().defaultPetInfo.name}',
+                            // 'avt':'${PetStore().defaultPetInfo.avt}',
                           }, //int64
                           "recipient": {
                             'userid': widget.friendUserId,
@@ -343,7 +343,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
             Bubble('${item.msg?.text ?? ''}', fBubbleType: FBubbleType.right),
             SizedBox(width: 5),
             FImage('',
-                url: widget.sendUser?.avt ?? UserData().defaultPetInfo.avt,
+                url: widget.sendUser?.avt ?? PetStore().defaultPetInfo.avt,
                 width: 36.w,
                 height: 36.w,
                 radius: 100),

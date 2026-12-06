@@ -9,7 +9,6 @@ import 'package:followcat/base_widget/image_draw.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/common/storage_manager.dart';
 import 'package:followcat/core/app_log.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/pic_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
@@ -29,6 +28,7 @@ import 'hotspot_cat_info.dart';
 import 'voice_cat_info.dart';
 import 'package:followcat/data/app_ui_state.dart';
 import 'package:followcat/data/location_service.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class FindLogic extends GetxController {
   //地图相关
@@ -76,7 +76,7 @@ class FindLogic extends GetxController {
 
   @override
   onInit() async {
-    getBatteryPercentage(UserData().defaultCollarInfo).then(
+    getBatteryPercentage(PetStore().defaultCollarInfo).then(
       (value) => super.onInit(),
     );
     super.onInit();
@@ -187,8 +187,8 @@ class FindLogic extends GetxController {
 
   void getDistance() {
     distance.value = FUtil.getDistance(
-        UserData().defaultCollarInfo.la ?? 0.0,
-        UserData().defaultCollarInfo.lo ?? 0.0,
+        PetStore().defaultCollarInfo.la ?? 0.0,
+        PetStore().defaultCollarInfo.lo ?? 0.0,
         LocationService().currentPosition.latitude,
         LocationService().currentPosition.longitude);
   }
@@ -231,9 +231,9 @@ class FindLogic extends GetxController {
     isAgree.value = true;
     initData();
     update();
-    AppLog.d('oldMode = ${UserData().defaultCollarInfo.mode}');
+    AppLog.d('oldMode = ${PetStore().defaultCollarInfo.mode}');
     StorageManager.sharedPreferences
-        .setInt(FStorageKey.oldMode, UserData().defaultCollarInfo.mode ?? 0);
+        .setInt(FStorageKey.oldMode, PetStore().defaultCollarInfo.mode ?? 0);
     AppLog.d('clickAgree2');
     setMode();
   }
@@ -242,7 +242,7 @@ class FindLogic extends GetxController {
     try {
       FLoading.show();
       await FComposer.compose(
-          FService.collarMode(UserData().defaultCollarInfo.cid, 2),
+          FService.collarMode(PetStore().defaultCollarInfo.cid, 2),
           FRequestCallback(
               onSuccess: (data) async {},
               parse: (data) {
@@ -258,7 +258,7 @@ class FindLogic extends GetxController {
     try {
       FLoading.show();
       await FComposer.compose(
-          FService.buzz(UserData().defaultCollarInfo.cid, open),
+          FService.buzz(PetStore().defaultCollarInfo.cid, open),
           FRequestCallback(onSuccess: (data) async {
             onSuccess?.call();
           }, parse: (data) {
@@ -316,7 +316,7 @@ class FindLogic extends GetxController {
         snapshot();
         break;
       case FindType.hotspot:
-        if (FUtil.isEmptyList(UserData().defaultCollarInfo.hotspots ?? [])) {
+        if (FUtil.isEmptyList(PetStore().defaultCollarInfo.hotspots ?? [])) {
           FTips.toast('set hotspot'.tr);
           return;
         }
@@ -352,7 +352,7 @@ class FindLogic extends GetxController {
   getInfoList() async {
     addPolyline();
     GPSInfo gpsInfo = await FComposer.compose(
-            FService.myCatGps(UserData().defaultCollarInfo.petId),
+            FService.myCatGps(PetStore().defaultCollarInfo.petId),
             FRequestCallback(parse: (data) {
           return GPSInfo.fromJson(data);
         })) ??
@@ -360,8 +360,8 @@ class FindLogic extends GetxController {
 
     catInfo.value = [
       CatInfo(
-          key: Key('${UserData().defaultCollarInfo.petId}'),
-          info: UserData().defaultCollarInfo,
+          key: Key('${PetStore().defaultCollarInfo.petId}'),
+          info: PetStore().defaultCollarInfo,
           getBitmapImage: (img) {
             AppLog.d('CatInfo addMarker');
             LatLng latLng = LatLng(
@@ -369,7 +369,7 @@ class FindLogic extends GetxController {
               gpsInfo.gps?.lo ?? 0.0,
             );
 
-            addMarker(latLng, UserData().defaultCollarInfo.petId ?? '',
+            addMarker(latLng, PetStore().defaultCollarInfo.petId ?? '',
                 BitmapDescriptor.fromBytes(img));
           })
     ];
@@ -380,16 +380,16 @@ class FindLogic extends GetxController {
     AppLog.d('getInfoList');
     catInfo.value = [
       VoiceCatInfo(
-          key: Key('${UserData().defaultCollarInfo.petId ?? ''}'),
-          info: UserData().defaultCollarInfo,
+          key: Key('${PetStore().defaultCollarInfo.petId ?? ''}'),
+          info: PetStore().defaultCollarInfo,
           getBitmapImage: (img) {
             AppLog.d('CatInfo addMarker');
             LatLng latLng = LatLng(
-              (UserData().defaultCollarInfo.la ?? 0.0).toDouble(),
-              (UserData().defaultCollarInfo.lo ?? 0.0).toDouble(),
+              (PetStore().defaultCollarInfo.la ?? 0.0).toDouble(),
+              (PetStore().defaultCollarInfo.lo ?? 0.0).toDouble(),
             );
 
-            addMarker(latLng, UserData().defaultCollarInfo.petId ?? '',
+            addMarker(latLng, PetStore().defaultCollarInfo.petId ?? '',
                 BitmapDescriptor.fromBytes(img));
           })
     ];
@@ -400,16 +400,16 @@ class FindLogic extends GetxController {
     AppLog.d('getInfoList');
     catInfo.value = [
       HotspotCatInfo(
-          key: Key('${UserData().defaultCollarInfo.petId ?? ''}'),
-          info: UserData().defaultCollarInfo,
+          key: Key('${PetStore().defaultCollarInfo.petId ?? ''}'),
+          info: PetStore().defaultCollarInfo,
           getBitmapImage: (img) {
             AppLog.d('CatInfo addMarker');
             LatLng latLng = LatLng(
-              (UserData().defaultCollarInfo.la ?? 0.0).toDouble(),
-              (UserData().defaultCollarInfo.lo ?? 0.0).toDouble(),
+              (PetStore().defaultCollarInfo.la ?? 0.0).toDouble(),
+              (PetStore().defaultCollarInfo.lo ?? 0.0).toDouble(),
             );
 
-            addMarker(latLng, UserData().defaultCollarInfo.petId ?? '',
+            addMarker(latLng, PetStore().defaultCollarInfo.petId ?? '',
                 BitmapDescriptor.fromBytes(img));
           })
     ];
@@ -419,15 +419,15 @@ class FindLogic extends GetxController {
   addCat() async {
     //添加猫
     LatLng latLng = LatLng(
-      (UserData().defaultCollarInfo.la ?? 0.0).toDouble(),
-      (UserData().defaultCollarInfo.lo ?? 0.0).toDouble(),
+      (PetStore().defaultCollarInfo.la ?? 0.0).toDouble(),
+      (PetStore().defaultCollarInfo.lo ?? 0.0).toDouble(),
     );
 
     Image image = await ImageDraw.getImageFromPath(
-        FUtil.getUrl(UserData().defaultCollarInfo.avt ?? ''));
+        FUtil.getUrl(PetStore().defaultCollarInfo.avt ?? ''));
     BitmapDescriptor icon =
         await ImageDraw.getMarkerIcon(image, Size(120, 120));
-    addMarker(latLng, UserData().defaultCollarInfo.petId ?? '', icon);
+    addMarker(latLng, PetStore().defaultCollarInfo.petId ?? '', icon);
     //添加用户
     addUser();
   }
@@ -459,8 +459,8 @@ class FindLogic extends GetxController {
   List<LatLng> _createPoints() {
     final List<LatLng> points = <LatLng>[];
     points.add(LatLng(
-      (UserData().defaultCollarInfo.la ?? 0.0).toDouble(),
-      (UserData().defaultCollarInfo.lo ?? 0.0).toDouble(),
+      (PetStore().defaultCollarInfo.la ?? 0.0).toDouble(),
+      (PetStore().defaultCollarInfo.lo ?? 0.0).toDouble(),
     ));
     points.add(LatLng(
       LocationService().currentPosition.latitude,
@@ -484,8 +484,8 @@ class FindLogic extends GetxController {
     num minLng = LocationService().currentPosition.longitude;
     num maxLat = LocationService().currentPosition.latitude;
     num maxLng = LocationService().currentPosition.longitude;
-    final collarLo = UserData().defaultCollarInfo.lo;
-    final collarLa = UserData().defaultCollarInfo.la;
+    final collarLo = PetStore().defaultCollarInfo.lo;
+    final collarLa = PetStore().defaultCollarInfo.la;
     if (collarLo != null && minLng > collarLo) {
       minLng = collarLo;
     } else if (collarLo != null) {
@@ -514,7 +514,7 @@ class FindLogic extends GetxController {
     try {
       FLoading.show();
       String picId = await FComposer.compose(
-          FService.snapshot(UserData().defaultCollarInfo.cid, flash: flash),
+          FService.snapshot(PetStore().defaultCollarInfo.cid, flash: flash),
           FRequestCallback(
               onSuccess: (data) async {},
               parse: (data) {

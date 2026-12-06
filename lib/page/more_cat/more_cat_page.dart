@@ -1,12 +1,12 @@
 import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'more_cat_logic.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class MoreCatPage extends StatelessWidget {
   final logic = Get.put(MoreCatLogic());
@@ -28,7 +28,7 @@ class MoreCatPage extends StatelessWidget {
             child: TextButton(
                 onPressed: () {
                   FRoute.offAndToNamed(FRoute.pair,
-                      arguments: {'petId': UserData().defaultPetInfo.petId});
+                      arguments: {'petId': PetStore().defaultPetInfo.petId});
                 },
                 child: Text('No'.tr, style: FStyle.getHTS(18.sp))),
           ),

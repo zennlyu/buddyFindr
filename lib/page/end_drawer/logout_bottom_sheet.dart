@@ -9,6 +9,7 @@ import 'package:followcat/compat/getx_shim.dart';
 
 import '../../util/f_route.dart';
 import 'package:followcat/data/session_store.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class LogoutBottomSheet {
   static Future openModalBottomSheet({required BuildContext context}) async {
@@ -83,7 +84,7 @@ class AddPetBottomSheet {
             height: 256.0,
             child: ListView(
               children: <Widget>[
-                ...UserData().removeDefaultList.map((e) => _item(e)),
+                ...PetStore().removeDefaultList.map((e) => _item(e)),
               ],
             ),
           );
@@ -91,7 +92,7 @@ class AddPetBottomSheet {
   }
 
   List<Widget> content() {
-    return UserData().removeDefaultList.map((e) => _item(e)).toList();
+    return PetStore().removeDefaultList.map((e) => _item(e)).toList();
   }
 
   Widget _item(PetInfo info) {
@@ -116,11 +117,11 @@ class AddPetBottomSheet {
   }
 
 // _item(BuildContext context, int index) {
-//   if (FUtil.lengthOfList(UserData().removeDefaultList) > index)
+//   if (FUtil.lengthOfList(PetStore().removeDefaultList) > index)
 //     return GestureDetector(
 //         behavior: HitTestBehavior.opaque,
 //         onTap: () {
-//           UserData().setDefaultPetInfo(UserData().removeDefaultList[index]);
+//           PetStore().setDefaultPetInfo(PetStore().removeDefaultList[index]);
 //           // setState(() {});
 //         },
 //         child: Container(
@@ -136,7 +137,7 @@ class AddPetBottomSheet {
 //                 width: 35.w,
 //                 height: 35.w,
 //                 radius: 100,
-//                 url: UserData().removeDefaultList[index].avt,
+//                 url: PetStore().removeDefaultList[index].avt,
 //               )
 //             ],
 //           ),

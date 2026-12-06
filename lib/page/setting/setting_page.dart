@@ -2,7 +2,6 @@ import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/page/find/find_logic.dart';
 import 'package:followcat/util/event_bus_action.dart';
@@ -17,6 +16,7 @@ import '../../model/pet_info.dart';
 import 'setting_logic.dart';
 import 'package:followcat/page/setting_status_default/setting_status_default_logic.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class SettingPage extends StatefulWidget {
   final Function openEndDrawer;
@@ -34,7 +34,7 @@ class _SettingPage extends State<SettingPage> {
   Color c = Color(0xff6A6AAF);
   Color c2 = Color(0xffCCCCFF);
   Color c1 = Color(0xffE6E6E6);
-  int petInfoListLength = FUtil.lengthOfList(UserData().petInfoList);
+  int petInfoListLength = FUtil.lengthOfList(PetStore().petInfoList);
 
   @override
   void initState() {
@@ -93,17 +93,17 @@ class _SettingPage extends State<SettingPage> {
                     FImage('assets/icons/cat.png',
                         width: 42.w,
                         height: 42.w,
-                        url: UserData().defaultPetInfo.avt,
+                        url: PetStore().defaultPetInfo.avt,
                         radius: 100),
                     CircularPercentIndicator(
                       radius: 28.0,
                       lineWidth: 5.0,
                       animation: true,
-                      percent: UserData()
-                              .isNotCollarPet(UserData().defaultPetInfo.petId)
+                      percent: PetStore()
+                              .isNotCollarPet(PetStore().defaultPetInfo.petId)
                           ? 0
-                          : UserData().defaultCollarInfo.online != false
-                              ? (UserData().defaultCollarInfo.battery ?? 0) *
+                          : PetStore().defaultCollarInfo.online != false
+                              ? (PetStore().defaultCollarInfo.battery ?? 0) *
                                   0.01
                               : 0,
                       // percent: ctrl.percent*0.01,
@@ -117,7 +117,7 @@ class _SettingPage extends State<SettingPage> {
         ),
         body: RefreshIndicator(
           onRefresh: () async {
-            await UserData().userCollars();
+            await PetStore().loadCollars();
             eventBus.fire(UpdateCollarListEvent());
           },
           child: ListView(children: [
@@ -132,8 +132,8 @@ class _SettingPage extends State<SettingPage> {
 
   _item(int index, SettingLogic ctrl) {
     //绑定项圈列表
-    PetInfo petInfo = UserData().petInfoList[index];
-    if (UserData().isNotCollarPet(petInfo.petId)) {
+    PetInfo petInfo = PetStore().petInfoList[index];
+    if (PetStore().isNotCollarPet(petInfo.petId)) {
       // 未绑定项圈
       return Stack(
         alignment: Alignment.topRight,
@@ -158,7 +158,7 @@ class _SettingPage extends State<SettingPage> {
                 Padding(
                   padding: EdgeInsets.only(left: 15),
                   child: Text(
-                    "${UserData().petInfoList[index].name}",
+                    "${PetStore().petInfoList[index].name}",
                     style: FStyle.getHTS(13),
                   ),
                 ),
@@ -168,11 +168,11 @@ class _SettingPage extends State<SettingPage> {
                     ),
                     child: InkWell(
                       onTap: () {
-                        UserData().setDefaultPetInfo(
-                          UserData().petInfoList[index],
+                        PetStore().setDefaultPetInfo(
+                          PetStore().petInfoList[index],
                         );
                         eventBus.fire(UpdateBatteryPercent(0, false));
-                        _showToast("${UserData().petInfoList[index].name}");
+                        _showToast("${PetStore().petInfoList[index].name}");
                         SettingStatusDefaultLogic().update();
                         FindLogic().update();
                         // AppLog.d("EventBus = " + '$index');
@@ -184,8 +184,8 @@ class _SettingPage extends State<SettingPage> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           _petWithoutCollar(
-                            UserData().petInfoList[index].avt,
-                            UserData().petInfoList[index].petId,
+                            PetStore().petInfoList[index].avt,
+                            PetStore().petInfoList[index].petId,
                             null,
                           ),
                           _settingLink(),
@@ -195,8 +195,8 @@ class _SettingPage extends State<SettingPage> {
               ],
             ),
           ),
-          if (UserData().defaultPetInfo.petId ==
-              UserData().petInfoList[index].petId)
+          if (PetStore().defaultPetInfo.petId ==
+              PetStore().petInfoList[index].petId)
             Container(
               margin: EdgeInsets.only(
                   left: 20.w, right: 20.w, bottom: 20.w, top: 1.w),
@@ -205,13 +205,13 @@ class _SettingPage extends State<SettingPage> {
         ],
       );
     } else {
-      if (UserData()
-          .CollarPetInfoList
-          .contains(UserData().petInfoList[index])) {
-        int collarIndex = UserData().collarList.indexWhere(
-            (item) => item.petId == UserData().petInfoList[index].petId);
+      if (PetStore()
+          .collarPetInfoList
+          .contains(PetStore().petInfoList[index])) {
+        int collarIndex = PetStore().collarList.indexWhere(
+            (item) => item.petId == PetStore().petInfoList[index].petId);
         AppLog.d("collarIndex : $collarIndex");
-        CollarInfo item = UserData().collarList[collarIndex];
+        CollarInfo item = PetStore().collarList[collarIndex];
         // 已绑定,显示离线
         if (item.online != true) {
           return Stack(
@@ -231,7 +231,7 @@ class _SettingPage extends State<SettingPage> {
                       Padding(
                         padding: EdgeInsets.only(left: 15),
                         child: Text(
-                          "${UserData().petInfoList[index].name}",
+                          "${PetStore().petInfoList[index].name}",
                           style: FStyle.getHTS(13),
                         ),
                       ),
@@ -241,22 +241,22 @@ class _SettingPage extends State<SettingPage> {
                         ),
                         child: InkWell(
                           onTap: () {
-                            UserData().setDefaultPetInfo(
-                              UserData().petInfoList[index],
+                            PetStore().setDefaultPetInfo(
+                              PetStore().petInfoList[index],
                             );
                             eventBus.fire(UpdateBatteryPercent(
-                                UserData()
-                                        .collarList[UserData()
+                                PetStore()
+                                        .collarList[PetStore()
                                             .collarList
                                             .indexWhere((item) =>
                                                 item.petId ==
-                                                UserData()
+                                                PetStore()
                                                     .petInfoList[index]
                                                     .petId)]
                                         .battery ??
                                     0,
                                 false));
-                            _showToast("${UserData().petInfoList[index].name}");
+                            _showToast("${PetStore().petInfoList[index].name}");
                             AppLog.d("EventBus = " + '$index');
                             SettingStatusDefaultLogic().update();
                             FindLogic().update();
@@ -284,8 +284,8 @@ class _SettingPage extends State<SettingPage> {
                       )
                     ]),
               ),
-              if (UserData().defaultPetInfo.petId ==
-                  UserData().petInfoList[index].petId)
+              if (PetStore().defaultPetInfo.petId ==
+                  PetStore().petInfoList[index].petId)
                 Positioned(
                   top: 3,
                   right: 20,
@@ -318,7 +318,7 @@ class _SettingPage extends State<SettingPage> {
                     Padding(
                       padding: EdgeInsets.only(left: 15),
                       child: Text(
-                        "${UserData().petInfoList[index].name}",
+                        "${PetStore().petInfoList[index].name}",
                         style: FStyle.getHTS(13),
                       ),
                     ),
@@ -328,16 +328,16 @@ class _SettingPage extends State<SettingPage> {
                         ),
                         child: InkWell(
                           onTap: () {
-                            UserData().setDefaultPetInfo(
-                              UserData().petInfoList[index],
+                            PetStore().setDefaultPetInfo(
+                              PetStore().petInfoList[index],
                             );
                             eventBus.fire(UpdateBatteryPercent(
-                                UserData()
-                                        .collarList[UserData()
+                                PetStore()
+                                        .collarList[PetStore()
                                             .collarList
                                             .indexWhere((item) =>
                                                 item.petId ==
-                                                UserData()
+                                                PetStore()
                                                     .petInfoList[index]
                                                     .petId)]
                                         .battery ??
@@ -346,9 +346,9 @@ class _SettingPage extends State<SettingPage> {
                             AppLog.d("EventBus = " +
                                 '$index' +
                                 " and " +
-                                "${UserData().collarList[UserData().collarList.indexWhere((item) => item.petId == UserData().petInfoList[index].petId)].battery}");
+                                "${PetStore().collarList[PetStore().collarList.indexWhere((item) => item.petId == PetStore().petInfoList[index].petId)].battery}");
                             FLoading.show();
-                            _showToast("${UserData().petInfoList[index].name}");
+                            _showToast("${PetStore().petInfoList[index].name}");
                             SettingStatusDefaultLogic().update();
                             FindLogic().update();
                             Get.appUpdate();
@@ -368,8 +368,8 @@ class _SettingPage extends State<SettingPage> {
                         ))
                   ]),
             ),
-            if (UserData().defaultPetInfo.petId ==
-                UserData().petInfoList[index].petId)
+            if (PetStore().defaultPetInfo.petId ==
+                PetStore().petInfoList[index].petId)
               Positioned(
                 top: 3,
                 right: 20,
@@ -392,7 +392,7 @@ class _SettingPage extends State<SettingPage> {
             FImage('assets/icons/cat.png',
                 width: 42.w,
                 height: 42.w,
-                url: UserData().defaultPetInfo.avt,
+                url: PetStore().defaultPetInfo.avt,
                 radius: 100),
             CircularPercentIndicator(
               radius: 28.0,
@@ -488,11 +488,11 @@ class _SettingPage extends State<SettingPage> {
 
   Widget _signal(CollarInfo item) {
     int strength = 0;
-    if (UserData().collarList.length != 0) {
-      if (UserData().isNotCollarPet(UserData().defaultPetInfo.petId)) {
-        if (UserData().defaultCollarInfo.online == true) {
-          if (UserData().defaultCollarInfo.networkInfo?.type == 1) {
-            if ((UserData()
+    if (PetStore().collarList.length != 0) {
+      if (PetStore().isNotCollarPet(PetStore().defaultPetInfo.petId)) {
+        if (PetStore().defaultCollarInfo.online == true) {
+          if (PetStore().defaultCollarInfo.networkInfo?.type == 1) {
+            if ((PetStore()
                         .defaultCollarInfo
                         .networkInfo
                         ?.collarWifiInfo
@@ -500,14 +500,14 @@ class _SettingPage extends State<SettingPage> {
                     0) <
                 70) {
               strength = 1;
-            } else if ((UserData()
+            } else if ((PetStore()
                             .defaultCollarInfo
                             .networkInfo
                             ?.collarWifiInfo
                             ?.rssi ??
                         0) >=
                     70 &&
-                (UserData()
+                (PetStore()
                             .defaultCollarInfo
                             .networkInfo
                             ?.collarWifiInfo
@@ -515,7 +515,7 @@ class _SettingPage extends State<SettingPage> {
                         0) <
                     85) {
               strength = 2;
-            } else if ((UserData()
+            } else if ((PetStore()
                         .defaultCollarInfo
                         .networkInfo
                         ?.collarWifiInfo
@@ -525,22 +525,22 @@ class _SettingPage extends State<SettingPage> {
               strength = 3;
             }
           } else {
-            if ((UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ??
+            if ((PetStore().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ??
                     0) <
                 75) {
               strength = 4;
-            } else if ((UserData()
+            } else if ((PetStore()
                             .defaultCollarInfo
                             .networkInfo
                             ?.cellularInfo
                             ?.rsrp ??
                         0) >=
                     75 &&
-                (UserData().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ??
+                (PetStore().defaultCollarInfo.networkInfo?.cellularInfo?.rsrp ??
                         0) <
                     90) {
               strength = 5;
-            } else if ((UserData()
+            } else if ((PetStore()
                         .defaultCollarInfo
                         .networkInfo
                         ?.cellularInfo

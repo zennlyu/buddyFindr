@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/util/event_bus_action.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:followcat/compat/getx_shim.dart';
@@ -9,6 +8,7 @@ import '../../network/composer/f_composer.dart';
 import '../../network/composer/f_request_callback.dart';
 import '../../network/service/f_service.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class DetachCollarLogic extends GetxController {
   var pageController = PageController();
@@ -57,7 +57,7 @@ class DetachCollarLogic extends GetxController {
     await FComposer.compose(
         FService.deleteCollar(cid, code.value),
         FRequestCallback(onComplete: (data) async {
-          await UserData().userCollars();
+          await PetStore().loadCollars();
           eventBus.fire(UpdateCollarListEvent());
         }, parse: (data) {
           return data;
@@ -69,7 +69,7 @@ class DetachCollarLogic extends GetxController {
       try {
         canSendCode = false;
         await FComposer.compose(
-            FService.detach(UserData().defaultCollarInfo.cid),
+            FService.detach(PetStore().defaultCollarInfo.cid),
             FRequestCallback(onSuccess: (data) {
               sendText.value = '$codeLength ${'Second'.tr}';
               AppLog.d('sendText = ${sendText.value}');

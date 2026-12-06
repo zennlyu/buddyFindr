@@ -2,7 +2,6 @@ import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/simple_confirm_dialog.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/page/cat_info/cat_info_logic.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
@@ -11,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'all_cat_info_logic.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class AllCatInfoPage extends StatelessWidget {
   final logic = Get.put(AllCatInfoLogic());
@@ -38,7 +38,7 @@ class AllCatInfoPage extends StatelessWidget {
                         runSpacing: 55.w,
                         children: [
                           ...List.generate(
-                              UserData.catNum, (index) => _item(index, context))
+                              PetStore.catNum, (index) => _item(index, context))
                         ],
                       ))
                 ],
@@ -47,11 +47,11 @@ class AllCatInfoPage extends StatelessWidget {
   }
 
   _item(int index, context) {
-    if (FUtil.lengthOfList(UserData().petInfoList) > index)
+    if (FUtil.lengthOfList(PetStore().petInfoList) > index)
       return GestureDetector(
         onTap: () {
           FRoute.push(FRoute.catDetail,
-              arguments: UserData().petInfoList[index].petId);
+              arguments: PetStore().petInfoList[index].petId);
         },
         behavior: HitTestBehavior.opaque,
         child: FImage(
@@ -59,7 +59,7 @@ class AllCatInfoPage extends StatelessWidget {
           width: 90.w,
           height: 90.w,
           radius: 100,
-          url: UserData().petInfoList[index].avt,
+          url: PetStore().petInfoList[index].avt,
         ),
       );
     return GestureDetector(

@@ -1,5 +1,4 @@
 import 'package:followcat/base_widget/f_tips.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
@@ -9,6 +8,7 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/core/subscriptions.dart';
 import 'package:followcat/data/app_ui_state.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class SettingLogic extends GetxController with SubscriptionTracker {
   @override
@@ -53,7 +53,7 @@ class SettingLogic extends GetxController with SubscriptionTracker {
   setReset() async {
     FLoading.show();
     await FComposer.compose(
-        FService.reset(UserData().defaultCollarInfo.cid),
+        FService.reset(PetStore().defaultCollarInfo.cid),
         FRequestCallback(onComplete: (s) {
           if (s) {
             FTips.toast('复位接口调用失败');

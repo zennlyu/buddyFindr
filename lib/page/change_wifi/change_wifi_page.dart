@@ -4,7 +4,6 @@ import 'package:followcat/base_widget/border_widget.dart';
 import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -14,6 +13,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import 'change_wifi_logic.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class ChangeWifiPage extends StatefulWidget {
   @override
@@ -165,7 +165,7 @@ class _ChangeWifiPage extends State<ChangeWifiPage> {
                   ),
                   Expanded(
                       child: Text(
-                    'Wi-Fi1: Connecting. -${UserData().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi} db'
+                    'Wi-Fi1: Connecting. -${PetStore().defaultCollarInfo.networkInfo?.collarWifiInfo?.rssi} db'
                         .tr,
                     // 'Wi-Fi1: Connecting. 62 db'.tr,
                     style: FStyle.getBTS(18.sp, color: FColor.colorBlue4D5DFA),

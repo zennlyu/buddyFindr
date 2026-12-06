@@ -10,12 +10,12 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../base_widget/button_widget.dart';
 import '../../base_widget/f_image.dart';
 import '../../base_widget/popup_window.dart';
-import '../../data/user_data.dart';
 import '../../util/date_time_util.dart';
 import 'cat_lost_detail_logic.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/location_service.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class CatLostDetailPage extends StatefulWidget {
   const CatLostDetailPage({Key? key}) : super(key: key);
@@ -36,7 +36,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
               title: ctrl.lostPetInfo.value.title ?? "",
               actions: [
                 Visibility(
-                    visible: UserData()
+                    visible: PetStore()
                             .petInfoList
                             .where((element) =>
                                 element.petId == ctrl.lostPetInfo.value.petId)

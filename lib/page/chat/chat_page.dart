@@ -7,7 +7,6 @@ import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:followcat/common/storage_manager.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/chat_info.dart';
 import 'package:followcat/model/user_pet.dart';
 import 'package:followcat/util/event_bus_action.dart';
@@ -25,6 +24,7 @@ import 'chat_page_logic.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/app_ui_state.dart';
 import 'package:followcat/data/session_store.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class ChatPage extends StatefulWidget {
   @override
@@ -61,7 +61,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
     controller = TextEditingController();
     var chatHistory = StorageManager.sharedPreferences.getStringList(
         FStorageKey.chatMessageListHistory +
-            (UserData().defaultPetInfo.petId ?? '') +
+            (PetStore().defaultPetInfo.petId ?? '') +
             "${logic.friendUserId}" +
             "${logic.friendPetId}");
     if (chatHistory != null) {
@@ -118,9 +118,9 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
       "cmd": WebSocketManager.getDialog,
       "sender": {
         'userid': '${SessionStore().userToken.userid}',
-        'pet_id': '${logic.sendUser.petId ?? UserData().defaultPetInfo.petId}',
-        'name': '${logic.sendUser.name ?? UserData().defaultPetInfo.name}',
-        'avt': '${logic.sendUser.avt ?? UserData().defaultPetInfo.avt}',
+        'pet_id': '${logic.sendUser.petId ?? PetStore().defaultPetInfo.petId}',
+        'name': '${logic.sendUser.name ?? PetStore().defaultPetInfo.name}',
+        'avt': '${logic.sendUser.avt ?? PetStore().defaultPetInfo.avt}',
       }, //int64
       "recipient": {
         'userid': logic.friendUserId,
@@ -186,7 +186,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
     //缓存聊天记录
     await StorageManager.sharedPreferences.setStringList(
         FStorageKey.chatMessageListHistory +
-            (UserData().defaultPetInfo.petId ?? '') +
+            (PetStore().defaultPetInfo.petId ?? '') +
             "${logic.friendUserId}" +
             "${logic.friendPetId}",
         chatList.map((e) {
@@ -300,9 +300,9 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
     chatInfo = ChatInfo(
         sender: ChatUser(
             userid: SessionStore().userToken.userid,
-            petId: logic.sendUser.petId ?? UserData().defaultPetInfo.petId,
-            name: logic.sendUser.name ?? UserData().defaultPetInfo.name,
-            avt: logic.sendUser.avt ?? UserData().defaultPetInfo.avt),
+            petId: logic.sendUser.petId ?? PetStore().defaultPetInfo.petId,
+            name: logic.sendUser.name ?? PetStore().defaultPetInfo.name,
+            avt: logic.sendUser.avt ?? PetStore().defaultPetInfo.avt),
         recipient: ChatUser(
           userid: logic.friendUserId,
           petId: logic.friendPetId,
@@ -315,9 +315,9 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
       "cmd": WebSocketManager.sendMsg,
       "sender": {
         'userid': SessionStore().userToken.userid,
-        'pet_id': logic.sendUser.petId ?? UserData().defaultPetInfo.petId,
-        // 'name':'${UserData().defaultPetInfo.name}',
-        // 'avt':'${UserData().defaultPetInfo.avt}',
+        'pet_id': logic.sendUser.petId ?? PetStore().defaultPetInfo.petId,
+        // 'name':'${PetStore().defaultPetInfo.name}',
+        // 'avt':'${PetStore().defaultPetInfo.avt}',
       }, //int64
       "recipient": {
         'userid': logic.friendUserId,
@@ -404,7 +404,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
               ],
             ),
             FImage('',
-                url: logic.sendUser.avt ?? UserData().defaultPetInfo.avt,
+                url: logic.sendUser.avt ?? PetStore().defaultPetInfo.avt,
                 width: 50,
                 height: 50,
                 radius: 100)

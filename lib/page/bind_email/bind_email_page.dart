@@ -2,7 +2,6 @@ import 'package:followcat/base_widget/border_widget.dart';
 import 'package:followcat/base_widget/button_widget.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/compat/getx_shim.dart';
 
 import 'bind_email_logic.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class BindEmailPage extends StatefulWidget {
   @override
@@ -96,7 +96,7 @@ class _BindEmailPage extends State<BindEmailPage> {
   }
 
   void _goTo(BindEmailLogic ctrl) async {
-    if (FUtil.isEmptyList(UserData().petInfoList)) {
+    if (FUtil.isEmptyList(PetStore().petInfoList)) {
       FRoute.push(FRoute.catRegister);
     } else {
       FRoute.push(FRoute.home);

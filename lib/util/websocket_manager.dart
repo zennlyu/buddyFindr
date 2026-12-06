@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:followcat/base_widget/tip_dialog/tip_dialog.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/chat_info.dart';
 import 'package:followcat/model/collar_info.dart';
 import 'package:followcat/network/service/f_service_config.dart';
@@ -15,6 +14,7 @@ import '../model/pet_info.dart';
 import 'event_bus_action.dart';
 import 'package:followcat/data/app_ui_state.dart';
 import 'package:followcat/data/session_store.dart';
+import 'package:followcat/data/pet_store.dart';
 
 enum StatusEnum { connect, connecting, close, closing }
 
@@ -95,7 +95,7 @@ class WebSocketManager {
 
   //获取未读消息
   void getUnreadFlagMsg() {
-    List petIDs = UserData().petInfoList.map((e) => e.petId).toList();
+    List petIDs = PetStore().petInfoList.map((e) => e.petId).toList();
     send({"cmd": getUnreadFlag, "pet_id": petIDs});
   }
 
@@ -111,7 +111,7 @@ class WebSocketManager {
           //服务端主动断链 需重连
         } else {
           //握手成功 切换宠物
-          switchPet(UserData().defaultPetInfo.petId ?? '');
+          switchPet(PetStore().defaultPetInfo.petId ?? '');
           getUnreadFlagMsg();
           timer?.cancel();
           timer = null;
@@ -156,7 +156,7 @@ class WebSocketManager {
           for (Map map in getUnreadFlag) {
             String petId = map['pet_id'];
             bool unred = map['unread_flag'];
-            for (PetInfo petInfo in UserData().petInfoList) {
+            for (PetInfo petInfo in PetStore().petInfoList) {
               if (petInfo.petId == petId) {
                 petInfo.redDot = unred;
               }
@@ -168,7 +168,7 @@ class WebSocketManager {
         if (data['pet_id'] != null) {
           String petId = data['pet_id'];
           bool unred = data['unread_flag'];
-          for (PetInfo petInfo in UserData().petInfoList) {
+          for (PetInfo petInfo in PetStore().petInfoList) {
             if (petInfo.petId == petId) {
               petInfo.redDot = unred;
             }
@@ -330,7 +330,7 @@ class CollarWebSocketManager {
         break;
       case pushMsg:
         Map cData = data['data'];
-        CollarInfo c = UserData().collarList.firstWhere(
+        CollarInfo c = PetStore().collarList.firstWhere(
             (element) => element.cid == cData['cid'],
             orElse: () => CollarInfo());
         if (cData['code'] == 0) {
@@ -400,7 +400,7 @@ class CollarWebSocketManager {
                 success: true,
               ));
 
-              await UserData().userCollars();
+              await PetStore().loadCollars();
               eventBus.fire(UpdateCollarListEvent());
               break;
             case cmd1003:

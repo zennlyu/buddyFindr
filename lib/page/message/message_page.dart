@@ -5,7 +5,6 @@ import 'package:followcat/page/chat/chat_bottom_sheet.dart';
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/base_widget/f_smart_refresher.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/model/chat_info.dart';
 import 'package:followcat/model/official_info.dart';
 import 'package:followcat/util/event_bus_action.dart';
@@ -27,6 +26,7 @@ import 'message_logic.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/app_ui_state.dart';
 import 'package:followcat/data/session_store.dart';
+import 'package:followcat/data/pet_store.dart';
 // import 'package:lifecycle/lifecycle.dart';
 
 class MessagePage extends StatefulWidget {
@@ -56,7 +56,7 @@ class _MessagePage extends State<MessagePage> {
     });
 
     var chatHistory = StorageManager.sharedPreferences.getStringList(
-        FStorageKey.chatListHistory + "${UserData().defaultPetInfo.petId}");
+        FStorageKey.chatListHistory + "${PetStore().defaultPetInfo.petId}");
     if (chatHistory != null) {
       chatList = chatHistory.map((e) {
         return ChatInfo.fromJson(json.decode(e));
@@ -96,7 +96,7 @@ class _MessagePage extends State<MessagePage> {
   _initChatList() {
     chatList.clear();
     var chatHistory = StorageManager.sharedPreferences.getStringList(
-        FStorageKey.chatListHistory + "${UserData().defaultPetInfo.petId}");
+        FStorageKey.chatListHistory + "${PetStore().defaultPetInfo.petId}");
     // AppLog.d("本地缓存 chatHistory =========>${chatHistory.length}");
     if (chatHistory != null) {
       chatList = chatHistory.map((e) {
@@ -109,7 +109,7 @@ class _MessagePage extends State<MessagePage> {
     // logic.getOfficalList();
     var data = {
       "cmd": WebSocketManager.getChatList,
-      'pet_id': UserData().defaultPetInfo.petId,
+      'pet_id': PetStore().defaultPetInfo.petId,
       'size': 20,
       'page': page
     };
@@ -149,7 +149,7 @@ class _MessagePage extends State<MessagePage> {
   Future<void> saveChatList() async {
     //缓存聊天记录
     await StorageManager.sharedPreferences.setStringList(
-        FStorageKey.chatListHistory + "${UserData().defaultPetInfo.petId}",
+        FStorageKey.chatListHistory + "${PetStore().defaultPetInfo.petId}",
         chatList.map((e) {
           var a = e.toJson();
           return json.encode(a);
@@ -160,14 +160,14 @@ class _MessagePage extends State<MessagePage> {
     for (ChatInfo infoJ in list) {
       bool isHas = false;
       for (ChatInfo infoK in chatList) {
-        if (infoJ.recipient?.petId == UserData().defaultPetInfo?.petId ||
-            infoJ.sender?.petId == UserData().defaultPetInfo.petId) {
+        if (infoJ.recipient?.petId == PetStore().defaultPetInfo?.petId ||
+            infoJ.sender?.petId == PetStore().defaultPetInfo.petId) {
           String petIdK =
-              infoK.recipient?.petId == UserData().defaultPetInfo?.petId
+              infoK.recipient?.petId == PetStore().defaultPetInfo?.petId
                   ? infoK.sender?.petId
                   : infoK.recipient?.petId;
           String petIdJ =
-              infoJ.recipient?.petId == UserData().defaultPetInfo?.petId
+              infoJ.recipient?.petId == PetStore().defaultPetInfo?.petId
                   ? infoJ.sender?.petId
                   : infoJ.recipient?.petId;
           if (petIdK == petIdJ) {
@@ -191,14 +191,14 @@ class _MessagePage extends State<MessagePage> {
   void addChatList(List<ChatInfo> list) {
     for (ChatInfo infoJ in list) {
       for (ChatInfo infoK in chatList) {
-        if (infoJ.recipient?.petId == UserData().defaultPetInfo?.petId ||
-            infoJ.sender?.petId == UserData().defaultPetInfo.petId) {
+        if (infoJ.recipient?.petId == PetStore().defaultPetInfo?.petId ||
+            infoJ.sender?.petId == PetStore().defaultPetInfo.petId) {
           String petIdK =
-              infoK.recipient?.petId == UserData().defaultPetInfo?.petId
+              infoK.recipient?.petId == PetStore().defaultPetInfo?.petId
                   ? infoK.sender?.petId
                   : infoK.recipient?.petId;
           String petIdJ =
-              infoJ.recipient?.petId == UserData().defaultPetInfo?.petId
+              infoJ.recipient?.petId == PetStore().defaultPetInfo?.petId
                   ? infoJ.sender?.petId
                   : infoJ.recipient?.petId;
           if (petIdK == petIdJ) {
@@ -261,7 +261,7 @@ class _MessagePage extends State<MessagePage> {
                                   lineWidth: 5.0,
                                   animation: true,
                                   percent:
-                                      UserData().defaultCollarInfo.online !=
+                                      PetStore().defaultCollarInfo.online !=
                                               false
                                           ? ctrl.percent * 0.01
                                           : 0,
@@ -275,7 +275,7 @@ class _MessagePage extends State<MessagePage> {
                                   child: FImage('assets/icons/cat.png',
                                       width: 42.w,
                                       height: 42.w,
-                                      url: UserData().defaultPetInfo.avt,
+                                      url: PetStore().defaultPetInfo.avt,
                                       radius: 100),
                                 ),
                               ],

@@ -1,6 +1,5 @@
 import 'package:followcat/base_widget/f_tips.dart';
 import 'package:followcat/common/storage_manager.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
@@ -11,6 +10,7 @@ import 'package:followcat/core/event_bus.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/app_ui_state.dart';
 import 'package:followcat/data/location_service.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class HomeLogic extends GetxController {
   var tabIndex = 0.obs;
@@ -18,7 +18,7 @@ class HomeLogic extends GetxController {
   Map<MarkerId, Marker> markers = <MarkerId, Marker>{}.obs;
 
   changeTabIndex(v) {
-    if (v == 0 && UserData().defaultCollarInfo == null) {
+    if (v == 0 && PetStore().defaultCollarInfo == null) {
       uploadPetLocation();
     }
     if (v == tabIndex.value) return;
@@ -36,7 +36,7 @@ class HomeLogic extends GetxController {
     await LocationService().getCurrentPosition();
     await FComposer.compose(
         FService.uploadPetNoCollarLocation(
-            UserData().defaultPetInfo.petId,
+            PetStore().defaultPetInfo.petId,
             LocationService().currentPosition.longitude,
             LocationService().currentPosition.latitude),
         FRequestCallback(
@@ -49,10 +49,10 @@ class HomeLogic extends GetxController {
   setMode() async {
     FLoading.show();
     await FComposer.compose(
-        FService.collarMode(UserData().defaultCollarInfo.cid, oldMode),
+        FService.collarMode(PetStore().defaultCollarInfo.cid, oldMode),
         FRequestCallback(onSuccess: (data) async {
           StorageManager.sharedPreferences.remove(FStorageKey.oldMode);
-          UserData().defaultCollarInfo.mode = oldMode;
+          PetStore().defaultCollarInfo.mode = oldMode;
           eventBus.fire(UpdateCollarListEvent());
         }, parse: (data) {
           return data;

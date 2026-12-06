@@ -6,11 +6,11 @@ import 'package:followcat/compat/getx_shim.dart';
 import 'package:kumi_popup_window/kumi_popup_window.dart';
 
 import '../../base_widget/border_widget.dart';
-import '../../data/user_data.dart';
 import '../../util/f_route.dart';
 import '../../util/websocket_manager.dart';
 import 'delected_pet_logic.dart';
 import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class DelectedPetBottomSheet {
   static void show(BuildContext context, String petName, String petId) {
@@ -263,12 +263,12 @@ class _DelectedPetPageState extends State<DelectedPetPage> {
             ),
             ButtonWidget(
                 onTap: () async {
-                  UserData()
+                  PetStore()
                       .petInfoList
                       .removeWhere((element) => element.petId == widget.petId);
-                  UserData().setDefaultPetInfo(UserData().petInfoList.first);
+                  PetStore().setDefaultPetInfo(PetStore().petInfoList.first);
                   WebSocketManager()
-                      .switchPet(UserData().petInfoList.first.petId ?? '');
+                      .switchPet(PetStore().petInfoList.first.petId ?? '');
                   FRoute.offAll(FRoute.home);
                 },
                 radius: 30,

@@ -1,6 +1,5 @@
 import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -12,6 +11,7 @@ import 'package:udp/udp.dart';
 import 'find_logic.dart';
 import 'package:followcat/core/app_log.dart';
 import 'package:followcat/data/session_store.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class FindPage extends StatefulWidget {
   // final Function changeSet;
@@ -34,7 +34,7 @@ class _FindPage extends State<FindPage> {
   @override
   void initState() {
     AppLog.d(Endpoint.loopback(port: Port(8082)));
-    logic.getBatteryPercentage(UserData().defaultCollarInfo).then((percent) {
+    logic.getBatteryPercentage(PetStore().defaultCollarInfo).then((percent) {
       percent = logic.percent;
       super.initState();
     });
@@ -53,14 +53,14 @@ class _FindPage extends State<FindPage> {
       init: FindLogic(),
       builder: (ctrl) => Scaffold(
         backgroundColor: Colors.black,
-        body: UserData().isNotCollarPet(UserData().defaultPetInfo.petId)
+        body: PetStore().isNotCollarPet(PetStore().defaultPetInfo.petId)
             ? Center(
                 child: Text(
                 "Please pair a Followcat\n device with your pet before\n you follow it.",
                 style: FStyle.getBTS(24, color: Colors.white),
                 textAlign: TextAlign.center,
               ))
-            : Obx(() => ((UserData().defaultCollarInfo.online == true))
+            : Obx(() => ((PetStore().defaultCollarInfo.online == true))
                 ? Stack(
                     children: [
                       ...ctrl.catInfo,
@@ -115,7 +115,7 @@ class _FindPage extends State<FindPage> {
                                 FImage('assets/icons/cat.png',
                                     width: 42.w,
                                     height: 42.w,
-                                    url: UserData().defaultPetInfo.avt,
+                                    url: PetStore().defaultPetInfo.avt,
                                     radius: 100),
                                 CircularPercentIndicator(
                                   radius: 28.0,
@@ -170,7 +170,7 @@ class _FindPage extends State<FindPage> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 // Text('${ctrl.distance}${SessionStore().confInfo.distanceCompany}',style: FStyle.getHTS(64.sp,color: FColor.colorC)),
-                                // Text('${UserData().defaultPetInfo.name} is aournd,\nplease be pationt.'.tr,style: FStyle.getHTS(24.sp,color: FColor.colorC))
+                                // Text('${PetStore().defaultPetInfo.name} is aournd,\nplease be pationt.'.tr,style: FStyle.getHTS(24.sp,color: FColor.colorC))
                               ],
                             ),
                           ),
@@ -232,14 +232,14 @@ class _FindPage extends State<FindPage> {
                                 FImage('assets/icons/cat.png',
                                     width: 42.w,
                                     height: 42.w,
-                                    url: UserData().defaultPetInfo.avt,
+                                    url: PetStore().defaultPetInfo.avt,
                                     radius: 100),
                                 CircularPercentIndicator(
                                   radius: 28.0,
                                   lineWidth: 5.0,
                                   animation: true,
                                   percent:
-                                      (UserData().defaultCollarInfo.battery ??
+                                      (PetStore().defaultCollarInfo.battery ??
                                               0) *
                                           0.01,
                                   // percent: ctrl.percent*0.01,

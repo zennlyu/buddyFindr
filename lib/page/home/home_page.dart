@@ -87,9 +87,9 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
                         PlacePage(openEndDrawer),
                         MessagePage(openEndDrawer),
                         SettingStatusDefaultPage(openEndDrawer),
-                        // UserData().isNotCollarPet(UserData().defaultPetInfo.petId) || UserData().collarList.length == 0
+                        // PetStore().isNotCollarPet(PetStore().defaultPetInfo.petId) || PetStore().collarList.length == 0
                         //     ? SettingStatusDefaultNoCollarPage(openEndDrawer)
-                        //     : (UserData().defaultCollarInfo!=null? (UserData().defaultCollarInfo.online):true)
+                        //     : (PetStore().defaultCollarInfo!=null? (PetStore().defaultCollarInfo.online):true)
                         //     ? SettingStatusDefaultOfflinePage(openEndDrawer)
                         //     : SettingStatusDefaultPage(openEndDrawer),
                         FindPage(openEndDrawer),

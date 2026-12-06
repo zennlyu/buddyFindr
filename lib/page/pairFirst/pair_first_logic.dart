@@ -1,11 +1,11 @@
 import 'package:followcat/base_widget/f_tips.dart';
-import 'package:followcat/data/user_data.dart';
 import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:followcat/data/session_store.dart';
+import 'package:followcat/data/pet_store.dart';
 
 class PairFirstLogic extends GetxController {
   late String petId;
@@ -19,7 +19,7 @@ class PairFirstLogic extends GetxController {
         }),
         FRequestCallback(onSuccess: (data) async {
           FTips.toast('blufi_success'.tr);
-          await UserData().updateCollars();
+          await PetStore().refreshCollars();
           Map<String, dynamic> p = Get.arguments;
           p['cid'] = cid;
           FRoute.push(FRoute.pairWifi, arguments: p);
