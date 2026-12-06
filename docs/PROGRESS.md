@@ -1103,3 +1103,14 @@
 - Get.put 27→25；shim 102；analyze 0。
 
 **APP-01 仍 active**：剩余 find/place/friends/pair/album/cat-register/cat-lost。
+
+---
+
+## Round 88 — 2026-12-06 · APP-01 cat-register 切片
+
+- `CatRegisterPage` 自持 `CatRegisterLogic`，`start()`/`close()`；
+- `GetBuilder` → `AnimatedBuilder`；`ctrl.`→`logic.`；
+- 跳过按钮改 `context.push(FRoute.home)`（go_router）；
+- Get.put 25→24；shim 102；analyze 0。
+
+**APP-01 仍 active**：剩余 find/place/friends/pair/album/cat-lost。
