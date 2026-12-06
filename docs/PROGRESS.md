@@ -823,3 +823,17 @@
 - App 的 `TODO(API-03)` 标记清零；契约 **72 paths / 80 ops / 73 schemas**，parity + lint 通过。
 
 **API-03 完成**。剩余大项：SEC-04、APP-01、APP-02、APP-I18N-01、REPO-01/WEB-01。
+
+---
+
+## Round 63 — 2026-12-06 · SEC-04 签名上传 URL
+
+- `/uploads/*` 现在要求 `?exp=&sig=`（HMAC-SHA256 over path + exp）；未签名、篡改、过期一律 403。
+- 上传响应返回 capability URL：
+  - `UPLOAD_URL_TTL=0`（默认）→ 稳定不过期；
+  - 正 TTL → 过期链接。
+- `UPLOAD_URL_SECRET` 缺省回退 `SIGN_SECRET`；`UPLOAD_LEGACY_PUBLIC=true` 让历史无签名 URL 在迁移期继续可读。
+- `StaticFiles` 内置签名校验 + 路径穿越防护；测试覆盖签名、过期、篡改、legacy 模式。
+- 契约更新上传响应说明；新增待办 **SEC-07**：回填历史 URL 后关闭 legacy。
+
+**Round 63 结束基线**：后端 18 包全绿；契约 72/80/73；App 199 文件、0/0/0；其余门禁全绿。

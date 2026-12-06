@@ -9,7 +9,8 @@
 | ID | 状态 | 事项 | 证据 | 下一步 |
 |---|---|---|---|---|
 | SEC-01 | doing | 轮换 FC-Sign HMAC secret（Java 时代泄漏）并清理 3 个仓库历史 | `followcat/references/API.md`、`webAPI.md`；`followcat_web/src/config/axios.js`；`docs/history/PROJECT_REVIEW_2026-07.md` | **决策：立即轮换**。代码侧 `SIGN_SECRET_PREVIOUS` 双密钥窗口已实现（root `28b8bfd`）；runbook 见 `docs/SECRET_ROTATION.md`；实际密钥轮换与历史重写需仓库管理员执行 |
-| SEC-03 | doing | `/uploads/*` 访问策略 | `pkg/httpserver/static.go` | **已完成**：禁止目录列举 + nosniff；仍为 public-by-URL（随机 UUID 路径）。**待做**：签名 URL / 私有桶（SEC-04） |
+| SEC-03 | done | `/uploads/*` 访问策略 | `pkg/httpserver/static.go` | **完成证据**：禁止目录列举 + nosniff；SEC-04 签名 URL 已落地；迁移期 `UPLOAD_LEGACY_PUBLIC` 兼容旧无签名 URL |
+| SEC-07 | todo | 回填历史上传 URL 并关闭 `UPLOAD_LEGACY_PUBLIC` | 数据库中的旧 `/uploads/...` 无签名 | 回填后设 `UPLOAD_LEGACY_PUBLIC=false`，旧 URL 一律 403 |
 | SEC-02 | blocked | 轮换 web 端 Mapbox / AMap / FingerprintJS / Google / WeChat 凭据 | `followcat_web` 的 `lostInfo.vue`、`index.html`、`main.js`、`login.vue` | 用户轮换；退役 web 应用后一并失效（ADR-0005） |
 | REPO-01 | doing | 决定 App/Web 与 umbrella 仓库的关系 | 两目录为独立 git repo，未被上层跟踪；上层 CI 无法构建 App | **决策：方案 2（subtree）**。ADR-0001 已 accepted；先清 App 二进制，再 `git subtree add`；Web 按 WEB-01 归档 |
 
@@ -19,7 +20,7 @@
 |---|---|---|---|---|
 | API-01 | done | tag/email 家族从契约删除 | `api/openapi.yaml` | **完成证据**：删除 7 条 path / 10 个 operation 与 46 个孤立 schema；`knownSpecOnly` 清空；65 paths / 73 ops / 73 schemas，contract lint + 路由 parity 通过；保留 `/v1/sn/{tag_id}` 落地跳转 |
 | API-02 | done | 线上存在但未记录的路由 | `device/handler.go`、`cmd/api/main.go` | **完成证据**：OpenAPI 已补 `DELETE /v1/collar/{cid}`、`/healthz`、`/readyz`；`/uploads/*` 是静态文件挂载，单列为 SEC-03 |
-| SEC-04 | doing | 上传文件签名 URL 或私有存储桶（替代 public-by-URL） | `/uploads/*` | **决策：短期签名 URL**（`exp` + HMAC，本地磁盘）；旧无签名 URL 返回 403；私桶作为后续演进 |
+| SEC-04 | done | 上传文件签名 URL | `/uploads/*` | **完成证据**：`exp`+HMAC-SHA256 校验，未签名/篡改返回 403；新 URL 为 capability URL（TTL=0 稳定，正 TTL 过期）；`UPLOAD_LEGACY_PUBLIC` 迁移开关 |
 | SEC-06 | done | 按账号的登录失败锁定 | `internal/auth`、`pkg/ratelimit` | **完成证据**：10 次/15 分钟/账号，超限 429 ACCOUNT_LOCKED，成功登录清零；3 个 handler 单测 |
 | SEC-05 | done | 公共写接口缺少尝试限流 | `pkg/httpserver`、`internal/app` | **完成证据**：60/min/IP+path（可配置），429 RATE_LIMITED；代理头仅在 TRUST_PROXY=true 时信任；Redis 故障 fail-open |
 | API-03 | done | App-only 路径/缺失能力 | `followcat/lib/network/service/f_service.dart` | **完成证据**：vcode 发码 5 条、`check_phone`、宠物删除 vcode、`PUT /v1/lost/{id}/is_lost` 已实现；无后端支持的 `pet/{id}/gps` 调用与 path 删除；`TODO(API-03)` 清零 |
