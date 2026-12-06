@@ -597,6 +597,8 @@ paths:
           $ref: '#/components/responses/InternalError'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+        '404':
+          $ref: '#/components/responses/NotFound'
       operationId: put_userUserid
       parameters:
       - name: FC-Sign
@@ -640,6 +642,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '500':
           $ref: '#/components/responses/InternalError'
+        '404':
+          $ref: '#/components/responses/NotFound'
       operationId: get_userUserid
       parameters:
       - name: Authorization
@@ -685,6 +689,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '500':
           $ref: '#/components/responses/InternalError'
+        '404':
+          $ref: '#/components/responses/NotFound'
       operationId: delete_userUserid
   /v1/user/{userid}/pwd:
     parameters:
@@ -722,6 +728,8 @@ paths:
           $ref: '#/components/responses/InternalError'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+        '404':
+          $ref: '#/components/responses/NotFound'
       operationId: put_userUseridPwd
       parameters:
       - name: FC-Sign
@@ -772,6 +780,8 @@ paths:
           $ref: '#/components/responses/InternalError'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+        '404':
+          $ref: '#/components/responses/NotFound'
       operationId: put_userUseridWifi
       parameters:
       - name: FC-Sign
@@ -822,6 +832,8 @@ paths:
           $ref: '#/components/responses/InternalError'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+        '404':
+          $ref: '#/components/responses/NotFound'
       operationId: put_userUseridHotspot
       parameters:
       - name: FC-Sign
@@ -1430,6 +1442,8 @@ paths:
           $ref: '#/components/responses/InternalError'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+        '404':
+          $ref: '#/components/responses/NotFound'
       operationId: put_confUserid
       parameters:
       - name: FC-Sign
@@ -1464,6 +1478,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalError'
+        '404':
+          $ref: '#/components/responses/NotFound'
       operationId: get_confUserid
       parameters:
       - name: Authorization

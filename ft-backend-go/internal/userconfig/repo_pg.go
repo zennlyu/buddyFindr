@@ -67,6 +67,3 @@ func (r *pgRepo) ListBreeds(ctx context.Context, lang string) (map[int][]*Breed,
 func (r *pgRepo) ListZones(ctx context.Context) ([]*Zone, error) {
 	return nil, errors.New("zones served by internal/zone module")
 }
-
-// ErrNotFound is returned when the user does not exist.
-var ErrNotFound = errors.New("config not found")
