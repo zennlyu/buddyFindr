@@ -928,3 +928,16 @@
 - `Get.put` 51→47；shim importers 113 不变；analyze 0。
 
 **APP-01 仍 active**：login 已迁移，下一步 home。
+
+---
+
+## Round 72 — 2026-12-06 · APP-01 home 切片
+
+- `HomeLogic` 从 `GetxController` 改为普通 `ChangeNotifier`；
+- `tabIndex` 改 `ValueNotifier<int>`，底部导航用 `ValueListenableBuilder`；
+- 事件总线监听改调 `logic.refresh()`；
+- `HomePage` 自持 `HomeLogic`，移除 `Get.put`/`GetBuilder`；
+- 删除未使用的 `markers`；
+- home 页面/logic 不再 import shim：shim importers **113→111**，Get.put **46→45**，analyze 0。
+
+**APP-01 仍 active**：下一步 pet/device 页面。
