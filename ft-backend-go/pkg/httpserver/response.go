@@ -48,7 +48,6 @@ var (
 	ErrForbidden    = &AppError{Code: http.StatusForbidden, Reason: "FORBIDDEN", Message: "access denied"}
 	ErrBadRequest   = &AppError{Code: http.StatusBadRequest, Reason: "BAD_REQUEST", Message: "invalid request"}
 	ErrNotFound     = &AppError{Code: http.StatusNotFound, Reason: "NOT_FOUND", Message: "resource not found"}
-	ErrConflict     = &AppError{Code: http.StatusConflict, Reason: "CONFLICT", Message: "resource conflict"}
 	ErrInternal     = &AppError{Code: http.StatusInternalServerError, Reason: "INTERNAL", Message: "internal server error"}
 )
 

@@ -124,36 +124,6 @@ func SignMiddleware(secret string, logger *slog.Logger) func(http.Handler) http.
 }
 
 // ----------------------------------------------------------------------------
-// RateLimitMiddleware — generic Redis token-bucket limiter hook.
-// 修复 PROJECT_REVIEW.md 问题6: 验证码端点无频率限制。
-// Concrete limiter lives in pkg/ratelimit; this middleware wires it in.
-// ----------------------------------------------------------------------------
-type RateLimiter interface {
-	Allow(ctx context.Context, key string, limit int, window time.Duration) (bool, error)
-}
-
-func RateLimitMiddleware(limiter RateLimiter, keyFn func(r *http.Request) string, limit int, window time.Duration, logger *slog.Logger) func(http.Handler) http.Handler {
-	return func(next http.Handler) http.Handler {
-		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			allowed, err := limiter.Allow(r.Context(), keyFn(r), limit, window)
-			if err != nil {
-				// Fail open on limiter errors, but log.
-				logger.Warn("rate limiter error, allowing request", slog.Any("err", err))
-				next.ServeHTTP(w, r)
-				return
-			}
-			if !allowed {
-				RespondError(w, r, logger, NewAppError(
-					http.StatusTooManyRequests, "RATE_LIMITED",
-					"too many requests", nil))
-				return
-			}
-			next.ServeHTTP(w, r)
-		})
-	}
-}
-
-// ----------------------------------------------------------------------------
 // RecoverMiddleware catches panics and returns 500 (no stack to client).
 // 修复问题19: 不把异常 message 直接抛给客户端。
 // ----------------------------------------------------------------------------
