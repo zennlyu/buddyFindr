@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/base_widget/f_appbar.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import '../../base_widget/border_widget.dart';
 import '../../base_widget/f_image.dart';
 import '../../common/f_color.dart';

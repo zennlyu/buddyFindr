@@ -1,7 +1,7 @@
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:image_cropper/image_cropper.dart';
 
 class TakePictureBottomSheet {

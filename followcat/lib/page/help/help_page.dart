@@ -3,7 +3,7 @@ import 'package:followcat/base_widget/f_image.dart';
 import 'package:followcat/common/f_color.dart';
 import 'package:flutter/material.dart';
 import 'package:followcat/base_widget/f_tips.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HelpPage extends StatelessWidget {

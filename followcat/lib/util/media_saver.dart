@@ -8,7 +8,7 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:followcat/base_widget/f_tips.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:followcat/common/language.dart';
 import 'package:followcat/network/service/f_service_client.dart';
 import 'package:followcat/util/f_util.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
