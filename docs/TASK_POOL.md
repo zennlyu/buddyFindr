@@ -222,3 +222,4 @@
 | DONE-131 | AlbumPhotoTakingPage 自持两个 controller | followcat `6c9f901` |
 | DONE-132 | CatLostPublish/EndDrawer 自持 controller | followcat `97625b9` |
 | DONE-133 | Pair/ PairWifi/ PairWifiFirst 迁移 | followcat `fe793c4` |
+| DONE-134 | CatFriendsPage 去重复 controller | followcat `45c31e5` |

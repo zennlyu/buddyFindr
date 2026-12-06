@@ -1156,3 +1156,14 @@
 - App 文件 192→191；shim 101→100；Get.put 21→17；analyze 0。
 
 **APP-01 仍 active**：剩余 find/place/friends。
+
+---
+
+## Round 93 — 2026-12-06 · APP-01 friends 切片
+
+- `CatFriendsPage` 同时存在 `Get.put` 字段与带时间戳 tag 的 `GetBuilder`，两个 controller 互不共享；
+- 改为 State 自持单个 controller，`start()`/`close()`；
+- `GetBuilder` → `AnimatedBuilder`；
+- Get.put 17→16；shim 100；analyze 0。
+
+**APP-01 仍 active**：剩余 find/place/cat-lost-main 等。
