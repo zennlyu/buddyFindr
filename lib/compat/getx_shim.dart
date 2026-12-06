@@ -23,6 +23,8 @@
 import 'dart:collection';
 
 import 'package:flutter/material.dart';
+import '../common/language.dart';
+export '../common/language.dart' show TrExtension;
 
 import '../util/nav.dart';
 
@@ -290,33 +292,6 @@ class _GetBuilderState<T extends GetxController> extends State<GetBuilder<T>> {
 // ---------------------------------------------------------------------------
 
 /// Base class for the app translation table (GetX API compat).
-abstract class Translations {
-  Map<String, Map<String, String>> get keys;
-}
-
-/// Static translation store consulted by the `.tr` extension.
-class AppTranslations {
-  AppTranslations._();
-
-  static Map<String, Map<String, String>> _keys = {};
-  static Locale locale = const Locale('zh', 'CN');
-
-  static void init(Translations translations, Locale initialLocale) {
-    _keys = translations.keys;
-    locale = initialLocale;
-  }
-
-  static String translate(String key) {
-    final full = '${locale.languageCode}_${locale.countryCode ?? ''}';
-    return _keys[full]?[key] ?? _keys[locale.languageCode]?[key] ?? key;
-  }
-}
-
-extension TrExtension on String {
-  /// Translate this key with the current locale table.
-  String get tr => AppTranslations.translate(this);
-}
-
 // ---------------------------------------------------------------------------
 // Routing: GetPage + GetMaterialApp
 // ---------------------------------------------------------------------------

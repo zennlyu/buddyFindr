@@ -1,6 +1,7 @@
 import 'dart:core';
 
 import 'f_util.dart';
+import 'package:followcat/common/language.dart';
 
 class TimeUtil {
   //将 unix 时间戳转换为特定时间文本，如年月日
@@ -27,7 +28,7 @@ class TimeUtil {
         } else {
           if (nowTime.day - msgTime.day == 1) {
             //昨天
-            return "昨天";
+            return 'Yesterday'.tr;
           } else if (nowTime.day - msgTime.day < 7) {
             return _getWeekday(msgTime.weekday);
           }
@@ -40,19 +41,19 @@ class TimeUtil {
   static String _getWeekday(int weekday) {
     switch (weekday) {
       case 1:
-        return "星期一";
+        return 'Monday'.tr;
       case 2:
-        return "星期二";
+        return 'Tuesday'.tr;
       case 3:
-        return "星期三";
+        return 'Wednesday'.tr;
       case 4:
-        return "星期四";
+        return 'Thursday'.tr;
       case 5:
-        return "星期五";
+        return 'Friday'.tr;
       case 6:
-        return "星期六";
+        return 'Saturday'.tr;
       default:
-        return "星期日";
+        return 'Sunday'.tr;
     }
   }
 }

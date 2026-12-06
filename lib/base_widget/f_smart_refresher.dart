@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:followcat/common/language.dart';
 
 class FSmartRefresher extends StatefulWidget {
   final Widget? child;
@@ -31,7 +32,7 @@ class _FSmartRefresherState extends State<FSmartRefresher> {
         builder: (BuildContext context, LoadStatus? mode) {
           Widget body;
           if (mode == LoadStatus.idle) {
-            body = const Text("上拉加载更多");
+            body = Text('Pull up to load more'.tr);
           } else if (mode == LoadStatus.loading) {
             body = const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -46,7 +47,7 @@ class _FSmartRefresherState extends State<FSmartRefresher> {
           } else if (mode == LoadStatus.canLoading) {
             body = Container();
           } else {
-            body = const Text("没有更多数据了...");
+            body = Text('No more data'.tr);
           }
           return SizedBox(
             height: 50.0,
@@ -58,13 +59,13 @@ class _FSmartRefresherState extends State<FSmartRefresher> {
         builder: (BuildContext context, mode) {
           Widget body;
           if (mode == RefreshStatus.idle) {
-            body = const Text("下拉刷新");
+            body = Text('Pull down to refresh'.tr);
           } else if (mode == RefreshStatus.refreshing) {
-            body = const Text('刷新中...');
+            body = Text('Refreshing...'.tr);
           } else if (mode == RefreshStatus.completed) {
-            body = const Text("刷新成功");
+            body = Text('Refresh succeeded'.tr);
           } else {
-            body = const Text("刷新中...");
+            body = Text('Refreshing...'.tr);
           }
           return Container(
               height: 50.0,

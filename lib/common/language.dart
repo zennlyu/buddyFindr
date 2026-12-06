@@ -1,6 +1,32 @@
 import 'package:followcat/common/storage_manager.dart';
 import 'package:flutter/material.dart';
-import 'package:followcat/compat/getx_shim.dart';
+
+abstract class Translations {
+  Map<String, Map<String, String>> get keys;
+}
+
+/// Static translation store consulted by the `.tr` extension.
+class AppTranslations {
+  AppTranslations._();
+
+  static Map<String, Map<String, String>> _keys = {};
+  static Locale locale = const Locale('zh', 'CN');
+
+  static void init(Translations translations, Locale initialLocale) {
+    _keys = translations.keys;
+    locale = initialLocale;
+  }
+
+  static String translate(String key) {
+    final full = '${locale.languageCode}_${locale.countryCode ?? ''}';
+    return _keys[full]?[key] ?? _keys[locale.languageCode]?[key] ?? key;
+  }
+}
+
+extension TrExtension on String {
+  /// Translate this key with the current locale table.
+  String get tr => AppTranslations.translate(this);
+}
 
 class Language extends Translations {
   static Locale getLocale() {
@@ -147,6 +173,19 @@ class Language extends Translations {
           'offline': 'offline',
           'Please turn on the mobile location service':
               'Please turn on the mobile location service',
+          'Yesterday': 'Yesterday',
+          'Monday': 'Monday',
+          'Tuesday': 'Tuesday',
+          'Wednesday': 'Wednesday',
+          'Thursday': 'Thursday',
+          'Friday': 'Friday',
+          'Saturday': 'Saturday',
+          'Sunday': 'Sunday',
+          'Pull up to load more': 'Pull up to load more',
+          'No more data': 'No more data',
+          'Pull down to refresh': 'Pull down to refresh',
+          'Refreshing...': 'Refreshing...',
+          'Refresh succeeded': 'Refresh succeeded',
           'Cat Info': 'Cat Info'
         },
         'zh_CN': {
@@ -273,6 +312,19 @@ class Language extends Translations {
           'offline': '已下线',
           'Please turn on the mobile location service': '请开启手机定位服务',
           'Continue': '完成',
+          'Yesterday': '昨天',
+          'Monday': '星期一',
+          'Tuesday': '星期二',
+          'Wednesday': '星期三',
+          'Thursday': '星期四',
+          'Friday': '星期五',
+          'Saturday': '星期六',
+          'Sunday': '星期日',
+          'Pull up to load more': '上拉加载更多',
+          'No more data': '没有更多数据了...',
+          'Pull down to refresh': '下拉刷新',
+          'Refreshing...': '刷新中...',
+          'Refresh succeeded': '刷新成功',
           'Cat Info': '信息',
         }
       };
