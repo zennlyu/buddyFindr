@@ -20,6 +20,7 @@
 | API-01 | blocked | `tag/*`、`tags`、`email/login`、`email/vcode`、`vcode/detach` 契约有、Go 未实现（10 个 operation） | `api/openapi.yaml` vs `ft-backend-go/internal/` | 若无吊牌业务承诺：从 OpenAPI 删除；否则补实现（先写 ADR） |
 | API-02 | done | 线上存在但未记录的路由 | `device/handler.go`、`cmd/api/main.go` | **完成证据**：OpenAPI 已补 `DELETE /v1/collar/{cid}`、`/healthz`、`/readyz`；`/uploads/*` 是静态文件挂载，单列为 SEC-03 |
 | SEC-04 | todo | 上传文件签名 URL 或私有存储桶（替代 public-by-URL） | `/uploads/*` | 未授权请求无法读取任意上传文件 |
+| SEC-05 | todo | 登录/注册/验证码端点缺少按 IP/账号的尝试限流（仅 SMS 发送有限流） | `internal/auth`、`internal/app` | 暴力破解有明确上限并返回 429 |
 | API-03 | blocked | App-only 路径/缺失能力 | `followcat/lib/network/service/f_service.dart` | 已修复：上传（uuid + 信封）、`/v1/pics/{userid}`。**仍待决策**：`/v1/check_phone`、`/v1/vcode/{delete_pet,delete_user,update_email,update_user_account}`、`/v1/pet/{id}/gps`、`/v1/lost/{id}/is_lost` —— 补后端或删功能（`DELETE /v1/pic/{id}` 已补齐） |
 | APP-01 | blocked | 决定 Flutter 状态管理终局：shim → 单一 `AppState` + go_router | `provider`/`go_router` 已声明但零引用 | 见 [ADR-0004](adr/0004-app-state-and-routing.md)；建议先做 AppState 再删 registry |
 | APP-02 | blocked | 删除重复页面（114 对相似页面 / 22 簇） | `my_details` 两套、`setting_status_default*` 三套、`pair`≡`pairFirst` | 产品确认 canonical 页面后删除未路由副本 |
@@ -46,7 +47,7 @@
 | ID | 状态 | 事项 | 证据 | 完成标准 |
 |---|---|---|---|---|
 | APP-03 | done | 单一 token 写入路径：删除 `FService.addHeader/removeHeader`，只保留 `AuthInterceptor` | `user_data.dart:92,119`；`f_service.dart` | 登录/刷新/登出只经过拦截器；集成测试覆盖 401 刷新  **完成证据**：删除 `FService.addHeader/removeHeader`；logout 清空 session token；refresh 读 snake_case。 |
-| APP-04 | doing | 网络层失败语义 + 请求下沉 | `f_composer.dart`；页面内请求 | **已完成**：compose 返回 `T?`、删除 `null as T`、network 不再依赖 UI、base_widget 内请求 0 处。**待做**：page 内 53 处请求移入 logic |
+| APP-04 | doing | 网络层失败语义 + 请求下沉 | `f_composer.dart`；页面内请求 | **已完成**：compose 返回 `T?`、删除 `null as T`、network 不再依赖 UI、base_widget 内请求 0 处、page→network 文件 7→3。**待做**：剩余 3 个页面（cat_lost_publish/pair_wifi/pair_wifi_first）的请求移入 logic |
 | APP-05 | done | 修复 `UserInfo` 序列化 key 不一致（`wifi` vs `wifis`）并加 round-trip 测试 | `model/user_info.dart` | 测试通过  **完成证据**：`UserInfo.toJson` 的 `wifi` → `wifis`；`UserToken` 兼容 snake_case。 |
 | APP-06 | done | 删除 27 个零引用 Dart 文件（约 3500 LOC）与死路由 | `page/place/map.dart` 等 | `dart analyze` 无新增；引用图无入边  **完成证据**：删除 27+6 个零引用文件（约 4.4k LOC）。 |
 | APP-07 | done | 清理 pubspec：移除 7 个未用依赖、4 个 codegen 依赖；`blufi_plugin` 固定版本；二选一 toast/storage/carousel | `pubspec.yaml` | `flutter pub get` 通过；无 unused 依赖  **完成证据**：删除 17 个未用依赖，补声明 http/path/path_provider，锁定 blufi_plugin。 |
@@ -126,3 +127,4 @@
 | DONE-43 | 全量迁移到 `AppLog`（debug-only）；`print()` 基线归零并由 CI 强制 | followcat `e177af2` |
 | DONE-44 | 契约中 12 处 Java 时代过时说明重写为当前行为；删除孤立 Pagination schema | root `a6d58ac` |
 | DONE-45 | 快照删除接口恢复 + GetPic 所有权校验；集成测试覆盖 | root `530ae90` |
+| DONE-46 | 删除 3 个页面内的死网络代码（setting_status/find/chat），page→network 文件 7→3 | followcat `52718fb` |

@@ -245,3 +245,13 @@
 | `530ae90` | **恢复 App 相册删除功能**：新增 `DELETE /v1/pic/{pic_id}`（按 user_id 作用域删除，他人图片返回 404）；同时修复 `GET /v1/pic/{id}` 缺少所有权校验（任何登录用户可读任意 UUID） | 新增 3 个集成测试；17 包全绿；operations 82→83 |
 
 **Round 9 结束基线**：后端 17 包全绿；OpenAPI 72 paths / **83 ops** / 119 schemas；App 0 errors / 196 warnings / arch 0 / prints 0；契约中 `PROJECT_REVIEW` 引用为 0。
+
+---
+
+## Round 10 — 2026-12-06 · 删除页面级死网络代码
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `52718fb` | 删除三处页面级死代码：`setting_status_page.getBatteryPercentage`（从未调用，电量写死 85%）、`find_page.snapshot`（复制自 logic 且首行 `return`，连带清理 pic/timer 字段与未用 widget）、`chat_page.init/follow/isFollow`（仅注释引用）。page→network 文件 7→3 | analyze 0 errors，warnings 196→190 |
+
+**Round 10 结束基线**：App 216 文件、0 errors / 190 warnings / 1,969 infos；arch 0；ui_rules 615/360/0；api_path OK；后端 17 包全绿（未改动）。
