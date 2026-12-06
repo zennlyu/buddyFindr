@@ -460,3 +460,14 @@
 **里程碑**：App analyzer 首次达到 **0 errors / 0 warnings**（1,820 infos）。
 
 **Round 29 结束基线**：App 219 文件、0 errors / **0 warnings** / 1,820 infos；arch 0；ui 491/122/0。
+
+---
+
+## Round 30 — 2026-12-06 · 删除死路由与不可达页面 + 可达性门禁
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `ac79587` | 9 个 `FRoute` 常量无任何导航调用（moreCat、catLostCollection、settingFinished、settingStatus、settingStatusDefault、settingTracking、allCatInfo、cloud、follow）；删除其路由项/import 后，可达性扫描又发现 15 个无人引用的页面/logic 与 `toggle_bottom_sheet`，一并删除（-1,596 行） | 文件 222→204；二次扫描 0 不可达；warnings 0；i18n 491→462；colors 122→114 |
+| `d09e1f8` | 新增 `tool/reachable_check.dart`：从 main.dart 沿 import/export/part 遍历，任何不可达文件 CI 失败 | 204/204 reachable |
+
+**Round 30 结束基线**：App 204 文件、0 errors / 0 warnings / 1,718 infos；arch 0；ui 462/114/0。

@@ -156,3 +156,5 @@
 | DONE-68 | 删除从 main 不可达的 dropdown_search 组件（3 文件） | followcat `fea84fe` |
 | DONE-69 | 修复最后一个告警：用 collarList.isEmpty 判断无项圈 | followcat `2ebd809` |
 | DONE-70 | CI 将 analyzer warnings 设为 fatal，锁定 0 warning | followcat `7077aed` |
+| DONE-71 | 删除 9 个无导航的路由与 15 个不可达页面/文件（-1,596 行） | followcat `ac79587` |
+| DONE-72 | 新增 `tool/reachable_check.dart` 并接入 CI，禁止不可达文件 | followcat `d09e1f8` |
