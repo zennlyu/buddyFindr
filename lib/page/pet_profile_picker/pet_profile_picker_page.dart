@@ -88,7 +88,7 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                                 height: 50,
                                 child: FSvgImage(
                                   ctrl.imgArray[0],
-                                  color: ctrl.iconIndex == 1
+                                  color: ctrl.iconIndex.value == 1
                                       ? FColor.brandBlue
                                       : FColor.colorGray808080,
                                 ),
@@ -103,7 +103,7 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                                 height: 50,
                                 child: FSvgImage(
                                   ctrl.imgArray[1],
-                                  color: ctrl.iconIndex == 2
+                                  color: ctrl.iconIndex.value == 2
                                       ? FColor.brandBlue
                                       : FColor.colorGray808080,
                                 ),
@@ -118,7 +118,7 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                                 height: 50,
                                 child: FSvgImage(
                                   ctrl.imgArray[2],
-                                  color: ctrl.iconIndex == 3
+                                  color: ctrl.iconIndex.value == 3
                                       ? FColor.brandBlue
                                       : FColor.colorGray808080,
                                 ),
@@ -133,7 +133,7 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                                 height: 50,
                                 child: FSvgImage(
                                   ctrl.imgArray[3],
-                                  color: ctrl.iconIndex == 4
+                                  color: ctrl.iconIndex.value == 4
                                       ? FColor.brandBlue
                                       : FColor.colorGray808080,
                                 ),
@@ -148,7 +148,7 @@ class _PetProfilePickerPageState extends State<PetProfilePickerPage> {
                                 height: 50,
                                 child: FSvgImage(
                                   ctrl.imgArray[4],
-                                  color: ctrl.iconIndex == 5
+                                  color: ctrl.iconIndex.value == 5
                                       ? FColor.brandBlue
                                       : FColor.colorGray808080,
                                 ),

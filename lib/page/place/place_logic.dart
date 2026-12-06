@@ -501,7 +501,7 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
     } else {
       isTouchMySelf.value = true;
 
-      if (selectId == PetStore().defaultPetInfo.petId) {
+      if (selectId.value == PetStore().defaultPetInfo.petId) {
         selectedPetInfo.value = PetStore().defaultPetInfo;
       } else {
         selectedPetInfo.value = selectGPSInfo.pet!;

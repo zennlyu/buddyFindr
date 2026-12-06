@@ -260,7 +260,7 @@ class _FindPage extends State<FindPage> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                FindType.values == FindType.hotspot ||
+                                ctrl.currentType.value == FindType.hotspot ||
                                         ctrl.areWeInOfflineMode == true
                                     ? _typeHotSpotVoiceItem(ctrl, context)
                                     : _typeVoiceItem(
@@ -268,7 +268,7 @@ class _FindPage extends State<FindPage> {
                                 const SizedBox(
                                   height: 20,
                                 ),
-                                FindType.values == FindType.hotspot ||
+                                ctrl.currentType.value == FindType.hotspot ||
                                         ctrl.areWeInOfflineMode == true
                                     ? _typeHotSpotPhotoItem(
                                         FindType.camera, ctrl, 'photo', context)
@@ -277,14 +277,14 @@ class _FindPage extends State<FindPage> {
                                 const SizedBox(
                                   height: 20,
                                 ),
-                                FindType.values == FindType.hotspot ||
+                                ctrl.currentType.value == FindType.hotspot ||
                                         ctrl.areWeInOfflineMode == true
                                     ? _typeHotSpotCameraItem(FindType.camera,
                                         ctrl, 'camera', context)
                                     : _typeCameraItem(FindType.camera, ctrl,
                                         'camera', context),
                                 const Expanded(child: SizedBox()),
-                                FindType.values == FindType.hotspot ||
+                                ctrl.currentType.value == FindType.hotspot ||
                                         ctrl.areWeInOfflineMode == true
                                     ? _typeHotSpotFocusingItem(
                                         FindType.focusing,

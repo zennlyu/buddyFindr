@@ -88,19 +88,19 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
       (cluster) async {
         BitmapDescriptor icon = await ImageDraw.getMarkerBitmap(
             (cluster.count) == 1 ? 70 : 180,
-            subTitle: logic.mapDisplayModeIndex == 0 ? "pets" : "Losts",
-            hexColor: logic.mapDisplayModeIndex == 0
+            subTitle: logic.mapDisplayModeIndex.value == 0 ? "pets" : "Losts",
+            hexColor: logic.mapDisplayModeIndex.value == 0
                 ? FColor.colorBlue6C8AF4
                 : FColor.colorYellowFDBE1E,
             text: (cluster.count) == 1 ? "" : (cluster.count).toString());
 
         if ((cluster.count) == 1) {
           BitmapDescriptor img = logic.iconMap[cluster.items.last.petId]!;
-          if (logic.mapDisplayModeIndex == 0) {
+          if (logic.mapDisplayModeIndex.value == 0) {
             img = logic.iconMap[cluster.items.last.petId]!;
-          } else if (logic.mapDisplayModeIndex == 1) {
+          } else if (logic.mapDisplayModeIndex.value == 1) {
             img = logic.iconLostMap[cluster.items.last.petId]!;
-          } else if (logic.mapDisplayModeIndex == 2) {
+          } else if (logic.mapDisplayModeIndex.value == 2) {
             img = logic.iconLocationMap[cluster.items.last.petId]!;
           }
           icon = img;
@@ -112,10 +112,10 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
             anchor: const Offset(0.5, 0.7),
             onTap: () {
               if (cluster.items.length == 1) {
-                if (logic.mapDisplayModeIndex == 0) {
+                if (logic.mapDisplayModeIndex.value == 0) {
                   logic
                       .onMarkerTapped(MarkerId(cluster.items.last.petId ?? ''));
-                } else if (logic.mapDisplayModeIndex == 1) {
+                } else if (logic.mapDisplayModeIndex.value == 1) {
                   logic.onHelpMarkerTapped(
                       MarkerId(cluster.items.last.petId ?? ''));
                 }
@@ -224,9 +224,13 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                         AnimatedContainer(
                                           duration:
                                               const Duration(milliseconds: 230),
-                                          margin: ctrl.mapDisplayModeIndex == 0
+                                          margin: ctrl.mapDisplayModeIndex
+                                                      .value ==
+                                                  0
                                               ? const EdgeInsets.only(left: 5)
-                                              : ctrl.mapDisplayModeIndex == 1
+                                              : ctrl.mapDisplayModeIndex
+                                                          .value ==
+                                                      1
                                                   ? const EdgeInsets.only(
                                                       left: 75)
                                                   : const EdgeInsets.only(
@@ -567,7 +571,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                               ]),
                             )),
                         Visibility(
-                            visible: logic.mapDisplayModeIndex == 2,
+                            visible: logic.mapDisplayModeIndex.value == 2,
                             child: Positioned(
                               left: 30,
                               right: 30,
@@ -742,7 +746,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                 const SizedBox(
                   width: 10,
                 ),
-                logic.mapDisplayModeIndex == 0
+                logic.mapDisplayModeIndex.value == 0
                     ? Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
