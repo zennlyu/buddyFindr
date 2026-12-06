@@ -173,3 +173,4 @@
 | DONE-84 | 修复 21 处 `Rx<T> == raw` 恒假比较（find 热点 UI/头像选中/地图模式），infos 102→81 | followcat `66f1021` |
 | DONE-85 | 修复 6 处 async gap 后使用 BuildContext；删除 login 的空 loading 辅助，infos 81→75 | followcat `c04d274` |
 | DONE-86 | 将 `use_build_context_synchronously` 与 `unrelated_type_equality_checks` 提升为 error | followcat `e2630bf` |
+| DONE-87 | isEmpty/字符串插值/枚举命名/局部下划线归一，infos 75→49 | followcat `c55a7ae` |

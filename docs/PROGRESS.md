@@ -579,3 +579,13 @@
 | `e2630bf` | `analysis_options.yaml` 将 `use_build_context_synchronously`、`unrelated_type_equality_checks` 提升为 **error**，CI 拒绝新增同类 bug | analyze 仍 0 errors |
 
 **Round 40 结束基线**：App 204 文件、0 errors / 0 warnings / 75 infos；arch 0；reachable 204/204；shim 123/123；ui 462/114/0；后端 18 包全绿。
+
+---
+
+## Round 41 — 2026-12-06 · 低风险 lint 收敛
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `c55a7ae` | 11 个模型的 `length == 0` → `isEmpty`；3 处字符串拼接 → 插值；`CaptureModes`/`RescueType` 枚举值改为 lowerCamelCase 并迁移调用点；`no_leading_underscores` 自动修正（含 1 处参数遮蔽修复） | 0 errors / 0 warnings；infos 75→**49** |
+
+**Round 41 结束基线**：App 204 文件、0 errors / 0 warnings / 49 infos；arch 0；reachable 204/204；shim 123/123；ui 462/114/0；后端 18 包全绿。
