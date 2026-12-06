@@ -47,10 +47,10 @@ class _LocationSelectedPageState extends State<LocationSelectedPage> {
               // hide location button
               myLocationButtonEnabled: false,
               mapType: MapType.normal,
+              style: FStyle.mapStyle,
               //  camera position
               initialCameraPosition: cameraPosition,
               onMapCreated: (GoogleMapController controller) {
-                controller.setMapStyle(FStyle.mapStyle);
                 _controller.complete(controller);
               },
               onCameraMoveStarted: () {

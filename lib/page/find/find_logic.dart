@@ -444,7 +444,6 @@ class FindLogic extends GetxController {
   }
 
   onMapCreated(GoogleMapController mapCtrl) {
-    mapCtrl.setMapStyle(FStyle.mapStyle);
     gmapCtrl = Completer();
     gmapCtrl.complete(mapCtrl);
   }

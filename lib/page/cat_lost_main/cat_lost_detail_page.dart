@@ -187,10 +187,10 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                     // hide location button
                     myLocationButtonEnabled: false,
                     mapType: MapType.normal,
+                    style: FStyle.mapStyle,
                     //  camera position
                     initialCameraPosition: ctrl.cameraPosition,
                     onMapCreated: (GoogleMapController controller) {
-                      controller.setMapStyle(FStyle.mapStyle);
                       ctrl.gMapCtrl.complete(controller);
                       // _controller.complete(controller);
                     },

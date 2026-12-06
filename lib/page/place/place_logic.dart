@@ -233,8 +233,6 @@ class PlaceLogic extends GetxController with SubscriptionTracker {
   }
 
   onMapCreated(GoogleMapController controller) {
-    controller.setMapStyle(FStyle.mapStyle);
-
     if (isFirstStart) {
       isFirstStart = true;
       manager.setMapId(controller);

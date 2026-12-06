@@ -74,117 +74,113 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-        child: GetBuilder<HomeLogic>(
-            init: HomeLogic(),
-            builder: (ctrl) => Builder(builder: (context) {
-                  return Scaffold(
-                    key: _scaffoldKey,
-                    endDrawerEnableOpenDragGesture: true,
-                    endDrawer: const EndDrawerPage(),
-                    body: TabBarView(
-                      controller: tabController,
-                      physics: const NeverScrollableScrollPhysics(),
-                      children: [
-                        PlacePage(openEndDrawer),
-                        MessagePage(openEndDrawer),
-                        SettingStatusDefaultPage(openEndDrawer),
-                        // PetStore().isNotCollarPet(PetStore().defaultPetInfo.petId) || PetStore().collarList.length == 0
-                        //     ? SettingStatusDefaultNoCollarPage(openEndDrawer)
-                        //     : (PetStore().defaultCollarInfo!=null? (PetStore().defaultCollarInfo.online):true)
-                        //     ? SettingStatusDefaultOfflinePage(openEndDrawer)
-                        //     : SettingStatusDefaultPage(openEndDrawer),
-                        FindPage(openEndDrawer),
-                      ],
-                    ),
-                    bottomNavigationBar: SafeArea(
-                      child: Obx(() => Container(
-                            height: 65,
-                            decoration: const BoxDecoration(
-                              color: FColor.white,
-                              borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(20),
-                                  topRight: Radius.circular(20)),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: FColor.textHint, //底色,阴影颜色
-                                  offset: Offset(0, 0), //阴影位置,从什么位置开始
-                                  blurRadius: 8, // 阴影模糊层度
-                                  spreadRadius: 0,
-                                ) //阴影模糊大小
-                              ],
-                            ),
-                            child: TabBar(
-                              labelColor: FColor.primeColor,
-                              indicatorColor: FColor.primeColor,
-                              unselectedLabelColor: FColor.textHint,
-                              controller: tabController,
-                              onTap: (v) {
-                                logic.changeTabIndex(v);
-                              },
-                              tabs: [
-                                Tab(
-                                  icon: FSvgImage(
-                                      'assets/icons_v2.1/location.svg',
-                                      color: ctrl.tabIndex.value == 0
-                                          ? FColor.primeColor
-                                          : FColor.textHint),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        if (DateTime.now().difference(_lastPressed) >
+            const Duration(milliseconds: 1500)) {
+          FTips.toast('out_app'.tr);
+          _lastPressed = DateTime.now();
+          return;
+        }
+        await SystemChannels.platform.invokeMethod('SystemNavigator.pop');
+      },
+      child: GetBuilder<HomeLogic>(
+          init: HomeLogic(),
+          builder: (ctrl) => Builder(builder: (context) {
+                return Scaffold(
+                  key: _scaffoldKey,
+                  endDrawerEnableOpenDragGesture: true,
+                  endDrawer: const EndDrawerPage(),
+                  body: TabBarView(
+                    controller: tabController,
+                    physics: const NeverScrollableScrollPhysics(),
+                    children: [
+                      PlacePage(openEndDrawer),
+                      MessagePage(openEndDrawer),
+                      SettingStatusDefaultPage(openEndDrawer),
+                      // PetStore().isNotCollarPet(PetStore().defaultPetInfo.petId) || PetStore().collarList.length == 0
+                      //     ? SettingStatusDefaultNoCollarPage(openEndDrawer)
+                      //     : (PetStore().defaultCollarInfo!=null? (PetStore().defaultCollarInfo.online):true)
+                      //     ? SettingStatusDefaultOfflinePage(openEndDrawer)
+                      //     : SettingStatusDefaultPage(openEndDrawer),
+                      FindPage(openEndDrawer),
+                    ],
+                  ),
+                  bottomNavigationBar: SafeArea(
+                    child: Obx(() => Container(
+                          height: 65,
+                          decoration: const BoxDecoration(
+                            color: FColor.white,
+                            borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(20),
+                                topRight: Radius.circular(20)),
+                            boxShadow: [
+                              BoxShadow(
+                                color: FColor.textHint, //底色,阴影颜色
+                                offset: Offset(0, 0), //阴影位置,从什么位置开始
+                                blurRadius: 8, // 阴影模糊层度
+                                spreadRadius: 0,
+                              ) //阴影模糊大小
+                            ],
+                          ),
+                          child: TabBar(
+                            labelColor: FColor.primeColor,
+                            indicatorColor: FColor.primeColor,
+                            unselectedLabelColor: FColor.textHint,
+                            controller: tabController,
+                            onTap: (v) {
+                              logic.changeTabIndex(v);
+                            },
+                            tabs: [
+                              Tab(
+                                icon: FSvgImage(
+                                    'assets/icons_v2.1/location.svg',
+                                    color: ctrl.tabIndex.value == 0
+                                        ? FColor.primeColor
+                                        : FColor.textHint),
+                              ),
+                              Tab(
+                                icon: Stack(
+                                  children: [
+                                    FSvgImage('assets/icons_v2.1/bell.svg',
+                                        color: ctrl.tabIndex.value == 1
+                                            ? FColor.primeColor
+                                            : FColor.textHint),
+                                    if (AppUiState().haveCatChat)
+                                      Positioned(
+                                          right: 10,
+                                          top: 10,
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(100),
+                                                color: Colors.red),
+                                            width: 7,
+                                            height: 7,
+                                          ))
+                                  ],
                                 ),
-                                Tab(
-                                  icon: Stack(
-                                    children: [
-                                      FSvgImage('assets/icons_v2.1/bell.svg',
-                                          color: ctrl.tabIndex.value == 1
-                                              ? FColor.primeColor
-                                              : FColor.textHint),
-                                      if (AppUiState().haveCatChat)
-                                        Positioned(
-                                            right: 10,
-                                            top: 10,
-                                            child: Container(
-                                              decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          100),
-                                                  color: Colors.red),
-                                              width: 7,
-                                              height: 7,
-                                            ))
-                                    ],
-                                  ),
-                                ),
-                                Tab(
-                                  icon: FSvgImage('assets/icons_v2.1/list.svg',
-                                      color: ctrl.tabIndex.value == 2
-                                          ? FColor.primeColor
-                                          : FColor.textHint),
-                                ),
-                                Tab(
-                                  icon: FSvgImage(
-                                      'assets/icons_v2.1/search.svg',
-                                      color: ctrl.tabIndex.value == 3
-                                          ? FColor.primeColor
-                                          : FColor.textHint),
-                                ),
-                              ],
-                            ),
-                          )),
-                    ),
-                  );
-                })),
-        onWillPop: () async {
-          if (DateTime.now().difference(_lastPressed) >
-              const Duration(
-                milliseconds: 1500,
-              )) {
-            FTips.toast('out_app'.tr);
-            //两次点击间隔超过1秒则重新计时
-            _lastPressed = DateTime.now();
-            return false;
-          }
-          // 退出app
-          await SystemChannels.platform.invokeMethod('SystemNavigator.pop');
-          return true;
-        });
+                              ),
+                              Tab(
+                                icon: FSvgImage('assets/icons_v2.1/list.svg',
+                                    color: ctrl.tabIndex.value == 2
+                                        ? FColor.primeColor
+                                        : FColor.textHint),
+                              ),
+                              Tab(
+                                icon: FSvgImage('assets/icons_v2.1/search.svg',
+                                    color: ctrl.tabIndex.value == 3
+                                        ? FColor.primeColor
+                                        : FColor.textHint),
+                              ),
+                            ],
+                          ),
+                        )),
+                  ),
+                );
+              })),
+    );
   }
 }

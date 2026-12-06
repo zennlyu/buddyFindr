@@ -142,6 +142,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                           key: rootWidgetKey,
                           child: GoogleMap(
                             mapType: MapType.normal,
+                            style: FStyle.mapStyle,
                             // myLocationEnabled: true,
                             myLocationButtonEnabled: false,
                             initialCameraPosition: ctrl.mapCenter,
@@ -151,7 +152,6 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                             mapToolbarEnabled: false,
                             markers: Set<Marker>.of(ctrl.markers_main.values),
                             onMapCreated: (GoogleMapController controller) {
-                              controller.setMapStyle(FStyle.mapStyle);
                               if (ctrl.gMapCtrl.isCompleted) {
                                 ctrl.gMapCtrl.complete(controller);
                               }

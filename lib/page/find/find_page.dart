@@ -66,6 +66,7 @@ class _FindPage extends State<FindPage> {
                       ...ctrl.catInfo,
                       GoogleMap(
                         mapType: MapType.normal,
+                        style: FStyle.mapStyle,
                         compassEnabled: false,
                         zoomControlsEnabled: false,
                         tiltGesturesEnabled: false,
@@ -136,6 +137,7 @@ class _FindPage extends State<FindPage> {
                       ...ctrl.catInfo,
                       GoogleMap(
                         mapType: MapType.normal,
+                        style: FStyle.mapStyle,
                         compassEnabled: false,
                         myLocationEnabled: true,
                         zoomControlsEnabled: false,
