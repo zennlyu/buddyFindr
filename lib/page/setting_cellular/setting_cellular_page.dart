@@ -26,7 +26,7 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: FColor.white,
         appBar: FAppBar(title: 'Cellular Data'.tr),
         body: Column(
           children: [
@@ -38,7 +38,7 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
               alignment: Alignment.bottomLeft,
               child: Text("Data Usage", style: FStyle.getBTS(18)
                   // TextStyle(
-                  //     color: Colors.black,
+                  //     color: FColor.black,
                   //     fontWeight: FontWeight.w700,
                   //     fontSize: 26.0),
                   ),
@@ -75,7 +75,7 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
               //   "${percent * 100}/100.0MB Used",
               //   style: FStyle.getBTS(20)
               //     // TextStyle(
-              //     //   color: Colors.black,
+              //     //   color: FColor.black,
               //     //   fontWeight: FontWeight.w700,
               //     //   fontSize: 20.0),
               // ),
@@ -130,7 +130,7 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
                             width: 110,
                             height: 43,
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: FColor.white,
                               borderRadius: BorderRadius.circular(25),
                               boxShadow: <BoxShadow>[
                                 BoxShadow(
@@ -185,7 +185,7 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
                                     size: 15,
                                     checkedWidget: const Icon(
                                       Icons.check,
-                                      color: Colors.white,
+                                      color: FColor.white,
                                       size: 10,
                                     ),
                                     checkedColor: Color(0xFF3C78FF),
@@ -193,7 +193,7 @@ class _SettingCellularPageState extends State<SettingCellularPage> {
                                     border: Border.all(
                                         color: current == index
                                             ? FColor.colorBlue108
-                                            : Colors.black,
+                                            : FColor.black,
                                         width: 1),
                                     isChecked: checkItems[index],
                                     // onTap: (bool) {  },

@@ -12,6 +12,7 @@ import 'package:fluster/fluster.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart'
     hide Cluster, ClusterManager;
+import 'package:followcat/common/f_color.dart';
 
 // ---------------------------------------------------------------------------
 // ClusterItem mixin
@@ -287,7 +288,7 @@ class ClusterManager<T extends ClusterItem> {
         text: text,
         style: TextStyle(
             fontSize: size / 3,
-            color: Colors.white,
+            color: FColor.white,
             fontWeight: FontWeight.normal),
       );
       painter.layout();

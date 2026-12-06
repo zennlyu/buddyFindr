@@ -27,7 +27,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
         init: MyDetailPreviewPageLogic(),
         builder: (ctrl) => Scaffold(
             appBar: FAppBar(title: ctrl.petInfo.value.name),
-            backgroundColor: Colors.white,
+            backgroundColor: FColor.white,
             body: Obx(
               () => SingleChildScrollView(
                   child: Column(
@@ -109,7 +109,7 @@ class _MyDetailDetailPreviewPageState extends State<MyDetailPreviewPage> {
                             ),
                           ),
                           Container(
-                            color: Colors.black,
+                            color: FColor.black,
                             height: 1,
                             width: 160.w,
                           )

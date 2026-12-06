@@ -66,7 +66,7 @@ class _SettingPacePage extends State<SettingPacePage> {
     final double maxY = _values.reduce(max) + 20;
 
     return Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: FColor.white,
         appBar: FAppBar(title: 'Steps'.tr),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,7 +82,7 @@ class _SettingPacePage extends State<SettingPacePage> {
                       BoxShadow(
                           blurRadius: 10,
                           offset: Offset.zero,
-                          color: Colors.black.withValues(alpha: 0))
+                          color: FColor.black.withValues(alpha: 0))
                     ]),
                 child: Center(
                   child: SizedBox(
@@ -113,7 +113,7 @@ class _SettingPacePage extends State<SettingPacePage> {
                               child: Center(
                                 child: Text(items[index],
                                     style:
-                                        FStyle.getBTS(12, color: Colors.white)),
+                                        FStyle.getBTS(12, color: FColor.white)),
                               ),
                             ),
                           );

@@ -50,7 +50,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                           width: 24,
                           fit: BoxFit.fitWidth,
                         ),
-                        color: Colors.white,
+                        color: FColor.white,
                         onPressed: () {
                           FRoute.push(FRoute.catLostPublish,
                               arguments: {"lost": ctrl.lostPetInfo.value});
@@ -88,13 +88,13 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
       margin: EdgeInsets.fromLTRB(20, 10, 20, 35),
       padding: EdgeInsets.only(left: 15, right: 15, top: 15, bottom: 30),
       decoration: BoxDecoration(
-          color: Colors.white,
+          color: FColor.white,
           borderRadius: BorderRadius.circular(20),
           boxShadow: <BoxShadow>[
             BoxShadow(
                 blurRadius: 10,
                 offset: Offset.zero,
-                color: Colors.black.withValues(alpha: 0.2))
+                color: FColor.black.withValues(alpha: 0.2))
           ]),
       child: Column(
         children: [
@@ -160,7 +160,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
               Text(
                 " ${ctrl.lostPetInfo.value.title ?? ""}",
                 style: FStyle.getBTS(18,
-                    color: Colors.black, fontWeight: FontWeight.bold),
+                    color: FColor.black, fontWeight: FontWeight.bold),
               ),
               // GestureDetector(
               //   child: Image.asset('assets/icons_v2.1/articleEdit.png',),
@@ -266,7 +266,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                   Text(
                     ctrl.lostPetInfo.value.name ?? "",
                     style: FStyle.getHTS(18,
-                        color: Colors.black, fontWeight: FontWeight.bold),
+                        color: FColor.black, fontWeight: FontWeight.bold),
                   ),
                   SizedBox(
                     height: 5,
@@ -436,7 +436,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                     height: 30,
                     width: 100,
                     child: Text("OK",
-                        style: FStyle.getBTS(12, color: Colors.white)),
+                        style: FStyle.getBTS(12, color: FColor.white)),
                   )),
             )
           ],
@@ -469,7 +469,7 @@ class _CatLostDetailPageState extends State<CatLostDetailPage> {
                     height: 30,
                     width: 100,
                     child: Text("Set",
-                        style: FStyle.getBTS(12, color: Colors.white)),
+                        style: FStyle.getBTS(12, color: FColor.white)),
                   )),
             )
           ],

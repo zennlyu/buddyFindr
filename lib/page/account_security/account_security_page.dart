@@ -18,7 +18,7 @@ class AccountSecurityPage extends StatelessWidget {
     return GetBuilder<AccountSecurityLogic>(
         init: AccountSecurityLogic(),
         builder: (ctrl) => Scaffold(
-              backgroundColor: Colors.white,
+              backgroundColor: FColor.white,
               appBar: FAppBar(title: 'Account Security'),
               body: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

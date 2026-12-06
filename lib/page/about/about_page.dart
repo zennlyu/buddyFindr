@@ -14,7 +14,7 @@ class AboutPage extends StatelessWidget {
         init: AboutLogic(),
         builder: (ctrl) => Scaffold(
               appBar: FAppBar(title: 'About'),
-              backgroundColor: Colors.white,
+              backgroundColor: FColor.white,
               body: Padding(
                 padding: EdgeInsets.only(left: 33.w, right: 25.w, top: 44.w),
                 child: Column(

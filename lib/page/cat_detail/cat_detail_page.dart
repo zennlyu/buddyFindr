@@ -33,7 +33,7 @@ class _CatDetailPageState extends State<CatDetailPage> {
     return GetBuilder<CatDetailLogic>(
         init: CatDetailLogic(),
         builder: (ctrl) => Scaffold(
-              backgroundColor: Colors.white,
+              backgroundColor: FColor.white,
               appBar: FAppBar(
                 title: "Cat Information",
               ),
@@ -204,7 +204,7 @@ class _CatDetailPageState extends State<CatDetailPage> {
                   child: Text(
                     "Spayed",
                     style: FStyle.getHTS(12,
-                        color: logic.spayed.value ? Colors.white : null),
+                        color: logic.spayed.value ? FColor.white : null),
                   ),
                 )),
           ),
@@ -244,7 +244,7 @@ class _CatDetailPageState extends State<CatDetailPage> {
                   child: Text(
                     "Male",
                     style: FStyle.getHTS(12,
-                        color: logic.gender.value == 1 ? Colors.white : null),
+                        color: logic.gender.value == 1 ? FColor.white : null),
                   ),
                 )),
           ),
@@ -271,7 +271,7 @@ class _CatDetailPageState extends State<CatDetailPage> {
                   child: Text(
                     "Female",
                     style: FStyle.getHTS(12,
-                        color: logic.gender.value == 2 ? Colors.white : null),
+                        color: logic.gender.value == 2 ? FColor.white : null),
                   ),
                 )),
           ),

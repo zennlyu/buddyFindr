@@ -46,7 +46,7 @@ class PopupWindow {
           margin: const EdgeInsets.symmetric(horizontal: 38),
           width: double.infinity,
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: FColor.white,
             borderRadius: BorderRadius.circular(20),
           ),
           height: 160,

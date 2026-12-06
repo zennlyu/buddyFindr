@@ -52,12 +52,12 @@ class _FindPage extends State<FindPage> {
     return GetBuilder<FindLogic>(
       init: FindLogic(),
       builder: (ctrl) => Scaffold(
-        backgroundColor: Colors.black,
+        backgroundColor: FColor.black,
         body: PetStore().isNotCollarPet(PetStore().defaultPetInfo.petId)
             ? Center(
                 child: Text(
                 "Please pair a Followcat\n device with your pet before\n you follow it.",
-                style: FStyle.getBTS(24, color: Colors.white),
+                style: FStyle.getBTS(24, color: FColor.white),
                 textAlign: TextAlign.center,
               ))
             : Obx(() => ((PetStore().defaultCollarInfo.online == true))

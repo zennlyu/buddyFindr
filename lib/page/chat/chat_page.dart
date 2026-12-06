@@ -231,7 +231,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
         //   ),
         // ],
       ),
-      backgroundColor: Colors.white,
+      backgroundColor: FColor.white,
       body: Column(
         // mainAxisSize: MainAxisSize.min,
         // crossAxisAlignment: CrossAxisAlignment.start,
@@ -260,7 +260,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
             child: BorderWidget(
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(20),
-                    color: Colors.white),
+                    color: FColor.white),
                 child: TextFormField(
                   focusNode: _focusNode,
                   textAlign: TextAlign.left,
@@ -362,7 +362,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
                     child: Text(
                       '${item.msg?.text ?? ''}',
                       textAlign: TextAlign.right,
-                      style: FStyle.getHTS(16.sp, color: Colors.black),
+                      style: FStyle.getHTS(16.sp, color: FColor.black),
                     ),
                   ),
                 ],
@@ -398,7 +398,7 @@ class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
                   child: Text(
                     '${item.msg?.text ?? ''}',
                     textAlign: TextAlign.left,
-                    style: FStyle.getHTS(16.sp, color: Colors.white),
+                    style: FStyle.getHTS(16.sp, color: FColor.white),
                   ),
                 ),
               ],

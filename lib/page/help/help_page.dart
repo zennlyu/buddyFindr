@@ -18,7 +18,7 @@ class HelpPage extends StatelessWidget {
               appBar: FAppBar(
                 title: "Q&A",
               ),
-              backgroundColor: Colors.white,
+              backgroundColor: FColor.white,
               body: Column(
                 children: [
                   SizedBox(height: 20),

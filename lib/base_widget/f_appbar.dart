@@ -9,7 +9,7 @@ class FAppBar extends StatefulWidget implements PreferredSizeWidget {
   /// 返回的动作，默认是返回，如果实现了要在方法里pop
   final VoidCallback? backAction;
 
-  /// 背景颜色，默认为 Colors.white
+  /// 背景颜色，默认为 FColor.white
   final Color? backgroundColor;
 
   /// 标题
@@ -129,7 +129,7 @@ class _NavBackItemState extends State<NavBackItem> {
                 width: 45,
                 height: 45,
               ),
-              color: Colors.white,
+              color: FColor.white,
               onPressed: () {
                 widget.backAction?.call();
               },
@@ -140,7 +140,7 @@ class _NavBackItemState extends State<NavBackItem> {
               widget.navTitle!,
               textAlign: TextAlign.center,
               style: FStyle.getHTS(18,
-                  color: Colors.black, fontWeight: FontWeight.bold),
+                  color: FColor.black, fontWeight: FontWeight.bold),
             ),
           ),
           Positioned(

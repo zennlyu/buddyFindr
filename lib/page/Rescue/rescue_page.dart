@@ -29,7 +29,7 @@ class _RescuePageState extends State<RescuePage> {
             appBar: FAppBar(
               title: "Rescue",
             ),
-            backgroundColor: Colors.white,
+            backgroundColor: FColor.white,
             body: Column(
               children: [
                 Container(
@@ -62,7 +62,7 @@ class _RescuePageState extends State<RescuePage> {
                               style: FStyle.getHTS(
                                 12,
                                 color: ctrl.currentType.value == RescueType.Mine
-                                    ? Colors.white
+                                    ? FColor.white
                                     : FColor.colorGrayB2B2B2,
                               ),
                             ),
@@ -87,7 +87,7 @@ class _RescuePageState extends State<RescuePage> {
                               style: FStyle.getHTS(12,
                                   color:
                                       ctrl.currentType.value == RescueType.Saved
-                                          ? Colors.white
+                                          ? FColor.white
                                           : FColor.colorGrayB2B2B2),
                             ),
                           ),
@@ -126,13 +126,13 @@ class _RescuePageState extends State<RescuePage> {
         padding: EdgeInsets.all(15),
         height: 100,
         decoration: BoxDecoration(
-            color: Colors.white,
+            color: FColor.white,
             borderRadius: BorderRadius.circular(20),
             boxShadow: <BoxShadow>[
               BoxShadow(
                   blurRadius: 10,
                   offset: Offset.zero,
-                  color: Colors.black.withValues(alpha: 0.2))
+                  color: FColor.black.withValues(alpha: 0.2))
             ]),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -155,7 +155,7 @@ class _RescuePageState extends State<RescuePage> {
               child: Text(
                 info.name!,
                 style: FStyle.getHTS(18,
-                    fontWeight: FontWeight.bold, color: Colors.black),
+                    fontWeight: FontWeight.bold, color: FColor.black),
               ),
             ),
             Column(
@@ -202,13 +202,13 @@ class _RescuePageState extends State<RescuePage> {
           padding: EdgeInsets.only(left: 15, top: 15, bottom: 15),
           height: 100,
           decoration: BoxDecoration(
-              color: Colors.white,
+              color: FColor.white,
               borderRadius: BorderRadius.circular(20),
               boxShadow: <BoxShadow>[
                 BoxShadow(
                     blurRadius: 10,
                     offset: Offset.zero,
-                    color: Colors.black.withValues(alpha: 0.2))
+                    color: FColor.black.withValues(alpha: 0.2))
               ]),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -235,7 +235,7 @@ class _RescuePageState extends State<RescuePage> {
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
                       style: FStyle.getHTS(18,
-                          color: Colors.black, fontWeight: FontWeight.bold),
+                          color: FColor.black, fontWeight: FontWeight.bold),
                     ),
                   ),
                   SizedBox(
@@ -296,7 +296,7 @@ class _RescuePageState extends State<RescuePage> {
                 },
                 child: Container(
                   alignment: Alignment.center,
-                  color: Colors.white,
+                  color: FColor.white,
                   padding: EdgeInsets.only(right: 10),
                   // height: 50,
                   child: FSvgImage(

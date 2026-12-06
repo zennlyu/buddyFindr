@@ -20,7 +20,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
     return GetBuilder<CreateAccountLogic>(
       init: CreateAccountLogic(),
       builder: (ctrl) => Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: FColor.white,
           appBar: FAppBar(),
           body: Stack(
             children: [

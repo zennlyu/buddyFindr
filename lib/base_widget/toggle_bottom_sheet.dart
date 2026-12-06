@@ -82,7 +82,7 @@ class _ToggleBottomSheetState extends State<ToggleBottomSheet> {
                   children: [
                     SizedBox(width: 51.w),
                     FSvgImage('assets/icons/setting/toggle_on_black_t.svg',
-                        width: 30.w, height: 30.w, color: Colors.black),
+                        width: 30.w, height: 30.w, color: FColor.black),
                     SizedBox(width: 18.w),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -129,7 +129,7 @@ class _ToggleBottomSheetState extends State<ToggleBottomSheet> {
                       'assets/icons/setting/toggle_off_black.svg',
                       width: 30.w,
                       height: 30.w,
-                      color: Colors.black,
+                      color: FColor.black,
                     ),
                     SizedBox(width: 18.w),
                     Column(
@@ -177,7 +177,7 @@ class _ToggleBottomSheetState extends State<ToggleBottomSheet> {
                       'assets/icons/setting/toggle_on_black_b.svg',
                       width: 30.w,
                       height: 30.w,
-                      color: Colors.black,
+                      color: FColor.black,
                     ),
                     SizedBox(width: 18.w),
                     Column(

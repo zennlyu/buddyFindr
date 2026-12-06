@@ -20,7 +20,7 @@ class AllCatInfoPage extends StatelessWidget {
     return GetBuilder<AllCatInfoLogic>(
         init: AllCatInfoLogic(),
         builder: (ctrl) => Scaffold(
-              backgroundColor: Colors.white,
+              backgroundColor: FColor.white,
               appBar: FAppBar(title: 'Cat information'.tr),
               body: Column(
                 children: [
@@ -90,7 +90,7 @@ class AllCatInfoPage extends StatelessWidget {
         child: Icon(
           Icons.add,
           size: 60,
-          color: Colors.white,
+          color: FColor.white,
         ),
       ),
     );

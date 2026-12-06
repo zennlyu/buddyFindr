@@ -28,7 +28,7 @@ class OtherCatDetailPage extends StatelessWidget {
     return GetBuilder<OtherCatDetailLogic>(
         init: OtherCatDetailLogic(),
         builder: (ctrl) => Scaffold(
-              backgroundColor: Colors.white,
+              backgroundColor: FColor.white,
               appBar: FAppBar(title: ctrl.petInfo.value.name ?? '', actions: [
                 IconButton(
                     onPressed: () {

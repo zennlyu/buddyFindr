@@ -84,7 +84,7 @@ class _DashBoardState extends State<DashBoard> {
                       left: 100, right: 100, bottom: 100, top: 30),
                   padding: EdgeInsets.only(top: 25, bottom: 25),
                   decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: FColor.white,
                       borderRadius: BorderRadius.circular((25)),
                       boxShadow: <BoxShadow>[
                         BoxShadow(

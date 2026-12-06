@@ -1,5 +1,6 @@
 import 'package:followcat/core/util/capture_modes.dart';
 import 'package:flutter/material.dart';
+import 'package:followcat/common/f_color.dart';
 
 class CameraButton extends StatefulWidget {
   final CaptureModes? captureMode;
@@ -102,7 +103,7 @@ class CameraButtonPainter extends CustomPainter {
       ..isAntiAlias = true;
     var radius = size.width / 2;
     var center = Offset(size.width / 2, size.height / 2);
-    bgPainter.color = Colors.white.withValues(alpha: .5);
+    bgPainter.color = FColor.white.withValues(alpha: .5);
     canvas.drawCircle(center, radius, bgPainter);
 
     if (this.captureMode == CaptureModes.VIDEO && this.isRecording == true) {
@@ -119,7 +120,7 @@ class CameraButtonPainter extends CustomPainter {
           bgPainter);
     } else {
       bgPainter.color =
-          captureMode == CaptureModes.PHOTO ? Colors.white : Colors.red;
+          captureMode == CaptureModes.PHOTO ? FColor.white : Colors.red;
       canvas.drawCircle(center, radius - 8, bgPainter);
     }
   }

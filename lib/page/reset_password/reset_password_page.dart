@@ -23,7 +23,7 @@ class _ResetPasswordPage extends State<ResetPasswordPage> {
     return GetBuilder<ResetPasswordLogic>(
       init: ResetPasswordLogic(),
       builder: (ctrl) => Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: FColor.white,
         appBar: FAppBar(
           title: 'Password',
         ),

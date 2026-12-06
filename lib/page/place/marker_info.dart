@@ -97,8 +97,8 @@ class _MarkerInfoState extends State<MarkerInfo> {
                         height: 60,
                         decoration: BoxDecoration(
                             color: isNotVisible
-                                ? Color(0xff6C7EF4)
-                                : Color(0xff6C7EF4),
+                                ? FColor.brandBlue
+                                : FColor.brandBlue,
                             borderRadius: BorderRadius.circular(100)),
                       ),
                     ),
@@ -150,7 +150,7 @@ class _MarkerInfoState extends State<MarkerInfo> {
                       : "Hello",
                   textAlign: TextAlign.center,
                   style: FStyle.getBTS(14,
-                      color: widget.isSelect ? Colors.white : Colors.black),
+                      color: widget.isSelect ? FColor.white : FColor.black),
                 )),
             Container(
               margin: EdgeInsets.only(bottom: 10),

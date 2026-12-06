@@ -22,7 +22,7 @@ class _ForgotPasswordPage extends State<ForgotPasswordPage> {
     return GetBuilder<ForgotPasswordLogic>(
       init: ForgotPasswordLogic(),
       builder: (ctrl) => Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: FColor.white,
         appBar: FAppBar(title: 'Set Password'.tr),
         body: SingleChildScrollView(
           child: Obx(() => Column(

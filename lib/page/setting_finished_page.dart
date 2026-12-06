@@ -14,7 +14,7 @@ class SettingFinishedPage extends StatelessWidget {
         child: Container(
             alignment: Alignment.center,
             child: Text('Thank you!\nNow let’s get \nstarted !'.tr,
-                style: FStyle.getBTS(36.sp, color: Colors.white),
+                style: FStyle.getBTS(36.sp, color: FColor.white),
                 textAlign: TextAlign.center)),
       ),
     );

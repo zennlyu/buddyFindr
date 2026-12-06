@@ -24,7 +24,7 @@ class _AccountEditPageState extends State<AccountEditPage> {
     return GetBuilder<AccountEditPageLogic>(
         init: AccountEditPageLogic(),
         builder: (ctrl) => Obx(() => Scaffold(
-            backgroundColor: Colors.white,
+            backgroundColor: FColor.white,
             appBar: FAppBar(
               title: ctrl.navTitle.value,
               // actions: [

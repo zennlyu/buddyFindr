@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:oktoast/oktoast.dart';
+import 'package:followcat/common/f_color.dart';
 
 class FTips {
   static void toast(String title,
@@ -14,7 +15,7 @@ class FTips {
       position: atBottom ? ToastPosition.bottom : ToastPosition.center,
       textStyle: const TextStyle(
           fontSize: 14,
-          color: Color(0xffffffff),
+          color: FColor.white,
           fontWeight: FontWeight.normal,
           decoration: TextDecoration.none),
       textPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
@@ -45,7 +46,7 @@ class FTips {
           color: Colors.red,
         ),
       ),
-      backgroundColor: Colors.black,
+      backgroundColor: FColor.black,
     );
   }
 }
@@ -58,10 +59,10 @@ class FLoading {
       ..loadingStyle = EasyLoadingStyle.dark
       ..indicatorSize = 45.0
       ..radius = 10.0
-      ..progressColor = Colors.white
-      ..backgroundColor = Colors.black
-      ..indicatorColor = Colors.white
-      ..textColor = Colors.white
+      ..progressColor = FColor.white
+      ..backgroundColor = FColor.black
+      ..indicatorColor = FColor.white
+      ..textColor = FColor.white
       ..maskColor = Colors.blue.withValues(alpha: 0.5)
       ..userInteractions = true
       ..dismissOnTap = false;

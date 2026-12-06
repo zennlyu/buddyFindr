@@ -342,7 +342,7 @@ class CatInfoPage extends StatelessWidget {
                   child: Text(
                     "Spayed",
                     style: FStyle.getHTS(12,
-                        color: logic.spayed.value ? Colors.white : null),
+                        color: logic.spayed.value ? FColor.white : null),
                   ),
                 )),
           ),
@@ -383,7 +383,7 @@ class CatInfoPage extends StatelessWidget {
                     "Male",
                     style: FStyle.getHTS(12,
                         color:
-                            logic.genderInt.value == 1 ? Colors.white : null),
+                            logic.genderInt.value == 1 ? FColor.white : null),
                   ),
                 )),
           ),
@@ -411,7 +411,7 @@ class CatInfoPage extends StatelessWidget {
                     "Female",
                     style: FStyle.getHTS(12,
                         color:
-                            logic.genderInt.value == 2 ? Colors.white : null),
+                            logic.genderInt.value == 2 ? FColor.white : null),
                   ),
                 )),
           ),

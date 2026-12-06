@@ -35,7 +35,7 @@ class _DeviceSoftwareVersionPageState extends State<DeviceSoftwareVersionPage> {
             appBar: FAppBar(
               title: 'Name',
             ),
-            backgroundColor: Colors.white,
+            backgroundColor: FColor.white,
             // appBar: FAppBar(title: 'Account Security'.tr),
             body: visible == false
                 ? Center(

@@ -141,7 +141,7 @@ class _SettingPage extends State<SettingPage> {
           Container(
             width: MediaQuery.of(context).size.width / 2,
             decoration: BoxDecoration(
-                color: Colors.white, // 背景色
+                color: FColor.white, // 背景色
                 borderRadius: BorderRadius.circular((30)),
                 boxShadow: [
                   BoxShadow(
@@ -301,7 +301,7 @@ class _SettingPage extends State<SettingPage> {
           children: [
             Container(
               decoration: BoxDecoration(
-                  color: Colors.white, // 背景色
+                  color: FColor.white, // 背景色
                   borderRadius: BorderRadius.circular((30)),
                   boxShadow: <BoxShadow>[
                     BoxShadow(

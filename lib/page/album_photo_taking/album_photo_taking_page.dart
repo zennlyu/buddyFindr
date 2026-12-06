@@ -63,13 +63,13 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
       onTap: () {},
       child: Container(
         height: 150,
-        color: Colors.black,
+        color: FColor.black,
         alignment: Alignment.center,
         padding: EdgeInsets.symmetric(horizontal: 15),
         child: Column(
           children: <Widget>[
             Text("Click the button",
-                style: FStyle.getHTS(18, color: Colors.white)),
+                style: FStyle.getHTS(18, color: FColor.white)),
             SizedBox(
               height: 20,
             ),
@@ -89,7 +89,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                             child: BallCirclePulseLoading(
                               ballStyle: BallStyle(
                                 size: 10,
-                                color: Colors.white,
+                                color: FColor.white,
                                 ballType: BallType.solid,
                               ),
                             ),
@@ -144,7 +144,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                           width: 20,
                           height: 20,
                           color:
-                              flash1 == 0 ? Colors.orangeAccent : Colors.white,
+                              flash1 == 0 ? Colors.orangeAccent : FColor.white,
                         )),
                     GestureDetector(
                       onTap: () {
@@ -157,7 +157,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                         "assets/icons/flash1_on.svg",
                         width: 20,
                         height: 20,
-                        color: flash1 == 1 ? Colors.orangeAccent : Colors.white,
+                        color: flash1 == 1 ? Colors.orangeAccent : FColor.white,
                       ),
                     ),
                     GestureDetector(
@@ -171,7 +171,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                         "assets/icons/flash_auto.svg",
                         width: 20,
                         height: 20,
-                        color: flash1 == 2 ? Colors.orangeAccent : Colors.white,
+                        color: flash1 == 2 ? Colors.orangeAccent : FColor.white,
                       ),
                     ),
                   ],
@@ -189,18 +189,18 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
     return GetBuilder<AlbumPhotoTakingLogic>(
         init: AlbumPhotoTakingLogic(),
         builder: (ctrl) => Scaffold(
-              backgroundColor: Colors.black,
+              backgroundColor: FColor.black,
               appBar: AppBar(
                 title: Text(
                   'Album',
-                  style: FStyle.getBTS(18, color: Colors.white),
+                  style: FStyle.getBTS(18, color: FColor.white),
                 ),
                 centerTitle: true,
-                backgroundColor: Colors.black,
+                backgroundColor: FColor.black,
               ),
               // FAppBar(
               //   title: "Camera",
-              //   backgroundColor: Colors.white,
+              //   backgroundColor: FColor.white,
               // ),
               body: Column(
                 children: [
@@ -208,7 +208,7 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                       ? Expanded(
                           child: FUtil.lengthOfList(albumLogic.picList) > 1
                               ? PhotoView(
-                                  // backgroundDecoration: BoxDecoration(color: Colors.white),
+                                  // backgroundDecoration: BoxDecoration(color: FColor.white),
                                   imageProvider: NetworkImage(
                                       FUtil.getUrl(ctrl.picInfo.value.path!)),
                                   // imageProvider: NetworkImage(FUtil.getUrl(ctrl.picList[ctrl.picList.length-1].path)),
@@ -232,11 +232,11 @@ class _AlbumPhotoTakingPageState extends State<AlbumPhotoTakingPage>
                                           ? "Start to take your first shot on Followcat"
                                           : "Photoing...",
                                       style: FStyle.getBTS(42,
-                                          color: Colors.white),
+                                          color: FColor.white),
                                       textAlign: TextAlign.center,
                                     )
                                   : PhotoView(
-                                      // backgroundDecoration: BoxDecoration(color: Colors.white),
+                                      // backgroundDecoration: BoxDecoration(color: FColor.white),
                                       imageProvider: NetworkImage(FUtil.getUrl(
                                           ctrl.picList.reversed
                                                   .toList()[0]

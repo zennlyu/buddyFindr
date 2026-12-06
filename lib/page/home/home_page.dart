@@ -99,7 +99,7 @@ class _HomePage extends State<HomePage> with SingleTickerProviderStateMixin {
                       child: Obx(() => Container(
                             height: 65,
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: FColor.white,
                               borderRadius: BorderRadius.only(
                                   topLeft: Radius.circular(20),
                                   topRight: Radius.circular(20)),

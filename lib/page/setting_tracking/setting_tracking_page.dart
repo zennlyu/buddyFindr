@@ -19,7 +19,7 @@ class _SettingTrackPage extends State<SettingTrackPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: FColor.white,
         appBar: FAppBar(title: 'Tracking Setting'.tr),
         body: Column(
           children: [

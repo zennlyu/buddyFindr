@@ -13,7 +13,7 @@ class TakePictureBottomSheet {
         AndroidUiSettings(
             toolbarTitle: 'Cropper',
             toolbarColor: FColor.colorBlue6C7EF4,
-            toolbarWidgetColor: Colors.white,
+            toolbarWidgetColor: FColor.white,
             hideBottomControls: true,
             initAspectRatio: CropAspectRatioPreset.square,
             lockAspectRatio: true),

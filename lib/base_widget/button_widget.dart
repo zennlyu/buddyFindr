@@ -53,7 +53,7 @@ class _ButtonWidgetState extends State<ButtonWidget> {
         child: widget.child ??
             Text(widget.title ?? "",
                 style:
-                    widget.style ?? FStyle.getBTS(18.sp, color: Colors.white)),
+                    widget.style ?? FStyle.getBTS(18.sp, color: FColor.white)),
       ),
     );
   }

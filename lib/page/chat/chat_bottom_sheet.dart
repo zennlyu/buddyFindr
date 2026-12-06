@@ -302,7 +302,7 @@ class _ChatBottomSheetState extends State<ChatBottomSheet> {
                         padding: EdgeInsets.symmetric(horizontal: 5.w),
                         alignment: Alignment.center,
                         child: Text("Send".tr,
-                            style: FStyle.getBTS(18.sp, color: Colors.white)),
+                            style: FStyle.getBTS(18.sp, color: FColor.white)),
                       ),
                     ),
                   ],

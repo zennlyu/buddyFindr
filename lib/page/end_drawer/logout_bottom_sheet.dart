@@ -50,8 +50,7 @@ class LogoutBottomSheet {
                       width: MediaQuery.of(context).size.width,
                       child: Text('Logout'.tr,
                           textAlign: TextAlign.center,
-                          style:
-                              FStyle.getHTS(16.sp, color: Color(0xff3333CC)))),
+                          style: FStyle.getHTS(16.sp, color: FColor.colorC))),
                 ),
                 GestureDetector(
                   onTap: () {
@@ -65,8 +64,7 @@ class LogoutBottomSheet {
                       width: MediaQuery.of(context).size.width,
                       child: Text('Creat a new account'.tr,
                           textAlign: TextAlign.center,
-                          style:
-                              FStyle.getHTS(16.sp, color: Color(0xff3333CC)))),
+                          style: FStyle.getHTS(16.sp, color: FColor.colorC))),
                 ),
               ],
             ),

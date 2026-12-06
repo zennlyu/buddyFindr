@@ -18,7 +18,7 @@ class _DeviceRenamePageState extends State<DeviceRenamePage> {
         appBar: FAppBar(
           title: 'Name',
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: FColor.white,
         // appBar: FAppBar(title: 'Account Security'.tr),
         body: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           SizedBox(

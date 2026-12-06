@@ -22,7 +22,7 @@ class _CreateAccountSetPwdPageState extends State<CreateAccountSetPwdPage> {
     return GetBuilder<LoginSetPwdLogic>(
       init: LoginSetPwdLogic(),
       builder: (ctrl) => Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: FColor.white,
           appBar: FAppBar(),
           body: Stack(
             children: [

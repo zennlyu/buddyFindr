@@ -35,7 +35,7 @@ class _CatFriendsDetailPageState extends State<CatFriendsDetailPage> {
         init: CatFriendsDetailLogic(),
         builder: (ctrl) => Scaffold(
             appBar: FAppBar(title: ctrl.petInfo.value.name),
-            backgroundColor: Colors.white,
+            backgroundColor: FColor.white,
             body: Obx(
               () => SingleChildScrollView(
                   child: Column(

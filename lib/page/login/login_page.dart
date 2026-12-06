@@ -233,7 +233,7 @@ class _LoginPage extends State<LoginPage> {
                                         style: FStyle.getHTS(12,
                                             color: ctrl.isPwdLogin.value
                                                 ? null
-                                                : Colors.white),
+                                                : FColor.white),
                                       ),
                                     )),
                               ),
@@ -260,7 +260,7 @@ class _LoginPage extends State<LoginPage> {
                                         "Password",
                                         style: FStyle.getHTS(12,
                                             color: ctrl.isPwdLogin.value
-                                                ? Colors.white
+                                                ? FColor.white
                                                 : null),
                                       ),
                                     )),
@@ -439,7 +439,7 @@ class _LoginPage extends State<LoginPage> {
                                 },
                                 child: Text("Forgot password?",
                                     style: FStyle.getBTS(12,
-                                        color: Colors.black,
+                                        color: FColor.black,
                                         decoration: TextDecoration.underline)),
                               )
                             : GestureDetector(
@@ -462,11 +462,11 @@ class _LoginPage extends State<LoginPage> {
                   text: TextSpan(children: [
                     TextSpan(
                         text: ' Don’t have an? account '.tr,
-                        style: FStyle.getBTS(12.sp, color: Colors.black)),
+                        style: FStyle.getBTS(12.sp, color: FColor.black)),
                     TextSpan(
                         text: 'Register.'.tr,
                         style: FStyle.getBTS(12.sp,
-                            color: Colors.black,
+                            color: FColor.black,
                             decoration: TextDecoration.underline),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {

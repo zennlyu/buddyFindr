@@ -37,7 +37,7 @@ class ImageDraw {
     final ui.PictureRecorder pictureRecorder = ui.PictureRecorder();
     final Canvas canvas = Canvas(pictureRecorder);
     final Paint paint1 = Paint()..color = hexColor!;
-    // final Paint paint2 = Paint()..color = Colors.white;
+    // final Paint paint2 = Paint()..color = FColor.white;
 
     canvas.drawCircle(Offset(size / 2, size / 2), size / 2.0, paint1);
     // canvas.drawCircle(Offset(size / 2, size / 2), size / 2.2, paint2);
@@ -47,7 +47,7 @@ class ImageDraw {
       TextPainter painter = TextPainter(textDirection: TextDirection.ltr);
       painter.text = TextSpan(
         text: "$text",
-        style: FStyle.getBTS(50, color: Colors.white),
+        style: FStyle.getBTS(50, color: FColor.white),
       );
       painter.layout();
       painter.paint(
@@ -59,7 +59,7 @@ class ImageDraw {
       TextPainter painter1 = TextPainter(textDirection: TextDirection.ltr);
       painter1.text = TextSpan(
         text: subTitle,
-        style: FStyle.getHTS(30, color: Colors.white),
+        style: FStyle.getHTS(30, color: FColor.white),
       );
       painter1.layout();
       painter1.paint(
@@ -81,7 +81,7 @@ class ImageDraw {
     final Radius radius = Radius.circular(size.width / 2);
     final Paint shadowPaint = Paint()..color = Colors.blue.withAlpha(100);
     final double shadowWidth = 15.0;
-    final Paint borderPaint = Paint()..color = Colors.white;
+    final Paint borderPaint = Paint()..color = FColor.white;
     final double borderWidth = 3.0;
     // Add shadow circle
     canvas.drawRRect(
@@ -181,7 +181,7 @@ class ImageDraw {
     TextPainter textPainter = TextPainter(textDirection: TextDirection.ltr);
     textPainter.text = TextSpan(
       text: status,
-      style: FStyle.getBTS(36, color: Colors.black),
+      style: FStyle.getBTS(36, color: FColor.black),
     );
     textPainter.layout();
     textPainter.paint(
@@ -222,7 +222,7 @@ class ImageDraw {
     //消息底部
     final Paint tagPaint = Paint()..color = FColor.colorYellowFAC63F;
     final double tagWidth = 40.0;
-    final Paint shadowPaint = Paint()..color = Colors.white;
+    final Paint shadowPaint = Paint()..color = FColor.white;
     final double shadowWidth = 15.0;
 
     final double imageOffset = shadowWidth;
@@ -255,7 +255,7 @@ class ImageDraw {
       TextPainter textPainter = TextPainter(textDirection: TextDirection.ltr);
       textPainter.text = TextSpan(
         text: status,
-        style: FStyle.getBTS(36, color: Colors.white),
+        style: FStyle.getBTS(36, color: FColor.white),
       );
       textPainter.layout();
       textPainter.paint(
@@ -302,7 +302,7 @@ class ImageDraw {
       ..color = status.isNotEmpty ? Colors.blue : Colors.transparent;
     final double tagWidth = 40.0;
 
-    final Paint shadowPaint = Paint()..color = Colors.white;
+    final Paint shadowPaint = Paint()..color = FColor.white;
     final double shadowWidth = 15.0;
 
     final double imageOffset = shadowWidth;
@@ -333,7 +333,7 @@ class ImageDraw {
     TextPainter textPainter = TextPainter(textDirection: TextDirection.ltr);
     textPainter.text = TextSpan(
       text: status,
-      style: TextStyle(fontSize: 35.0, color: Colors.white),
+      style: TextStyle(fontSize: 35.0, color: FColor.white),
     );
     textPainter.layout();
     textPainter.paint(canvas, Offset(0, tagWidth / 2 - textPainter.height / 2));

@@ -31,7 +31,7 @@ class _DelectedAccountPageState extends State<DelectedAccountPage> {
         margin: const EdgeInsets.symmetric(horizontal: 38),
         width: double.infinity,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: FColor.white,
           borderRadius: BorderRadius.circular(20),
         ),
         height: 180,
@@ -87,7 +87,7 @@ class _DelectedAccountPageState extends State<DelectedAccountPage> {
                           height: 30,
                           child: Text(
                             "No",
-                            style: FStyle.getBTS(12, color: Colors.white),
+                            style: FStyle.getBTS(12, color: FColor.white),
                           ))),
                 )
               ],
@@ -194,7 +194,7 @@ class _DelectedAccountPageState extends State<DelectedAccountPage> {
                           height: 30,
                           child: Text(
                             "Back",
-                            style: FStyle.getBTS(12, color: Colors.white),
+                            style: FStyle.getBTS(12, color: FColor.white),
                           ))),
                 )
               ],
@@ -233,7 +233,7 @@ class _DelectedAccountPageState extends State<DelectedAccountPage> {
                     height: 30,
                     child: Text(
                       "OK",
-                      style: FStyle.getBTS(12, color: Colors.white),
+                      style: FStyle.getBTS(12, color: FColor.white),
                     )))
           ],
         ));

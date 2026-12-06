@@ -219,7 +219,7 @@ class _LoginWelcomePageState extends State<LoginWelcomePage> {
             ),
             Text(
               title,
-              style: FStyle.getHTS(14, color: Colors.black),
+              style: FStyle.getHTS(14, color: FColor.black),
             )
           ],
         ),

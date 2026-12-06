@@ -14,7 +14,7 @@ class SetPetStateBottomSheet {
               margin: const EdgeInsets.symmetric(horizontal: 38),
               width: double.infinity,
               decoration: BoxDecoration(
-                  color: Colors.white, borderRadius: BorderRadius.circular(20)),
+                  color: FColor.white, borderRadius: BorderRadius.circular(20)),
               height: 180,
               child: SetPetState(callBack),
             ));
@@ -88,7 +88,7 @@ class SetPetState extends StatelessWidget {
                         height: 30,
                         width: 100,
                         child: Text("Cancel",
-                            style: FStyle.getBTS(12, color: Colors.white)),
+                            style: FStyle.getBTS(12, color: FColor.white)),
                       )),
                 ),
                 SizedBox(
@@ -106,7 +106,7 @@ class SetPetState extends StatelessWidget {
                         height: 30,
                         width: 100,
                         child: Text("Back",
-                            style: FStyle.getBTS(12, color: Colors.white)),
+                            style: FStyle.getBTS(12, color: FColor.white)),
                       )),
                 ),
               ],

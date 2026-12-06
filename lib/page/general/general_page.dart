@@ -16,7 +16,7 @@ class GeneralPage extends StatelessWidget {
     return GetBuilder<GeneralLogic>(
         init: GeneralLogic(),
         builder: (ctrl) => Scaffold(
-            backgroundColor: Colors.white,
+            backgroundColor: FColor.white,
             appBar: FAppBar(title: 'General'),
             body: Obx(
               () => SingleChildScrollView(

@@ -30,7 +30,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
         init: MyDetailPageLogic(),
         builder: (ctrl) => Scaffold(
             appBar: FAppBar(title: ctrl.petInfo.value.name),
-            backgroundColor: Colors.white,
+            backgroundColor: FColor.white,
             body: Obx(
               () => SingleChildScrollView(
                   child: Column(
@@ -112,7 +112,7 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                             ),
                           ),
                           Container(
-                            color: Colors.black,
+                            color: FColor.black,
                             height: 1,
                             width: 143.w,
                           )
@@ -287,13 +287,13 @@ class _MyDetailDetailPageState extends State<MyDetailPage> {
                       width: 20,
                       height: 20,
                       decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.5),
+                          color: FColor.black.withValues(alpha: 0.5),
                           borderRadius: BorderRadius.only(
                             topRight: Radius.circular(15),
                           )),
                       child: Icon(
                         CupertinoIcons.clear_thick,
-                        color: Colors.white,
+                        color: FColor.white,
                         size: 10,
                       ),
                     ),

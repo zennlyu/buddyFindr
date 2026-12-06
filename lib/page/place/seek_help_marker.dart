@@ -70,7 +70,7 @@ class _SeekHelpMarkerState extends State<SeekHelpMarker> {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(100),
                 child: Container(
-                  // color: Colors.black,
+                  // color: FColor.black,
                   width: 60,
                   height: 60,
                   child: image,
@@ -98,7 +98,7 @@ class _SeekHelpMarkerState extends State<SeekHelpMarker> {
                       ? "Rewards ${"\$" + FUtil.rewardShow(widget.info?.reward ?? 0)}"
                       : (widget.info?.title ?? ''),
                   textAlign: TextAlign.center,
-                  style: FStyle.getBTS(12, color: Colors.white),
+                  style: FStyle.getBTS(12, color: FColor.white),
                 )),
             Container(
               margin: EdgeInsets.only(bottom: 10),

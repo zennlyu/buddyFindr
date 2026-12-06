@@ -110,7 +110,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
   @override
   Widget build(BuildContext context) {
     return Obx(() => Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: FColor.white,
         appBar: FAppBar(
           title: "Publish Lost",
         ),
@@ -298,7 +298,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                             : "\$${FUtil.rewardShow(logic.reward.value)}",
                         style: FStyle.getHTS(12,
                             color: logic.reward.value > 0
-                                ? Colors.white
+                                ? FColor.white
                                 : FColor.colorGrayB2B2B2),
                       ),
                     ),
@@ -320,7 +320,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                         " Negotiable ",
                         style: FStyle.getHTS(12,
                             color: logic.reward.value == 0
-                                ? Colors.white
+                                ? FColor.white
                                 : FColor.colorGrayB2B2B2),
                       ),
                     ),
@@ -477,7 +477,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
               width: constraints.maxWidth,
               height: constraints.maxHeight,
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: FColor.white,
                 border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
                 borderRadius: BorderRadius.circular(15),
               ),
@@ -505,13 +505,13 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                       width: 20,
                       height: 20,
                       decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.5),
+                          color: FColor.black.withValues(alpha: 0.5),
                           borderRadius: BorderRadius.only(
                             topRight: Radius.circular(15),
                           )),
                       child: Icon(
                         CupertinoIcons.clear_thick,
-                        color: Colors.white,
+                        color: FColor.white,
                         size: 10,
                       ),
                     ),
@@ -590,7 +590,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                                                       : logic.lostPlace.value)
                                                   .startsWith('Please select'))
                                               ? Colors.grey
-                                              : Colors.black),
+                                              : FColor.black),
                                     ),
                                   )),
                         t == "Mobile"
@@ -733,7 +733,7 @@ class _CatLostPublishPage extends State<CatLostPublishPage> {
                     height: 30,
                     width: 100,
                     child: Text("OK",
-                        style: FStyle.getBTS(12, color: Colors.white)),
+                        style: FStyle.getBTS(12, color: FColor.white)),
                   )),
             ),
           ],

@@ -45,7 +45,7 @@ class _OfficialChatPageState extends State<OfficialChatPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: FAppBar(title: 'Followcat'),
-      backgroundColor: Colors.white,
+      backgroundColor: FColor.white,
       body: Column(
         // mainAxisSize: MainAxisSize.min,
         // crossAxisAlignment: CrossAxisAlignment.start,
@@ -68,7 +68,7 @@ class _OfficialChatPageState extends State<OfficialChatPage> {
           //   child: BorderWidget(
           //       decoration: BoxDecoration(
           //           borderRadius: BorderRadius.circular(20),
-          //           color: Colors.white),
+          //           color: FColor.white),
           //       child: TextFormField(
           //         textAlign: TextAlign.left,
           //         controller: controller,

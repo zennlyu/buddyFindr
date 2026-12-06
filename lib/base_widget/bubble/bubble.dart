@@ -43,7 +43,7 @@ class _BubbleState extends State<Bubble> {
           clipper:
               ChatBubbleClipper4(type: BubbleType.receiverBubble, radius: 3),
           child: Text(widget.text ?? '',
-              style: FStyle.getHTS(16.sp, color: Colors.black)),
+              style: FStyle.getHTS(16.sp, color: FColor.black)),
         );
       case FBubbleType.right:
         return ChatBubble(
@@ -74,15 +74,15 @@ class _BubbleState extends State<Bubble> {
               key: Key('${widget.text} chat'),
               textAlign: TextAlign.center,
               initialValue: widget.text ?? '',
-              style: TextStyle(color: Colors.white),
+              style: TextStyle(color: FColor.white),
               onChanged: widget.onChanged,
               decoration: InputDecoration(
                   border: UnderlineInputBorder(
-                      borderSide: BorderSide(color: Colors.white)),
+                      borderSide: BorderSide(color: FColor.white)),
                   focusedBorder: UnderlineInputBorder(
-                      borderSide: BorderSide(color: Colors.white)),
+                      borderSide: BorderSide(color: FColor.white)),
                   enabledBorder: UnderlineInputBorder(
-                      borderSide: BorderSide(color: Colors.white))),
+                      borderSide: BorderSide(color: FColor.white))),
             ),
           ),
         );

@@ -218,7 +218,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
     return GetBuilder<SettingStatusDefaultLogic>(
       init: SettingStatusDefaultLogic(),
       builder: (ctrl) => Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: FColor.white,
           body: RefreshIndicator(
             onRefresh: () async {
               Get.appUpdate();
@@ -313,7 +313,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                 width: 150,
                                 height: 150,
                                 decoration: BoxDecoration(
-                                    color: Colors.white, // 背景色
+                                    color: FColor.white, // 背景色
                                     borderRadius: BorderRadius.circular((18)),
                                     boxShadow: <BoxShadow>[
                                       BoxShadow(
@@ -451,7 +451,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                     width: 150,
                                     height: 150,
                                     decoration: BoxDecoration(
-                                        color: Colors.white, // 背景色
+                                        color: FColor.white, // 背景色
                                         borderRadius:
                                             BorderRadius.circular((18)),
                                         boxShadow: <BoxShadow>[
@@ -594,7 +594,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
-                                          color: Colors.white, // 背景色
+                                          color: FColor.white, // 背景色
                                           borderRadius:
                                               BorderRadius.circular((18)),
                                           boxShadow: <BoxShadow>[
@@ -650,7 +650,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                         width: 150,
                                         height: 150,
                                         decoration: BoxDecoration(
-                                            color: Colors.white, // 背景色
+                                            color: FColor.white, // 背景色
                                             borderRadius:
                                                 BorderRadius.circular((18)),
                                             boxShadow: <BoxShadow>[
@@ -802,7 +802,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
-                                          color: Colors.white, // 背景色
+                                          color: FColor.white, // 背景色
                                           borderRadius:
                                               BorderRadius.circular((18)),
                                           boxShadow: <BoxShadow>[
@@ -858,7 +858,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
-                                          color: Colors.white, // 背景色
+                                          color: FColor.white, // 背景色
                                           borderRadius:
                                               BorderRadius.circular((18)),
                                           boxShadow: <BoxShadow>[
@@ -967,7 +967,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
-                                          color: Colors.white, // 背景色
+                                          color: FColor.white, // 背景色
                                           borderRadius:
                                               BorderRadius.circular((18)),
                                           boxShadow: <BoxShadow>[
@@ -1030,7 +1030,7 @@ class _SettingStatusDefaultPageState extends State<SettingStatusDefaultPage> {
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
-                                          color: Colors.white, // 背景色
+                                          color: FColor.white, // 背景色
                                           borderRadius:
                                               BorderRadius.circular((18)),
                                           boxShadow: <BoxShadow>[

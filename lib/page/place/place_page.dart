@@ -422,7 +422,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                           textAlign: TextAlign.center,
                                           style: TextStyle(
                                               fontSize: 12,
-                                              color: Colors.white),
+                                              color: FColor.white),
                                         ),
                                       )),
                                   SizedBox(
@@ -448,7 +448,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                           textAlign: TextAlign.center,
                                           style: TextStyle(
                                               fontSize: 12,
-                                              color: Colors.white),
+                                              color: FColor.white),
                                         ),
                                       )),
                                   SizedBox(
@@ -474,7 +474,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                           textAlign: TextAlign.center,
                                           style: TextStyle(
                                               fontSize: 12,
-                                              color: Colors.white),
+                                              color: FColor.white),
                                         ),
                                       )),
                                 ],
@@ -513,7 +513,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                 ),
                                 Container(
                                   decoration: BoxDecoration(
-                                    color: Colors.white,
+                                    color: FColor.white,
                                     borderRadius: BorderRadius.circular(20),
                                   ),
                                   width: 40,
@@ -555,7 +555,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                                 Text(
                                   "Mating...",
                                   style: FStyle.getHTS(35,
-                                      color: Colors.white,
+                                      color: FColor.white,
                                       fontWeight: FontWeight.w800),
                                 )
                               ]),
@@ -703,13 +703,13 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
         width: MediaQuery.of(context).size.width - 46,
         height: 150,
         decoration: BoxDecoration(
-            color: Colors.white,
+            color: FColor.white,
             borderRadius: BorderRadius.circular(20),
             boxShadow: <BoxShadow>[
               BoxShadow(
                   blurRadius: 10,
                   offset: Offset.zero,
-                  color: Colors.black.withValues(alpha: 0.2))
+                  color: FColor.black.withValues(alpha: 0.2))
             ]),
         child: Column(
           children: [
@@ -746,7 +746,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                           Text(
                             ctrl.selectedPetInfo.value.name ?? "",
                             style: FStyle.getHTS(18,
-                                color: Colors.black,
+                                color: FColor.black,
                                 fontWeight: FontWeight.bold),
                           ),
                           SizedBox(
@@ -789,7 +789,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: FStyle.getHTS(18,
-                                  color: Colors.black,
+                                  color: FColor.black,
                                   fontWeight: FontWeight.bold),
                             ),
                           ),
@@ -871,7 +871,7 @@ class _PlacePage extends State<PlacePage> with TickerProviderStateMixin {
                             child: Center(
                               child: Text(
                                 "Edit Bubble",
-                                style: FStyle.getBTS(14, color: Colors.white),
+                                style: FStyle.getBTS(14, color: FColor.white),
                               ),
                             )),
                       ),

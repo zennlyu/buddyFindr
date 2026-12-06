@@ -46,7 +46,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
             appBar: FAppBar(
               title: "Friends",
             ),
-            backgroundColor: Colors.white,
+            backgroundColor: FColor.white,
             body: Obx(() => Column(
                   children: [
                     Container(
@@ -81,7 +81,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                                   style: FStyle.getHTS(12,
                                       color: ctrl.currentType.value ==
                                               FollowType.following
-                                          ? Colors.white
+                                          ? FColor.white
                                           : FColor.colorGrayB2B2B2),
                                 ),
                               ),
@@ -105,7 +105,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                                   style: FStyle.getHTS(12,
                                       color: ctrl.currentType.value ==
                                               FollowType.follower
-                                          ? Colors.white
+                                          ? FColor.white
                                           : FColor.colorGrayB2B2B2),
                                 ),
                               ),
@@ -142,13 +142,13 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
           padding: EdgeInsets.all(15),
           height: 100,
           decoration: BoxDecoration(
-              color: Colors.white,
+              color: FColor.white,
               borderRadius: BorderRadius.circular(20),
               boxShadow: <BoxShadow>[
                 BoxShadow(
                     blurRadius: 10,
                     offset: Offset.zero,
-                    color: Colors.black.withValues(alpha: 0.2))
+                    color: FColor.black.withValues(alpha: 0.2))
               ]),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
@@ -175,7 +175,7 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
                     Text(
                       item.name!,
                       style: FStyle.getHTS(18,
-                          color: Colors.black, fontWeight: FontWeight.bold),
+                          color: FColor.black, fontWeight: FontWeight.bold),
                     ),
                     SizedBox(
                       height: 3,

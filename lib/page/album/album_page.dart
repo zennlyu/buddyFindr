@@ -30,21 +30,21 @@ class _AlbumPageState extends State<AlbumPage> {
     return GetBuilder<AlbumLogic>(
         init: AlbumLogic(),
         builder: (ctrl) => Scaffold(
-              backgroundColor: Colors.black,
+              backgroundColor: FColor.black,
               appBar: AppBar(
                 title: Text(
                   'Album',
-                  style: FStyle.getBTS(18, color: Colors.white),
+                  style: FStyle.getBTS(18, color: FColor.white),
                 ),
                 centerTitle: true,
-                backgroundColor: Colors.black,
+                backgroundColor: FColor.black,
                 actions: [
                   IconButton(
                     onPressed: () {
                       FRoute.push(FRoute.albumPhotoTaking);
                     },
                     icon: FSvgImage('assets/icons/camera_shoot.svg',
-                        color: Colors.white),
+                        color: FColor.white),
                   ),
                   SizedBox(
                     width: 10,
@@ -62,7 +62,7 @@ class _AlbumPageState extends State<AlbumPage> {
                             FUtil.lengthOfList(ctrl.picList),
                             (index) => PhotoView(
                               backgroundDecoration:
-                                  BoxDecoration(color: Colors.black),
+                                  BoxDecoration(color: FColor.black),
                               imageProvider: NetworkImage(FUtil.getUrl(
                                   ctrl.picList.reversed.toList()[index].path ??
                                       '')),
@@ -109,7 +109,7 @@ class _AlbumPageState extends State<AlbumPage> {
                               child: IconButton(
                             icon: FSvgImage(
                               'assets/icons/download.svg',
-                              color: Colors.white,
+                              color: FColor.white,
                             ),
                             onPressed: () async {
                               AppLog.d('sss');
@@ -124,7 +124,7 @@ class _AlbumPageState extends State<AlbumPage> {
                               child: IconButton(
                             icon: FSvgImage(
                               'assets/icons/sync.svg',
-                              color: Colors.white,
+                              color: FColor.white,
                             ),
                             onPressed: () {
                               ctrl.controller.rotation =
@@ -135,7 +135,7 @@ class _AlbumPageState extends State<AlbumPage> {
                               child: IconButton(
                             icon: Icon(
                               Icons.delete,
-                              color: Colors.white,
+                              color: FColor.white,
                             ),
                             onPressed: () {
                               ctrl.delete(ctrl.index.value);

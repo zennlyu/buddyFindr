@@ -24,7 +24,7 @@ class SettingStatusPage extends StatelessWidget {
     return GetBuilder<SettingStatusLogic>(
         init: SettingStatusLogic(),
         builder: (ctrl) => Scaffold(
-              backgroundColor: Colors.white,
+              backgroundColor: FColor.white,
               appBar: FAppBar(title: 'Cat information'.tr),
               body: SingleChildScrollView(
                 child: Obx(() => Column(
@@ -42,7 +42,7 @@ class SettingStatusPage extends StatelessWidget {
                                 width: 150,
                                 height: 150,
                                 decoration: BoxDecoration(
-                                    color: Colors.white, // 背景色
+                                    color: FColor.white, // 背景色
                                     borderRadius: BorderRadius.circular((18)),
                                     boxShadow: <BoxShadow>[
                                       BoxShadow(
@@ -97,7 +97,7 @@ class SettingStatusPage extends StatelessWidget {
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
-                                          color: Colors.white, // 背景色
+                                          color: FColor.white, // 背景色
                                           borderRadius:
                                               BorderRadius.circular((18)),
                                           boxShadow: <BoxShadow>[
@@ -157,7 +157,7 @@ class SettingStatusPage extends StatelessWidget {
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
-                                          color: Colors.white, // 背景色
+                                          color: FColor.white, // 背景色
                                           borderRadius:
                                               BorderRadius.circular((18)),
                                           boxShadow: <BoxShadow>[
@@ -203,7 +203,7 @@ class SettingStatusPage extends StatelessWidget {
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
-                                          color: Colors.white, // 背景色
+                                          color: FColor.white, // 背景色
                                           borderRadius:
                                               BorderRadius.circular((18)),
                                           boxShadow: <BoxShadow>[
@@ -289,7 +289,7 @@ class SettingStatusPage extends StatelessWidget {
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
-                                          color: Colors.white, // 背景色
+                                          color: FColor.white, // 背景色
                                           borderRadius:
                                               BorderRadius.circular((18)),
                                           boxShadow: <BoxShadow>[
@@ -349,7 +349,7 @@ class SettingStatusPage extends StatelessWidget {
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
-                                          color: Colors.white, // 背景色
+                                          color: FColor.white, // 背景色
                                           borderRadius:
                                               BorderRadius.circular((18)),
                                           boxShadow: <BoxShadow>[
@@ -394,7 +394,7 @@ class SettingStatusPage extends StatelessWidget {
                                       width: 150,
                                       height: 150,
                                       decoration: BoxDecoration(
-                                          color: Colors.white, // 背景色
+                                          color: FColor.white, // 背景色
                                           borderRadius:
                                               BorderRadius.circular((18)),
                                           boxShadow: <BoxShadow>[

@@ -17,7 +17,7 @@ class SettingCollarPage extends StatelessWidget {
     return GetBuilder<SettingCollarLogic>(
         init: SettingCollarLogic(),
         builder: (ctrl) => Scaffold(
-            backgroundColor: Colors.white,
+            backgroundColor: FColor.white,
             appBar: FAppBar(
               title: 'Device Information',
             ),

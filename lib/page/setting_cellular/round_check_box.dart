@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:followcat/common/f_color.dart';
 
 ///Widget that draw a beautiful checkbox rounded. Provided with animation if wanted
 class RoundCheckBox extends StatefulWidget {
@@ -78,7 +79,7 @@ class _RoundCheckBoxState extends State<RoundCheckBox> {
     uncheckedColor = widget.uncheckedColor!;
     borderColor = widget.borderColor ?? Colors.grey;
     checkedWidget =
-        widget.checkedWidget ?? Icon(Icons.check, color: Colors.white);
+        widget.checkedWidget ?? Icon(Icons.check, color: FColor.white);
     uncheckedWidget = widget.uncheckedWidget ?? const SizedBox.shrink();
     super.initState();
   }
@@ -105,7 +106,7 @@ class _RoundCheckBoxState extends State<RoundCheckBox> {
     }
     if (checkedWidget != widget.checkedWidget) {
       checkedWidget =
-          widget.checkedWidget ?? Icon(Icons.check, color: Colors.white);
+          widget.checkedWidget ?? Icon(Icons.check, color: FColor.white);
     }
     if (uncheckedWidget != widget.uncheckedWidget) {
       uncheckedWidget = widget.uncheckedWidget ?? const SizedBox.shrink();

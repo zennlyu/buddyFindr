@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:followcat/compat/getx_shim.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'other_all_cat_info_logic.dart';
+import 'package:followcat/common/f_color.dart';
 
 class OtherAllCatInfoPage extends StatelessWidget {
   final logic = Get.put(OtherAllCatInfoLogic());
@@ -16,7 +17,7 @@ class OtherAllCatInfoPage extends StatelessWidget {
     return GetBuilder<OtherAllCatInfoLogic>(
         init: OtherAllCatInfoLogic(),
         builder: (ctrl) => Scaffold(
-              backgroundColor: Colors.white,
+              backgroundColor: FColor.white,
               appBar: FAppBar(title: 'Cat Information'.tr),
               body: Column(
                 children: [

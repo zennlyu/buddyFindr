@@ -43,7 +43,7 @@ class _StartMarkState extends State<StartMark> {
             alignment: AlignmentDirectional.center,
             child: CircleAvatar(
               radius: 12,
-              backgroundColor: Colors.white,
+              backgroundColor: FColor.white,
             ),
           ),
           Align(
@@ -119,14 +119,14 @@ class _StartMarkState extends State<StartMark> {
                     'assets/icons_v2.1/time.svg',
                     width: 10,
                     height: 10,
-                    color: isStyle ? Colors.white : FColor.colorBlue6C8AF4,
+                    color: isStyle ? FColor.white : FColor.colorBlue6C8AF4,
                   ),
                   Text(
                     widget.date!,
                     textAlign: TextAlign.center,
                     style: FStyle.getBTS(
                       12,
-                      color: isStyle ? Colors.white : FColor.colorBlue6C8AF4,
+                      color: isStyle ? FColor.white : FColor.colorBlue6C8AF4,
                     ),
                   )
                 ],
