@@ -431,6 +431,6 @@
 
 | 提交（followcat） | 内容 | 验证 |
 |---|---|---|
-| `3b00c98` | 删除 24 个 analyzer 标记的未使用局部变量/字段：配对页 5 个网络信息读取、登录页残留 Google/Firebase 字段、丢失宠物页 map controller/camera、image_draw 局部、marker 的 CollarInfo；删除只读版本号后直接返回的 `initPlatformState` 及调用 | analyze 0 errors；warnings 133→116 |
+| `3b00c98` | 删除 24 个 analyzer 标记的未使用局部变量/字段：配对页 5 个网络信息读取、登录页残留 Google/Firebase 字段、丢失宠物页 map controller/camera、image_draw 局部、marker 的 CollarInfo；删除只读版本号后直接返回的 `initPlatformState` 及调用 | analyze 0 errors；warnings 133→112 |
 
-**Round 27 结束基线**：App 222 文件、0 errors / **116 warnings** / 1,867 infos；arch 0；ui 524/123/0。
+**Round 27 结束基线**：App 222 文件、0 errors / **112 warnings** / 1,867 infos；arch 0；ui 524/123/0。

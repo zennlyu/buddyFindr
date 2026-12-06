@@ -77,7 +77,7 @@
 |---|---|---|---|
 | GOV-01 | done | Go 架构测试：禁止跨领域 import（白名单 secpass）、禁止 repo 引入 httpserver | `go test ./internal/arch`  **完成证据**：`internal/arch/arch_test.go` 四条规则；pkg 不得依赖 internal；repo 不得依赖 HTTP；handler 不得用 pgx。 |
 | GOV-02 | todo | Go deadcode 门禁（`golang.org/x/tools/cmd/deadcode`） | CI 无新增死代码 |
-| GOV-03 | doing | App analyzer 基线棘轮 | format/analyze/test/arch/ui_rules/api_path 全绿；warnings **116**、infos 1,867（起点 279/2,523） |
+| GOV-03 | doing | App analyzer 基线棘轮 | format/analyze/test/arch/ui_rules/api_path 全绿；warnings **112**、infos 1,867（起点 279/2,523） |
 | GOV-04 | todo | 文档数量上限：ARCHITECTURE/PROGRESS/TASK_POOL/ADR/history + 产品文档；禁止新增会话日志到根目录 | 根目录仅 README + LICENSE |
 
 ## 已完成（本轮及此前）
@@ -149,4 +149,4 @@
 | DONE-63 | 合并 94% 重复的 pairFirst 页面到 PairPage（nextRoute 参数），删除重复页+logic+路由 | followcat `a45ced4` |
 | DONE-64 | 4 个底部弹窗的 kumi popup chrome 统一到 `PopupWindow.showSheet` | followcat `6775478` |
 | DONE-65 | 白/黑/品牌蓝等重复色值收敛到 FColor token；裸色值 338→123 | followcat `3403ad3` |
-| DONE-66 | 删除未使用的局部变量/字段与死平台探测方法；warnings 133→116 | followcat `3b00c98` |
+| DONE-66 | 删除未使用的局部变量/字段与死平台探测方法；warnings 133→112 | followcat `3b00c98` |
