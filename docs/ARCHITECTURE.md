@@ -78,14 +78,17 @@ cmd/api ──▶ internal/<domain>/handler ──▶ service ──▶ reposito
 - `PathID`（数字路径参数）
 - `DecodeJSON`（解码 + `validator` 校验，统一 `VALIDATION_FAILED`）
 - `SignMiddleware`（FC-Sign HMAC-MD5，仅写请求）、`AuthMiddleware`、`CORSMiddleware`、`Logger/Recover/RequestID`
-- 领域包不得再各自实现上述任意一项（`tool/arch_check` 将强制）。
+- 领域包不得再各自实现上述任意一项（`internal/arch` 已强制）。
+
+唯一路由组装点是 `internal/app.NewRouter`；`cmd/api/main.go` 与 `test/api`
+共用它，`test/api/contract_test.go` 用 chi.Walk + OpenAPI 做双向 parity 棘轮。
 
 ## 4. App（`followcat/`）
 
 ### 4.1 分层（当前真实依赖，含违规）
 
 ```
-main.dart（全局 eventBus，37 个文件反向依赖）
+main.dart（入口；eventBus 已移到 core/event_bus.dart，入口不再被反向依赖）
   page/ (152 文件, 69% LOC) ──▶ network/ (101 边) ──▶ Dio/interceptors ──▶ 后端
         │                     └─▶ data/ (74 边)         │
         ├─▶ model/                                   composer (envelope 解包)
@@ -102,6 +105,7 @@ main.dart（全局 eventBus，37 个文件反向依赖）
 ### 4.2 状态与导航（短期现实）
 
 - 兼容层 `compat/getx_shim.dart` 自实现 GetX 语义（Rx/Obx/GetBuilder/路由）。
+- `tool/arch_check.dart` 在 CI 中强制分层规则（棘轮：12 条已知违规只减不增）。
 - `provider` 与 `go_router` 已在 `pubspec.yaml` 中声明，但**零引用**；`GetMaterialApp` 仍是入口。
 - 决策：保留 shim 作为过渡、逐步迁移到单一 `AppState` + go_router；不得新增 shim API。见 [ADR-0004](adr/0004-app-state-and-routing.md)。
 
@@ -166,3 +170,8 @@ PY
 - `internal/signature` 的第三份 FC-Sign 实现（已删；`SignMiddleware` 唯一）。
 - `pkg/postgres/queries/*.sql`（已删；无 sqlc 管线）。
 - 6 份 `decodeJSON`、5 份 `parseID`、4 份 `ctxUserID`（已删；统一到 `pkg/httpserver`）。
+- `pkg/ws/handler.go` 的第三套 WS 端点（已删）。
+- chat/notify 各自一份的 `Hub`/`Conn` 接口与 4 个 adapter（已删；`pkg/ws.HubAPI` 唯一）。
+- 根 `docker-compose.yml` 与根 `app-ci.yml`（已删；唯一 compose/CI 各自归位）。
+- App 中 37 个对 `main.dart` 的反向 import（已删；`core/event_bus.dart`）。
+- App 中 33 个零引用 Dart 文件、17 个未用依赖（已删）。

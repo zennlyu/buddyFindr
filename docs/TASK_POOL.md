@@ -27,31 +27,33 @@
 
 | ID | 状态 | 事项 | 证据 | 完成标准 |
 |---|---|---|---|---|
-| BE-01 | todo | 统一领域错误 → HTTP 映射（目前 4 种形态，未映射的 403/404 会变 500） | `pet/device mapErr`、`lostpet` 内联 if、`user` 内联 2 分支 | 领域错误使用 `httpserver.AppError` 哨兵；`RespondError` 一处映射；新增表驱动测试 |
+| BE-01 | done | 统一领域错误 → HTTP 映射（目前 4 种形态，未映射的 403/404 会变 500） | `pet/device mapErr`、`lostpet` 内联 if、`user` 内联 2 分支 | 领域错误使用 `httpserver.AppError` 哨兵；`RespondError` 一处映射；新增表驱动测试  **完成证据**：错误哨兵统一为 `*httpserver.AppError`；删除 pet/device/lostpet 的 mapErr 与 user/social/auth 的内联映射；无效验证码从 500 修正为契约允许的 400。 |
 | BE-02 | todo | 所有权校验下沉到 service（user 在 handler+service 各一份；pet/lostpet 在 service） | `user/handler.go`、`user/service.go` | handler 只传 requesterID；service 单测覆盖 403 |
-| BE-03 | todo | 提取唯一 router 组装点 `httpserver.BuildRouter(deps)`；`main` 与 `test/api/harness` 共用 | `main.go:156-198` ≡ `harness.go:180-207` | 删除 harness 的 mount 复制；集成测试覆盖真实组装 |
-| BE-04 | todo | 路由 ↔ OpenAPI 双向 parity 测试（机器强制） | 当前 10 缺失 / 3 未记录 | `go test ./internal/contract` 失败即 CI 红 |
-| BE-05 | todo | 删除 chat/notify 重复的 `Hub`/`Conn` 接口与 4 个 adapter | `chat/service.go` ≡ `notify/service.go`；`main.go` adapters | `Hub`/`Conn` 只存在于 `pkg/ws`；适配器归零 |
-| BE-06 | todo | 文件名与内容一致：`chat/repository.go`（实为 service 实现）、`auth/repository.go`（类型/错误/JWT） | — | `git mv` + 包内引用更新，无逻辑变化 |
+| BE-03 | done | 提取唯一 router 组装点 `httpserver.BuildRouter(deps)`；`main` 与 `test/api/harness` 共用 | `main.go:156-198` ≡ `harness.go:180-207` | 删除 harness 的 mount 复制；集成测试覆盖真实组装  **完成证据**：`internal/app.NewRouter` 成为唯一组装点，main 与 test harness 共用。 |
+| BE-04 | done | 路由 ↔ OpenAPI 双向 parity 测试（机器强制） | 当前 10 缺失 / 3 未记录 | `go test ./internal/contract` 失败即 CI 红  **完成证据**：`test/api/contract_test.go` 白名单棘轮；新增漂移或白名单过期都会红。 |
+| BE-05 | done | 删除 chat/notify 重复的 `Hub`/`Conn` 接口与 4 个 adapter | `chat/service.go` ≡ `notify/service.go`；`main.go` adapters | `Hub`/`Conn` 只存在于 `pkg/ws`；适配器归零  **完成证据**：`pkg/ws.HubAPI` + 类型别名；删除 4 个 adapter。 |
+| BE-06 | done | 文件名与内容一致：`chat/repository.go`（实为 service 实现）、`auth/repository.go`（类型/错误/JWT） | — | `git mv` + 包内引用更新，无逻辑变化  **完成证据**：`chat/repository.go → service_impl.go`；`auth/repository.go → types.go`。 |
 | BE-07 | todo | 统一分页（4 种协议）与时间戳（`TS string` vs int64） | `notify/chat/device/lostpet` | 一个 `Page` 类型 + 一个解析器；契约同步 |
 | BE-08 | todo | `/healthz` 增加 Postgres/Redis readiness 探针（区分 liveness/readiness） | `main.go` 常量 `{"status":"ok"}` | 依赖不可用时 readiness 503 |
 | BE-09 | todo | `config` 包改名（用户配置）避免与 `configapp` 混淆；同时统一 zone/breed/avatar 的薄读取模式 | — | 名称不歧义；模式一致 |
-| BE-10 | todo | 真实 SMS/FCM SDK 接入或明确标注 stub（当前 stub 在真实链路中静默成功） | `platform/aliyun_sms.go`、`platform.go` | 生产环境启动即报错或以 feature flag 显式禁用 |
+| BE-10 | todo | 真实 SMS/FCM SDK 接入或明确标注 stub（当前 stub 在真实链路中静默成功） | `platform/aliyun_sms.go`、`internal/notify/fcm.go` | 生产环境启动即报错或以 feature flag 显式禁用 |
+| BE-11 | blocked | `config` 用户不存在返回 500；契约未声明 404 | `config/repo_pg.go`、OpenAPI `/v1/conf/{userid}` | 先决定契约是否补 404，再统一错误 |
+| BE-12 | todo | 列表协议统一：4 种分页参数、`TS string` vs int64 | `notify/chat/device/lostpet` | 一个 `Page` 类型 + 一个解析器；契约同步 |
 
 ## P1 — App（可自主执行的部分）
 
 | ID | 状态 | 事项 | 证据 | 完成标准 |
 |---|---|---|---|---|
-| APP-03 | todo | 单一 token 写入路径：删除 `FService.addHeader/removeHeader`，只保留 `AuthInterceptor` | `user_data.dart:92,119`；`f_service.dart` | 登录/刷新/登出只经过拦截器；集成测试覆盖 401 刷新 |
+| APP-03 | done | 单一 token 写入路径：删除 `FService.addHeader/removeHeader`，只保留 `AuthInterceptor` | `user_data.dart:92,119`；`f_service.dart` | 登录/刷新/登出只经过拦截器；集成测试覆盖 401 刷新  **完成证据**：删除 `FService.addHeader/removeHeader`；logout 清空 session token；refresh 读 snake_case。 |
 | APP-04 | todo | 网络层返回 `Result<T>`，删除 `null as T`；把 11 处页面/组件内请求移入 logic | `f_composer.dart`；3 个 base_widget；8 个 page | 非空泛型不再抛 `_TypeError`；`base_widget` 中 `FComposer` 0 处 |
-| APP-05 | todo | 修复 `UserInfo` 序列化 key 不一致（`wifi` vs `wifis`）并加 round-trip 测试 | `model/user_info.dart` | 测试通过 |
-| APP-06 | todo | 删除 27 个零引用 Dart 文件（约 3500 LOC）与死路由 | `page/place/map.dart` 等 | `dart analyze` 无新增；引用图无入边 |
-| APP-07 | todo | 清理 pubspec：移除 7 个未用依赖、4 个 codegen 依赖；`blufi_plugin` 固定版本；二选一 toast/storage/carousel | `pubspec.yaml` | `flutter pub get` 通过；无 unused 依赖 |
+| APP-05 | done | 修复 `UserInfo` 序列化 key 不一致（`wifi` vs `wifis`）并加 round-trip 测试 | `model/user_info.dart` | 测试通过  **完成证据**：`UserInfo.toJson` 的 `wifi` → `wifis`；`UserToken` 兼容 snake_case。 |
+| APP-06 | done | 删除 27 个零引用 Dart 文件（约 3500 LOC）与死路由 | `page/place/map.dart` 等 | `dart analyze` 无新增；引用图无入边  **完成证据**：删除 27+6 个零引用文件（约 4.4k LOC）。 |
+| APP-07 | done | 清理 pubspec：移除 7 个未用依赖、4 个 codegen 依赖；`blufi_plugin` 固定版本；二选一 toast/storage/carousel | `pubspec.yaml` | `flutter pub get` 通过；无 unused 依赖  **完成证据**：删除 17 个未用依赖，补声明 http/path/path_provider，锁定 blufi_plugin。 |
 | APP-08 | todo | 设计系统收敛：裸色值/字号/间距迁到 token；统一 dialog/toast/loading | `f_color.dart`、`f_tips.dart` 等 | 新增 UI 检查脚本；禁止新增裸色值 |
 | APP-09 | todo | i18n：143 处 CJK 硬编码 + 用户可见拼写错误 | `lib/` | CI 脚本禁止 `language.dart` 外新增 CJK 字面量 |
 | APP-10 | todo | 修复 3 处泄漏的 `eventBus` 订阅（home_page 每次 build 重复订阅） | `home_page.dart:50-59` | 导航往返测试监听器数量不增长 |
 | APP-11 | todo | 拆分上帝对象 `UserData`/`BaseData` → `SessionStore/PetStore/CollarStore/AppEventBus` | 478 引用 / 76 文件 | 逐 store 迁移，最终删除旧类 |
-| APP-12 | todo | 架构规则脚本 `tool/arch_check.dart`（禁止 base_widget→network、model→data、main.dart 反向依赖） | — | 接入 app CI |
+| APP-12 | done | 架构规则脚本 `tool/arch_check.dart`（禁止 base_widget→network、model→data、main.dart 反向依赖） | — | 接入 app CI  **完成证据**：`tool/arch_check.dart` 棘轮（12 条已知违规），已接入 App CI。 |
 
 ## P1 — 仓库/基础设施
 
@@ -59,9 +61,9 @@
 |---|---|---|---|---|
 | INFRA-01 | todo | OpenAPI 契约 lint（redocly/spectral）+ operationId 唯一性 + 路由 parity | 现有 CI 只 `yaml.safe_load` | CI 在契约漂移时失败 |
 | INFRA-02 | todo | `StandardResponse` 在 OpenAPI 中建模（当前 0/79 operation 使用该 schema） | `api/openapi.yaml` | 每条 operation 响应引用信封 schema |
-| INFRA-03 | todo | 生产部署：指纹化镜像 tag、健康检查、迁移 job 顺序 | `deploy/docker-compose.yml` | `docker compose config` 可用；有 `.env` 引导说明 |
-| INFRA-04 | todo | Go CI 缓存 + `-race`；测试目录已入库（本轮完成） | `.github/workflows/backend-ci.yml` | CI 绿；缓存命中 |
-| INFRA-05 | todo | 明确 `api/openapi.yaml` 变更也必须触发 CI（当前 paths 只匹配 `ft-backend-go/**`） | `backend-ci.yml` | 契约变更触发校验 |
+| INFRA-03 | done | 生产部署：唯一 compose + 健康检查 + env 引导 | `deploy/docker-compose.yml` | 根重复 compose 已删；healthcheck 已在；**完成证据**：README/env 已按 deploy compose 重写 |
+| INFRA-04 | done | Go CI 缓存 + `-race`；测试目录已入库（本轮完成） | `.github/workflows/backend-ci.yml` | CI 绿；缓存命中  **完成证据**：setup-go cache；测试已入库；CI 现在真的执行 105 个集成测试。 |
+| INFRA-05 | done | 明确 `api/openapi.yaml` 变更也必须触发 CI（当前 paths 只匹配 `ft-backend-go/**`） | `backend-ci.yml` | 契约变更触发校验  **完成证据**：backend-ci paths 增加 `api/**` 与 contract lint。 |
 | INFRA-06 | todo | 仓库产物清理：`followcat/references/` 32MB 二进制（exe/dll/bin）移到外部存储或 LFS | `followcat` | clone 体积显著下降；文档保留说明 |
 | INFRA-07 | todo | Web 仓库清理（仅当决定不立即归档）：删除 `.DS_Store`×3、`.idea/`×5、二选一 lockfile | `followcat_web` | `git ls-files` 无 IDE/OS 文件 |
 
@@ -69,7 +71,7 @@
 
 | ID | 状态 | 事项 | 完成标准 |
 |---|---|---|---|
-| GOV-01 | todo | Go 架构测试：禁止跨领域 import（白名单 secpass）、禁止 repo 引入 httpserver | `go test ./internal/arch` |
+| GOV-01 | done | Go 架构测试：禁止跨领域 import（白名单 secpass）、禁止 repo 引入 httpserver | `go test ./internal/arch`  **完成证据**：`internal/arch/arch_test.go` 四条规则；pkg 不得依赖 internal；repo 不得依赖 HTTP；handler 不得用 pgx。 |
 | GOV-02 | todo | Go deadcode 门禁（`golang.org/x/tools/cmd/deadcode`） | CI 无新增死代码 |
 | GOV-03 | todo | App analyzer 基线棘轮：warnings 269 → 逐批下降；format 纳入 CI | CI 三门全绿 |
 | GOV-04 | todo | 文档数量上限：ARCHITECTURE/PROGRESS/TASK_POOL/ADR/history + 产品文档；禁止新增会话日志到根目录 | 根目录仅 README + LICENSE |
@@ -90,3 +92,13 @@
 | DONE-10 | 根 docker-compose 删除（唯一 compose 在 `ft-backend-go/deploy/`）；env 示例对齐 | 本轮 |
 | DONE-11 | 文档收敛：历史移到 `docs/history/`，硬件文档归位 `docs/hardware/`，建立本文件/ARCHITECTURE/PROGRESS/ADR | 本轮 |
 | DONE-12 | App CI 移入 App 仓库（正确触发路径 + 版本匹配）；根仓库删除永不触发的 app-ci | 本轮 |
+| DONE-13 | 唯一 router 组装点 + 路由↔OpenAPI 双向 parity 棘轮 | root `2418b7a` |
+| DONE-14 | 领域错误统一为 AppError；无效验证码 500→400；删除 3 套 mapErr | root `a5c0012`、`313417a` |
+| DONE-15 | WS Hub/Conn 契约唯一，删除 4 个 adapter；FCM adapter 归位 notify | root `d6fd8bd`、`01a8e44` |
+| DONE-16 | 可执行 Go 架构规则（跨域/分层/DB/HTTP） | root `01a8e44` |
+| DONE-17 | 契约 lint + 契约变更触发 CI + Go cache | root `6c807b6` |
+| DONE-18 | App token 契约（snake_case）+ 单一 Authorization 写入 | followcat `ec0e9e6` |
+| DONE-19 | 删除 27+6 个零引用 Dart 文件（约 4.4k LOC） | followcat `2574e33`、`a69e573` |
+| DONE-20 | 依赖清理：删 17 个未用包、补 3 个隐藏依赖、锁定 blufi | followcat `ffb33c9` |
+| DONE-21 | `eventBus` 去 main.dart 环（37 文件）；`tool/arch_check.dart` 棘轮 | followcat `a69e573` |
+| DONE-22 | 全量 dart format + CI 强制格式 | followcat `977c17b` |

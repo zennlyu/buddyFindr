@@ -6,8 +6,9 @@
 ## 背景
 
 上一个迁移声称“彻底移除 GetX，采用 provider + go_router”，但事实是：
-`provider`/`go_router` **零引用**，App 使用 881 行自研 `compat/getx_shim.dart`，
-151 个文件导入；全局 registry 有 57 个 `Get.put` 但只有 9 个 `Get.delete`。
+`provider`/`go_router` 曾声明但**零引用**（治理时已从 pubspec 移除，待迁移时再加回），
+App 使用自研 `compat/getx_shim.dart`，151 个文件导入；全局 registry 有 57 个
+`Get.put` 但只有 9 个 `Get.delete`。
 同时 `UserData`/`BaseData` 是上帝对象（478 处引用/76 个文件）。
 
 短期必须先保证 App 能启动（已完成），再收敛状态与路由，不能继续叠加第三套方案。

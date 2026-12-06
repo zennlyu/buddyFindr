@@ -1,88 +1,124 @@
 # FurTrax 治理进度
 
 > 只记录**已发生**的事：日期、范围、证据、提交。计划与待办在 [`TASK_POOL.md`](TASK_POOL.md)。
-> 格式：每轮一节；提交哈希属于对应仓库（root / followcat）。
+> 提交哈希属于对应仓库（root / followcat）。
 
 ---
 
 ## Round 1 — 2026-12-06 · 技术评估 + 第一批收敛
 
-### 审计结论（摘要）
+### 审计结论（四个并行只读审计）
 
-四个并行只读审计（后端 / App / 仓库与契约 / legacy Web）得出的事实：
-
-**仓库层面**
-- 产品实际由 **3 个独立 git 仓库** 组成；`followcat/`（570MB）与 `followcat_web/` 完全不被根仓库跟踪。根仓库 231 个文件里没有一行 App 代码。根 `app-ci.yml` 的触发路径永远不存在 → App CI 从未运行。
-- 根 `.gitignore` 是 Java 时代遗留，`test/` 规则导致 `ft-backend-go/test/api`（105 个 HTTP 集成测试）从未入库，CI 静默不跑。
+**仓库/契约**
+- 产品实际由 **3 个独立 git 仓库** 组成；`followcat/`（570MB）与 `followcat_web/`
+  完全不被根仓库跟踪。根仓库 231 个文件里没有一行 App 代码；根 `app-ci.yml`
+  的触发路径永远不存在 → App CI 从未运行过。
+- 根 `.gitignore` 是 Java 时代遗留，`test/` 规则使 `ft-backend-go/test/api`
+  （105 个 HTTP 集成测试）从未入库，CI 静默不跑。
 - `ft-backend-go/api` 是 17.6MB 编译产物，被提交进仓库。
-- 三份过期/矛盾文档（`PROJECT_REVIEW`、`REFACTOR_SUMMARY`、`EXECUTION_STATE`）仍被当作权威引用。
+- 根 `docker-compose.yml` 使用无 PostGIS 的 PG14，并挂载不存在的 `scripts/init.sql`；
+  与 `deploy/docker-compose.yml`（PostGIS 16 + healthcheck）互相矛盾。
+- 三份过期/矛盾文档（`PROJECT_REVIEW`、`REFACTOR_SUMMARY`、`EXECUTION_STATE`）仍被当作权威；
+  OpenAPI 的 `externalDocs.url` 指向不存在的 org。
 
-**后端层面**
+**后端**
 - `go build/vet/test` 实际可通过（13 包），但 `gofmt` 6 个文件失败 → CI lint 恒红。
-- 模板化重复：7×`decodeJSON`、5×`parseID`、4×`ctxUserID`、4 种错误映射形态、3 套 repo 实现（pgx/noop/test）、2 套 router/server 组装、3 份 FC-Sign、2 套 WS Hub 接口。
-- 死代码约 750 LOC（`server.go`、`pkg/ws/handler.go`、`noop_stubs.go`、`internal/signature`、未使用的 `queries/*.sql`）。
+- 模板化重复：7×`decodeJSON`、5×`parseID`、4×`ctxUserID`、4 种错误映射形态、
+  2 套 router/server 组装、3 份 FC-Sign、2 套 WS Hub 接口、3 套 repo 实现。
+- 死代码约 750 LOC（`server.go`、`pkg/ws/handler.go`、`noop_stubs.go`、
+  `internal/signature`、无 sqlc 管线的 `queries/*.sql`）。
 - CORS 配置被解析但从未生效（唯一实现位于从未调用的 `NewServer`）。
-- 契约漂移：10 个 operation 有契约无实现（整个 tag 家族 + email 登录）；3 条线上路由无契约；`/v1/lost/{tag_id}` vs `{pet_id}` 参数语义不一致。
+- 契约漂移：10 个 operation 有契约无实现（tag 家族 + email 登录）；3 条线上路由无契约。
 
-**App 层面**
+**App**
 - `dart analyze` 恰为 **0 errors**，但 App **无法启动**：
-  - `compat/getx_shim.dart` 的 `class Get` 每个静态方法都调用同名顶层函数 → 自递归；248 处调用会栈溢出。
+  - `compat/getx_shim.dart` 的 `class Get` 每个静态方法调用同名顶层函数 → 自递归；
+    248 处调用会栈溢出。
   - 6 个全局单例是 `static late` 且从未赋值；`main.dart:40` 直接 `LateInitializationError`。
   - `FLoading.show()` 首行 `return;`；87 处 loading 永久不可见。
-  - WS 握手路径 `timer.cancel()` 于未初始化的 `late Timer`，且随后 `timer = null!`。
-- 文档声称 “GetX 已彻底移除 / provider+go_router 已采用”，实际 `provider`/`go_router` **零引用**，仍在用 881 行自研 shim。
-- 27 个零引用 Dart 文件（约 3500 LOC）；114 对近似重复页面；`UserInfo.toJson/fromJson` 字段名不一致。
+  - WS 握手 `timer.cancel()` 于未初始化的 `late Timer`，随后 `timer = null!`。
+- 文档声称 “GetX 已彻底移除 / provider+go_router 已采用”，实际零引用；
+  仍在用 881 行自研 shim。
+- `UserToken` 读取 camelCase，而契约/后端是 snake_case → 真实登录 token 恒为 null。
+- 27 个零引用 Dart 文件（约 3500 LOC）；37 个文件为了 `eventBus` 反向 import `main.dart`。
 
 **Legacy Web**
-- 9/18 端点对应的后端已不存在（整个吊牌域未实现）；FC-Sign 写死为 `'666'` → 当前后端会拒绝所有写请求；token 字段名与契约不符。
-- 3 套 UI 框架、3 套地图实现（各只用 1 套）、1 个重复视图对、2 个矛盾 lockfile。
-- 结论：**不现代化**，建议归档只读（待决策）。
+- 9/18 端点对应后端已不存在；FC-Sign 写死 `'666'`；token 字段名不符；
+  3 套 UI 框架、3 套地图实现、2 个矛盾 lockfile；0 测试、0 CI。
+- 结论：不现代化，建议归档（ADR-0005，待决策）。
 
-### 本轮完成
+### 本轮提交 — root 仓库（15 个有效改进）
 
-**root 仓库**
 | 提交 | 内容 | 验证 |
 |---|---|---|
-| `44c9e18` | gofmt 修复（CI lint 基线） | `gofmt -l .` 无输出；`go build/vet/test` 通过 |
-| `e0f0ca1` | 删除未使用的平行 HTTP server 组装（129 LOC） | 全仓无 `NewServer/Run/Deps/RouteMounter` 调用 |
-| `b8722d9` | 请求解码/身份/路径参数统一到 `pkg/httpserver`（-203 LOC） | 13 包测试通过；6 个纯重复 `dto.go` + `user/errors.go` 删除 |
-| `16a22db` | 删除第三套 WS 端点 `/v1/ws`（118 LOC） | 无调用方；测试通过 |
-| `1e530b5` | 入库 105 个集成测试；移除 17MB 二进制；重写根 `.gitignore` | `git ls-files ft-backend-go/test` = 8 个文件 |
-| `ea2d37c` | WS/notify 身份统一 + notify 走标准信封；测试密钥去除生产 secret | `go test ./...` 14 包通过（含 `pkg/httpserver`） |
-| `88e9b8d` | CORS 从配置真正接线 + 表驱动测试 | `go test ./pkg/httpserver` 通过 |
-| `e16c2f0` | 删除死包/死符号（-643 LOC）；`UPLOAD_BASE_URL` 生效 | 14 包测试通过 |
-| 本轮 | 删除根 `docker-compose.yml`（坏配置）；`.env.example` 对齐；根 `app-ci.yml` 删除；文档重组 | 见文末验证 |
+| `44c9e18` | gofmt 修复（CI lint 基线） | `gofmt -l .` 空 |
+| `e0f0ca1` | 删除未使用的平行 HTTP server 组装（129 LOC） | 无调用方 |
+| `b8722d9` | 解码/身份/路径参数统一到 `pkg/httpserver`（-203 LOC） | 13 包测试通过 |
+| `16a22db` | 删除第三套 WS 端点 `/v1/ws`（118 LOC） | 无调用方 |
+| `1e530b5` | 入库 105 个集成测试；移除 17MB 二进制；重写根 `.gitignore` | `git ls-files ft-backend-go/test` = 8 |
+| `ea2d37c` | WS/notify 身份与信封统一；测试密钥去除生产 secret | 14 包通过 |
+| `88e9b8d` | CORS 从配置真正接线 + 表驱动测试 | `pkg/httpserver` 通过 |
+| `e16c2f0` | 删除死包/死符号（-643 LOC）；`UPLOAD_BASE_URL` 生效 | 14 包通过 |
+| `98cbb56` | 文档 SSOT；删除坏 compose/app-ci；env 对齐；README 重写 | 链接检查 |
+| `2418b7a` | **唯一 router 组装** + 路由↔OpenAPI 双向 parity 测试（棘轮） | `TestRouteContractParity` 通过 |
+| `a5c0012` | pet/device/lostpet 领域错误 → 单一 AppError 映射 | 14 包通过 |
+| `313417a` | user/social/auth 错误语义统一；无效验证码不再 500 | 14 包通过 |
+| `d6fd8bd` | WS `Hub`/`Conn` 契约唯一；删除 4 个 adapter | 14 包通过 |
+| `125e1ce` | 文件名与内容一致（chat/service_impl.go、auth/types.go） | 14 包通过 |
+| `01a8e44` | **可执行架构规则**（跨域/分层/DB/HTTP 四条）+ FCM adapter 归位 | `internal/arch` 通过 |
+| `6c807b6` | 契约变更触发 CI + 结构化 contract lint + Go cache | workflow YAML 校验 |
 
-**followcat 仓库**
+### 本轮提交 — followcat 仓库（9 个有效改进）
+
 | 提交 | 内容 | 验证 |
 |---|---|---|
-| `6d36d29` | App 可启动：Get facade 递归、6 单例懒初始化、FLoading、Timer、凭据常量 | `dart analyze` 0 errors（269 warnings，较基线 -10） |
-| `d6a60f2` | 泄漏 secret 文档替换为 REDACTED；删除重复 `.gitignore.staged` 与 `pubspec.target.yaml`；新增 app CI | `grep` 泄漏值 0 命中 |
+| `6d36d29` | **App 可启动**：Get facade 递归、6 单例、FLoading、Timer、凭据常量 | analyze 0 errors |
+| `d6a60f2` | 泄漏 secret 替换为 REDACTED；删除重复 `.gitignore.staged`/`pubspec.target.yaml` | 泄漏值 0 命中 |
+| `ca5a3d0` | App CI 移入 App 仓库（正确路径 + Flutter 3.44.8 + 缓存） | YAML 校验 |
+| `ec0e9e6` | **token 契约修复**（snake_case）+ 单一 Authorization 写入路径 | analyze 0 errors |
+| `2574e33` | 删除 27 个零引用 Dart 文件（~3.7k LOC） | import 图验证 |
+| `ffb33c9` | 清理 17 个未用依赖；声明 http/path/path_provider；锁定 blufi | `dart pub get` 解析成功 |
+| `a69e573` | `eventBus` 独立文件，打破 main.dart 37 文件环；新增 `tool/arch_check.dart` | arch_check OK |
+| `977c17b` | 全量 `dart format`（162 文件）+ CI 强制格式 | format 检查通过 |
 
-### 数字基线（后续棘轮）
+### 最终基线（下一轮棘轮起点）
 
-| 指标 | Round 1 结束 |
+| 指标 | 数值 |
 |---|---|
-| 后端生产代码 | ~8,500 → ~7,900 LOC（删除约 750） |
-| 后端测试 | 14 个包全部通过（CGO_ENABLED=0；含 105 HTTP 集成测试） |
-| `gofmt -l .` | 0 |
-| App `dart analyze` | 0 errors / 269 warnings / 2,520 infos |
-| 根仓库跟踪文件 | 245（含新增 docs） |
-| App 跟踪文件 | 972 |
-| OpenAPI | 70 paths / 79 operations / 121 schemas（与代码仍漂移，见 API-01..03） |
+| 后端生产代码（不含 test/api 支撑） | ≈7,700 LOC（本轮删除 ≈750） |
+| 后端测试 | **15 个包全部通过**（含 105 HTTP 集成 + 4 条架构规则） |
+| `gofmt -l .` / `go vet` | 0 / 0 |
+| App `dart analyze` | **0 errors** / 246 warnings / 2,285 infos（起点 279/2,523） |
+| App 文件 / LOC | 212 文件（起点 244）/ 35,807 LOC（起点 40,259） |
+| App 架构检查 | `tool/arch_check.dart` OK，12 条已知违规（只减不增） |
+| 根仓库跟踪文件 | 235（含 docs/scripts/tests） |
+| OpenAPI | 70 paths / **79 operations** / **121 schemas** / 79 唯一 operationId |
+| 已知契约漂移 | 10 operation 有契约无实现；1 条线上路由无契约（已进入 parity 棘轮） |
 
-### 未完成 / 下一轮优先
+### 仍然阻塞（需要用户/产品决策）
 
-1. `BE-01` 错误映射统一（4 种形态 → 1 个 `RespondError` 映射）。
-2. `BE-03/BE-04` router 单一组装点 + 路由↔OpenAPI parity 测试（把契约漂移变成 CI 红灯）。
-3. `APP-03` token 单写路径（删除 `FService.addHeader/removeHeader`）。
-4. `APP-06` 删除 27 个零引用 Dart 文件（需先跑引用图确认）。
-5. `INFRA-01/02` OpenAPI lint + StandardResponse 建模。
-6. 三个 blocked 决策：`REPO-01`、`API-01`、`WEB-01`（不阻塞其他工作）。
+1. `SEC-01` 轮换 FC-Sign secret + 清理 3 个仓库历史（不可逆）。
+2. `REPO-01` 三仓库拓扑：建议 subtree 合并为真正 monorepo。
+3. `API-01` tag/email 家族：补实现还是从契约删除。
+4. `WEB-01` legacy Vue 应用：建议归档只读。
+5. `APP-02` 重复页面 canonical 版本（本轮已删除未被路由的副本，
+   仍保留被路由的近似实现）。
+6. `APP-01/ADR-0004` App 状态管理终局（AppState + go_router）。
+
+### 下一轮优先
+
+1. `BE-07` 分页/时间戳协议统一（4 种分页、2 种 TS）。
+2. `BE-08` `/healthz` readiness（Postgres/Redis）。
+3. `APP-04` 网络层 `Result<T>`，删除 `null as T`；页面/组件内请求下沉。
+4. `APP-09` i18n 硬编码清理 + `eventBus` 泄漏订阅修复（APP-10）。
+5. `INFRA-01/02` OpenAPI 响应信封建模 + 完整 lint。
+6. 依赖用户决策的 6 项（不阻塞其他工作）。
 
 ### 环境说明
 
 - 沙箱内 `flutter` wrapper 因写入 SDK cache 被拒绝而不可用；使用
-  `/Users/zenn/Public/flutter/bin/cache/dart-sdk/bin/dart analyze` 直接分析。
+  `/Users/zenn/Public/flutter/bin/cache/dart-sdk/bin/dart` 直接分析/格式化。
 - 沙箱内 Go 测试需 `CGO_ENABLED=0`，否则 dyld 在临时目录执行测试二进制失败。
-- 所有治理提交位于隔离 worktree：`/Users/zenn/Desktop/side.project/.worktrees/{furtrax,followcat}-governance`。
+- 治理提交位于隔离 worktree：
+  `/Users/zenn/Desktop/side.project/.worktrees/{furtrax,followcat}-governance`。
+- 主工作树未被修改；baseline 提交 `fc695a5` / `a3fcb8e` 记录了治理开始时的未提交状态。
