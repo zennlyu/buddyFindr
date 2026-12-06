@@ -44,6 +44,9 @@ jobs:
       - name: Reachability from main.dart
         run: dart run tool/reachable_check.dart
 
+      - name: GetX shim may only shrink
+        run: dart run tool/shim_ratchet.dart
+
       - name: UI text and color ratchets
         run: dart run tool/ui_rules.dart
 
