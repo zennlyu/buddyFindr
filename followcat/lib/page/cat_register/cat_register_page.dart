@@ -5,6 +5,7 @@ import 'package:followcat/page/cat_register/cat_register_logic.dart';
 import 'package:followcat/util/f_route.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:followcat/compat/getx_shim.dart';
 
@@ -16,23 +17,30 @@ class CatRegisterPage extends StatefulWidget {
 }
 
 class _CatRegisterPage extends State<CatRegisterPage> {
-  // final logic = Get.put(CatRegisterLogic());
+  final CatRegisterLogic logic = CatRegisterLogic();
 
   TapGestureRecognizer recognizerSkip = TapGestureRecognizer();
 
   @override
   void initState() {
+    logic.start();
     recognizerSkip.onTap = () {
-      FRoute.push(FRoute.home);
+      context.push(FRoute.home);
     };
     super.initState();
   }
 
   @override
+  void dispose() {
+    logic.close();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return GetBuilder<CatRegisterLogic>(
-        init: CatRegisterLogic(),
-        builder: (ctrl) => Scaffold(
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
               body: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -47,14 +55,14 @@ class _CatRegisterPage extends State<CatRegisterPage> {
                   ),
                   GestureDetector(
                       onTap: () {
-                        ctrl.changPetType();
+                        logic.changPetType();
                       },
                       child: Center(
                           child: Obx(
                         () => Text(
                           'Cat'.tr,
                           style: FStyle.getBTS(96.sp,
-                              color: ctrl.petCatType.value
+                              color: logic.petCatType.value
                                   ? FColor.textClick
                                   : FColor.colorGrayEBECFA),
                         ),
@@ -70,14 +78,14 @@ class _CatRegisterPage extends State<CatRegisterPage> {
                   ),
                   GestureDetector(
                       onTap: () {
-                        ctrl.changPetType();
+                        logic.changPetType();
                       },
                       child: Center(
                           child: Obx(
                         () => Text(
                           'Dog'.tr,
                           style: FStyle.getBTS(96.sp,
-                              color: ctrl.petCatType.value
+                              color: logic.petCatType.value
                                   ? FColor.colorGrayEBECFA
                                   : FColor.textClick),
                         ),
@@ -93,7 +101,7 @@ class _CatRegisterPage extends State<CatRegisterPage> {
                     onTap: () {
                       FRoute.offAndToNamed(FRoute.catInfo, arguments: {
                         'petType':
-                            ctrl.petCatType.value ? PetType.cat : PetType.dog
+                            logic.petCatType.value ? PetType.cat : PetType.dog
                       });
                     },
                   ),
