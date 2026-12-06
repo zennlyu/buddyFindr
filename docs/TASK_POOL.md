@@ -17,7 +17,7 @@
 | ID | 状态 | 事项 | 证据 | 建议 |
 |---|---|---|---|---|
 | API-01 | blocked | `tag/*`、`tags`、`email/login`、`email/vcode`、`vcode/detach` 契约有、Go 未实现（10 个 operation） | `api/openapi.yaml` vs `ft-backend-go/internal/` | 若无吊牌业务承诺：从 OpenAPI 删除；否则补实现（先写 ADR） |
-| API-02 | blocked | 线上存在但未记录的 3 条路由：`DELETE /v1/collar/{cid}`、`GET /healthz`、`GET /uploads/*` | `device/handler.go`、`cmd/api/main.go` | 补进 OpenAPI（安全）。`/uploads/*` 需定义访问控制策略 |
+| API-02 | done | 线上存在但未记录的 3 条路由：`DELETE /v1/collar/{cid}`、`GET /healthz`、`GET /uploads/*` | `device/handler.go`、`cmd/api/main.go` | 补进 OpenAPI（安全）。`/uploads/*` 需定义访问控制策略 |
 | API-03 | blocked | 10 个 App 调用路径不在契约（`/v1/check_phone`、`/v1/pet/blocked` 等） | `followcat/lib/network/service/f_service.dart` | 逐条决定：改 App 或补契约；禁止两边各说各话 |
 | APP-01 | blocked | 决定 Flutter 状态管理终局：shim → 单一 `AppState` + go_router | `provider`/`go_router` 已声明但零引用 | 见 [ADR-0004](adr/0004-app-state-and-routing.md)；建议先做 AppState 再删 registry |
 | APP-02 | blocked | 删除重复页面（114 对相似页面 / 22 簇） | `my_details` 两套、`setting_status_default*` 三套、`pair`≡`pairFirst` | 产品确认 canonical 页面后删除未路由副本 |
@@ -33,12 +33,12 @@
 | BE-04 | done | 路由 ↔ OpenAPI 双向 parity 测试（机器强制） | 当前 10 缺失 / 3 未记录 | `go test ./internal/contract` 失败即 CI 红  **完成证据**：`test/api/contract_test.go` 白名单棘轮；新增漂移或白名单过期都会红。 |
 | BE-05 | done | 删除 chat/notify 重复的 `Hub`/`Conn` 接口与 4 个 adapter | `chat/service.go` ≡ `notify/service.go`；`main.go` adapters | `Hub`/`Conn` 只存在于 `pkg/ws`；适配器归零  **完成证据**：`pkg/ws.HubAPI` + 类型别名；删除 4 个 adapter。 |
 | BE-06 | done | 文件名与内容一致：`chat/repository.go`（实为 service 实现）、`auth/repository.go`（类型/错误/JWT） | — | `git mv` + 包内引用更新，无逻辑变化  **完成证据**：`chat/repository.go → service_impl.go`；`auth/repository.go → types.go`。 |
-| BE-07 | todo | 统一分页（4 种协议）与时间戳（`TS string` vs int64） | `notify/chat/device/lostpet` | 一个 `Page` 类型 + 一个解析器；契约同步 |
-| BE-08 | todo | `/healthz` 增加 Postgres/Redis readiness 探针（区分 liveness/readiness） | `main.go` 常量 `{"status":"ok"}` | 依赖不可用时 readiness 503 |
+| BE-07 | done | 统一分页（4 种协议）与时间戳（`TS string` vs int64） | `notify/chat/device/lostpet` | 一个 `Page` 类型 + 一个解析器；契约同步 |
+| BE-08 | done | `/healthz` 增加 Postgres/Redis readiness 探针（区分 liveness/readiness） | `main.go` 常量 `{"status":"ok"}` | 依赖不可用时 readiness 503 |
 | BE-09 | todo | `config` 包改名（用户配置）避免与 `configapp` 混淆；同时统一 zone/breed/avatar 的薄读取模式 | — | 名称不歧义；模式一致 |
 | BE-10 | todo | 真实 SMS/FCM SDK 接入或明确标注 stub（当前 stub 在真实链路中静默成功） | `platform/aliyun_sms.go`、`internal/notify/fcm.go` | 生产环境启动即报错或以 feature flag 显式禁用 |
 | BE-11 | blocked | `config` 用户不存在返回 500；契约未声明 404 | `config/repo_pg.go`、OpenAPI `/v1/conf/{userid}` | 先决定契约是否补 404，再统一错误 |
-| BE-12 | todo | 列表协议统一：4 种分页参数、`TS string` vs int64 | `notify/chat/device/lostpet` | 一个 `Page` 类型 + 一个解析器；契约同步 |
+| BE-12 | done | 列表协议统一 | `notify/chat/device/lostpet` | **完成证据**：`httpserver.QueryPage` + `Page.Offset`，legacy 参数兼容；`PicLocation.ts` 改为 int64 与契约一致 |
 
 ## P1 — App（可自主执行的部分）
 
@@ -51,7 +51,7 @@
 | APP-07 | done | 清理 pubspec：移除 7 个未用依赖、4 个 codegen 依赖；`blufi_plugin` 固定版本；二选一 toast/storage/carousel | `pubspec.yaml` | `flutter pub get` 通过；无 unused 依赖  **完成证据**：删除 17 个未用依赖，补声明 http/path/path_provider，锁定 blufi_plugin。 |
 | APP-08 | todo | 设计系统收敛：裸色值/字号/间距迁到 token；统一 dialog/toast/loading | `f_color.dart`、`f_tips.dart` 等 | 新增 UI 检查脚本；禁止新增裸色值 |
 | APP-09 | todo | i18n：143 处 CJK 硬编码 + 用户可见拼写错误 | `lib/` | CI 脚本禁止 `language.dart` 外新增 CJK 字面量 |
-| APP-10 | todo | 修复 3 处泄漏的 `eventBus` 订阅（home_page 每次 build 重复订阅） | `home_page.dart:50-59` | 导航往返测试监听器数量不增长 |
+| APP-10 | done | 修复 3 处泄漏的 `eventBus` 订阅（home_page 每次 build 重复订阅） | `home_page.dart:50-59` | 导航往返测试监听器数量不增长 |
 | APP-11 | todo | 拆分上帝对象 `UserData`/`BaseData` → `SessionStore/PetStore/CollarStore/AppEventBus` | 478 引用 / 76 文件 | 逐 store 迁移，最终删除旧类 |
 | APP-12 | done | 架构规则脚本 `tool/arch_check.dart`（禁止 base_widget→network、model→data、main.dart 反向依赖） | — | 接入 app CI  **完成证据**：`tool/arch_check.dart` 棘轮（12 条已知违规），已接入 App CI。 |
 

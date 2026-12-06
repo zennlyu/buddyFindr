@@ -76,9 +76,9 @@ cd ../followcat && dart analyze     # 0 errors
 
 ## 📜 契约
 
-[`api/openapi.yaml`](api/openapi.yaml) 是唯一对外接口定义（当前 70 paths / 79 operations /
-121 schemas）。**注意**：契约与 Go 路由仍有已知漂移（tag/email 家族未实现、3 条线上路由未记录），
-跟踪于 [`docs/TASK_POOL.md`](docs/TASK_POOL.md) 的 `API-01..03`。
+[`api/openapi.yaml`](api/openapi.yaml) 是唯一对外接口定义（当前 72 paths / 82 operations /
+121 schemas）。路由↔契约由 `test/api/contract_test.go` 双向校验；剩余漂移只有
+tag/email 家族（契约有、Go 未实现），跟踪于 [`docs/TASK_POOL.md`](docs/TASK_POOL.md) 的 `API-01`。
 
 ## 📚 文档地图
 

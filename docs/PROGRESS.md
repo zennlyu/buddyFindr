@@ -122,3 +122,22 @@
 - 治理提交位于隔离 worktree：
   `/Users/zenn/Desktop/side.project/.worktrees/{furtrax,followcat}-governance`。
 - 主工作树未被修改；baseline 提交 `fc695a5` / `a3fcb8e` 记录了治理开始时的未提交状态。
+
+---
+
+## Round 2 — 2026-12-06 · 协议归一 + 防回归扩展
+
+| 提交（root） | 内容 | 验证 |
+|---|---|---|
+| `44ad39c` | `httpserver.QueryPage/Page`：唯一分页解析（canonical `page/size` + legacy 回退 + 100 上限）；`Pic.ts` 改为 int64（契约/DB 均为整数） | QueryPage 表驱动测试；15 包通过 |
+| `e622515` | `/readyz` 就绪探针（Postgres/Redis，2s/项，503 列出失败依赖）；OpenAPI 补 `DELETE /v1/collar/{cid}` + 两个探针；parity 的 code-only 白名单清空 | health 表驱动测试；contract lint 72/82 |
+| `40d1d64` | user/config 身份与路径参数改用 `UserIDFromRequest`/`PathID`（删除 2 份本地 helper） | 15 包通过 |
+| `c845161` | 删除未被解析的 `env:` 标签（upload/observability），配置只有 `configapp` 一个来源 | 15 包通过 |
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `2d0ef45` | 7 个 controller + home/place 页面的 eventBus 订阅生命周期修复；新增 `core/subscriptions.dart` mixin | analyze 0 errors；arch_check OK |
+| `979be05` | `FComposer.compose<T>` 返回 `T?`，删除 `null as T` 运行时崩溃；12 处赋值补显式回退 | warnings 246→208 |
+| `9c80b25` | `FRequestCallback` 从 11 个旋钮收敛为 4 个真实选项；信封规则只存在于 composer | analyze 0 errors |
+
+**Round 2 结束基线**：后端 15 包通过；`/readyz` 已可用；OpenAPI 72 paths/82 ops，只有 10 个已知 spec-only（tag/email，待产品决策）；App warnings 208、infos 2280，0 errors。
