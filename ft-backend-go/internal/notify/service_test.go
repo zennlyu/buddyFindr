@@ -116,7 +116,7 @@ func (h *fakeHub) Unregister(userID string, _ Conn) {
 type fakeConn struct{}
 
 func (fakeConn) Send(_ context.Context, _ []byte) error { return nil }
-func (fakeConn) Close(_ int, _ string) error             { return nil }
+func (fakeConn) Close(_ int, _ string) error            { return nil }
 
 // newTestService wires a real notify service with a fake repo + FCM + hub.
 func newTestService(t *testing.T, onlineCount int) (*service, *fakeRepo, *fakeFCM, *fakeHub) {
