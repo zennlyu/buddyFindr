@@ -1177,3 +1177,14 @@
 - Get.put 16→13；shim 100；analyze 0；全部门禁绿。
 
 **APP-01 仍 active**：剩余 find/place/my-details/account-edit。
+
+---
+
+## Round 95 — 2026-12-06 · APP-01 my-details 切片
+
+- `MyDetailPage`、`MyDetailPreviewPage` 原本同时有 widget 字段 `Get.put` 与 GetBuilder 实例；
+- 改为 State 自持单个 controller，`start()`/`close()`；
+- `GetBuilder` → `AnimatedBuilder`；
+- Get.put 13→11；shim 100；analyze 0。
+
+**APP-01 仍 active**：剩余 find/place/account-edit。
