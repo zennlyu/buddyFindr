@@ -15,7 +15,7 @@ class CreateAccountPage extends StatefulWidget {
 }
 
 class _CreateAccountPageState extends State<CreateAccountPage> {
-  final logic = Get.put(CreateAccountLogic());
+  final CreateAccountLogic logic = CreateAccountLogic();
 
   @override
   Widget build(BuildContext context) {
@@ -119,19 +119,20 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                                 GestureDetector(
                                   behavior: HitTestBehavior.opaque,
                                   onTap: () {
-                                    ctrl.checkID();
+                                    logic.checkID();
                                   },
                                   child: Container(
                                     padding: const EdgeInsets.only(
                                         left: 20, right: 10),
                                     width: 80,
                                     // alignment: Alignment.center,
-                                    child: Text(ctrl.sendText.value,
+                                    child: Text(logic.sendText.value,
                                         textAlign: TextAlign.right,
                                         style: FStyle.getBTS(14.sp,
-                                            color: ctrl.sendText.value == "Send"
-                                                ? FColor.colorBlue4D5DFA
-                                                : FColor.colorGrayB2B2B2)),
+                                            color:
+                                                logic.sendText.value == "Send"
+                                                    ? FColor.colorBlue4D5DFA
+                                                    : FColor.colorGrayB2B2B2)),
                                   ),
                                 )
                               ],
@@ -145,7 +146,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                             color: FColor.colorBlue4D5DFA,
                             title: 'OK'.tr,
                             onTap: () {
-                              ctrl.forgotPassword();
+                              logic.forgotPassword();
                             },
                           ),
                         ],

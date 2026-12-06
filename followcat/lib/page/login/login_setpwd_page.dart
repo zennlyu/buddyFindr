@@ -17,7 +17,7 @@ class CreateAccountSetPwdPage extends StatefulWidget {
 }
 
 class _CreateAccountSetPwdPageState extends State<CreateAccountSetPwdPage> {
-  final logic = Get.put(LoginSetPwdLogic());
+  final LoginSetPwdLogic logic = LoginSetPwdLogic();
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +53,7 @@ class _CreateAccountSetPwdPageState extends State<CreateAccountSetPwdPage> {
                                   color: FColor.borderBg),
                               child: TextFormField(
                                 textAlign: TextAlign.left,
-                                obscureText: ctrl.eye1.value,
+                                obscureText: logic.eye1.value,
                                 decoration: InputDecoration(
                                     border: InputBorder.none,
                                     focusedBorder: InputBorder.none,
@@ -66,7 +66,7 @@ class _CreateAccountSetPwdPageState extends State<CreateAccountSetPwdPage> {
                                     ),
                                     suffixIcon: GestureDetector(
                                       onTap: () {
-                                        ctrl.clickEye1();
+                                        logic.clickEye1();
                                       },
                                       child: Padding(
                                           padding: const EdgeInsets.symmetric(
@@ -76,7 +76,7 @@ class _CreateAccountSetPwdPageState extends State<CreateAccountSetPwdPage> {
                                             height: 20,
                                             child: FSvgImage(
                                               'assets/icons_v2.1/pwd_eyes.svg',
-                                              color: ctrl.eye1.value
+                                              color: logic.eye1.value
                                                   ? FColor.color9
                                                   : FColor.textClick,
                                             ),
@@ -93,7 +93,7 @@ class _CreateAccountSetPwdPageState extends State<CreateAccountSetPwdPage> {
                                   color: FColor.borderBg),
                               child: TextFormField(
                                 textAlign: TextAlign.left,
-                                obscureText: ctrl.eye2.value,
+                                obscureText: logic.eye2.value,
                                 decoration: InputDecoration(
                                     border: InputBorder.none,
                                     focusedBorder: InputBorder.none,
@@ -106,7 +106,7 @@ class _CreateAccountSetPwdPageState extends State<CreateAccountSetPwdPage> {
                                     ),
                                     suffixIcon: GestureDetector(
                                       onTap: () {
-                                        ctrl.clickEye2();
+                                        logic.clickEye2();
                                       },
                                       child: Padding(
                                           padding: const EdgeInsets.symmetric(
@@ -116,7 +116,7 @@ class _CreateAccountSetPwdPageState extends State<CreateAccountSetPwdPage> {
                                             height: 20,
                                             child: FSvgImage(
                                               'assets/icons_v2.1/pwd_eyes.svg',
-                                              color: ctrl.eye2.value
+                                              color: logic.eye2.value
                                                   ? FColor.color9
                                                   : FColor.textClick,
                                             ),
@@ -133,7 +133,7 @@ class _CreateAccountSetPwdPageState extends State<CreateAccountSetPwdPage> {
                             color: FColor.colorBlue4D5DFA,
                             title: 'Set',
                             onTap: () {
-                              ctrl.setPassword();
+                              logic.setPassword();
                             },
                           ),
                         ],

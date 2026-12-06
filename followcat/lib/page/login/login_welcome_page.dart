@@ -20,15 +20,22 @@ class LoginWelcomePage extends StatefulWidget {
 
 class _LoginWelcomePageState extends State<LoginWelcomePage> {
   TapGestureRecognizer recognizerLogin = TapGestureRecognizer();
-  final logic = Get.put(LoginWelcomeLogic());
+  final LoginWelcomeLogic logic = LoginWelcomeLogic();
 
   @override
   void initState() {
     super.initState();
+    logic.start();
 
     recognizerLogin.onTap = () {
       FRoute.push(FRoute.login);
     };
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    super.dispose();
   }
 
   @override
