@@ -1341,3 +1341,13 @@
 - shim 69→67；Obx 20→19；analyze 0。
 
 **APP-01 仍 active**：剩余 19 个 Obx。
+
+---
+
+## Round 110 — 2026-12-06 · APP-01 login 去 Rx
+
+- `LoginLogic` 改 `AppController`，全部 Rx 字段改 `ValueNotifier`；
+- 页面 Obx → AnimatedBuilder，去 shim；
+- shim 67→65；Obx 19→18；analyze 0。
+
+**APP-01 仍 active**：剩余 18 个 Obx。
