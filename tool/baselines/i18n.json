@@ -24,8 +24,6 @@
   "lib/page/register/account/account_logic.dart": 6,
   "lib/page/register/register_logic.dart": 12,
   "lib/page/setting/setting_logic.dart": 16,
-  "lib/page/setting_status/setting_status_logic.dart": 6,
-  "lib/page/setting_status/setting_status_page.dart": 23,
   "lib/page/setting_status_default/setting_status_default_page.dart": 21,
   "lib/page/web_page.dart": 9,
   "lib/util/f_time.dart": 23,
