@@ -160,3 +160,4 @@
 | DONE-72 | 新增 `tool/reachable_check.dart` 并接入 CI，禁止不可达文件 | followcat `d09e1f8` |
 | DONE-73 | 批量 const 归一（897 处），infos 1,718→681 | followcat `710c1d3` |
 | DONE-74 | 批量风格归一（337 处），infos 681→318 | followcat `df2a953` |
+| DONE-75 | 第二批安全风格修正 + State 返回类型公开化，infos 318→232 | followcat `b4cabf3` |

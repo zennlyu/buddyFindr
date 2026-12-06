@@ -484,3 +484,13 @@
 **Round 31 结束基线**：App 204 文件、0 errors / 0 warnings / **318 infos**；arch 0；reachable 204/204；ui 462/114/0。
 
 剩余 infos 主要是 `USE_KEY_IN_WIDGET_CONSTRUCTORS`（60）、`LIBRARY_PRIVATE_TYPES_IN_PUBLIC_API`（42）、`DEPRECATED_MEMBER_USE`（33）、命名/花括号等低风险风格项。
+
+---
+
+## Round 32 — 2026-12-06 · infos 318 → 232
+
+| 提交（followcat） | 内容 | 验证 |
+|---|---|---|
+| `b4cabf3` | 95 处安全风格修正（key 构造器、花括号、@override、child 属性排序）；回退 8 个不该 const 的构造器并去掉重复 Key；20 个文件的 `createState` 返回类型改为 `State<Widget>` | 0 errors / 0 warnings；infos 318→**232** |
+
+**Round 32 结束基线**：App 204 文件、0 errors / 0 warnings / **232 infos**；arch 0；reachable 204/204；ui 462/114/0。
