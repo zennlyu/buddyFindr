@@ -218,3 +218,4 @@
 | DONE-127 | 三个删除流程页面自持 controller | followcat `5b90852` |
 | DONE-128 | ForgotPassword/OtherAllCatInfo 自持 controller | followcat `5acae90` |
 | DONE-129 | CatRegisterPage 自持 controller + go_router 导航 | followcat `d45e5e6` |
+| DONE-130 | AlbumPage 自持 controller + go_router 导航 | followcat `363ee48` |

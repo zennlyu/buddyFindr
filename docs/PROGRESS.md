@@ -1114,3 +1114,14 @@
 - Get.put 25→24；shim 102；analyze 0。
 
 **APP-01 仍 active**：剩余 find/place/friends/pair/album/cat-lost。
+
+---
+
+## Round 89 — 2026-12-06 · APP-01 album 切片
+
+- `AlbumPage` 自持 `AlbumLogic`，`start()`/`close()`；
+- `GetBuilder` → `AnimatedBuilder`；移除 `Get.delete`；
+- 相机入口改 `context.push(FRoute.albumPhotoTaking)`；
+- shim 102 不变；analyze 0；全部门禁绿。
+
+**APP-01 仍 active**：剩余 find/place/friends/pair/cat-lost/album-photo。
