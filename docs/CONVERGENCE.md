@@ -11,7 +11,7 @@
 | 治理分支 | `refactor/architecture-governance`（根与 followcat 各一个隔离 worktree） |
 | 后端 | Go 1.25（CI 跟随 go.mod），19 个测试包全绿；`gofmt`/`go vet`/deadcode 零问题 |
 | 契约 | OpenAPI 72 paths / 80 ops / 73 schemas；路由↔契约双向 parity；`contract_lint.py` 通过 |
-| App | 193 个 Dart 文件；**0 errors / 0 warnings / 0 infos**；14 个测试全绿；format/arch/reachable/route/ui/api_path 全部 CI 强制 |
+| App | 193 个 Dart 文件；**0 errors / 0 warnings / 0 infos**；15 个测试全绿；format/arch/reachable/route/ui/api_path 全部 CI 强制 |
 | 设计 ratchet | 硬编码 CJK 0、裸色值 102、`print()` 0；基线只允许下降 |
 | GetX shim | **已删除**（0 importer；CI 断言 `lib/compat/getx_shim.dart` 不存在） |
 | 路由 | 46 条，全部有调用方且与 FRouteDef 一一对应 |
