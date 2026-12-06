@@ -23,9 +23,6 @@ class _CatFriendsPageState extends State<CatFriendsPage> {
   void initState() {
     logic.start();
     //
-    // Get.put(CatFriendsLogic()).petId = petId;
-    // Get.put(CatFriendsLogic()).getFollowerList();
-    // Get.put(CatFriendsLogic()).getFollowList();
     super.initState();
   }
 

@@ -45,7 +45,7 @@ main() async {
   WebSocketManager.init();
   CollarWebSocketManager.init();
   if (!DemoConfig.enabled) {
-    FirebaseUtil firebaseUtil = Get.put(FirebaseUtil());
+    FirebaseUtil firebaseUtil = FirebaseUtil();
     await firebaseUtil.init();
   }
 

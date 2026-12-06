@@ -4,7 +4,6 @@ import 'package:followcat/core/util/fc_sign.dart';
 import 'package:followcat/util/firebase_util.dart';
 import 'package:dio/dio.dart';
 import 'package:followcat/core/util/device_id.dart';
-import 'package:followcat/compat/getx_shim.dart';
 
 import 'api_paths.dart';
 import 'f_service_client.dart';
@@ -242,7 +241,7 @@ abstract class FService {
 
   static Future<Response> fcmToken() async {
     String pid = await DeviceId.platformUid;
-    FirebaseUtil firebaseUtil = Get.put(FirebaseUtil());
+    FirebaseUtil firebaseUtil = FirebaseUtil();
     String fcmToken = await firebaseUtil.getFCMToken();
     return put(ApiPaths.fcmToken, data: {'pid': pid, 'fcm_token': fcmToken});
   }
