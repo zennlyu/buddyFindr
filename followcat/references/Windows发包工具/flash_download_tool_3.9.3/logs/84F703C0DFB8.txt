@@ -1,0 +1,88 @@
+*************************** START ****************************
+START TIME: 202209210917
+CONNECT BAUD: 115200
+set state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+mac l: 0x3c0dfb8
+mac h: 0x84f7
+get mac res: 1
+get flash id : 0x00164020
+manufacturer_id: 0x20
+device_id: 0x4016
+
+Leaving...
+com closed
+Use time: 31 s
+Download result: PASS
+*************************** END ****************************
+
+*************************** START ****************************
+START TIME: 202209210921
+CONNECT BAUD: 115200
+set state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+mac l: 0x3c0dfb8
+mac h: 0x84f7
+get mac res: 1
+get flash id : 0x00164020
+manufacturer_id: 0x20
+device_id: 0x4016
+Wrote 22848 bytes (14196 compressed) at 0x00001000 in 1.3 seconds (effective 141.8 kbit/s)...
+Hash of data verified.Wrote 3072 bytes (103 compressed) at 0x00008000 in 0.0 seconds (effective 512.0 kbit/s)...
+Hash of data verified.*************************** START ****************************
+START TIME: 202209211018
+CONNECT BAUD: 115200
+set state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+mac l: 0x3c0dfb8
+mac h: 0x84f7
+get mac res: 1
+get flash id : 0x00164020
+manufacturer_id: 0x20
+device_id: 0x4016
+set STOP FLG: Trueset STOP FLG: Trueset state: ESP_DL_STOP
+*************************** START ****************************
+START TIME: 202209211019
+CONNECT BAUD: 115200
+set state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+mac l: 0x3c0dfb8
+mac h: 0x84f7
+get mac res: 1
+get flash id : 0x00164020
+manufacturer_id: 0x20
+device_id: 0x4016
+Wrote 22256 bytes (13847 compressed) at 0x00001000 in 1.3 seconds (effective 141.6 kbit/s)...
+Hash of data verified.Wrote 3072 bytes (103 compressed) at 0x00008000 in 0.0 seconds (effective 512.0 kbit/s)...
+Hash of data verified.Wrote 803232 bytes (501565 compressed) at 0x00010000 in 45.1 seconds (effective 142.4 kbit/s)...
+Hash of data verified.
+Leaving...
+com closed
+Use time: 51 s
+Download result: PASS
+*************************** END ****************************
+

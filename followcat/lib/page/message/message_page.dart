@@ -1,0 +1,505 @@
+import 'package:followcat/data/app_state.dart';
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:followcat/page/chat/chat_bottom_sheet.dart';
+import 'package:followcat/base_widget/f_image.dart';
+import 'package:followcat/base_widget/f_smart_refresher.dart';
+import 'package:followcat/common/f_color.dart';
+import 'package:followcat/model/chat_info.dart';
+import 'package:followcat/util/event_bus_action.dart';
+import 'package:followcat/util/f_route.dart';
+import 'package:followcat/util/f_time.dart';
+import 'package:followcat/util/f_util.dart';
+import 'package:followcat/util/websocket_manager.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:percent_indicator/circular_percent_indicator.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
+
+import '../../common/storage_manager.dart';
+import 'package:followcat/core/event_bus.dart';
+import 'message_logic.dart';
+import 'package:followcat/core/app_log.dart';
+import 'package:followcat/data/app_ui_state.dart';
+import 'package:followcat/data/session_store.dart';
+import 'package:followcat/data/pet_store.dart';
+import 'package:followcat/core/subscriptions.dart';
+// import 'package:lifecycle/lifecycle.dart';
+
+class MessagePage extends StatefulWidget {
+  final Function openEndDrawer;
+
+  const MessagePage(this.openEndDrawer, {super.key});
+
+  @override
+  State<MessagePage> createState() => _MessagePage();
+}
+
+class _MessagePage extends State<MessagePage> with SubscriptionTracker {
+  final MessageLogic logic = MessageLogic();
+  late StreamSubscription getMsgList;
+  late StreamSubscription getMsgEventSubscription;
+  late RefreshController refreshController;
+
+  List<ChatInfo> chatList = [];
+  int page = 1;
+
+  @override
+  void initState() {
+    logic.start();
+    refreshController = RefreshController();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      _getMsg();
+      logic.getOfficalList();
+    });
+
+    var chatHistory = StorageManager.sharedPreferences.getStringList(
+        "${FStorageKey.chatListHistory}${PetStore().defaultPetInfo.petId}");
+    if (chatHistory != null) {
+      chatList = chatHistory.map((e) {
+        return ChatInfo.fromJson(json.decode(e));
+      }).toList();
+    }
+    _listenChatInfo();
+    bind(eventBus.on<NewMessageEvent>(), (event) async {
+      logic.update();
+    });
+    bind(eventBus.on<SwitchPetChatEvent>(), (event) async {
+      _initChatList();
+      _getMsg();
+    });
+    super.initState();
+    bind(eventBus.on<UpdateBatteryPercent>(), (event) async {
+      // setState(() {
+      //   logic.percent = event.battery;
+      //   AppLog.d("Message Page: ${logic.percent}");
+      // });
+      AppState().notifyAppChanged();
+    });
+  }
+
+  @override
+  void dispose() {
+    logic.close();
+    getMsgList.cancel();
+    getMsgEventSubscription.cancel();
+    cancelAll();
+    super.dispose();
+  }
+
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    AppLog.d('state = $state');
+  }
+
+  _initChatList() {
+    chatList.clear();
+    var chatHistory = StorageManager.sharedPreferences.getStringList(
+        "${FStorageKey.chatListHistory}${PetStore().defaultPetInfo.petId}");
+    // AppLog.d("本地缓存 chatHistory =========>${chatHistory.length}");
+    if (chatHistory != null) {
+      chatList = chatHistory.map((e) {
+        return ChatInfo.fromJson(json.decode(e));
+      }).toList();
+    }
+  }
+
+  _getMsg() {
+    // logic.getOfficalList();
+    var data = {
+      "cmd": WebSocketManager.getChatList,
+      'pet_id': PetStore().defaultPetInfo.petId,
+      'size': 20,
+      'page': page
+    };
+    WebSocketManager().send(data);
+  }
+
+  _listenChatInfo() {
+    //监听他人发送的数据
+    getMsgList = eventBus.on<GetChatListEvent>().listen((event) async {
+      if (FUtil.isNotEmptyList(event.chatList!)) {
+        if (page == 1) {
+          addDataFromEventList(event.chatList!);
+        } else {
+          addDataFromEventList(event.chatList!);
+        }
+        chatList = event.chatList!;
+        AppLog.d('event.chatList?.length = ${event.chatList?.length}');
+        if ((event.chatList?.length ?? 0) < 20) {
+          refreshController.loadNoData();
+        }
+      } else {
+        refreshController.loadNoData();
+      }
+
+      saveChatList();
+      logic.update();
+    });
+
+    getMsgEventSubscription = eventBus.on<GetMsgEvent>().listen((event) async {
+      AppUiState().setHaveCatChat(false);
+      if (FUtil.isNotEmptyList(event.chatList!)) {
+        addChatList(event.chatList!);
+      }
+    });
+  }
+
+  Future<void> saveChatList() async {
+    //缓存聊天记录
+    await StorageManager.sharedPreferences.setStringList(
+        "${FStorageKey.chatListHistory}${PetStore().defaultPetInfo.petId}",
+        chatList.map((e) {
+          var a = e.toJson();
+          return json.encode(a);
+        }).toList());
+  }
+
+  void addDataFromEventList(List<ChatInfo> list) {
+    for (ChatInfo infoJ in list) {
+      bool isHas = false;
+      for (ChatInfo infoK in chatList) {
+        if (infoJ.recipient?.petId == PetStore().defaultPetInfo.petId ||
+            infoJ.sender?.petId == PetStore().defaultPetInfo.petId) {
+          String petIdK =
+              infoK.recipient?.petId == PetStore().defaultPetInfo.petId
+                  ? infoK.sender?.petId
+                  : infoK.recipient?.petId;
+          String petIdJ =
+              infoJ.recipient?.petId == PetStore().defaultPetInfo.petId
+                  ? infoJ.sender?.petId
+                  : infoJ.recipient?.petId;
+          if (petIdK == petIdJ) {
+            if ((infoK.ts ?? 0) < (infoJ.ts ?? 0)) {
+              infoK.latestMsg = infoJ.latestMsg;
+              infoK.ts = infoJ.ts;
+              infoK.unreadFlag = infoJ.unreadFlag;
+            }
+            isHas = true;
+            break;
+          }
+        }
+      }
+      if (isHas) {
+        AppLog.d('cached new data====>${infoJ.latestMsg}');
+        chatList.add(infoJ);
+      }
+    }
+  }
+
+  void addChatList(List<ChatInfo> list) {
+    for (ChatInfo infoJ in list) {
+      for (ChatInfo infoK in chatList) {
+        if (infoJ.recipient?.petId == PetStore().defaultPetInfo.petId ||
+            infoJ.sender?.petId == PetStore().defaultPetInfo.petId) {
+          String petIdK =
+              infoK.recipient?.petId == PetStore().defaultPetInfo.petId
+                  ? infoK.sender?.petId
+                  : infoK.recipient?.petId;
+          String petIdJ =
+              infoJ.recipient?.petId == PetStore().defaultPetInfo.petId
+                  ? infoJ.sender?.petId
+                  : infoJ.recipient?.petId;
+          if (petIdK == petIdJ) {
+            if ((infoK.ts ?? 0) < (infoJ.ts ?? 0)) {
+              infoK.latestMsg = infoJ.msg?.text;
+              infoK.ts = infoJ.ts;
+              infoK.unreadFlag = true;
+            }
+            break;
+          }
+        }
+      }
+    }
+    AppState().notifyAppChanged();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+        animation: logic,
+        builder: (context, _) => Scaffold(
+                body: Column(
+              children: [
+                Container(
+                    margin: EdgeInsets.only(left: 28.w, top: 56, right: 28.w),
+                    child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Feed",
+                            style: FStyle.getBTS(32),
+                          ),
+                          Row(
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  FRoute.push(FRoute.catFriendsPage,
+                                      arguments: {"catId": ""});
+                                },
+                                child: const SizedBox(
+                                  width: 40,
+                                  height: 40,
+                                  child: FSvgImage(
+                                    'assets/icons_v2.1/collect.svg',
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(
+                                width: 16,
+                              ),
+                              GestureDetector(
+                                  onTap: () {
+                                    widget.openEndDrawer.call();
+                                  },
+                                  child: Stack(
+                                    alignment: Alignment.center,
+                                    children: [
+                                      CircularPercentIndicator(
+                                        radius: 28.0,
+                                        lineWidth: 5.0,
+                                        animation: true,
+                                        percent: PetStore()
+                                                    .defaultCollarInfo
+                                                    .online !=
+                                                false
+                                            ? logic.percent * 0.01
+                                            : 0,
+                                        circularStrokeCap:
+                                            CircularStrokeCap.round,
+                                        progressColor: FColor.colorGreenBattery,
+                                      ),
+                                      GestureDetector(
+                                        onTap: () {
+                                          widget.openEndDrawer.call();
+                                        },
+                                        child: FImage('assets/icons/cat.png',
+                                            width: 42.w,
+                                            height: 42.w,
+                                            url: PetStore().defaultPetInfo.avt,
+                                            radius: 100),
+                                      ),
+                                    ],
+                                  ))
+                            ],
+                          )
+                        ])),
+                const SizedBox(
+                  height: 10,
+                ),
+                Expanded(
+                    child: FSmartRefresher(
+                        onLoading: () {
+                          page += 1;
+                          _getMsg();
+                          refreshController.loadComplete();
+                          setState(() {});
+                        },
+                        controller: refreshController,
+                        onRefresh: () {
+                          page = 1;
+                          _getMsg();
+                          refreshController.refreshCompleted();
+                          setState(() {});
+                        },
+                        child: ListView.builder(
+                            itemCount: chatList.length + 1,
+                            itemBuilder: (context, index) {
+                              if (index == 0) return _officialItem();
+                              return _item(chatList[index - 1], index - 1);
+                            })))
+              ],
+            )));
+  }
+
+  Widget _officialItem() {
+    return GestureDetector(
+      onTap: () {
+        FRoute.push(FRoute.officialChatPage, arguments: {});
+        // item.unreadFlag = false;
+        AppLog.d('userId = ${SessionStore().userInfo.userid}');
+        //
+        // if (item.sender.userid == SessionStore().userInfo.userid) {
+        //   ChatBottomSheet.show(context, chatUser.petId, chatUser.userid,
+        //       chatUser.avt, chatUser.name,
+        //       sendUser: my);
+        // } else {
+        //   ChatBottomSheet.show(context, chatUser.petId, chatUser.userid,
+        //       chatUser.avt, chatUser.name,
+        //       sendUser: my);
+        // }
+      },
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        decoration: const BoxDecoration(
+            border: Border(
+          bottom: BorderSide(width: 0.2, color: FColor.textHint),
+        )),
+        margin: const EdgeInsets.symmetric(horizontal: 28),
+        height: 70,
+        alignment: Alignment.centerLeft,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+                margin: EdgeInsets.only(right: 10.w),
+                alignment: Alignment.centerRight,
+                height: 40,
+                width: 40,
+                child: Stack(
+                  children: [
+                    const FImage(
+                      'assets/icons_v2.1/maomao.png',
+                      url: '',
+                      width: 40,
+                      height: 40,
+                      radius: 20,
+                    ),
+                    Positioned(
+                        top: 0,
+                        right: 0,
+                        child: Visibility(
+                          visible: true,
+                          child: Container(
+                            alignment: Alignment.center,
+                            width: 15,
+                            height: 15,
+                            decoration: BoxDecoration(
+                              color: Colors.red,
+                              borderRadius: BorderRadius.circular(7.5),
+                            ),
+                          ),
+                        )),
+                  ],
+                )),
+            Expanded(
+                child: SizedBox(
+              // height: 70,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text("Followcat", style: FStyle.getBTS(16.sp)),
+                  Container(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: Text('Battery 10% remaining',
+                        overflow: TextOverflow.ellipsis,
+                        style: FStyle.getHTS(12.sp,
+                            color: const Color(0xFFF13C03))),
+                  )
+                ],
+              ),
+            )),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(TimeUtil.convertTime(1668515834756),
+                    style: FStyle.getHTS(12.sp)),
+              ],
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _item(ChatInfo item, int index) {
+    ChatUser chatUser, my;
+    if (item.sender?.userid == SessionStore().userInfo.userid) {
+      chatUser = item.recipient!;
+      my = item.sender!;
+    } else {
+      chatUser = item.sender!;
+      my = item.recipient!;
+    }
+    return GestureDetector(
+      onTap: () {
+        item.unreadFlag = false;
+        AppLog.d('userId = ${SessionStore().userInfo.userid}');
+        if (item.sender?.userid == SessionStore().userInfo.userid) {
+          ChatBottomSheet.show(context, chatUser.petId, chatUser.userid,
+              chatUser.avt!, chatUser.name!,
+              sendUser: my);
+        } else {
+          ChatBottomSheet.show(context, chatUser.petId, chatUser.userid,
+              chatUser.avt!, chatUser.name!,
+              sendUser: my);
+        }
+      },
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        decoration: const BoxDecoration(
+            border: Border(
+          bottom: BorderSide(width: 0.2, color: FColor.textHint),
+        )),
+        margin: const EdgeInsets.symmetric(horizontal: 28),
+        height: 70,
+        alignment: Alignment.centerLeft,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+                margin: EdgeInsets.only(right: 10.w),
+                alignment: Alignment.centerRight,
+                height: 40,
+                width: 40,
+                child: Stack(
+                  children: [
+                    FImage(
+                      '',
+                      url: chatUser.avt,
+                      width: 40,
+                      height: 40,
+                      radius: 20,
+                    ),
+                    Positioned(
+                        top: 0,
+                        right: 0,
+                        child: Visibility(
+                          visible: item.unreadFlag ?? false,
+                          child: Container(
+                            alignment: Alignment.center,
+                            width: 15,
+                            height: 15,
+                            decoration: BoxDecoration(
+                              color: Colors.red,
+                              borderRadius: BorderRadius.circular(7.5),
+                            ),
+                          ),
+                        )),
+                  ],
+                )),
+            Expanded(
+                child: SizedBox(
+              // height: 70,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(chatUser.name ?? '', style: FStyle.getBTS(16.sp)),
+                  Container(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: Text(item.latestMsg ?? '',
+                        overflow: TextOverflow.ellipsis,
+                        style: FStyle.getHTS(12.sp)),
+                  )
+                ],
+              ),
+            )),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(TimeUtil.convertTime(item.ts!),
+                    style: FStyle.getHTS(12.sp)),
+              ],
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}

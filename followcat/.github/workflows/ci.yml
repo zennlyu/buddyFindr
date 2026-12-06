@@ -1,0 +1,69 @@
+# ============================================================================
+# Flutter app CI — runs in the app repository (followcat), not the umbrella
+# FurTrax repo, because the app has its own git history.
+#
+# Gate policy (baseline 2026-12):
+#   analyze  — errors are fatal; warnings/infos are reported, not fatal yet
+#              (legacy baseline, ratcheted down batch by batch)
+#   ratchets — arch_check.dart (layer edges) + ui_rules.dart (hardcoded CJK
+#              strings and raw colors) must not regress
+#   test     — must pass
+#   format   — enforced (one-time normalization applied in the governance batch)
+# ============================================================================
+name: App CI (Flutter)
+
+on:
+  push:
+    branches: [main, 'refactor/**']
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: app-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze-test:
+    name: Analyze & test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.8'
+          channel: stable
+          cache: true
+
+      - name: Resolve dependencies
+        run: flutter pub get
+
+      - name: Architecture boundaries
+        run: dart run tool/arch_check.dart
+
+      - name: Reachability from main.dart
+        run: dart run tool/reachable_check.dart
+
+      - name: Route table consistency
+        run: dart run tool/route_check.dart
+
+      - name: GetX shim may only shrink
+        run: dart run tool/shim_ratchet.dart
+
+      - name: UI text and color ratchets
+        run: dart run tool/ui_rules.dart
+
+      - name: i18n key coverage
+        run: dart run tool/i18n_check.dart
+
+      - name: API path single source of truth
+        run: dart run tool/api_path_check.dart
+
+      - name: Format check
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Analyze (zero diagnostics policy)
+        run: flutter analyze --fatal-infos
+
+      - name: Test
+        run: flutter test
