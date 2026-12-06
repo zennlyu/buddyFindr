@@ -166,3 +166,29 @@ func LoggerMiddleware(logger *slog.Logger) func(http.Handler) http.Handler {
 		})
 	}
 }
+
+// CORSMiddleware allows browser clients from an explicit origin allowlist.
+// An empty allowlist disables cross-origin access (the safe default).
+func CORSMiddleware(allowed []string) func(http.Handler) http.Handler {
+	allow := make(map[string]struct{}, len(allowed))
+	for _, o := range allowed {
+		allow[o] = struct{}{}
+	}
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			origin := r.Header.Get("Origin")
+			if _, ok := allow[origin]; ok {
+				w.Header().Set("Access-Control-Allow-Origin", origin)
+				w.Header().Set("Vary", "Origin")
+				w.Header().Set("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,PATCH,OPTIONS")
+				w.Header().Set("Access-Control-Allow-Headers", "Authorization,Content-Type,FC-Sign,X-Request-ID")
+				w.Header().Set("Access-Control-Allow-Credentials", "true")
+			}
+			if r.Method == http.MethodOptions {
+				w.WriteHeader(http.StatusNoContent)
+				return
+			}
+			next.ServeHTTP(w, r)
+		})
+	}
+}

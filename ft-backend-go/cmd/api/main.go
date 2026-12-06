@@ -149,6 +149,7 @@ func main() {
 	r.Use(httpserver.RequestIDMiddleware())
 	r.Use(httpserver.RecoverMiddleware(logger))
 	r.Use(httpserver.LoggerMiddleware(logger))
+	r.Use(httpserver.CORSMiddleware(cfg.CORSOrigins()))
 
 	// Public routes — signature verification applies to writes; no auth.
 	r.Group(func(r chi.Router) {
