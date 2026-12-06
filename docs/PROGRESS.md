@@ -516,3 +516,14 @@
 | `35d251b` | 5 处 `GoogleMapController.setMapStyle` 改为构造时 `GoogleMap(style: FStyle.mapStyle)`；`home_page` 的 `WillPopScope` 改为 `PopScope(canPop: false)`，双 back 退出逻辑移入 `onPopInvokedWithResult` | 0 errors / 0 warnings；infos 143→**137**；**0 deprecated** |
 
 **Round 34 结束基线**：App 204 文件、0 errors / 0 warnings / 137 infos；arch 0；reachable 204/204；ui 462/114/0。
+
+---
+
+## Round 35 — 2026-12-06 · 架构文档校准 + 命名修正
+
+| 提交 | 内容 | 验证 |
+|---|---|---|
+| root `58e8c21` | `ARCHITECTURE.md` 仍描述 139 页面、base_widget 直连网络、`user_data` 上帝对象、pubspec 里的 provider/go_router、555 处裸色值；全部按当前代码重写（124 页面、0 违规、拆分 store、123 shim importers、114 裸色值、可达性门禁、72/83 契约） | 文档与实测一致 |
+| followcat `9fb670d` | 修正 `Weight`/`NetSvgImgView`/`Controller`/`pic_id`/`flash_color`/official_chat `String` 等命名 | 0 errors / 0 warnings；infos 137→**128** |
+
+**Round 35 结束基线**：App 204 文件、0 errors / 0 warnings / **128 infos**；arch 0；reachable 204/204；ui 462/114/0。

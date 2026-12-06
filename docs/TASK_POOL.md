@@ -164,3 +164,5 @@
 | DONE-75 | 第二批安全风格修正 + State 返回类型公开化，infos 318→232 | followcat `b4cabf3` |
 | DONE-76 | 迁移 deprecated Flutter API + 65 处安全修正，infos 232→143 | followcat `414d4f7` |
 | DONE-77 | 最后 6 处 deprecated 清零（GoogleMap.style / PopScope），infos 143→137 | followcat `35d251b` |
+| DONE-78 | ARCHITECTURE.md 全面校准到当前代码（分层/store/门禁/契约） | root `58e8c21` |
+| DONE-79 | 修正 helper/参数命名，infos 137→128 | followcat `9fb670d` |
