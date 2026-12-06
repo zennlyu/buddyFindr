@@ -1,6 +1,7 @@
 package lostpet
 
 import (
+	"errors"
 	"net/http"
 	"strconv"
 
@@ -45,6 +46,15 @@ func (h *Handler) publish(w http.ResponseWriter, r *http.Request) {
 	}
 	_, err := h.svc.Publish(r.Context(), uid, req)
 	if err != nil {
+		// Map domain ErrForbidden → 403 so callers see the right status.
+		if errors.Is(err, ErrForbidden) {
+			httpserver.RespondError(w, r, h.logger, httpserver.ErrForbidden)
+			return
+		}
+		if errors.Is(err, ErrNotFound) {
+			httpserver.RespondError(w, r, h.logger, httpserver.ErrNotFound)
+			return
+		}
 		httpserver.RespondError(w, r, h.logger, err)
 		return
 	}

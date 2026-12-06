@@ -1,6 +1,7 @@
 package pet
 
 import (
+	"errors"
 	"net/http"
 	"strconv"
 
@@ -40,12 +41,12 @@ func (h *Handler) create(w http.ResponseWriter, r *http.Request) {
 	uid := ctxUserID(r)
 	var req CreatePetParams
 	if err := petDecodeJSON(r, h.v, &req); err != nil {
-		httpserver.RespondError(w, r, h.logger, err)
+		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
 	p, err := h.svc.Create(r.Context(), uid, req)
 	if err != nil {
-		httpserver.RespondError(w, r, h.logger, err)
+		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
 	httpserver.RespondOK(w, map[string]string{"pet_id": strconv.FormatInt(p.ID, 10)})
@@ -59,7 +60,7 @@ func (h *Handler) get(w http.ResponseWriter, r *http.Request) {
 	}
 	p, err := h.svc.Get(r.Context(), id)
 	if err != nil {
-		httpserver.RespondError(w, r, h.logger, err)
+		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
 	httpserver.RespondOK(w, p)
@@ -74,11 +75,11 @@ func (h *Handler) update(w http.ResponseWriter, r *http.Request) {
 	}
 	var req CreatePetParams
 	if err := petDecodeJSON(r, h.v, &req); err != nil {
-		httpserver.RespondError(w, r, h.logger, err)
+		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
 	if _, err := h.svc.Update(r.Context(), uid, id, req); err != nil {
-		httpserver.RespondError(w, r, h.logger, err)
+		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
@@ -95,11 +96,11 @@ func (h *Handler) updateStatus(w http.ResponseWriter, r *http.Request) {
 		Status string `json:"status" validate:"required"`
 	}
 	if err := petDecodeJSON(r, h.v, &req); err != nil {
-		httpserver.RespondError(w, r, h.logger, err)
+		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
 	if err := h.svc.UpdateStatus(r.Context(), uid, id, req.Status); err != nil {
-		httpserver.RespondError(w, r, h.logger, err)
+		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
@@ -119,7 +120,7 @@ func (h *Handler) listByUser(w http.ResponseWriter, r *http.Request) {
 	}
 	pets, err := h.svc.ListByUser(r.Context(), uid)
 	if err != nil {
-		httpserver.RespondError(w, r, h.logger, err)
+		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
 	httpserver.RespondOK(w, map[string]interface{}{"list": pets})
@@ -133,7 +134,7 @@ func (h *Handler) delete(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := h.svc.Delete(r.Context(), uid, id); err != nil {
-		httpserver.RespondError(w, r, h.logger, err)
+		httpserver.RespondError(w, r, h.logger, mapErr(err))
 		return
 	}
 	httpserver.RespondOK(w, map[string]bool{"ok": true})
@@ -144,6 +145,14 @@ func ctxUserID(r *http.Request) int64 {
 	s := httpserver.UserIDFromContext(r.Context())
 	id, _ := strconv.ParseInt(s, 10, 64)
 	return id
+}
+
+// mapErr translates domain ErrNotFound → 404 so callers see the right status.
+func mapErr(err error) error {
+	if errors.Is(err, ErrNotFound) {
+		return httpserver.ErrNotFound
+	}
+	return err
 }
 
 func parseID(s string) (int64, error) {

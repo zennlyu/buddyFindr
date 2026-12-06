@@ -135,6 +135,13 @@ func NewServiceWithVCode(repo Repository, vcode VCodeChecker) Service {
 	return &service{repo: repo, hasher: secpass.New(), vcode: vcode}
 }
 
+// NewServiceWithHasherAndVCode constructs a user Service with a custom hasher
+// AND a VCodeChecker. Tests use this to inject a fast plaintext hasher while
+// still wiring the vcode store for DeleteAccount verification.
+func NewServiceWithHasherAndVCode(repo Repository, hasher secpass.Hasher, vcode VCodeChecker) Service {
+	return &service{repo: repo, hasher: hasher, vcode: vcode}
+}
+
 // GetProfile returns the full profile for the owner, or a redacted one for others.
 // 修复问题7: 防止隐私泄露。
 func (s *service) GetProfile(ctx context.Context, requesterID, targetID int64) (*UserProfile, error) {
