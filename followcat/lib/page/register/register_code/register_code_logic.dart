@@ -6,14 +6,24 @@ import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/f_util.dart';
 
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:flutter/foundation.dart';
+import 'package:followcat/data/app_controller.dart';
 import 'package:followcat/util/nav.dart';
 
-class RegisterCodeLogic extends GetxController {
-  var zoneInfo = ZoneInfo().obs;
-  var phone = ''.obs;
-  var email = ''.obs;
-  var code = ''.obs;
+class RegisterCodeLogic extends AppController {
+  final ValueNotifier<ZoneInfo> zoneInfo = ValueNotifier<ZoneInfo>(ZoneInfo());
+  final ValueNotifier<String> phone = ValueNotifier<String>('');
+  final ValueNotifier<String> email = ValueNotifier<String>('');
+  final ValueNotifier<String> code = ValueNotifier<String>('');
+  @override
+  void dispose() {
+    zoneInfo.dispose();
+    phone.dispose();
+    email.dispose();
+    code.dispose();
+    super.dispose();
+  }
+
   @override
   void onInit() {
     final args = Nav.arguments;

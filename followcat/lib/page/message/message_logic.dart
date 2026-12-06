@@ -3,7 +3,8 @@ import 'package:followcat/network/composer/f_composer.dart';
 import 'package:followcat/network/composer/f_request_callback.dart';
 import 'package:followcat/network/service/f_service.dart';
 import 'package:followcat/util/event_bus_action.dart';
-import 'package:followcat/compat/getx_shim.dart';
+import 'package:flutter/foundation.dart';
+import 'package:followcat/data/app_controller.dart';
 
 import 'package:followcat/core/event_bus.dart';
 import '../../model/chat_info.dart';
@@ -12,17 +13,29 @@ import 'package:followcat/core/subscriptions.dart';
 import 'package:followcat/data/app_ui_state.dart';
 import 'package:followcat/data/pet_store.dart';
 
-class MessageLogic extends GetxController with SubscriptionTracker {
+class MessageLogic extends AppController with SubscriptionTracker {
+  @override
+  void dispose() {
+    currentType.dispose();
+    oList.dispose();
+    chatList.dispose();
+    page.dispose();
+    super.dispose();
+  }
+
   @override
   void onClose() {
     cancelAll();
     super.onClose();
   }
 
-  var currentType = MessageType.official.obs;
-  var oList = <OfficialInfo>[].obs;
-  var chatList = <ChatInfo>[].obs;
-  var page = 1.obs;
+  final ValueNotifier<MessageType> currentType =
+      ValueNotifier<MessageType>(MessageType.official);
+  final ValueNotifier<List<OfficialInfo>> oList =
+      ValueNotifier<List<OfficialInfo>>(<OfficialInfo>[]);
+  final ValueNotifier<List<ChatInfo>> chatList =
+      ValueNotifier<List<ChatInfo>>(<ChatInfo>[]);
+  final ValueNotifier<int> page = ValueNotifier<int>(1);
 
   var percent = 0;
 

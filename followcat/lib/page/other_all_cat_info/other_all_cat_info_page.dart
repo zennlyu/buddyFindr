@@ -52,9 +52,9 @@ class _OtherAllCatInfoPageState extends State<OtherAllCatInfoPage> {
                         runSpacing: 55.w,
                         children: [
                           ...List.generate(
-                              FUtil.lengthOfList(logic.petInfoList),
-                              (index) => _item(
-                                  logic.petInfoList[index], context, logic))
+                              FUtil.lengthOfList(logic.petInfoList.value),
+                              (index) => _item(logic.petInfoList.value[index],
+                                  context, logic))
                         ],
                       ))
                 ],
