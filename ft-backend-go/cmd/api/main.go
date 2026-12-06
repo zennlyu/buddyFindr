@@ -120,7 +120,7 @@ func main() {
 
 	// Chat/notify services (real pgx-backed repos; 修复问题20: offline msgs).
 	chatSvc := chat.NewService(chat.NewRepository(pool), chatHub)
-	notifySvc := notify.NewService(notify.NewRepository(pool), platform.NewFCMClientAdapter(cfg.FCMServiceAccountFile), notifyHub)
+	notifySvc := notify.NewService(notify.NewRepository(pool), notify.NewFCMClientAdapter(cfg.FCMServiceAccountFile), notifyHub)
 
 	// 8) Build handlers.
 	authHandler := auth.NewHandler(authSvc, logger)
