@@ -42,7 +42,3 @@ func New(cfg Config) *slog.Logger {
 	return logger
 }
 
-// FromDefault returns the package-level default logger.
-func FromDefault() *slog.Logger {
-	return slog.Default()
-}

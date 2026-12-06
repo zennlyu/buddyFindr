@@ -138,8 +138,8 @@ func New(t *testing.T) *Harness {
 	})
 
 	// Real ws.Hub instances (in-process, no Redis) for chat + notify.
-	h.ChatHub = ws.NewHub(logger, 30*time.Second, nil)
-	h.NotifyHub = ws.NewHub(logger, 30*time.Second, nil)
+	h.ChatHub = ws.NewHub(logger, 30*time.Second)
+	h.NotifyHub = ws.NewHub(logger, 30*time.Second)
 
 	// Wire services with in-memory repos. Use NewServiceWithHasher for auth
 	// + user so we can inject a fast plaintext hasher (bcrypt is slow in tests).

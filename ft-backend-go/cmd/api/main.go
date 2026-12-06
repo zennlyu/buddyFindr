@@ -100,11 +100,10 @@ func main() {
 	authSvc := auth.NewService(authRepo, jwtMgr, smsSvc, cfg.FBAppID, cfg.FBAppSecret, cfg.GoogleClientID)
 
 	// 6) WS hubs (问题5、20: token via header, Map[userID]Set[conn], offline msgs).
-	chatHub := ws.NewHub(logger, 30*time.Second, nil)
-	notifyHub := ws.NewHub(logger, 30*time.Second, nil)
+	chatHub := ws.NewHub(logger, 30*time.Second)
+	notifyHub := ws.NewHub(logger, 30*time.Second)
 
-	// 7) Domain services. L1-L2 modules use real pgx-backed repos; the
-	// remaining domains keep noop repos until their L3-L8 work lands.
+	// 7) Domain services — every domain is backed by a real pgx/Redis repo.
 	userRepo := user.NewRepository(pool)
 	userSvc := user.NewServiceWithVCode(userRepo, smsSvc)
 	// L3-L4: real pgx-backed pet + lostpet repos; pet service verifies

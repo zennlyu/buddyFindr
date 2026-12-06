@@ -43,27 +43,14 @@ type Hub struct {
 
 	// heartbeat interval for connection liveness.
 	heartbeat time.Duration
-
-	// pubsub is the Redis pub/sub adapter for cross-instance delivery.
-	// When non-nil, Send broadcasts to other instances too.
-	pubsub PubSub
-}
-
-// PubSub is the interface for cross-instance message fanout via Redis.
-type PubSub interface {
-	// Publish broadcasts a message to all instances.
-	Publish(ctx context.Context, channel string, payload []byte) error
-	// Subscribe registers a handler for messages on a channel.
-	Subscribe(ctx context.Context, channel string, handler func(payload []byte))
 }
 
 // NewHub creates a Hub. heartbeat of 0 disables heartbeat pings.
-func NewHub(logger *slog.Logger, heartbeat time.Duration, pubsub PubSub) *Hub {
+func NewHub(logger *slog.Logger, heartbeat time.Duration) *Hub {
 	return &Hub{
 		conns:     make(map[string]map[Conn]struct{}),
 		logger:    logger,
 		heartbeat: heartbeat,
-		pubsub:    pubsub,
 	}
 }
 
@@ -129,20 +116,4 @@ func (h *Hub) SendToUser(ctx context.Context, userID string, data []byte) int {
 		sent++
 	}
 	return sent
-}
-
-// OnlineCount returns the number of active connections for a user.
-func (h *Hub) OnlineCount(userID string) int {
-	h.mu.RLock()
-	defer h.mu.RUnlock()
-	return len(h.conns[userID])
-}
-
-// Broadcast publishes a message to other instances via Redis pub/sub so that
-// a message for a user connected to another instance is still delivered.
-func (h *Hub) Broadcast(ctx context.Context, channel string, payload []byte) error {
-	if h.pubsub == nil {
-		return nil
-	}
-	return h.pubsub.Publish(ctx, channel, payload)
 }

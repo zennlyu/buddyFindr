@@ -8,7 +8,6 @@ package user
 import (
 	"context"
 	"errors"
-	"time"
 
 	"github.com/FurTrax/ft-backend-go/internal/secpass"
 )
@@ -240,11 +239,6 @@ func (s *service) UpdateHotspot(ctx context.Context, userID int64, params Update
 		return ErrTooManyEntries
 	}
 	return s.repo.UpdateHotspot(ctx, userID, params)
-}
-
-// FormatBirthday is a small helper for normalising birthday strings.
-func FormatBirthday(t time.Time) string {
-	return t.Format("2006-01-02")
 }
 
 // Errors.

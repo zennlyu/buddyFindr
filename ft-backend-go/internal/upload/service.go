@@ -102,7 +102,9 @@ func (s *service) Upload(ctx context.Context, userID int64, category Category, u
 	if !strings.HasPrefix(webPath, "/uploads/") && webPath != "/uploads" {
 		return "", fmt.Errorf("invalid web path: %s", webPath)
 	}
-	return webPath, nil
+	// UPLOAD_BASE_URL turns the relative path into an absolute one (e.g. when
+	// files are served by a CDN); empty means "serve from this origin".
+	return AbsoluteURL(s.cfg.BaseURL, webPath), nil
 }
 
 func (s *service) Delete(ctx context.Context, userID int64, category Category, uuidStr string) error {
